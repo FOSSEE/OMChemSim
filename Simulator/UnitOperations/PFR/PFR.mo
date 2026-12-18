@@ -237,10 +237,10 @@ for i in 1:Nc loop
     for i in 1:Nc loop
       if i == Base_C then
         Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_c[Base_C];
+        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
       else
         Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_pc[1, Base_C];
+        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_pc[1, Base_C];
       end if;
     end for;
 //Conversion of Reactants
@@ -270,10 +270,10 @@ for i in 1:Nc loop
     for i in 1:Nc loop
       if i == Base_C then
         Fin_c[i] = Fin_pc[2, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_c[Base_C];
+        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
       else
         Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_c[Base_C];
+        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
       end if;
     end for;
 //Cin_cnversion of Reactants
@@ -304,10 +304,10 @@ for i in 1:Nc loop
     for i in 1:Nc loop
       if i == Base_C then
         Fin_c[i] = Fin_pc[3, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_c[Base_C];
+        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
       else
         Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / BC_r[1] * X_r[Base_C] * Fin_c[Base_C];
+        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
       end if;
     end for;
 //Cin_cnversion of Reactants

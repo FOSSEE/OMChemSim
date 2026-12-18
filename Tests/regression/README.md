@@ -139,7 +139,20 @@ Any field in `defaults` can be overridden per test:
 
 ## Continuous integration
 
-`.github/workflows/regression.yml` runs the suite on every push and pull
-request, using OpenModelica 1.27.2 and MSL 4.0.0 from conda-forge. The Markdown
-report appears in the job summary, and the reports and `omc.log` files are
-uploaded as a build artifact.
+Two GitHub Actions workflows in `.github/workflows/` use OpenModelica 1.27.2 and
+MSL 4.0.0 from conda-forge, the versions the references were made with.
+
+- **`regression.yml`** runs the whole suite on every push to `master` and on
+  every pull request (and by hand from the Actions tab). The Markdown report
+  appears in the run's summary; the reports and the `omc.log` files are
+  uploaded as a build artifact.
+- **`update-references.yml`** is run by hand (Actions → *Update regression
+  references* → *Run workflow*, choose the branch, give a test filter). It
+  regenerates the references of the matching tests and commits them to that
+  branch. It refuses to run on the default branch: references there change
+  only through pull requests. Commits made by a workflow do not start other
+  workflows, so re-run the regression check on the pull request afterwards.
+
+Making references on a different OpenModelica version or platform (for
+example 1.26.1 on Windows) can store different numbers; use this workflow, or
+Linux/WSL with 1.27.2, to create references.

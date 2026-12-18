@@ -1,0 +1,50 @@
+name: Regression tests
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # OpenModelica and the Modelica Standard Library from conda-forge.
+      # Keep these versions equal to the ones the references were made with
+      # (see the "omc" field in Tests/regression/reference/*.json).
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: om
+          create-args: >-
+            -c conda-forge
+            openmodelica-omc=1.27.2
+            omsl=4.0.0
+            python=3.12
+          cache-environment: true
+
+      - name: Run regression suite
+        shell: bash -el {0}
+        run: |
+          export OPENMODELICALIBRARY="$CONDA_PREFIX/lib/omlibrary"
+          python Tests/regression/regression.py \
+            --jobs 4 \
+            --report regression-report.md \
+            --junit regression-junit.xml
+
+      - name: Add report to job summary
+        if: always()
+        run: cat regression-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: |
+            regression-report.md
+            regression-junit.xml
+            Tests/regression/_build/**/omc.log

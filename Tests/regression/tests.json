@@ -1,0 +1,235 @@
+{
+ "_comment": "Regression tests for OMChemSim. Each test simulates 'model' and compares all variables at 'times' with reference/<name>.json. Fields in a test override 'defaults'. expect='fail' marks a known failure (reported as XFAIL; XPASS if it starts to work).",
+ "defaults": {
+  "library": "Simulator/package.mo",
+  "msl": "4.0.0",
+  "stopTime": 1.0,
+  "numberOfIntervals": 2,
+  "times": [
+   "end"
+  ],
+  "rtol": 1e-05,
+  "atol": 1e-08,
+  "timeout": 300,
+  "key_patterns": [
+   "^[^.]+(\\[[0-9,]+\\])?$",
+   "^[^.]+\\.(T|P|F|H|S|xvap|Q|F_p\\[[0-9]+\\]|F_pc\\[[0-9]+,[0-9]+\\]|x_pc\\[[0-9]+,[0-9]+\\]|H_p\\[[0-9]+\\]|S_p\\[[0-9]+\\])$"
+  ],
+  "ignore": [],
+  "atol_patterns": {
+   "(^|\\.)(xliq|xvap|xmliq|xmvap)$": 1e-06
+  },
+  "array_relative": true
+ },
+ "tests": [
+  {
+   "name": "BinaryPhaseEnvelope.NRTL.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.NRTL.Txy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.NRTL.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.NRTL.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.PR.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.PR.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.PR.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.PR.Txy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.UNIFAC.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.UNIFAC.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Txy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.UNIQUAC.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.UNIQUAC.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.UNIQUAC.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.UNIQUAC.Txy"
+  },
+  {
+   "name": "Examples.Absorption.AbsorptionSimulation",
+   "model": "Simulator.Examples.Absorption.AbsorptionSimulation",
+   "expect": "fail",
+   "reason": "AbsCol is marked broken in its source; the simulation does not finish.",
+   "timeout": 120
+  },
+  {
+   "name": "Examples.CSTR.CSTRSimulation_Ex1",
+   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex1"
+  },
+  {
+   "name": "Examples.CSTR.CSTRSimulation_Ex2",
+   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex2"
+  },
+  {
+   "name": "Examples.CompositeMS.MatStreamSimulation",
+   "model": "Simulator.Examples.CompositeMS.MatStreamSimulation"
+  },
+  {
+   "name": "Examples.CompoundSeparator.CompSepSimulation",
+   "model": "Simulator.Examples.CompoundSeparator.CompSepSimulation"
+  },
+  {
+   "name": "Examples.Compressor.CompressorSimulation",
+   "model": "Simulator.Examples.Compressor.CompressorSimulation",
+   "expect": "fail",
+   "reason": "Initialisation fails: InitialGuess bubble-point guess Tbg becomes NaN, then log(T) with T < 0."
+  },
+  {
+   "name": "Examples.ConversionReactor.ConvReactSimulation",
+   "model": "Simulator.Examples.ConversionReactor.ConvReactSimulation"
+  },
+  {
+   "name": "Examples.Cooler.CoolerSimulation",
+   "model": "Simulator.Examples.Cooler.CoolerSimulation"
+  },
+  {
+   "name": "Examples.Distillation.DistillationSimulation_Ex1",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex1"
+  },
+  {
+   "name": "Examples.Distillation.DistillationSimulation_Ex2",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex2"
+  },
+  {
+   "name": "Examples.Distillation.DistillationSimulation_Ex3",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex3"
+  },
+  {
+   "name": "Examples.Distillation.DistillationSimulation_Ex4",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex4"
+  },
+  {
+   "name": "Examples.Distillation.DistillationSimulation_Ex5",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex5"
+  },
+  {
+   "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
+   "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1"
+  },
+  {
+   "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex2",
+   "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex2"
+  },
+  {
+   "name": "Examples.Expander.ExpanderSimulation",
+   "model": "Simulator.Examples.Expander.ExpanderSimulation",
+   "expect": "fail",
+   "reason": "Initialisation fails: division by zero on Pmin in InitialGuess."
+  },
+  {
+   "name": "Examples.Flash.FlashSimulation",
+   "model": "Simulator.Examples.Flash.FlashSimulation"
+  },
+  {
+   "name": "Examples.HeatExchanger.HXSimulation",
+   "model": "Simulator.Examples.HeatExchanger.HXSimulation"
+  },
+  {
+   "name": "Examples.HeatExchanger.ShellnTubeHXSimulation",
+   "model": "Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation"
+  },
+  {
+   "name": "Examples.Heater.HeaterSimulation",
+   "model": "Simulator.Examples.Heater.HeaterSimulation"
+  },
+  {
+   "name": "Examples.MaterialStream.TPflash",
+   "model": "Simulator.Examples.MaterialStream.TPflash"
+  },
+  {
+   "name": "Examples.MaterialStream.TVFflash",
+   "model": "Simulator.Examples.MaterialStream.TVFflash"
+  },
+  {
+   "name": "Examples.MaterialStream.PVFflash",
+   "model": "Simulator.Examples.MaterialStream.PVFflash"
+  },
+  {
+   "name": "Examples.MaterialStream.PHflash",
+   "model": "Simulator.Examples.MaterialStream.PHflash"
+  },
+  {
+   "name": "Examples.MaterialStream.PSflash",
+   "model": "Simulator.Examples.MaterialStream.PSflash"
+  },
+  {
+   "name": "Examples.MaterialStream.BelBubl",
+   "model": "Simulator.Examples.MaterialStream.BelBubl"
+  },
+  {
+   "name": "Examples.MaterialStream.UNIQUAC",
+   "model": "Simulator.Examples.MaterialStream.UNIQUAC"
+  },
+  {
+   "name": "Examples.MaterialStream.NRTL",
+   "model": "Simulator.Examples.MaterialStream.NRTL"
+  },
+  {
+   "name": "Examples.MaterialStream.GraysonStreed",
+   "model": "Simulator.Examples.MaterialStream.GraysonStreed"
+  },
+  {
+   "name": "Examples.Mixer.MixerSimulation",
+   "model": "Simulator.Examples.Mixer.MixerSimulation"
+  },
+  {
+   "name": "Examples.PFR.PFRSimulation",
+   "model": "Simulator.Examples.PFR.PFRSimulation"
+  },
+  {
+   "name": "Examples.Pump.PumpSimulation",
+   "model": "Simulator.Examples.Pump.PumpSimulation"
+  },
+  {
+   "name": "Examples.ShortcutColumn.ShortcutSimulation",
+   "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation"
+  },
+  {
+   "name": "Examples.Splitter.SplitterSimulation",
+   "model": "Simulator.Examples.Splitter.SplitterSimulation"
+  },
+  {
+   "name": "Examples.Valve.ValveSimulation",
+   "model": "Simulator.Examples.Valve.ValveSimulation"
+  },
+  {
+   "name": "Sample_Flowsheets.Acetic_Acid_Esterification",
+   "model": "Acetic_Acid_Esterification.Flowsheet",
+   "files": [
+    "Sample_Flowsheets/Acetic_Acid_Esterification.mo"
+   ],
+   "expect": "fail",
+   "reason": "Uses old Mixer port names (inlet[]/outlet); Mixer now has In[]/Out.",
+   "timeout": 180
+  },
+  {
+   "name": "Sample_Flowsheets.DiethylEther_from_Ethanol",
+   "model": "DiethylEther_from_Ethanol.Flowsheet",
+   "files": [
+    "Sample_Flowsheets/DiethylEther_from_Ethanol.mo"
+   ],
+   "expect": "fail",
+   "reason": "Uses old Mixer port names (inlet[]/outlet); Mixer now has In[]/Out.",
+   "timeout": 180
+  },
+  {
+   "name": "Sample_Flowsheets.Methanol_Water_Distillation",
+   "model": "Methanol_Water_Distillation.Flowsheet",
+   "files": [
+    "Sample_Flowsheets/Methanol_Water_Distillation.mo"
+   ],
+   "expect": "fail",
+   "reason": "DistCol tray[2] placeholder: array dimension mismatch on Bin_tray.",
+   "timeout": 180
+  }
+ ]
+}

@@ -3,3 +3,4 @@ _static/
 _templates/
 *.ini
 .vscode/
+Tests/regression/_build/

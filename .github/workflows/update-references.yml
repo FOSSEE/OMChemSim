@@ -1,0 +1,65 @@
+name: Update regression references
+
+# Run by hand (Actions tab -> "Update regression references" -> Run workflow).
+# Regenerates reference results for the selected tests with the same
+# OpenModelica and MSL versions as the regression check, and commits them to
+# the branch the workflow is run on. Use it on a feature branch after a change
+# that is meant to alter results, then review the diff in the pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: "Regex of tests to update (e.g. 'MaterialStream.UNIQUAC' or 'Distillation'). Use '.*' for all."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    # References on the default branch change only through pull requests.
+    if: github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: om
+          create-args: >-
+            -c conda-forge
+            openmodelica-omc=1.27.2
+            omsl=4.0.0
+            python=3.12
+          cache-environment: true
+
+      - name: Regenerate references
+        shell: bash -el {0}
+        env:
+          FILTER: ${{ inputs.filter }}
+        run: |
+          export OPENMODELICALIBRARY="$CONDA_PREFIX/lib/omlibrary"
+          python Tests/regression/regression.py --update --filter "$FILTER" \
+            --jobs 4 --report update-report.md
+
+      - name: Add report to job summary
+        if: always()
+        run: cat update-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit changed references
+        env:
+          FILTER: ${{ inputs.filter }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Tests/regression/reference
+          if git diff --cached --quiet; then
+            echo "References unchanged." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+            git commit -m "Update regression references: $FILTER"
+            git push
+          fi

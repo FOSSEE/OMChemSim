@@ -1,216 +1,163 @@
 within Simulator.Files.ThermodynamicPackages;
 
- model GraysonStreed
-  
+model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   //====================================================================
-  //Header Files and Parameters
-    import Simulator.Files.ThermodynamicFunctions.*;
-    parameter Integer Nc "Number of components";
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
-    parameter Real R = 8.314;
-    parameter Real u = 1;
-    import Simulator.Files.*;
-    parameter Real W_c[Nc];
-    parameter Real SP_c[Nc](each unit = "(cal/mL)^0.5");
-    parameter Real V_c[Nc](each unit = "mL/mol");
-    parameter Real T_c[Nc] = C.Tc;
-    parameter Real Pc_c[Nc] = C.Pc;
-    parameter Real Rgas = 8314470;
-    Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1);
-    Real P(unit = "Pa", min = 0) "Pressure";
-    Real T(unit = "K") "Temperature";
-    Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
-    Real Pdew(unit = "Pa", min = 0) "dew point pressure";
-  
-    
+  //  K_i = nu_i * gamma_i / phi_i
+  //    nu_i    : pure-liquid fugacity coefficient, Grayson-Streed correlation
+  //              (special coefficients for hydrogen and methane)
+  //    gamma_i : liquid activity coefficient, regular-solution theory
+  //    phi_i   : vapour fugacity coefficient, Redlich-Kwong equation of state
+  //  The bubble- and dew-point quantities are computed with the same model, so
+  //  the phase-region test of the stream agrees with its flash K-values.
+  //  Enthalpy, entropy and heat capacity are ideal (residual terms are zero).
   //====================================================================
-  //Model Variables
-    Real Cpres_p[3], Hres_p[3], Sres_p[3];
-    Real K_c[Nc];
-    Real S(start = 3), gma_c[Nc];
-    Real philiq_c[Nc](each start = 2), phivap_c[Nc](each start = 0.99), phivapdew_c[Nc](each start = 1.2);
-    Real S_bubl, philiqbubl_c[Nc](each start = 1.5), gmabubl[Nc];
-    //Vapour Phase Fugacity coefficient
-    Real a_c[Nc], b_c[Nc];
-    Real aij_c[Nc, Nc];
-    Real amv, amvdew, bmv, bmvdew;
-    Real Avap, Avapdew, Bvap(start = 3), Bvapdew;
-    Real Zvap(start = 3), Zvapdew;
-    Real t1_c[Nc], t3_c[Nc], t4, t2(start = 10);
-    Real t1dew_c[Nc], t3dew_c[Nc], t4dew, t2dew(start = 10);
-    Real Cvap[4], ZRvap[3, 2], ZVap[3];
-    Real Cvapdew[4], ZRvapdew[3, 2], ZVapdew[3];
-    Real gmabubl_c[Nc](each start = 0.5), gmadew_c[Nc](each start = 2.06221);
-    Real gmaliq_c[Nc], Pvap_c[Nc];
-    Real A_c[Nc], B_c[Nc], C_c[Nc], D_c[Nc], E, G, H_c[Nc] (each start = 1.2), I, J;
-    Real xliqdew_c[Nc];
-    Real Tr_c[Nc];
-    Real Prbubl_c[Nc](each start = 2);
-    Real Vo_c[Nc](each start = 2), V1_c[Nc](each start = 2), v_c[Nc];
-    Real Vs, V;
-  equation
-//======================================================================================================
-//Calculation Routine for Liquid Phase Fugacity Coefficient
-    S = Simulator.Files.ThermodynamicFunctions.SolublityParameter(Nc, V_c, SP_c, x_pc[2, :]);
-    for i in 1:Nc loop
-      gma_c[i] = exp(V_c[i] * (SP_c[i] - S) ^ 2 / (Rgas * T));
-    end for;
-    philiq_c = Simulator.Files.ThermodynamicFunctions.LiquidFugacityCoeffcient(Nc, T_c, Pc_c, W_c, T, P, V_c, S, gma_c);
-    for i in 1:Nc loop
-      Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
-      gmaliq_c[i] = philiq_c[i] * (P / Pvap_c[i]);
-    end for;
-//========================================================================================================
-//Calculation Routine for Vapour Phase Fugacity Coefficient
-//Calculation of Equation of State Constants
-    a_c = Simulator.Files.ThermodynamicFunctions.EOSConstants(Nc, T_c, Pc_c, T);
-    b_c = Simulator.Files.ThermodynamicFunctions.EOSConstantII(Nc, T_c, Pc_c, T);
-    aij_c = Simulator.Files.ThermodynamicFunctions.EOSConstantIII(Nc, a_c);
-    amv = Simulator.Files.ThermodynamicFunctions.EOSConstant1V(Nc, x_pc[3, :], aij_c);
-    bmv = sum(x_pc[3, :] .* b_c[:]);
-    Avap = amv * P / (R * T) ^ 2;
-    Bvap = bmv * P / (R * T);
-    for i in 1:Nc loop
-      if bmv == 0 then
-        C_c[i] = 0;
-      else
-        C_c[i] = b_c[i] / bmv;
-      end if;
-    end for;
-    for i in 1:Nc loop
-      if amv == 0 then
-        D_c[i] = 0;
-      else
-        D_c[i] = a_c[i] / amv;
-      end if;
-    end for;
-    for i in 1:Nc loop
-      t1_c[i] = b_c[i] * (Zvap - 1) / bmv;
-      t3_c[i] = Avap / (Bvap * u ^ (2 ^ 0.5)) * (C_c[i] - 2 * D_c[i] ^ 0.5);
-    end for;
-    t4 = log(2 * Zvap + Bvap * (u + u ^ (2 ^ 0.5))) / (2 * Zvap + Bvap * (u - u ^ (2 ^ 0.5)));
-    t2 = -log(Zvap - Bvap);
-    Cpres_p[:] = zeros(3);
-    Hres_p[:] = zeros(3);
-    Sres_p[:] = zeros(3);
-    for i in 1:Nc loop
-      phivap_c[i] = exp(t1_c[i] + t2 + t3_c[i] * t4);
-      K_c[i] = philiq_c[i] / phivap_c[i];
-    end for;
-//====================================================================================================
-//Bubble Point Algorithm
-    V = sum(x_pc[1, :] .* V_c[:]);
-    Vs = sum(x_pc[1, :] .* V_c[:] .* SP_c[:]);
-    S_bubl = Vs / V;
-    for i in 1:Nc loop
-      gmabubl[i] = exp(V_c[i] * (SP_c[i] - S_bubl) ^ 2 / (Rgas * T));
-    end for;
-    for i in 1:Nc loop
-      Tr_c[i] = T / T_c[i];
-      if Pc_c[i] <= 0 then
-        Prbubl_c[i] = 0;
-      else
-        Prbubl_c[i] = Pbubl / Pc_c[i];
-      end if;
-      if T_c[i] == 33.19 then
-        Vo_c[i] = 10 ^ (1.50709 + 2.74283 / Tr_c[i] + (-0.0211) * Tr_c[i] + 0.00011 * Tr_c[i] * Tr_c[i] + 0.008585 - log10(Prbubl_c[i]));
-      elseif T_c[i] == 190.56 then
-        Vo_c[i] = 10 ^ (1.36822 + (-1.54831) / Tr_c[i] + 0.02889 * Tr_c[i] * Tr_c[i] + (-0.01076) * Tr_c[i] * Tr_c[i] * Tr_c[i] + 0.10486 + (-0.02529) * Tr_c[i] - log10(Prbubl_c[i]));
-      else
-        Vo_c[i] = 10 ^ (2.05135 + (-2.10889) / Tr_c[i] + (-0.19396) * Tr_c[i] * Tr_c[i] + 0.02282 * Tr_c[i] * Tr_c[i] * Tr_c[i] + (0.08852 + (-0.00872) * Tr_c[i] * Tr_c[i]) * Prbubl_c[i] + ((-0.00353) + 0.00203 * Tr_c[i]) * (Prbubl_c[i] * Prbubl_c[i]) - log10(Prbubl_c[i]));
-      end if;
-      V1_c[i] = 10 ^ ((-4.23893) + 8.65808 * Tr_c[i] - 1.2206 / Tr_c[i] - 3.15224 * Tr_c[i] ^ 3 - 0.025 * (Prbubl_c[i] - 0.6));
-      if V1_c[i] == 0 then
-        v_c[i] = 10 ^ log10(Vo_c[i]);
-      else
-        v_c[i] = 10 ^ (log10(Vo_c[i]) + W_c[i] * log10(V1_c[i]));
-      end if;
-      philiqbubl_c[i] = v_c[i] * gmabubl[i];
-    end for;
-    for i in 1:Nc loop
-      gmabubl_c[i] = philiqbubl_c[i] * (Pbubl / Pvap_c[i]);
-    end for;
-//===================================================================================
-//Dew Point Algorithm
-    for i in 1:Nc loop
-      if gmadew_c[i] * Pvap_c[i] == 0 then
-        xliqdew_c[i] = 0;
-      else
-        xliqdew_c[i] = x_pc[1, i] * Pdew / (gmadew_c[i] * Pvap_c[i]);
-      end if;
-    end for;
-    amvdew = Simulator.Files.ThermodynamicFunctions.EOSConstant1V(Nc, xliqdew_c[:], aij_c);
-    bmvdew = sum(xliqdew_c[:] .* b_c[:]);
-    Avapdew = amvdew * Pdew / (R * T) ^ 2;
-    Bvapdew = bmvdew * Pdew / (R * T);
-    for i in 1:Nc loop
-      if bmvdew == 0 then
-        A_c[i] = 0;
-      else
-        A_c[i] = b_c[i] / bmvdew;
-      end if;
-    end for;
-    for i in 1:Nc loop
-      if amvdew == 0 then
-        B_c[i] = 0;
-      else
-        B_c[i] = a_c[i] / amvdew;
-      end if;
-    end for;
-    if Bvapdew * u ^ (2 ^ 0.5) == 0 then
-      E = 0;
-    else
-      E = Bvapdew * u ^ (2 ^ 0.5);
-    end if;
-    if E == 0 then
-      G = 0;
-    else
-      G = Avapdew / E;
-    end if;
-    if bmvdew == 0 then
-      I = 0;
-    else
-      I = (Zvapdew - 1) / bmvdew;
-    end if;
-    if Zvapdew - Bvapdew <= 0 then
-      J = 0;
-    else
-      J = -log(Zvapdew - Bvapdew);
-    end if;
-    for i in 1:Nc loop
-      t1dew_c[i] = b_c[i] * I;
-      t3dew_c[i] = G * (A_c[i] - 2 * B_c[i] ^ 0.5);
-    end for;
-    if (2 * Zvapdew + Bvapdew * (u + u ^ (2 ^ 0.5))) / (2 * Zvapdew + Bvapdew * (u - u ^ (2 ^ 0.5))) <= 0 then
-      t4dew = 0;
-    else
-      t4dew = log((2 * Zvapdew + Bvapdew * (u + u ^ (2 ^ 0.5))) / (2 * Zvapdew + Bvapdew * (u - u ^ (2 ^ 0.5))));
-    end if;
-    t2dew = J;
-    for i in 1:Nc loop
-      phivapdew_c[i] = exp(t1dew_c[i] + t2dew + t3dew_c[i] * t4dew);
-      if Pvap_c[i] == 0 then
-        H_c[i] = 0;
-      else
-        H_c[i] = Pdew / Pvap_c[i];
-      end if;
-      gmadew_c[i] = phivapdew_c[i] * H_c[i];
-    end for;
+  import Simulator.Files.ThermodynamicFunctions.*;
+  parameter Integer Nc "Number of components";
+  parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Real W_c[Nc] = C.ChaoSeadAF "Acentric factor for the Chao-Seader correlation (ChemSep)";
+  parameter Real SP_c[Nc] = C.ChaoSeadSP "Solubility parameter in (J/m3)^0.5 (ChemSep)";
+  parameter Real V_c[Nc](each unit = "cm3/mol") = C.ChaoSeadLV * 1000 "Liquid molar volume (ChemSep, converted from m3/kmol)";
+  parameter Real T_c[Nc] = C.Tc;
+  parameter Real Pc_c[Nc] = C.Pc;
+  parameter Integer Kind_c[Nc] = {if Modelica.Utilities.Strings.isEqual(C[i].CAS, "1333-74-0") then 1 elseif Modelica.Utilities.Strings.isEqual(C[i].CAS, "74-82-8") then 2 else 0 for i in 1:Nc} "Correlation set: 0 general, 1 hydrogen, 2 methane";
+  //====================================================================
+  //Variables shared with the material stream
+  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1);
+  Real P(unit = "Pa", min = 0) "Pressure";
+  Real T(unit = "K") "Temperature";
+  Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
+  Real Pdew(unit = "Pa", min = 0) "dew point pressure";
+  Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
+  Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
+  Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
+  //Internal variables
+  Real nu_c[Nc](each start = 1) "Pure-liquid fugacity coefficients at P";
+  Real phivap_c[Nc](each start = 1) "Vapour fugacity coefficients at P";
+  Real nububl_c[Nc](each start = 1) "Pure-liquid fugacity coefficients at Pbubl";
+  Real fliqbubl_c[Nc](each unit = "Pa") "Pure-liquid fugacities at Pbubl";
+  Real gmaliqbubl_c[Nc](each start = 1) "Activity coefficients of the feed as a liquid";
+  Real yvapbubl_c[Nc](each start = 1 / Nc, each min = 0) "Incipient vapour at the bubble point";
+  Real nudew_c[Nc](each start = 1) "Pure-liquid fugacity coefficients at Pdew";
+  Real fliqdew_c[Nc](each unit = "Pa") "Pure-liquid fugacities at Pdew";
+  Real gmaliqdew_c[Nc](each start = 1, each min = 0) "Activity coefficients of the incipient liquid at the dew point";
+  Real xliqdew_c[Nc](each start = 1 / Nc, each min = 0) "Incipient liquid at the dew point";
+
+  function liquidFugacity "Grayson-Streed pure-liquid fugacity coefficient"
+    extends Modelica.Icons.Function;
+    input Real T, P, Tc, Pc, w;
+    input Integer kind "0 general, 1 hydrogen, 2 methane";
+    output Real nu "Fugacity coefficient";
+    output Real f(unit = "Pa") "Pure-liquid fugacity nu*P, computed without the 1/P singularity";
+  protected
+    Real Tr = T / Tc, Pr = max(P, 1e-6) / Pc;
+    Real A[10], log10nu0, log10nu1;
   algorithm
-    Cvapdew[1] := 1;
-    Cvapdew[2] := -(1 + Bvapdew - u * Bvapdew);
-    Cvapdew[3] := Avapdew - u * Bvapdew - u * Bvapdew ^ 2;
-    Cvapdew[4] := -Avapdew * Bvapdew;
-    ZRvapdew := Modelica.Math.Polynomials.roots(Cvapdew);
-    ZVapdew := {ZRvapdew[i, 1] for i in 1:3};
-    Zvapdew := max({ZVapdew});
+    if kind == 1 then
+      A := {1.50709, 2.74283, -0.0211, 0.00011, 0, 0.008585, 0, 0, 0, 0};
+    elseif kind == 2 then
+      A := {1.36822, -1.54831, 0, 0.02889, -0.01076, 0.10486, -0.02529, 0, 0, 0};
+    else
+      A := {2.05135, -2.10889, 0, -0.19396, 0.02282, 0.08852, 0, -0.00872, -0.00353, 0.00203};
+    end if;
+    log10nu0 := A[1] + A[2] / Tr + A[3] * Tr + A[4] * Tr ^ 2 + A[5] * Tr ^ 3 + (A[6] + A[7] * Tr + A[8] * Tr ^ 2) * Pr + (A[9] + A[10] * Tr) * Pr ^ 2 - log10(Pr);
+    log10nu1 := -4.23893 + 8.65808 * Tr - 1.2206 / Tr - 3.15224 * Tr ^ 3 - 0.025 * (Pr - 0.6);
+    nu := 10 ^ (log10nu0 + w * log10nu1);
+    // f = nu * P: the -log10(Pr) term cancels, so f stays finite as P -> 0
+    f := Pc * 10 ^ (log10nu0 + log10(Pr) + w * log10nu1);
+  end liquidFugacity;
+
+  function activity "Regular-solution activity coefficients"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real V[Nc] "cm3/mol", SP[Nc] "(J/m3)^0.5", x[Nc], xfallback[Nc], T;
+    output Real gma[Nc];
+  protected
+    Real xn[Nc], SPmix;
   algorithm
-    Cvap[1] := 1;
-    Cvap[2] := -(1 + Bvap - u * Bvap);
-    Cvap[3] := Avap - u * Bvap - u * Bvap ^ 2;
-    Cvap[4] := -Avap * Bvap;
-    ZRvap := Modelica.Math.Polynomials.roots(Cvap);
-    ZVap := {ZRvap[i, 1] for i in 1:3};
-    Zvap := max({ZVap});
-//==========================================================================================================
-  end GraysonStreed;
+    // An absent phase has x = 0: use the fallback composition so that the
+    // (unused) coefficients stay well defined.
+    xn := if sum(x) > 1e-12 then x / sum(x) else xfallback / sum(xfallback);
+    SPmix := sum(xn .* V .* SP) / sum(xn .* V);
+    for i in 1:Nc loop
+      gma[i] := exp(V[i] * (SP[i] - SPmix) ^ 2 / (8.31447e6 * T));
+    end for;
+  end activity;
+
+  function vapourFugacity "Redlich-Kwong vapour fugacity coefficients"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], y[Nc], yfallback[Nc], T, P;
+    output Real phi[Nc];
+  protected
+    constant Real R = 8.314;
+    Real yn[Nc], a[Nc], b[Nc], am, bm, A, B, Z, Zroots[3, 2];
+  algorithm
+    yn := if sum(y) > 1e-12 then y / sum(y) else yfallback / sum(yfallback);
+    for i in 1:Nc loop
+      a[i] := 0.42748 * R ^ 2 * Tc[i] ^ 2.5 / (Pc[i] * T ^ 0.5);
+      b[i] := 0.08664 * R * Tc[i] / Pc[i];
+    end for;
+    am := sum(yn .* sqrt(a)) ^ 2;
+    bm := sum(yn .* b);
+    A := am * max(P, 1e-6) / (R * T) ^ 2;
+    B := bm * max(P, 1e-6) / (R * T);
+    // Vapour: largest real root of Z^3 - Z^2 + (A - B - B^2) Z - A B = 0
+    Zroots := Modelica.Math.Polynomials.roots({1, -1, A - B - B ^ 2, -A * B});
+    Z := -1;
+    for k in 1:3 loop
+      if abs(Zroots[k, 2]) <= 1e-9 * max(1, abs(Zroots[k, 1])) and Zroots[k, 1] > Z then
+        Z := Zroots[k, 1];
+      end if;
+    end for;
+    if Z <= B then
+      Z := 1 + B; // no physical root (only during solver iterations): ideal-gas-like value
+    end if;
+    for i in 1:Nc loop
+      phi[i] := exp(b[i] / bm * (Z - 1) - log(Z - B) + A / B * (b[i] / bm - 2 * sqrt(a[i] / am)) * log(1 + B / Z));
+    end for;
+  end vapourFugacity;
+
+equation
+  for i in 1:Nc loop
+    Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
+  end for;
+//Flash at T and P
+  gma_c = activity(Nc, V_c, SP_c, x_pc[2, :], x_pc[1, :], T);
+  phivap_c = vapourFugacity(Nc, T_c, Pc_c, x_pc[3, :], x_pc[1, :], T, P);
+  for i in 1:Nc loop
+    nu_c[i] = liquidFugacity(T, P, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
+    K_c[i] = nu_c[i] * gma_c[i] / phivap_c[i];
+  end for;
+//Bubble point: the feed is the liquid; sum(K z) = 1 at Pbubl.
+//The stream computes Pbubl = sum(gmabubl_c z Psat / philiqbubl_c).
+  gmaliqbubl_c = activity(Nc, V_c, SP_c, x_pc[1, :], x_pc[1, :], T);
+  philiqbubl_c = vapourFugacity(Nc, T_c, Pc_c, yvapbubl_c, x_pc[1, :], T, Pbubl);
+  for i in 1:Nc loop
+    (nububl_c[i], fliqbubl_c[i]) = liquidFugacity(T, Pbubl, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
+    yvapbubl_c[i] = nububl_c[i] * gmaliqbubl_c[i] / philiqbubl_c[i] * x_pc[1, i];
+    gmabubl_c[i] = fliqbubl_c[i] * gmaliqbubl_c[i] / Pvap_c[i];
+  end for;
+//Dew point: the feed is the vapour; sum(z / K) = 1 at Pdew.
+//The stream computes Pdew = 1 / sum(z phivapdew_c / (gmadew_c Psat)).
+  phivapdew_c = vapourFugacity(Nc, T_c, Pc_c, x_pc[1, :], x_pc[1, :], T, Pdew);
+  gmaliqdew_c = activity(Nc, V_c, SP_c, xliqdew_c, x_pc[1, :], T);
+  for i in 1:Nc loop
+    (nudew_c[i], fliqdew_c[i]) = liquidFugacity(T, Pdew, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
+    xliqdew_c[i] = x_pc[1, i] * phivapdew_c[i] / (nudew_c[i] * gmaliqdew_c[i]);
+    gmadew_c[i] = fliqdew_c[i] * gmaliqdew_c[i] / Pvap_c[i];
+  end for;
+  Cpres_p[:] = zeros(3);
+  Hres_p[:] = zeros(3);
+  Sres_p[:] = zeros(3);
+  annotation(
+    Documentation(info = "<html><head></head><body>
+<p>Grayson-Streed (Chao-Seader) property package: K<sub>i</sub> = &nu;<sub>i</sub>&middot;&gamma;<sub>i</sub>/&phi;<sub>i</sub>.</p>
+<ul>
+<li>&nu;<sub>i</sub>: pure-liquid fugacity coefficient from the Grayson-Streed correlation, with its own coefficients for hydrogen (CAS 1333-74-0) and methane (CAS 74-82-8).</li>
+<li>&gamma;<sub>i</sub>: regular-solution activity coefficient, ln&gamma;<sub>i</sub> = V<sub>i</sub>(&delta;<sub>i</sub> &minus; &delta;&#772;)<sup>2</sup>/(RT), &delta;&#772; the volume-fraction average.</li>
+<li>&phi;<sub>i</sub>: vapour fugacity coefficient from the Redlich-Kwong equation of state.</li>
+</ul>
+<p>The acentric factor, solubility parameter and liquid volume default to the ChemSep Chao-Seader data (ChaoSeadAF, ChaoSeadSP in (J/m<sup>3</sup>)<sup>0.5</sup>, ChaoSeadLV); W_c, SP_c and V_c (cm<sup>3</sup>/mol) can be overridden.</p>
+<p>Bubble- and dew-point pressures are solved with the same model, so the phase-region test agrees with the flash. Enthalpy, entropy and heat capacity are ideal (no residual terms).</p>
+</body></html>"));
+end GraysonStreed;

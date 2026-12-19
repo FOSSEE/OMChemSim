@@ -17,10 +17,12 @@ within Simulator.Files.ThermodynamicFunctions;
         Namerev := C[j] + "_" + C[i];
         if i == j then
           Kij_cc[i, j] := 0;
-        elseif FindString(C1_C2, Name) == (-1) then
+        elseif FindString(C1_C2, Name) <> (-1) then
+          Kij_cc[i, j] := BIPdb[index(C1_C2, Name)];
+        elseif FindString(C1_C2, Namerev) <> (-1) then
           Kij_cc[i, j] := BIPdb[index(C1_C2, Namerev)];
         else
-          Kij_cc[i, j] := BIPdb[index(C1_C2, Name)];
+          Kij_cc[i, j] := 0; // pair not in the database
         end if;
       end for;
     end for;

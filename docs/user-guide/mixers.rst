@@ -157,6 +157,7 @@ mass and energy balances.
 
 The only calculation parameter for splitter is the calculation type ``CalcType`` variable 
 which is of type parameter String. It can have either of the string values among the following types:
+
  - ``Split_Ratio`` Mass and molar flow rate of the outlet streams are to be calculated depending on the specified split ratio
  - ``Mass_Flow`` Molar flow rate of the outlet streams are to be calculated depending on the specified mass flow rates of outlet stream
  - ``Molar_Flow`` Mass flow rate of the outlet streams are to be calculated depending on the specified molar flow rate of the outlet stream

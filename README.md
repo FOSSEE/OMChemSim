@@ -1,8 +1,79 @@
-
+[![Regression tests](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml/badge.svg?branch=master&event=push)](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml)
 [![Documentation Status](https://readthedocs.org/projects/simulator-documentation/badge/?version=latest)](https://omchemsim.readthedocs.io/en/latest/)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 
 # OMChemSim: OpenModelica Chemical Simulator
 
-The OMChemSim or OpenModelica Chemical Simulator is library of chemical system component models written in the Modelica language that can be used for chemical process simulations, such as creating binary phase envelopes, simulating a process plant flowsheet.
+OMChemSim is an open-source library of chemical process models written in Modelica. You can use it to build and simulate steady-state process flowsheets, and to generate binary phase envelopes, in [OpenModelica](https://openmodelica.org/).
 
-OMChemSim is currently developed and maintained by Prof. Kannan M Moudgalya's research group FOSSEE at Indian Institute of Technology Bombay.
+It is developed and maintained by Prof. Kannan M. Moudgalya's research group at [FOSSEE](https://fossee.in/), IIT Bombay.
+
+## Features
+
+- **Compound database:** pure-component properties for over 400 compounds, from the ChemSep database
+- **Thermodynamic packages:** Raoult's Law, Peng-Robinson, NRTL, UNIQUAC, UNIFAC, Grayson-Streed
+- **Unit operations:** Mixer, Splitter, Heater, Cooler, Heat Exchanger, Valve, Centrifugal Pump, Adiabatic Compressor and Expander, Flash, Compound Separator, Shortcut Column, Distillation Column, Absorption Column, Conversion, Equilibrium, CSTR and PFR reactors, Recycle Block
+- **Binary phase envelopes** with Peng-Robinson, NRTL, UNIQUAC and UNIFAC
+- **Worked examples** for every unit operation, plus sample flowsheets
+
+## Requirements
+
+- [OpenModelica](https://openmodelica.org/download/) (tested with **1.27.2**)
+- Modelica Standard Library **4.0.0**
+
+## Getting started
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/FOSSEE/OMChemSim.git
+   ```
+2. Open OMEdit and load the library: **File → Open Model/Library File(s)** → `Simulator/package.mo`.
+3. In the Libraries Browser, open an example, for example `Simulator.Examples.Flash.FlashSimulation`, and click **Simulate**.
+
+To build your own flowsheet, start from one of the models in `Simulator/Examples` and follow the [User Guide](https://omchemsim.readthedocs.io/en/latest/).
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `Simulator/` | The Modelica library (open `package.mo`) |
+| `Simulator/Examples/` | One example simulation per unit operation |
+| `Sample_Flowsheets/` | Complete process flowsheets |
+| `Tests/regression/` | Regression test suite |
+| `docs/` | Source of the documentation on Read the Docs |
+
+## Testing
+
+Every push to `master` and every pull request runs the regression suite. The suite simulates all examples and checks every variable against stored reference results. To run it locally:
+
+```bash
+python Tests/regression/regression.py
+```
+
+For options, tolerances, adding tests and updating references, see [`Tests/regression/README.md`](Tests/regression/README.md).
+
+## Documentation
+
+The full documentation, including the user guide and the developer guide, is at **https://omchemsim.readthedocs.io**.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md). Run the regression suite before and after your change. If a pull request changes results on purpose, it must include updated references.
+
+## Citing OMChemSim
+
+If you use OMChemSim in your work, please cite:
+
+> P. Nayak, P. Dalve, R. A. Sai, R. Jain, K. M. Moudgalya, P. R. Naren, P. Fritzson, D. Wagner. *Chemical Process Simulation Using OpenModelica.* Industrial & Engineering Chemistry Research, 2019, 58 (26), 11164–11174. https://doi.org/10.1021/acs.iecr.9b00104
+
+> R. Jain, P. Nayak, R. A. S, P. Dalve, K. M. Moudgalya, P. R. Naren, D. Wagner, P. Fritzson. *Implementation of a Property Database and Thermodynamic Calculations in OpenModelica for Chemical Process Simulation.* Industrial & Engineering Chemistry Research, 2019, 58 (18), 7551–7560. https://doi.org/10.1021/acs.iecr.8b05147
+
+More publications are listed in the [documentation](https://omchemsim.readthedocs.io/en/latest/publications.html).
+
+## License
+
+OMChemSim is released under the [BSD 3-Clause License](LICENSE).
+
+## Acknowledgement
+
+OMChemSim is developed by the FOSSEE project at IIT Bombay, which is funded by the Ministry of Education, Government of India.

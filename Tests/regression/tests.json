@@ -195,6 +195,10 @@
    "model": "Simulator.Examples.MaterialStream.GraysonStreed"
   },
   {
+   "name": "Examples.MaterialStream.PengRobinson",
+   "model": "Simulator.Examples.MaterialStream.PengRobinson"
+  },
+  {
    "name": "Examples.Mixer.MixerSimulation",
    "model": "Simulator.Examples.Mixer.MixerSimulation"
   },
@@ -337,6 +341,48 @@
    "model": "EntropyChecks.VapourBelowRef",
    "files": [
     "Tests/regression/models/EntropyChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.Liquid",
+   "model": "PRChecks.Liquid",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.TwoPhase",
+   "model": "PRChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.Vapour",
+   "model": "PRChecks.Vapour",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.TwoPhaseHot",
+   "model": "PRChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.PHInversion",
+   "model": "PRChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "PRChecks.ValveExpansion",
+   "model": "PRChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/PRChecks.mo"
    ]
   }
  ]

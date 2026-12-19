@@ -157,6 +157,23 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
   annotation(
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://Simulator.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Ethylene, Acetylene, 1,1-Dichloroethane, Propadiene</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Grayson Streed</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><div>This material stream is simulated using TP flash and Grayson-Streed property package. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components. Grayson-Streed parameters are also defined here.</div><div><br></div><div><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Ethylene):</b>&nbsp;0.4</div><div><b>Mole Fraction (Acetylene):</b>&nbsp;0.3</div><div><b>Mole Fraction (1,1-Dichloroethane):</b>&nbsp;0.2</div><div><b>Mole Fraction (Propadiene):</b>&nbsp;0.1</div><div><b>Temperature:</b>&nbsp;210.246 K</div></div></div><div><b>Pressure:</b>&nbsp;101325 Pa</div></div></div></body></html>"));
       end GraysonStreed;
+
+  model PengRobinson "Material stream simulated with Peng-Robinson property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter data.Nbutane but;
+    extends Simulator.Files.ThermodynamicPackages.PengRobinson(Nc = 4, C = {meth, eth, prop, but});
+    extends Simulator.Streams.MaterialStream(Nc = 4, C = {meth, eth, prop, but});
+  equation
+    P = 1500000;
+    T = 280;
+    x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Peng-Robinson equation of state when temperature, pressure, composition and flow are known.</span></body></html>"));
+  end PengRobinson;
   annotation(
     Documentation(info = "<html>
 <p>This is a package consisting of examples demonstrating different ways in which a material stream can be defined and simulated. Following are the different examples of material stream simulation which are available in this package:
@@ -170,6 +187,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.UNIQUAC\" style=\"font-size: 12px;\">UNIQUAC</a>: Created to simulate a material stream with UNIQUAC when temperature and pressure conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.NRTL\" style=\"font-size: 12px;\">NRTL</a>: Created to simulate a material stream with NRTL when temperature and pressure conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.GraysonStreed\" style=\"font-size: 12px;\">GraysonStreed</a>: Created to simulate a material stream with Grayson-Streed when temperature and pressure conditions are known. Grayson Streed parameters are also defined.</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson\" style=\"font-size: 12px;\">PengRobinson</a>: Created to simulate a material stream with the Peng-Robinson equation of state when temperature and pressure conditions are known.</li>
 </ol>
 </p>
 <p>&nbsp;</p>

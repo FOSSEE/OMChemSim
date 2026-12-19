@@ -90,7 +90,7 @@ equation
     for i in 1:Nc loop
       x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
     end for;
-    sum(x_pc[2, :]) = 1;
+    sum(x_pc[3, :]) = sum(x_pc[2, :]);
   else
 //==================================================================================
 //above dew point region

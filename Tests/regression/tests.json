@@ -243,9 +243,35 @@
    "model": "ReactionInvariance.PFR",
    "files": [
     "Tests/regression/models/ReactionInvariance.mo"
-   ],
-   "expect": "fail",
-   "reason": "PFR still depends on how the reaction is written: the Mixture branch multiplies inlet flows by |coefficient| (Fin_cr), and the volume integral (PerformancePFR/Integral) depends on the base component."
+   ]
+  },
+  {
+   "name": "PFRChecks.LiquidFirstOrder",
+   "model": "PFRChecks.LiquidFirstOrder",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRChecks.LiquidSecondOrder",
+   "model": "PFRChecks.LiquidSecondOrder",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRChecks.SecondOrderWaterBase",
+   "model": "PFRChecks.SecondOrderWaterBase",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRChecks.VapourFirstOrder",
+   "model": "PFRChecks.VapourFirstOrder",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo"
+   ]
   }
  ]
 }

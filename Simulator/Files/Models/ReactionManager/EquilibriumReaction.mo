@@ -7,7 +7,7 @@ model EquilibriumReaction "Model of an equilibrium reaction used in equilibrium 
 
   parameter Integer Nr "Number of reactions" annotation(
     Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
-  parameter Integer BC_r[Nr] "Base component of reactions" annotation(Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
+  Integer BC_r[Nr] "Base component of reactions (the limiting reactant, computed by the reactor)";
   parameter Real Coef_cr[Nc, Nr] "Stoichiometric coefficient of components" annotation(
     Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
   parameter String Rmode = "ConstantK" "Mode of specifying equilibrium constant: ''ConstantK'', ''Tempfunc''" annotation(
@@ -40,7 +40,7 @@ equation
   Hf_c[:] = C[:].IGHF .* 1E-3;
 //=============================================================================================
   for i in 1:Nr loop
-    Hr_r[i] = sum(Hf_c[:] .* Coef_cr[:, i])/(Coef_cr[BC_r[1],i]);
+    Hr_r[i] = sum(Hf_c[:] .* Coef_cr[:, i]) / abs(Coef_cr[BC_r[i], i]);
   end for;
 
 if(Rmode=="ConstantK") then

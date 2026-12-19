@@ -118,6 +118,27 @@
    "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex2"
   },
   {
+   "name": "EquilibriumChecks.LiquidActivity",
+   "model": "EquilibriumChecks.LiquidActivity",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumChecks.LiquidPartialPressureTout",
+   "model": "EquilibriumChecks.LiquidPartialPressureTout",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumChecks.VapourActivityPdrop",
+   "model": "EquilibriumChecks.VapourActivityPdrop",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo"
+   ]
+  },
+  {
    "name": "Examples.Expander.ExpanderSimulation",
    "model": "Simulator.Examples.Expander.ExpanderSimulation"
   },

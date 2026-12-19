@@ -79,9 +79,7 @@
   },
   {
    "name": "Examples.Compressor.CompressorSimulation",
-   "model": "Simulator.Examples.Compressor.CompressorSimulation",
-   "expect": "fail",
-   "reason": "Initialisation fails: InitialGuess bubble-point guess Tbg becomes NaN, then log(T) with T < 0."
+   "model": "Simulator.Examples.Compressor.CompressorSimulation"
   },
   {
    "name": "Examples.ConversionReactor.ConvReactSimulation",
@@ -121,9 +119,7 @@
   },
   {
    "name": "Examples.Expander.ExpanderSimulation",
-   "model": "Simulator.Examples.Expander.ExpanderSimulation",
-   "expect": "fail",
-   "reason": "Initialisation fails: division by zero on Pmin in InitialGuess."
+   "model": "Simulator.Examples.Expander.ExpanderSimulation"
   },
   {
    "name": "Examples.Flash.FlashSimulation",
@@ -192,6 +188,34 @@
   {
    "name": "Examples.ShortcutColumn.ShortcutSimulation",
    "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation"
+  },
+  {
+   "name": "ShortcutChecks.Partial",
+   "model": "ShortcutChecks.Partial",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.LiquidFeed",
+   "model": "ShortcutChecks.LiquidFeed",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.HeavyNonKey",
+   "model": "ShortcutChecks.HeavyNonKey",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.LightNonKey",
+   "model": "ShortcutChecks.LightNonKey",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
   },
   {
    "name": "Examples.Splitter.SplitterSimulation",
@@ -271,6 +295,27 @@
    "model": "PFRChecks.VapourFirstOrder",
    "files": [
     "Tests/regression/models/PFRChecks.mo"
+   ]
+  },
+  {
+   "name": "EntropyChecks.TwoPhaseGibbs",
+   "model": "EntropyChecks.TwoPhaseGibbs",
+   "files": [
+    "Tests/regression/models/EntropyChecks.mo"
+   ]
+  },
+  {
+   "name": "EntropyChecks.LiquidPressure",
+   "model": "EntropyChecks.LiquidPressure",
+   "files": [
+    "Tests/regression/models/EntropyChecks.mo"
+   ]
+  },
+  {
+   "name": "EntropyChecks.VapourBelowRef",
+   "model": "EntropyChecks.VapourBelowRef",
+   "files": [
+    "Tests/regression/models/EntropyChecks.mo"
    ]
   }
  ]

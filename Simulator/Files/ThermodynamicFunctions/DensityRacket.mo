@@ -19,9 +19,8 @@ algorithm
   for i in 1:Nc loop
     Pcbar_c[i] := Pc_c[i] / 100000;
     Tr_c[i] := T / Tc_c[i];
-    if Tr_c[i] > 0.99 then
-      Tr_c[i] := 0.5;
-    end if;
+//  Rackett is undefined above Tc: hold Tr at 0.99 (continuous, unlike the former jump to 0.5)
+    Tr_c[i] := min(Tr_c[i], 0.99);
     if RP_c[i] == 0 then
       RPnew_c[i] := 0.29056 - 0.08775 * AF_c[i];
     else
@@ -37,8 +36,8 @@ algorithm
       h := 1.14188;
       j := 0.0861488;
       k := 0.0344483;
-      e_c[Nc] := exp(f + g * AF_c[i] + h * AF_c[i] * AF_c[i]);
-      c_c[Nc] := j + k * AF_c[i];
+      e_c[i] := exp(f + g * AF_c[i] + h * AF_c[i] * AF_c[i]);
+      c_c[i] := j + k * AF_c[i];
       Beta_c[i] := Pc_c[i] * ((-1) + a * (1 - Tr_c[i]) ^ (1 / 3) + b * (1 - Tr_c[i]) ^ (2 / 3) + d * (1 - Tr_c[i]) + e_c[i] * (1 - Tr_c[i]) ^ (4 / 3));
       Tcor_c[i] := temp[i] * (1 - c_c[i] * log((Beta_c[i] + P) / (Beta_c[i] + Psat[i])));
       rho_c[i] := 0.001 * MW_c[i] / (Tcor_c[i] * 0.000001);

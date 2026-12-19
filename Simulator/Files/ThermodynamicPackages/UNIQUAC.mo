@@ -152,7 +152,7 @@ within Simulator.Files.ThermodynamicPackages;
       else
         A[i] = 0;
       end if;
-      if Ff[i] > 1 then
+      if Ff[i] > 0 then
         B[i] = log(Ff[i]);
       elseif Ff[i] == 1 then
         B[i] = 0;

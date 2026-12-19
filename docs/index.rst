@@ -3,16 +3,22 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-OMChemSim's documentation!
-=====================================
+OMChemSim Documentation
+=======================
 
-Welcome to **OMChemSim** - OpenModelica Chemical Simulator.
+Welcome to **OMChemSim**, the OpenModelica Chemical Simulator.
 
-OMChemSim is a library of chemical system component models written in the Modelica language 
-that can be used for chemical process simulations, such as creating binary phase envelopes, 
-simulating a process plant flowsheet.
+OMChemSim is an open-source library of chemical process models written in the Modelica language.
+You can use it to build and simulate process flowsheets and to create binary phase envelopes
+in `OpenModelica <https://openmodelica.org/>`_.
+It is developed and maintained by Prof. Kannan M. Moudgalya's research group at
+`FOSSEE <https://fossee.in/>`_, IIT Bombay.
 
-This documentation is the main source of information for **users** and **developers** working with (or contributing to) the **OMChemSim** project.
+This documentation is the main source of information for **users** and **developers** working with
+(or contributing to) the **OMChemSim** project. New users should start with
+:doc:`Requirements & Installation <requirements>`.
+
+The source code is on `GitHub <https://github.com/FOSSEE/OMChemSim>`_.
 
 .. toctree::
    :caption: Table of Contents

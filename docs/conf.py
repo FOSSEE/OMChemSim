@@ -33,7 +33,6 @@
 # ones.
 extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.doctest',
-    'sphinx.ext.intersphinx',
     'sphinx.ext.todo',
     'sphinx.ext.coverage',
     'sphinx.ext.mathjax',
@@ -42,7 +41,7 @@ extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.githubpages']
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = []
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
@@ -55,15 +54,17 @@ master_doc = 'index'
 
 # General information about the project.
 project = 'OMChemSim'
-copyright = '2019, FOSSEE'
+import datetime
+copyright = f'2019–{datetime.date.today().year}, FOSSEE, IIT Bombay'
 author = 'Priyam Nayak'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
 # built documents.
 #
-# # The short X.Y version.
-# version = '1.0'
+# The short X.Y version.
+version = '0.9'
+release = '0.9'
 # # # The full version, including alpha/beta/rc tags.
 # release = '0'
 
@@ -72,7 +73,7 @@ author = 'Priyam Nayak'
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = None
+language = 'en'
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -104,7 +105,8 @@ html_theme = 'sphinx_rtd_theme'
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
+# No custom static files: docs/_static is listed in .gitignore.
+html_static_path = []
 
 # Custom sidebar templates, must be a dictionary that maps document names
 # to template names.
@@ -163,7 +165,6 @@ latex_elements = {
 
         %%% reduce spaces for Table of contents, figures and tables
         %%% it is used "\addtocontents{toc}{\vskip -1.2cm}" etc. in the document
-        \usepackage[notlot,nottoc,notlof]{}
 
         \usepackage{color}
         \usepackage{transparent}
@@ -201,7 +202,7 @@ latex_elements = {
         %\fancyhead[LE]{\small \nouppercase{\leftmark}}
 
         %% for oneside: change footer at right side. If you want to use Left and right then use same as header defined above.
-        \fancyfoot[R]{\ifthenelse{\isodd{\value{page}}}{{\tiny OpenModelica Team, FOSSEE} }{\href{http://pythondsp.readthedocs.io/en/latest/pythondsp/toc.html}{\tiny PythonDSP}}}
+        \fancyfoot[R]{\ifthenelse{\isodd{\value{page}}}{{\tiny OpenModelica Team, FOSSEE} }{{\tiny OpenModelica Team, FOSSEE} }}
 
         %%% Alternating Footer for two side
         %\fancyfoot[RO, RE]{\scriptsize OpenModelica Team, FOSSEE (contact-om@fossee.in)}
@@ -254,7 +255,6 @@ latex_elements = {
 
             %% \vfill adds at the bottom
             \vfill
-            %%\small \textit{More documents are freely available at }{\href{http://pythondsp.readthedocs.io/en/latest/pythondsp/toc.html}{PythonDSP}}
         \end{titlepage}
 
         \clearpage
@@ -316,16 +316,8 @@ epub_exclude_files = ['search.html']
 
 
 
-# Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {'https://docs.python.org/': None}
 
-
-def setup(app):
-    app.add_stylesheet('custom.css')  # remove line numbers
-    app.add_javascript('copybutton.js') # show/hide prompt >>>
 
 # use :numref: for references (instead of :ref:)
 numfig = True
 smart_quotes = False
-html_use_smartypants = False
-html_theme = 'sphinx_rtd_theme'

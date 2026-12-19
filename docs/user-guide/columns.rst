@@ -109,7 +109,7 @@ Below listed points are the step by step explaination as to how to create and si
  13. Now double click on ``B1``. Component Parameters window opens. 
  Go to Column Specifications tab and enter the values for parameters as mentioned below:
      
-	 - ``Nc`` and ``C`` can be entered same as material stream 
+     - ``Nc`` and ``C`` can be entered same as material stream 
      - ``HKey`` represents the Heavy Key Component. Enter the index value of heavy key component from the array ``C[Nc]``. Toluene is the heavy key whose index value in ``C[Nc]`` is ``2``. 
      - ``LKey`` represents the Light Key Component. Enter the index value of light key component from the array ``C[Nc]``. Benzene is the light key whose index value in ``C[Nc]`` is ``1``.
      - ``Ctype`` represents the type of condenser. As per the problem statement, total condenser is used. So enter ``Ctype`` as ``Total``.
@@ -290,7 +290,7 @@ Below listed points are the step by step explaination as to how to create and si
  13. Now double click on ``B1``. Component Parameters window opens. 
  Go to Column Specifications tab and enter the values for parameters as mentioned below:
      
-	 - ``Nc`` and ``C`` can be entered same as material stream 
+     - ``Nc`` and ``C`` can be entered same as material stream 
      - ``HKey`` represents the Heavy Key Component. Enter the index value of heavy key component from the array ``C[Nc]``. Toluene is the heavy key whose index value in ``C[Nc]`` is ``2``. 
      - ``LKey`` represents the Light Key Component. Enter the index value of light key component from the array ``C[Nc]``. Benzene is the light key whose index value in ``C[Nc]`` is ``1``.
      - ``Ctype`` represents the type of condenser. As per the problem statement, total condenser is used. So enter ``Ctype`` as ``Total``.

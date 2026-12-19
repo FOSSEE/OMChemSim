@@ -411,7 +411,7 @@ Below listed points are the step by step explaination as to how to create and si
 	 - ``Mode`` represents the operation mode for equilibrium reactor. Currently, plug flow reactor support three different modes of operation which are Isothermal,Adiabatic and Defined Outlet Temperature. As per the problem statement, Isothermal is to be used here. So enter ``"Isothermal"``.
 	 - ``Pdel`` represents the pressure drop across the PFR. Enter the value as ``90.65``.
 
-	    .. image:: ../images/pfr-par.png
+	    .. TODO: add the screenshot images/pfr-par.png (PFR Reactor Specifications tab).
 
  11. Go to Reactions tab and enter the reaction details as mentioned below:
 	 

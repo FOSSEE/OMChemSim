@@ -19,22 +19,22 @@ extends Simulator.Files.Icons.EquilibriumReactor;
   Real Fin(unit = "mol/s", min = 0, start = Fg) "Inlet stream molar flow rate";
   Real Hin(unit = "kJ/kmol",start=Htotg) "Inlet stream molar enthalpy";
   Real Sin(unit = "kJ/[kmol.K]") "Inlet stream molar entropy";
-  Real xin_c[Nc](each unit = "K", each min = 0, each max = 1, start=xg) "Inlet stream component mole fraction";
+  Real xin_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Inlet stream component mole fraction";
   Real xvapin;
   Real Pout(unit = "Pa", min = 0, start =Pg) "Outlet stream pressure";
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
   Real Fout(unit = "mol/s", min = 0, start = Fg) "Outlet stream molar flow rate";
   Real Hout(unit = "kJ/kmol",start=Htotg) "Outlet stream molar enthalpy";
   Real Sout(unit = "kJ/[kmol.K]") "Outlet stream molar entropy";
-  Real xout_c[Nc](each unit = "=", each min = 0, each max = 1, start=xg) "Outlet stream component mole fraction";
+  Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Outlet stream component mole fraction";
   Real xvapout;
-  Real Q;
+  Real Q(unit = "W") "Energy supplied to the reactor (negative when heat is removed)";
 
 //Model Variables
   Real Psat[Nc]"Vapour Pressure";
   Real Kmod[Nr]"Modified Equiibrium Contant";
   Real Fin_c[Nc]"Component Molar Flow Rates";
-  Real Hr"Reaction Heat";
+  Real Hr(unit = "W") "Heat of reaction times the extent (negative when exothermic)";
   //Model Parameters
   parameter String Phase  = "Vapour" "Required phase: 
   ''Liquid'', ''Vapour''" annotation(
@@ -49,7 +49,6 @@ extends Simulator.Files.Icons.EquilibriumReactor;
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   //Reaction Variables
   Real SC_rc[Nr,Nc]"Stoichiometric coefficients of the components";
-  Integer BC_r[Nr] "Base component of reaction";
   Real Ndel[Nr];
   Real Scabs[Nr,Nc]"Relative stoichiometry with respect to base component";
   Real Ext_r[Nr](each start=xvapg) "Reaction Extent";
@@ -84,7 +83,7 @@ equation
   Pout = Pin - Pdel;
  
 for i in 1:Nc loop
-Psat[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP,Tin);
+Psat[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP,Tout);
 end for;
 //Automated calculation of base component
   for i in 1:Nc loop
@@ -106,23 +105,17 @@ end for;
     Ndel[i] = sum(SC_rc[i, 1:Nc]);
   end for;
 
-if Mode == "Isothermal" then
-  Tout = Tin;
-  Hr = Hr_r[1] * 1E-3 * (Fin_c[BC_r[1]]*X_r[1,BC_r[1]])/(Coef_cr[BC_r[1],1]) * (Coef_cr[BC_r[1],1]);
-  Q= (Hout*Fout*1E-3) - (Hin*Fin*1E-3) -Hr;
-  
-else
-  if Mode=="OutletTemperature" then
-  Tout = Tdef;
-  Hr = Hr_r[1] * 1E-3 * (Fin_c[BC_r[1]]*X_r[1,BC_r[1]])/(Coef_cr[BC_r[1],1]) * (Coef_cr[BC_r[1],1]);
-  Q= (Hout*Fout*1E-3) - (Hin*Fin*1E-3) -Hr;
- 
+//Energy balance in W: Hr_r is the heat of reaction per kmol of base component (kJ/kmol = J/mol),
+//Fin_c*X_r the base component reacted (mol/s)
+  Hr = Hr_r[1] * Fin_c[BC_r[1]] * X_r[1, BC_r[1]];
+  Q = Hout * Fout - Hin * Fin + Hr;
+  if Mode == "Isothermal" then
+    Tout = Tin;
+  elseif Mode == "OutletTemperature" then
+    Tout = Tdef;
   else
-  Q=0;
-  Hr =Hr_r[1] * 1E-3 * (Fin_c[BC_r[1]]*X_r[1,BC_r[1]])/(Coef_cr[BC_r[1],1]) * (Coef_cr[BC_r[1],1]);
-  Q = (Hout*Fout*1E-3) - (Hin*Fin*1E-3) -Hr;
+    Q = 0;
   end if;
-end if;
 for i in 1:Nr loop
   for j in 1:Nc loop
     Scabs[i, j] = SC_rc[i, j] / abs(SC_rc[i, BC_r[i]]);
@@ -137,7 +130,7 @@ if Phase == "Vapour" then
   else
     if Basis == "Activity" then
       for i in 1:Nr loop
-        Kmod[i] = K[i] / (Pin / 101325) ^ Ndel[i];
+        Kmod[i] = K[i] / (Pout / 101325) ^ Ndel[i];
         Kmod[i] = product((xin_c + Ext_r * Scabs) .^ SC_rc[i, 1:Nc]) / (1 + sum(Ext_r * Scabs)) ^ sum(SC_rc[i, 1:Nc]);
       end for;
     else
@@ -156,8 +149,9 @@ else
   else
     if Basis == "Activity" then
       for i in 1:Nr loop
-        Kmod[i] = K[i] /( Pout ^ (-Ndel[i]));
-     Kmod[i]=product((Psat.*(xin_c + Ext_r * Scabs)).^ SC_rc[i, 1:Nc])/(1 + sum(Ext_r * Scabs))^sum(SC_rc[i, 1:Nc]);
+//Ideal solution: activity = mole fraction (pure liquid standard state)
+        Kmod[i] = K[i];
+        Kmod[i] = product((xin_c + Ext_r * Scabs) .^ SC_rc[i, 1:Nc]) / (1 + sum(Ext_r * Scabs)) ^ sum(SC_rc[i, 1:Nc]);
       end for;
     else
       for i in 1:Nr loop

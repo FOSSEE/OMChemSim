@@ -1,7 +1,7 @@
 {
  "test": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
  "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
- "created": "2026-12-19T20:15:28",
+ "created": "2026-12-19T22:26:59",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -48,10 +48,10 @@
    "end": 2058.45485886
   },
   "B1.Hr": {
-   "end": 137.085068116
+   "end": -137085.068116
   },
   "B1.Hr_r[1]": {
-   "end": 90410.0
+   "end": -90410.0
   },
   "B1.In.F": {
    "end": 27.7778
@@ -97,6 +97,9 @@
   },
   "B1.In.xvap": {
    "end": 1.0
+  },
+  "B1.Kmod[1]": {
+   "end": 0.5
   },
   "B1.N[1]": {
    "end": 0.0
@@ -165,7 +168,7 @@
    "end": 284173.888293
   },
   "B1.Q": {
-   "end": -141.236842586
+   "end": -141236.842586
   },
   "B1.SC_rc[1,1]": {
    "end": -2.0
@@ -213,7 +216,7 @@
    "end": 0.0
   },
   "B1.enConn.Q": {
-   "end": -141.236842586
+   "end": -141236.842586
   },
   "B1.xin_c[1]": {
    "end": 0.667

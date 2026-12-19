@@ -230,6 +230,22 @@
    "expect": "fail",
    "reason": "DistCol tray[2] placeholder: array dimension mismatch on Bin_tray.",
    "timeout": 180
+  },
+  {
+   "name": "ReactionInvariance.CSTR",
+   "model": "ReactionInvariance.CSTR",
+   "files": [
+    "Tests/regression/models/ReactionInvariance.mo"
+   ]
+  },
+  {
+   "name": "ReactionInvariance.PFR",
+   "model": "ReactionInvariance.PFR",
+   "files": [
+    "Tests/regression/models/ReactionInvariance.mo"
+   ],
+   "expect": "fail",
+   "reason": "PFR still depends on how the reaction is written: the Mixture branch multiplies inlet flows by |coefficient| (Fin_cr), and the volume integral (PerformancePFR/Integral) depends on the base component."
   }
  ]
 }

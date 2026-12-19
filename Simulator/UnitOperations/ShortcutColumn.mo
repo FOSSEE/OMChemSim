@@ -36,10 +36,10 @@ model ShortcutColumn "Model of a shortcut column to calculate minimum reflux in 
   Real alpha_c[Nc](each unit = "-") "Relative Volatility";
   Real theta(unit = "-", start = 1) "Fraction";
   Real T(start=Tg) "Thermodynamic Adjustment", P(start=Pg) "Thermodynamic Adjustment";
-  Real Tcond(unit = "K", start = max(C[:].Tb), min = 0)"Condenser temperature";
+  Real Tcond(unit = "K", start = min(C[:].Tb), min = 0)"Condenser temperature";
   Real Pcond(unit = "Pa", min = 0, start = 101325) "Condenser pressure";
   Real Preb(unit = "Pa", min = 0, start = 101325)"Reboiler pressure";
-  Real Treb(unit = "K", start = min(C[:].Tb), min = 0) "Reboiler temperature";
+  Real Treb(unit = "K", start = max(C[:].Tb), min = 0) "Reboiler temperature";
   Real xvap_p[3](each unit = "-", each min = 0, each max = 1, each start = xvapg) "Vapor Phase Mole Fraction";
   Real Hliqcond(unit = "kJ/kmol",start=Hliqg) "Enthalpy of liquid in condenser";
   Real Hvapcond(unit = "kJ/kmol",start=Hvapg) "Enthalpy of vapor in condenser";
@@ -72,6 +72,46 @@ model ShortcutColumn "Model of a shortcut column to calculate minimum reflux in 
     Placement(visible = true, transformation(origin = {250, -266}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {250, -300}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Simulator.Files.Interfaces.enConn En1 annotation(
     Placement(visible = true, transformation(origin = {248, 594}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {250, 600}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  function UnderwoodRoot "Root of the Underwood equation between the heavy key and the next more volatile component"
+    extends Modelica.Icons.Function;
+    input Integer Nc "Number of components";
+    input Real alpha[Nc] "Relative volatilities (heavy key = 1)";
+    input Real z[Nc] "Feed mole fractions";
+    input Real q1 "Feed vapour fraction, 1 - q";
+    input Integer HKey "Heavy key";
+    output Real theta "Underwood root";
+  protected
+    Real lo, hi, mid, f;
+  algorithm
+    assert(z[HKey] > 0, "Underwood: the heavy key is absent from the feed.");
+    lo := alpha[HKey];
+    hi := Modelica.Constants.inf;
+    for i in 1:Nc loop
+      if z[i] > 0 and alpha[i] > lo and alpha[i] < hi then
+        hi := alpha[i];
+      end if;
+    end for;
+    assert(hi < Modelica.Constants.inf, "Underwood: no feed component is more volatile than the heavy key.");
+//f(theta) = sum(alpha*z/(alpha - theta)) - q1 rises from -inf to +inf on (lo, hi): bisection
+    for iter in 1:200 loop
+      mid := (lo + hi) / 2;
+      if mid <= lo or mid >= hi then
+        break;
+      end if;
+      f := -q1;
+      for i in 1:Nc loop
+        if z[i] > 0 then
+          f := f + alpha[i] * z[i] / (alpha[i] - mid);
+        end if;
+      end for;
+      if f > 0 then
+        hi := mid;
+      else
+        lo := mid;
+      end if;
+    end for;
+    theta := (lo + hi) / 2;
+  end UnderwoodRoot;
   Simulator.Files.Interfaces.enConn En2 annotation(
     Placement(visible = true, transformation(origin = {254, -592}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {250, -600}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
 
@@ -141,54 +181,24 @@ equation
   alpha_c[:] = K_c[:] / K_c[HKey];
 //==============================================================================
 //Calculation of temperature at Distillate and Bottoms
-  if Tcond <= 0 and Treb <= 0 then
-    if Ctype == "Partial" then
-      1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    elseif Ctype == "Total" then
-      Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    end if;
-//==============================================================================
-  elseif Tcond <= 0 then
-    if Ctype == "Partial" then
-      1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    elseif Ctype == "Total" then
-      Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    end if;
-//==============================================================================
-  elseif Treb <= 0 then
-    if Ctype == "Partial" then
-      1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    elseif Ctype == "Total" then
-      Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / 1 + C[:].VP[4] * 1 + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    end if;
-//==============================================================================
+//Distillate: dew point (partial condenser) or bubble point (total condenser) at Pcond; bottoms: bubble point at Preb
+  if Ctype == "Partial" then
+    1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
   else
-    if Ctype == "Partial" then
-      1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    elseif Ctype == "Total" then
-      Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
-      Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
-    end if;
+    Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
   end if;
+  Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
 //==============================================================================
 //Minimum Reflux, Underwoods method
-  if theta > alpha_c[LKey] or theta < alpha_c[HKey] then
-    0 = sum(alpha_c[:] .* x_pc[1, :] ./ (alpha_c[:] .- theta));
-  else
-    xvap_p[1] = sum(alpha_c[:] .* x_pc[1, :] ./ (alpha_c[:] .- theta));
-  end if;
+//theta is the root of sum(alpha*z/(alpha - theta)) = 1 - q = feed vapour fraction lying between alpha(HKey)
+//and the next larger relative volatility (alpha(LKey) when the keys are adjacent)
+  theta = UnderwoodRoot(Nc, alpha_c, x_pc[1, :], xvap_p[1], HKey);
   RRmin + 1 = sum(alpha_c[:] .* x_pc[3, :] ./ (alpha_c[:] .- theta));
 //==============================================================================
 //Actual number of trays,Gillilands method
   x = (RR - RRmin) / (RR + 1);
   y = (Nt - Ntmin) / (Nt + 1);
+  assert(RR > RRmin, "Reflux ratio RR = " + String(RR) + " is not above the minimum reflux ratio RRmin = " + String(RRmin) + ".");
   if x >= 0 then
     y = 0.75 * (1 - x ^ 0.5668);
   else

@@ -19,8 +19,8 @@ model InitialGuess
        parameter Real Psatt[Nc](each fixed = false);
        parameter Real Psatbg[Nc](each fixed = false);
        parameter Real Psatdg[Nc](each fixed = false);
-       parameter Real Tbg(fixed = false, start = 200);
-       parameter Real Tdg(fixed = false, start = 300);
+       parameter Real Tbg(fixed = false, start = sum(C[:].Tb) / Nc, min = 1) "Bubble temperature at Pg";
+       parameter Real Tdg(fixed = false, start = sum(C[:].Tb) / Nc, min = 1) "Dew temperature at Pg";
       
      //Guess Variables for Enthalpies
        parameter Real Htotg(fixed = false);
@@ -84,17 +84,17 @@ model InitialGuess
       end if;
       Alpha = 1 - Beta;
       for i in 1:Nc loop
-        if xguess[i] <> 0 then
-          if Beta > 0 and Beta <> 1 then
+        if xguess[i] > 0 then
+          if Beta > 0 and Beta < 1 then
             ymol[i] = xguess[i] * K_guess[i] / ((K_guess[i] - 1) * xvapg + 1);
-          elseif Beta == 1 then
+          elseif Beta >= 1 then
             ymol[i] = xguess[i];
           else
             ymol[i] = 0;
           end if;
           if Beta > 0 and Beta < 1 then
             xmol[i] = ymol[i] / K_guess[i];
-          elseif Beta == 0 then
+          elseif Beta <= 0 then
             xmol[i] = xguess[i];
           else
             xmol[i] = 0;
@@ -107,7 +107,7 @@ model InitialGuess
       for i in 1:Nc loop
         if xmol[i] < 0 then
           xg[i] = 0;
-        elseif xg[i] > 1 then
+        elseif xmol[i] > 1 then
           xg[i] = 1;
         else
           xg[i] = xmol[i];
@@ -138,8 +138,9 @@ model InitialGuess
         Hcomplg[i] = Simulator.Files.ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Temp);
         Hcompvg[i] = Simulator.Files.ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Temp);
       end for;
-      Htotg = Hliqg + Hvapg;
-      Hliqg = sum(xguess .* Hcomplg);
-      Hvapg = sum(xguess .* Hcompvg);
+//Phase enthalpies from the guessed phase compositions; the mixture weights them by the guessed vapour fraction
+      Htotg = Alpha * Hliqg + Beta * Hvapg;
+      Hliqg = sum(xg .* Hcomplg);
+      Hvapg = sum(yg .* Hcompvg);
     equation
 end InitialGuess;

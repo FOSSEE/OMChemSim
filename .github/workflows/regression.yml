@@ -48,3 +48,48 @@ jobs:
             regression-report.md
             regression-junit.xml
             Tests/regression/_build/**/omc.log
+
+      - name: Make badge data
+        if: always()
+        shell: bash -el {0}
+        run: |
+          python Tests/regression/badges.py \
+            --junit regression-junit.xml \
+            --omc-version "$(omc --version 2>/dev/null)" \
+            --out badges
+
+      - name: Upload badge data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badges
+          path: badges/*.json
+
+  # Publishes the badge data of the default branch to the "badges" branch,
+  # which the README badges read through shields.io. Pull requests never do.
+  publish-badges:
+    needs: regression
+    if: always() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-badges
+      cancel-in-progress: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: badges
+          path: badges
+
+      - name: Push to the badges branch
+        working-directory: badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Badges for ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:badges

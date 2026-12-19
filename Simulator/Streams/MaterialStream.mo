@@ -79,6 +79,7 @@ equation
 //phase molar and mass fractions
   xliq = F_p[2] / F_p[1];
   xvap = F_p[3] / F_p[1];
+  assert(xvap > -1e-6 and xvap < 1 + 1e-6, "Vapour fraction of the stream is " + String(xvap) + ", outside [0, 1]: the flash has no physical solution. Check the specifications and the property package (its K-values must be consistent with its bubble- and dew-point pressures).");
   xmliq = Fm_p[2] / Fm_p[1];
   xmvap = Fm_p[3] / Fm_p[1];
 //Conversion between mole and mass flow

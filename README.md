@@ -1,4 +1,7 @@
-[![Regression tests](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml/badge.svg?branch=master&event=push)](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml)
+[![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Ftests.json)](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml)
+[![Model coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Fcoverage.json)](Tests/regression/README.md)
+[![OpenModelica](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Fopenmodelica.json)](https://openmodelica.org/)
+[![MSL](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Fmsl.json)](https://github.com/modelica/ModelicaStandardLibrary/releases/tag/v4.0.0)
 [![Documentation Status](https://readthedocs.org/projects/simulator-documentation/badge/?version=latest)](https://omchemsim.readthedocs.io/en/latest/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 

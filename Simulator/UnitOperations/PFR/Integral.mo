@@ -1,34 +1,25 @@
 within Simulator.UnitOperations.PFR;
 
-  function Integral "Function to define the integral part used in the performance equation of a plug flow reactor"
-    extends Modelica.Math.Nonlinear.Interfaces.partialScalarFunction;
-
-        input Integer Nc;
-        input Integer Nr;
-        input Integer Base_comp;
-        input Real Co_dummy[Nc - 1];
-        input Real DO_dummy[Nc - 1, Nr];
-        input Real X_dummy[Nc - 1];
-        input Real X;
-        input Integer Order;
-        input Real DO[Nc, Nr];
-        input Real Co[Nc];
-        input Real Sc[Nc, Nr];
-        input Real Bc[Nr];
-        input Real Fao;
-        input Real k;
-        protected
-        Real Rate;
-      algorithm
-        Rate := 1;
-        for i in 2:Nc loop
-          if DO[Base_comp, 1] == 0 then
-//            Rate := Rate * product((Co[i] + Sc[i, 1] / Bc[1] * Co[Base_comp] * u) ^ DO[i, 1]); Needs to be changed later when adding support for multiple reactions. 
-            Rate := Rate * (Co[i] + Sc[i, 1] / Bc[1] * Co[Base_comp] * u) ^ DO[i, 1];
-          else
-//            Rate := Rate * product((Co_dummy[i - 1] * (1 - X_dummy[i - 1])) ^ DO_dummy[i - 1, 1]);
-            Rate := Rate * (Co_dummy[i - 1] * (1 - X_dummy[i - 1])) ^ DO_dummy[i - 1, 1];
-          end if;
-        end for;
-        y := Fao / (k * (Co[Base_comp] * (1 - u)) ^ DO[Base_comp, 1] * Rate);
-      end Integral;
+function Integral "Function to define the integral part used in the performance equation of a plug flow reactor"
+  extends Modelica.Math.Nonlinear.Interfaces.partialScalarFunction;
+  input Integer Nc "Number of components";
+  input Integer Base_comp "Index of the base component";
+  input Real DO_c[Nc] "Order of the reaction in each component";
+  input Real Co_c[Nc] "Inlet concentration of each component";
+  input Real Coef_c[Nc] "Stoichiometric coefficient of each component";
+  input Real Fao "Inlet molar flow of the base component";
+  input Real k "Rate constant";
+protected
+  Real Rate "Rate of consumption of the base component at conversion u";
+algorithm
+// -r_A = k * product of C_i^DO_i, with C_i = C_i0 + (nu_i/|nu_A|) * C_A0 * u (constant density)
+  Rate := k;
+  for i in 1:Nc loop
+    if DO_c[i] <> 0 then
+      Rate := Rate * (Co_c[i] + Coef_c[i] / abs(Coef_c[Base_comp]) * Co_c[Base_comp] * u) ^ DO_c[i];
+    end if;
+  end for;
+  y := Fao / Rate;
+  annotation(
+    Documentation(info = "<html><head></head><body>Integrand F<sub>A0</sub>/(-r<sub>A</sub>) of the PFR performance equation, as a function of the conversion u of the base component A. Each concentration follows the stoichiometry, C<sub>i</sub> = C<sub>i0</sub> + (&nu;<sub>i</sub>/|&nu;<sub>A</sub>|) C<sub>A0</sub> u, at constant density, and -r<sub>A</sub> = k &prod; C<sub>i</sub><sup>DO<sub>i</sub></sup>.</body></html>"));
+end Integral;

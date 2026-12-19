@@ -667,7 +667,8 @@ def main(argv=None):
                       f"{'  (key)' if d['key'] else ''}")
     for r in rows:
         if r["status"] == "FAIL" and not r["cmp"]:
-            print(f"\n{r['name']}: did not simulate")
+            noref = r["detail"].startswith("no reference result")
+            print(f"\n{r['name']}: {'has no reference result' if noref else 'did not simulate'}")
             for line in r["detail"].splitlines()[:10]:
                 print(f"   {line[:200]}")
     versions = {r["cmp"]["note_version"] for r in rows if r["cmp"] and r["cmp"].get("note_version")}

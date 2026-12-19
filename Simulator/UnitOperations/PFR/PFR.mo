@@ -64,7 +64,7 @@ within Simulator.UnitOperations.PFR;
         Real Fout_c[Nc](each unit = "mol/s", each min = 0, each start = 100) "Outlet Mole Flow";      
         Integer n "Order of the Reaction";
         Real k_r[Nr] "Rate constant";
-        Real Hr(unit = "kJ/kmol") "Heat of Reaction";
+        Real Hr(unit = "W") "Heat released by the reaction (extent of reaction times heat of reaction)";
         Real Fin_cr[Nc, Nr](each unit = "mol/s") "Number of moles at initial state";
         Real X_r[Nc](each unit = "-", each min = 0, each max = 1, start=xg) "Conversion of the components in reaction";
         Real V(unit = "m3", min = 0) "Volume of the reactor";
@@ -77,14 +77,12 @@ within Simulator.UnitOperations.PFR;
         //Vapour Pressure at the inlet and outlet temperatures
         Real Pvapin_c[Nc];
         Real Pvapout_c[Nc];
+        constant Real xvaptol = 1e-10 "Streams with a vapour fraction within xvaptol of 0 or 1 are treated as single-phase";
    
        extends Simulator.Files.Models.ReactionManager.KineticReaction( Nr = 1,BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.005}, Ef_r = {0});
         //===========================================================================================================
   //Instantiation of Connectors
-    Real Q "The total energy given out/taken in due to the reactions";
-    Real X_dummy[Nc-1];
-    Real Co_dummy[Nc-1];
-    Real DO_dummy[Nc-1,Nr];
+    Real Q(unit = "W") "Energy supplied to the reactor (negative when heat is removed)";
         
       Simulator.Files.Interfaces.enConn En annotation(
           Placement(visible = true, transformation(origin = {0, -98}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {0, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -130,7 +128,7 @@ for i in 1:Nc loop
 //===========================================================================================================
 //Calculation of Mass Fraction
 //Average Molecular Weights of respective phases
-  if xvapin <= 0 then
+  if xvapin <= xvaptol then
     MW_p[1] = sum(xin_pc[1, :] .* C[:].MW);
     MW_p[2] = sum(xin_pc[2, :] .* C[:].MW);
     MW_p[3] = 0;
@@ -153,7 +151,7 @@ for i in 1:Nc loop
 //Density of Inlet-Mixture
     rho = 1 / ((1 - xvapin) / rholiq) * sum(xin_pc[1, :] .* C[:].MW);
 //====================================================================================================
-  elseif xvapin == 1 then
+  elseif xvapin >= 1 - xvaptol then
     MW_p[1] = sum(xin_pc[1, :] .* C[:].MW);
     MW_p[2] = 0;
     MW_p[3] = sum(xin_pc[3, :] .* C[:].MW);
@@ -215,8 +213,8 @@ for i in 1:Nc loop
 //Phase Volumetric flow rates
   if Phase == "Mixture" then
     Fv_p[1] = Fmin_p[1] / rho;
-    Fv_p[2] = Fmin_p[2] / (rholiq * MW_p[2]);
-    Fv_p[3] = Fmin_p[3] / (rhovap * MW_p[3]);
+    Fv_p[2] = if xvapin >= 1 - xvaptol then 0 else Fmin_p[2] / (rholiq * MW_p[2]);
+    Fv_p[3] = if xvapin <= xvaptol then 0 else Fmin_p[3] / (rhovap * MW_p[3]);
   elseif Phase == "Liquid" then
     Fv_p[1] = Fmin_p[1] / rho;
     Fv_p[2] = Fmin_p[2] / (rholiq * MW_p[2]);
@@ -234,23 +232,7 @@ for i in 1:Nc loop
     else
       Cin_c[:] = Fin_pc[1, :] / Fv_p[1] * MW_p[2] / rholiq;
     end if;
-    for i in 1:Nc loop
-      if i == Base_C then
-        Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
-      else
-        Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_cr[i, 1] * Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_pc[1, Base_C];
-      end if;
-    end for;
-//Conversion of Reactants
-    for j in 2:Nc loop
-      if Coef_cr[j, 1] < 0 then
-        X_r[j] = (Fin_pc[Phaseindex, j] - Fout_c[j]) / Fin_pc[Phaseindex, j];
-      else
-        X_r[j] = 0;
-      end if;
-    end for;
+    Fin_c[:] = Fin_pc[1, :];
 //=========================================================================================
 //Liquid-Phase
   elseif Phase == "Liquid" then
@@ -267,23 +249,7 @@ for i in 1:Nc loop
     else
       Cin_c[:] = Fin_pc[2, :] / Fv_p[2] * rholiq * 1000 / MW_p[2];
     end if;
-    for i in 1:Nc loop
-      if i == Base_C then
-        Fin_c[i] = Fin_pc[2, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
-      else
-        Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
-      end if;
-    end for;
-//Cin_cnversion of Reactants
-    for j in 2:Nc loop
-      if Coef_cr[j, 1] < 0 then
-        X_r[j] = (Fin_pc[Phaseindex, j] - Fout_pc[Phaseindex, j]) / Fin_pc[Phaseindex, j];
-      else
-        X_r[j] = 0;
-      end if;
-    end for;
+    Fin_c[:] = Fin_pc[2, :];
   else
 //Vapour Phase
 //======================================================================================================
@@ -301,25 +267,26 @@ for i in 1:Nc loop
       Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex] * Zv * 8.314 * Tin / Pin * 1000 / MW_p[3];
     end if;
 //=======================================================================================================
-    for i in 1:Nc loop
-      if i == Base_C then
-        Fin_c[i] = Fin_pc[3, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
-      else
-        Fin_c[i] = Fin_pc[1, i];
-        Fout_c[i] = Fin_c[i] + Coef_cr[i, 1] / abs(Coef_cr[BC_r[1], 1]) * X_r[Base_C] * Fin_c[Base_C];
-      end if;
-    end for;
-//Cin_cnversion of Reactants
-    for j in 2:Nc loop
+    Fin_c[:] = Fin_pc[3, :];
+  end if;
+//================================================================================================
+//Material balance on the whole stream: only the reacting phase's base component sets the extent,
+//extent = X_r[Base_C] * Fin_c[Base_C] (per unit |stoichiometric coefficient of the base component|)
+  for i in 1:Nc loop
+    Fout_c[i] = Fin_pc[1, i] + Coef_cr[i, 1] / abs(Coef_cr[Base_C, 1]) * X_r[Base_C] * Fin_c[Base_C];
+  end for;
+//Conversion of the other reactants, relative to their inlet flow in the reacting phase
+//(X_r[Base_C] is the specification)
+  for j in 1:Nc loop
+    if j <> Base_C then
       if Coef_cr[j, 1] < 0 then
-        X_r[j] = (Fin_pc[Phaseindex, j] - Fout_pc[Phaseindex, j]) / Fin_pc[Phaseindex, j];
+        X_r[j] = (Fin_pc[1, j] - Fout_c[j]) / Fin_c[j];
       else
         X_r[j] = 0;
       end if;
-    end for;
-  end if;
-//================================================================================================
+    end if;
+  end for;
+  assert(Nr == 1, "The PFR model supports a single reaction (Nr = 1).");
 //Reaction Manager
   n = sum(DO_cr[:]);
 //Calculation of Rate Cin_cnstants
@@ -339,7 +306,7 @@ for i in 1:Nc loop
   end for;
 //Calculation of V with respect to Cin_cnversion of limiting reeactant
 //    V = PerformancePFR(n, Cin_c[Base_C], Fin_c[Base_C], k_r[1], X_r[Base_C]);
-  V = Simulator.UnitOperations.PFR.PerformancePFR(Nc, Nr, n, Base_C, Co_dummy, DO_dummy, X_dummy, DO_cr, Cin_c, Coef_cr, BC_r, Fin_c[Base_C], k_r[1], X_r[Base_C]);
+  V = Simulator.UnitOperations.PFR.PerformancePFR(Nc, Base_C, DO_cr[:, 1], Cin_c, Coef_cr[:, 1], Fin_c[Base_C], k_r[1], X_r[Base_C]);
  
   tr = V / Fv_p[1];
 //============================================================================================================
@@ -347,19 +314,19 @@ for i in 1:Nc loop
 //Outlet temperature and energy stream
 //Isothermal Mode
   if Mode == "Isothermal" then
-    Hr = Hr_r[1] * 1E-3 * Fin_c[Base_C] * X_r[Base_C];
+    Hr = Hr_r[1] * Fin_c[Base_C] * X_r[Base_C];
     Tout = Tin;
-    Q = Hr - Hin / MW_p[1] * Fmin_p[1] + Hout / MWout_p[1] * Fmin_p[1];
+    Q = Hr - Fin_p[1] * Hin + Fout_p[1] * Hout;
 //Outlet temperature defined
   elseif Mode == "Define Outlet Temperature" then
-    Hr = Hr_r[1] * 1E-3 * Fin_c[Base_C] * X_r[Base_C];
+    Hr = Hr_r[1] * Fin_c[Base_C] * X_r[Base_C];
     Tout = Tdef;
-    Q = Hr - Hin / MW_p[1] * Fmin_p[1] + Hout / MWout_p[1] * Fmin_p[1];
+    Q = Hr - Fin_p[1] * Hin + Fout_p[1] * Hout;
 //Adiabatic Mode
   else
-    Hr = Hr_r[1] * 1E-3 * Fin_c[Base_C] * X_r[Base_C];
+    Hr = Hr_r[1] * Fin_c[Base_C] * X_r[Base_C];
     Q = 0;
-    Q = Hr - Hin / MW_p[1] * Fmin_p[1] + Hout / MWout_p[1] * Fmin_p[1];
+    Q = Hr - Fin_p[1] * Hin + Fout_p[1] * Hout;
   end if;
 //===========================================================================================================
 //Calculation of Outlet Pressure
@@ -373,12 +340,12 @@ for i in 1:Nc loop
 //===========================================================================================================
 //Calculation of Mass Fraction
 //Average Molecular Weights of respective phases
-  if xvapout <= 0 then
+  if xvapout <= xvaptol then
     MWout_p[1] = sum(xout_pc[1, :] .* C[:].MW);
     MWout_p[2] = sum(xout_pc[2, :] .* C[:].MW);
     MWout_p[3] = 0;
 //====================================================================================================
-  elseif xvapout == 1 then
+  elseif xvapout >= 1 - xvaptol then
     MWout_p[1] = sum(xout_pc[1, :] .* C[:].MW);
     MWout_p[2] = 0;
     MWout_p[3] = sum(xout_pc[3, :] .* C[:].MW);
@@ -393,11 +360,6 @@ for i in 1:Nc loop
     Fout_pc[2, :] = Fout_p[2] .* xout_pc[2, :];
     Fout_pc[3, :] = Fout_p[3] .* xout_pc[3, :];
 //==================================================================================================
-  for i in 2:Nc loop
-    X_dummy[i - 1] = X_r[i];
-    Co_dummy[i - 1] = Cin_c[i];
-    DO_dummy[i - 1, 1] = DO_cr[i, 1];
-  end for;
 //Change in conversion with change in temperature of the reactor
   Deln = sum(Coef_cr[:, :]);
       for i in 1:Nr loop
@@ -405,17 +367,17 @@ for i in 1:Nc loop
       end for;
       if Phase == "Vapour" then
         Foutv_p[2] = Fv_p[2];
-        Foutv_p[1] = Foutv_p[3];
+        Foutv_p[1] = Foutv_p[2] + Foutv_p[3];
         Foutv_p[3] = Fv_p[3] * (1 + Ephsilon * X_r[Base_C]) * (Pin / Pout) * (Tout / Tin);
         Cout_c[:] = Fout_pc[3, :] /Foutv_p[3];
       elseif Phase == "Liquid" then
         Foutv_p[2] = Fv_p[2];
-        Foutv_p[1] = Foutv_p[3];
+        Foutv_p[1] = Foutv_p[2] + Foutv_p[3];
         Foutv_p[3] = Fv_p[3] * (1 + Ephsilon * X_r[Base_C]) * (Pin / Pout) * (Tout / Tin);
         Cout_c[:] = Fout_pc[2, :] / Foutv_p[2];
       else
         Foutv_p[2] = Fv_p[2];
-        Foutv_p[1] = Foutv_p[3];
+        Foutv_p[1] = Foutv_p[2] + Foutv_p[3];
         Foutv_p[3] = Fv_p[3] * (1 + Ephsilon * X_r[Base_C]) * (Pin / Pout) * (Tout / Tin);
         Cout_c[:] = Fout_pc[1, :] / Foutv_p[1];
       end if;

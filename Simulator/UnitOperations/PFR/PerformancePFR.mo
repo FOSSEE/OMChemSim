@@ -1,24 +1,18 @@
 within Simulator.UnitOperations.PFR;
 
- function PerformancePFR "Function to return the integral of the Integral function using an adaptive Lobatto rule"
- extends Modelica.Icons.Function;
-    input Integer Nc;
-        input Integer Nr;
-        input Integer Order;
-        input Integer Base_comp;
-        input Real Co_dummy[Nc - 1];
-        input Real DO_dummy[Nc - 1, Nr];
-        input Real X_dummy[Nc - 1];
-        input Real DO[Nc, Nr];
-        input Real C[Nc];
-        input Real Sc[Nc, Nr];
-        input Real Bc[Nr];
-        input Real F;
-        input Real k;
-        input Real X;
-        output Real V;
-      algorithm
-        V := Modelica.Math.Nonlinear.quadratureLobatto(function Integral(Nc = Nc, Nr = Nr, Order = Order, Base_comp = Base_comp, Co_dummy = Co_dummy, DO_dummy = DO_dummy, X_dummy = X_dummy, DO = DO, Co = C, Sc = Sc, Bc = Bc, Fao = F, k = k, X = X), 0, X);
-      annotation(
-    Documentation(info = "<html><head></head><body>This function using an adaptive Lobattor rule calls the <a href = \"modelica://Modelica.Math.Nonlinear.quadratureLobatto\">QuadratureLobatto</a> function and return the integral of the <a href = \"modelica://Simulator.UnitOperations.PFR.Integral\">Integral</a> function used in performace equation of a PFR</body></html>"));
-    end PerformancePFR;
+function PerformancePFR "Function to return the integral of the Integral function using an adaptive Lobatto rule"
+  extends Modelica.Icons.Function;
+  input Integer Nc "Number of components";
+  input Integer Base_comp "Index of the base component";
+  input Real DO_c[Nc] "Order of the reaction in each component";
+  input Real Co_c[Nc] "Inlet concentration of each component";
+  input Real Coef_c[Nc] "Stoichiometric coefficient of each component";
+  input Real F "Inlet molar flow of the base component in the reacting phase";
+  input Real k "Rate constant";
+  input Real X "Conversion of the base component";
+  output Real V "Reactor volume";
+algorithm
+  V := Modelica.Math.Nonlinear.quadratureLobatto(function Integral(Nc = Nc, Base_comp = Base_comp, DO_c = DO_c, Co_c = Co_c, Coef_c = Coef_c, Fao = F, k = k), 0, X);
+  annotation(
+    Documentation(info = "<html><head></head><body>This function using an adaptive Lobattor rule calls the <a href = \"modelica://Modelica.Math.Nonlinear.quadratureLobatto\">QuadratureLobatto</a> function and return the integral of the <a href = \"modelica://Simulator.UnitOperations.PFR.Integral\">Integral</a> function used in performace equation of a PFR:<p>V = F<sub>A0</sub> &int;<sub>0</sub><sup>X</sup> dX / (-r<sub>A</sub>)</p><p>where A is the base component.</p></body></html>"));
+end PerformancePFR;

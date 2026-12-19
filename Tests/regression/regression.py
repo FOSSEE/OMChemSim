@@ -230,9 +230,23 @@ def simulate_once(test, repo, root_workdir, omc, msl_version, keep):
             simtext = simlog.read_text(encoding="utf-8", errors="replace")
         detail = "\n".join(x for x in (messages, simtext, errors) if x.strip()) or out[-2000:]
         lines = [l for l in detail.splitlines() if l.strip()]
-        important = [l for l in lines if re.search(r"error|failed|assert|terminated", l, re.I)] or lines
+
+        def rank(l):
+            if re.search(r"-->|assertion has been violated|Model error|Error:|timed out|Failed to build", l):
+                return 0          # the actual reason
+            if "Simulation execution failed" in l:
+                return 1
+            if re.search(r"is inf or nan|\| debug|For more information", l):
+                return 3          # routine solver noise, also present in passing runs
+            if re.search(r"error|failed|assert|terminated", l, re.I):
+                return 2
+            return 4
+
+        ranked = sorted((rank(l), i, l) for i, l in enumerate(lines))
+        important = [l for r_, i, l in ranked if r_ < 4] or lines
         seen, uniq = set(), []
         for l in important:
+            l = re.sub(r"^\|\s*\|\s*\|\s*\|\s*", "", l).replace('\\"', '"').rstrip()
             if l not in seen:
                 seen.add(l)
                 uniq.append(l)
@@ -345,6 +359,67 @@ def atol_for(var, default, patterns):
     return default
 
 
+DEFAULT_PHASE_VARS = ["x_pc", "xm_pc", "H_p", "S_p", "Cp_p", "H_pc", "S_pc", "Cp_pc",
+                      "Hres_p", "Sres_p", "Cpres_p", "MW_p"]
+
+
+def phase_fraction(values, prefix, phase, label):
+    """Fraction of the total flow in liquid (phase 2) or vapour (phase 3) of the
+    stream/connector 'prefix', or None if it cannot be determined."""
+    fp, f1 = values.get(f"{prefix}F_p[{phase}]"), values.get(f"{prefix}F_p[1]")
+    if fp is not None and f1 is not None and label in fp and label in f1:
+        total = abs(unfmt(f1[label]))
+        return abs(unfmt(fp[label])) / total if total > 0 else None
+    xv = values.get(f"{prefix}xvap")
+    if xv is not None and label in xv:
+        x = unfmt(xv[label])
+        return abs(x) if phase == 3 else abs(1.0 - x)
+    return None
+
+
+def zero_phase_skipper(test, refvals, newvals):
+    """Return a function telling whether a value belongs to a phase that has
+    (practically) no flow in BOTH the reference and the new result.
+
+    The composition, enthalpy, entropy, ... of an absent phase are meaningless:
+    for a saturated stream they depend on which side of the bubble/dew-point
+    test it lands, i.e. on the last digit of rounding."""
+    tol = float(test.get("zero_phase_tol", 1e-6))
+    names = test.get("zero_phase_vars", DEFAULT_PHASE_VARS)
+    if tol <= 0 or not names:
+        return lambda var, label: False
+    rx = re.compile(r"^(?:(.*)\.)?(" + "|".join(map(re.escape, names)) + r")\[(\d+)(?:,[^\]]*)?\]$")
+
+    comp_names = test.get("absent_component_vars", ["H_pc", "S_pc", "Cp_pc"])
+    rxc = re.compile(r"^(?:(.*)\.)?(" + "|".join(map(re.escape, comp_names)) + r")\[(\d+),(\d+)\]$") \
+        if comp_names else None
+
+    def tiny(values, name, label):
+        v = values.get(name)
+        if v is None or label not in v:
+            return None
+        return abs(unfmt(v[label])) <= tol
+
+    def skip(var, label):
+        m = rx.match(var)
+        if m and m.group(3) in ("2", "3"):
+            prefix = (m.group(1) + ".") if m.group(1) else ""
+            phase = int(m.group(3))
+            fr = phase_fraction(refvals, prefix, phase, label)
+            fn = phase_fraction(newvals, prefix, phase, label)
+            if fr is not None and fn is not None and fr <= tol and fn <= tol:
+                return True
+        # Per-component property of a component that is absent from that phase
+        # (e.g. the -R ln(x) entropy term of a component with x = 0).
+        m = rxc.match(var) if rxc else None
+        if m:
+            prefix = (m.group(1) + ".") if m.group(1) else ""
+            xname = f"{prefix}x_pc[{m.group(3)},{m.group(4)}]"
+            return bool(tiny(refvals, xname, label)) and bool(tiny(newvals, xname, label))
+        return False
+    return skip
+
+
 def compare(test, result, ref):
     key_res = [re.compile(p) for p in test["key_patterns"]]
     ignore_res = [re.compile(p) for p in test["ignore"]]
@@ -353,7 +428,9 @@ def compare(test, result, ref):
     refvals = {k: v for k, v in ref["values"].items() if keep_variable(k, ignore_res)}
     newvals = result["values"]
     scales = array_scales(refvals) if test.get("array_relative", True) else {}
+    absent_phase = zero_phase_skipper(test, refvals, newvals)
     deviations, missing_key, missing_other = [], [], []
+    n_absent = 0
     for var, series in refvals.items():
         if var not in newvals:
             (missing_key if any(r.search(var) for r in key_res) else missing_other).append(var)
@@ -363,6 +440,9 @@ def compare(test, result, ref):
             nv = newvals[var].get(label)
             if nv is None:
                 missing_other.append(f"{var}@{label}")
+                continue
+            if absent_phase(var, label):
+                n_absent += 1
                 continue
             scale = scales.get(_INDEX.sub("", var), 0.0) if _INDEX.search(var) else 0.0
             if not close(rv, nv, rtol, atol_for(var, atol, atol_pats), scale):
@@ -374,6 +454,7 @@ def compare(test, result, ref):
     deviations.sort(key=lambda d: (not d["key"], -d["rel"]))
     return {"deviations": deviations, "missing_key": sorted(missing_key),
             "missing_other": sorted(missing_other), "new_vars": new_vars,
+            "n_absent_phase": n_absent,
             "n_compared": sum(len(v) for k, v in refvals.items() if k in newvals)}
 
 
@@ -446,6 +527,31 @@ def markdown_report(rows, env, args):
             if len(c["deviations"]) > 25:
                 out.append(f"\n…and {len(c['deviations']) - 25} more.")
     return "\n".join(out) + "\n"
+
+
+def _gh_escape(text):
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def github_annotations(rows, counts):
+    """Write GitHub Actions workflow commands, so that results appear as
+    annotations on the run page and in pull requests (visible without
+    opening the log)."""
+    for r in rows:
+        if r["status"] == "FAIL":
+            lines = [r["detail"]]
+            c = r.get("cmp")
+            if c and c["deviations"]:
+                lines.append("Largest differences:")
+                for d in c["deviations"][:5]:
+                    lines.append(f"  {d['var']}: ref={g(d['ref'])} new={g(d['new'])} rel={d['rel']:.2e}")
+            print(f"::error title=Regression FAIL: {r['name']}::{_gh_escape(chr(10).join(lines)[:3000])}")
+        elif r["status"] == "XPASS":
+            print(f"::warning title=Regression XPASS: {r['name']}::{_gh_escape(r['detail'])}")
+        elif "attempt" in r["detail"]:
+            print(f"::warning title=Regression retried: {r['name']}::{_gh_escape(r['detail'])}")
+    summary = ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+    print(f"::notice title=Regression summary::{summary}")
 
 
 def junit_report(rows):
@@ -567,6 +673,9 @@ def main(argv=None):
     versions = {r["cmp"]["note_version"] for r in rows if r["cmp"] and r["cmp"].get("note_version")}
     if versions:
         print(f"\nNote: references were made with a different OpenModelica: {', '.join(sorted(versions))}")
+
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        github_annotations(rows, counts)
 
     if args.report:
         args.report.write_text(markdown_report(rows, env, args), encoding="utf-8")

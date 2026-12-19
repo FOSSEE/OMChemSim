@@ -18,6 +18,12 @@ results have not changed. Run it before and after any change to the library.
    vapour stream, is therefore judged against the stream, not against its own
    round-off-sized value. Scalar vapour/liquid fractions (`xvap`, `xliq`, …)
    use `atol = 1e-6` (`atol_patterns` in `tests.json`).
+   Properties of a phase that has (practically) no flow in both results —
+   the composition, enthalpy, entropy, … of the vapour of a stream that is
+   all liquid — are not compared: they are meaningless, and for a saturated
+   stream they depend on which side of the bubble/dew-point test it lands.
+   Likewise for per-component properties (`H_pc`, `S_pc`, `Cp_pc`) of a
+   component that is absent from a phase.
 4. A simulation that fails **without any message from the simulation
    executable** is run once more (`--retries`, default 1). On Windows this kind
    of failure is usually transient (antivirus scanning the new `.exe`, or
@@ -108,6 +114,8 @@ Any field in `defaults` can be overridden per test:
 | `times` | time points to compare, e.g. `["end"]` or `[0, 10, 50, "end"]` for dynamic models |
 | `rtol`, `atol` | comparison tolerances |
 | `atol_patterns` | `{regex: atol}` overrides of `atol` for matching variables |
+| `zero_phase_tol` | phase-flow fraction below which a phase counts as absent (default `1e-6`; `0` disables the rule) |
+| `zero_phase_vars`, `absent_component_vars` | which phase / per-component properties the absent-phase rule applies to |
 | `array_relative` | `false` to compare array elements against their own size only |
 | `ignore` | regexes of variables to leave out of the comparison |
 | `key_patterns` | regexes of variables that must not disappear |
@@ -136,6 +144,10 @@ Any field in `defaults` can be overridden per test:
 | `Sample_Flowsheets.Acetic_Acid_Esterification` | Uses the old Mixer port names `inlet[]`/`outlet` |
 | `Sample_Flowsheets.DiethylEther_from_Ethanol` | Uses the old Mixer port names `inlet[]`/`outlet` |
 | `Sample_Flowsheets.Methanol_Water_Distillation` | `DistCol` `tray[2]` placeholder gives an array-dimension mismatch |
+
+On GitHub Actions, each failing test is also written as an annotation, so the
+failures and their largest differences appear on the run page and in pull
+requests without opening the log.
 
 ## Continuous integration
 

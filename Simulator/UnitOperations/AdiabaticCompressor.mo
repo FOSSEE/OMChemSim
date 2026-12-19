@@ -40,7 +40,7 @@ model AdiabaticCompressor "Model of an adiabatic compressor to provide energy to
   Simulator.Files.Interfaces.enConn En annotation(
     Placement(visible = true, transformation(origin = {0, -100}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {0, -66}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   //========================================================================================
-  extends GuessModels.InitialGuess;
+  // InitialGuess is inherited through Files.Models.Flash; extending it a second time duplicated its initial equations
   
 equation
 //connector equations

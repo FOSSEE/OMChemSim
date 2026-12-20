@@ -1,0 +1,62 @@
+package CorrelationChecks "Property functions for components whose ChemSep correlations are not the usual equation 101/16/105 (values from an independent calculation)"
+  extends Modelica.Icons.ExamplesPackage;
+
+  model Functions "Property functions across the ChemSep correlation forms (values from the chemicals package's DIPPR equations and direct formulas)"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    import TF = Simulator.Files.ThermodynamicFunctions;
+    parameter data.DiButylCarbonate dbc;
+    parameter data.Diethanolamine dea;
+    parameter data.Water wat;
+    parameter data.HeliumFour he;
+    parameter data.Air air;
+    parameter data.Benzene ben;
+    parameter data.DiPhenylCarbonate dpc;
+    parameter data.Diphenyldisulfide dpds;
+    parameter data.Hydrogen h2;
+    parameter data.OneTwoPropyleneglycol pg;
+    parameter data.OneOneDifluoroethane dfe;
+    constant Integer n = 19;
+    constant Real ref[n] = {47801.42222079389, 29186.549410160078, 34.2452087750835, 20.786, 29.336670719999997, 112.98319519213602, 158.72747999999999, 314.92383599999994, 366.58840000000004, 54032.28345309602, 10483.242549611423, 40.090785014242016, 106517.7876168766, 101006.95742243004, 0.0, 4883.109702450582, 0.000607153709112461, 0.0, 10895.640128613275};
+    Real val[n], relerr[n];
+  equation
+    val[1] = TF.Psat(dbc.VP, 450) "eq. 10";
+    val[2] = TF.Psat(dea.VP, 500) "eq. 10";
+    val[3] = TF.VapCpId(wat.VapCp, 400) "eq. 107";
+    val[4] = TF.VapCpId(he.VapCp, 400) "eq. 1";
+    val[5] = TF.VapCpId(air.VapCp, 400) "eq. 100";
+    val[6] = TF.VapCpId(ben.VapCp, 400) "eq. 16";
+    val[7] = TF.LiqCpId(dpc.LiqCp, 400) "eq. 3";
+    val[8] = TF.LiqCpId(dea.LiqCp, 400) "eq. 4";
+    val[9] = TF.LiqCpId(dpds.LiqCp, 400) "eq. 100";
+    val[10] = TF.Dens(wat.LiqDen, wat.Tc, 350, 101325) "eq. 106";
+    val[11] = TF.Dens(ben.LiqDen, ben.Tc, 350, 101325) "eq. 105";
+    val[12] = TF.Dens(h2.LiqDen, h2.Tc, 300, 100000) "above Tc: ideal gas, mol/m3";
+    val[13] = TF.Psat(dbc.VP, dbc.Tb) "eq. 10 at the normal boiling point";
+    val[14] = TF.Psat(pg.VP, pg.Tb) "eq. 16 at the normal boiling point";
+    val[15] = TF.LiqCpId(dbc.LiqCp, 400) "no data: 0";
+    val[16] = TF.Dens(dbc.LiqDen, dbc.Tc, 400, 101325) "eq. 106";
+    val[17] = Simulator.Files.TransportProperties.LiqVis(dbc.LiqVis, 350) "eq. 115";
+    val[18] = TF.LiqCpId(dfe.LiqCp, 250) "eq. 114 needs Tc, which LiqCpId lacks: 0";
+    val[19] = TF.Psat(pg.VP, 400) "eq. 16";
+    for k in 1:n loop
+      relerr[k] = if ref[k] == 0 then abs(val[k]) else abs(val[k] / ref[k] - 1);
+    end for;
+    assert(max(relerr) < 1e-12, "A property function differs from the reference: largest relative error " + String(max(relerr)));
+  end Functions;
+
+  model CarbonateAmineBubble "Raoult stream of diethyl carbonate and diethanolamine (vapour pressures: ChemSep equation 10; carbonate Cp: equation 4) at 1 atm, half vaporised"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.DiEthylCarbonate dec;
+    parameter data.Diethanolamine dea;
+    parameter data.GeneralProperties C[2] = {dec, dea};
+    Simulator.Examples.Flash.MS S1(Nc = 2, C = C, T(start = 420));
+    Real Psum "Liquid-phase sum of x Psat at the stream temperature (Raoult: equals P)";
+  equation
+    S1.P = 101325; S1.xvap = 0.5; S1.x_pc[1, :] = {0.5, 0.5}; S1.F_p[1] = 10;
+    Psum = sum(S1.x_pc[2, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, S1.T));
+    assert(abs(Psum / 101325 - 1) < 1e-8, "Two-phase stream inconsistent with the vapour pressures");
+    assert(abs(S1.T - 482.5313755841598) < 1e-6, "Temperature differs from an independent Rachford-Rice solution (482.5314 K): " + String(S1.T));
+  end CarbonateAmineBubble;
+end CorrelationChecks;

@@ -384,6 +384,20 @@
    "files": [
     "Tests/regression/models/PRChecks.mo"
    ]
+  },
+  {
+   "name": "CorrelationChecks.Functions",
+   "model": "CorrelationChecks.Functions",
+   "files": [
+    "Tests/regression/models/CorrelationChecks.mo"
+   ]
+  },
+  {
+   "name": "CorrelationChecks.CarbonateAmineBubble",
+   "model": "CorrelationChecks.CarbonateAmineBubble",
+   "files": [
+    "Tests/regression/models/CorrelationChecks.mo"
+   ]
   }
  ]
 }

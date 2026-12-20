@@ -32,6 +32,8 @@ model ShortcutColumn "Model of a shortcut column to calculate minimum reflux in 
   Real xin_pc[3, Nc](each unit = "-", each min = 0, each max = 1, start={xguess,xg,yg}) "Inlet stream components mole fraction";
   
   Real Ntmin(unit = "-", min = 0, start = 10) "Minimum Number of trays";
+  Real d_c[Nc](each unit = "mol/s", each min = 0) "Component flows in the distillate";
+  Real lnrHK(start = -2) "ln of the heavy key's distillate-to-bottoms flow ratio";
   Real RRmin(unit = "-", start = 1) "Minimum Reflux Ratio";
   Real alpha_c[Nc](each unit = "-") "Relative Volatility";
   Real theta(unit = "-", start = 1) "Fraction";
@@ -152,30 +154,20 @@ equation
   P = Pin;
 //==============================================================================
 //Bubble point calculation
-  Pbubl = sum(gmabubl_c[:] .* xin_pc[1, :] .* exp(C[:].VP[2] + C[:].VP[3] / Tin + C[:].VP[4] * log(Tin) + C[:].VP[5] .* Tin .^ C[:].VP[6]) ./ philiqbubl_c[:]);
+  Pbubl = sum(gmabubl_c[:] .* xin_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tin) ./ philiqbubl_c[:]);
 //==============================================================================
 //Dew point calculation
-  Pdew = 1 / sum(xin_pc[1, :] ./ (gmadew_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tin + C[:].VP[4] * log(Tin) + C[:].VP[5] .* Tin .^ C[:].VP[6])) .* phivapdew_c[:]);
+  Pdew = 1 / sum(xin_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tin)) .* phivapdew_c[:]);
+//Fenske distribution written with recoveries: d_i/b_i = alpha_i^N * (d_HK/b_HK), N = Ntmin (total
+//condenser) or Ntmin + 1 (partial). Every distillate and bottoms flow then lies between 0 and the feed
+//flow, so the balances cannot converge to negative flows.
   for i in 1:Nc loop
-    if x_pc[1, i] == 0 then
-      x_pc[3, i] = 0;
-    else
-      F_p[1] .* x_pc[1, i] = F_p[2] .* x_pc[2, i] + F_p[3] .* x_pc[3, i];
-    end if;
+    d_c[i] = F_p[1] * x_pc[1, i] / (1 + exp(-((if Ctype == "Partial" then Ntmin + 1 else Ntmin) * log(alpha_c[i]) + lnrHK)));
+    x_pc[3, i] = d_c[i] / F_p[3];
+    x_pc[2, i] = (F_p[1] * x_pc[1, i] - d_c[i]) / F_p[2];
   end for;
-  sum(x_pc[3, :]) = 1;
-  sum(x_pc[2, :]) = 1;
-//==============================================================================
-//Distillate and Bottom composition
-  for i in 1:Nc loop
-    if i <> HKey then
-      if Ctype == "Total" then
-        x_pc[3, i] / x_pc[3, HKey] = alpha_c[i] ^ Ntmin * (x_pc[2, i] / x_pc[2, HKey]);
-      elseif Ctype == "Partial" then
-        x_pc[3, i] / x_pc[3, HKey] = alpha_c[i] ^ (Ntmin + 1) * (x_pc[2, i] / x_pc[2, HKey]);
-      end if;
-    end if;
-  end for;
+  F_p[3] = sum(d_c);
+  F_p[1] = F_p[2] + F_p[3];
 //==============================================================================
 //Relative Volatility
   alpha_c[:] = K_c[:] / K_c[HKey];
@@ -183,11 +175,11 @@ equation
 //Calculation of temperature at Distillate and Bottoms
 //Distillate: dew point (partial condenser) or bubble point (total condenser) at Pcond; bottoms: bubble point at Preb
   if Ctype == "Partial" then
-    1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6])));
+    1 / Pcond = sum(x_pc[3, :] ./ (gma_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tcond)));
   else
-    Pcond = sum(gma_c[:] .* x_pc[3, :] .* exp(C[:].VP[2] + C[:].VP[3] / Tcond + C[:].VP[4] * log(Tcond) + C[:].VP[5] .* Tcond .^ C[:].VP[6]));
+    Pcond = sum(gma_c[:] .* x_pc[3, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tcond));
   end if;
-  Preb = sum(gma_c[:] .* x_pc[2, :] .* exp(C[:].VP[2] + C[:].VP[3] / Treb + C[:].VP[4] * log(Treb) + C[:].VP[5] .* Treb .^ C[:].VP[6]));
+  Preb = sum(gma_c[:] .* x_pc[2, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Treb));
 //==============================================================================
 //Minimum Reflux, Underwoods method
 //theta is the root of sum(alpha*z/(alpha - theta)) = 1 - q = feed vapour fraction lying between alpha(HKey)

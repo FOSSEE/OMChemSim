@@ -48,9 +48,9 @@ model AbsTray "Model of a tray used in absorption column"
     x_pc[2, :] = xliq_sc[2,:];
     x_pc[3, :] = xvap_sc[2,:];
 //Bubble point calculation
-    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* exp(C[:].VP[2] + C[:].VP[3] / T + C[:].VP[4] * log(T) + C[:].VP[5] .* T .^ C[:].VP[6]) ./ philiqbubl_c[:]);
+    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T) ./ philiqbubl_c[:]);
 //Dew point calculation
-    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / T + C[:].VP[4] * log(T) + C[:].VP[5] .* T .^ C[:].VP[6])) .* phivapdew_c[:]);
+    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
 //molar balance
     Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :] = Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :];
 //equillibrium

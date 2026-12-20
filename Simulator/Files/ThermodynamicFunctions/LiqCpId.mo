@@ -6,5 +6,7 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real T(unit = "K") "Temperature";
     output Real Cpliq(unit = "J/mol") "Specific heat of liquid";
   algorithm
-    Cpliq := (LiqCp[2] + exp(LiqCp[3] / T + LiqCp[4] + LiqCp[5] * T + LiqCp[6] * T ^ 2)) / 1000;
+        // The liquid heat capacity is only reported by the streams: a component without usable data
+// (none, an unimplemented form, or a form that needs the critical temperature) gets 0
+    Cpliq := if Simulator.Files.ThermodynamicFunctions.CorrelationAvailable(LiqCp, false) then Simulator.Files.ThermodynamicFunctions.Correlation(LiqCp, T) / 1000 else 0;
   end LiqCpId;

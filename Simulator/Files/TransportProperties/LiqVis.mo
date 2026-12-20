@@ -7,5 +7,5 @@ within Simulator.Files.TransportProperties;
     input Real T;
     output Real Liqvisc;
   algorithm
-    Liqvisc := exp(LiqVis[2] + LiqVis[3] / T + LiqVis[4] * log(T) + LiqVis[5] * T ^ LiqVis[6]);
+    Liqvisc := Simulator.Files.ThermodynamicFunctions.Correlation(LiqVis, T);
   end LiqVis;

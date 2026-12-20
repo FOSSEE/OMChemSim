@@ -10,7 +10,7 @@ within Simulator.Files.ThermodynamicFunctions;
     Real Tr = T / Tc;
   algorithm
     if T < Tc then
-      Hvap := HOV[2] * (1 - Tr) ^ (HOV[3] + HOV[4] * Tr + HOV[5] * Tr ^ 2 + HOV[6] * Tr ^ 3) / 1000;
+      Hvap := Simulator.Files.ThermodynamicFunctions.Correlation(HOV, T, Tc) / 1000;
     else
       Hvap := 0;
     end if;

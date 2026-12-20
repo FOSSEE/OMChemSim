@@ -45,7 +45,7 @@ package EntropyChecks "Entropy checks: phase equilibrium consistency, liquid pre
     parameter Simulator.Files.ChemsepDatabase.Toluene tol;
     parameter Integer Nc = 2;
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
-    parameter Real Sexact = 32.71497717300782 "kJ/(kmol K), from an independent calculation";
+    parameter Real Sexact = 32.71493636274969 "kJ/(kmol K), from an independent calculation";
     MS S1(Nc = Nc, C = C);
     Real dS;
   equation

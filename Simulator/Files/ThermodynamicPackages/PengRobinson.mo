@@ -14,7 +14,7 @@ model PengRobinson "Peng-Robinson equation of state property package"
   import Simulator.Files.ThermodynamicFunctions.*;
   parameter Integer Nc "Number of components";
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
-  parameter Real kij_c[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPPR(Nc, C.name) "Binary interaction parameters";
+  parameter Real kij_c[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPPR(Nc, C.CAS) "Binary interaction parameters";
   parameter Real Tc_c[Nc](each unit = "K") = C.Tc;
   parameter Real Pc_c[Nc](each unit = "Pa") = C.Pc;
   parameter Real w_c[Nc] = C.AF "Acentric factors";

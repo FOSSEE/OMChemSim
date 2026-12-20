@@ -1,0 +1,6 @@
+within Simulator.Files.ChemsepDatabase;
+
+model OneOneOneTwoTetrafluoroethane
+    extends Modelica.Icons.Record;
+  extends GeneralProperties(SN = 559, name = "OneOneOneTwoTetrafluoroethane", CAS = "811-97-2", Tc = 374.1, Pc = 4.06E+06, Vc = 0.1988, Cc = 0.259421, Tb = 246.6, Tm = 172.15, TT = 169.85, TP = 399.397, MW = 102.031, LVB = 0.0846377, AF = 0.333226, SP = 13720, DM = 6.865E-30, SH = -895790000, IGHF = -8.9579E+08, GEF = -8.2617E+08, AS = 316200, HFMP = 6.48E+06, HOC = -1.3305E+08, LiqDen = {105, 1.31, 0.26206, 374.18, 0.27779, 0}, VP = {101, 81.808, -4676.6, -9.4881, 0.000015122, 2}, AVP = {10, 21.3733, 2111.05, -32.8023, 0, 0}, LiqCp = {100, 651080, -9505.7, 62.835, -0.18264, 0.00020031}, HOV = {106, 3.337E+07, 0.37563, 0, 0, 0}, VapCp = {107, 58105, 116740, 1170.3, 79859, 571.58}, LiqVis = {101, 26.2, -500, -5.8056, 0, 0}, VapVis = {102, 0.000001341, 0.50123, 287.59, 0, 0}, LiqK = {100, 0.21973, -0.00046625, 1.5809E-08, 0, 0}, VapK = {102, 0.0075788, 0.50807, 2178.4, 185490, 0}, Sigma = {106, 0.059436, 1.2502, 0, 0, 0}, Racketparam = 0.26023, UniquacR = 2.47594, UniquacQ = 2.38, ChaoSeadAF = 0.326878, ChaoSeadSP = 13690, ChaoSeadLV = 0.0846377);
+end OneOneOneTwoTetrafluoroethane;

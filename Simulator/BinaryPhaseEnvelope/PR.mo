@@ -36,7 +36,7 @@ package PR
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
     parameter Integer Nc;
     parameter Real R = 8.314;
-    parameter Real kij[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPPR(Nc, C.name);
+    parameter Real kij[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPPR(Nc, C.CAS);
     Real x[Nc];
     Real y[Nc];
     Real Tr[Nc];

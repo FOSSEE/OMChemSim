@@ -37,7 +37,8 @@ within Simulator.Files.Models;
   //      x_pc[3, i] = K[i] * x_pc[2, i];
         x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
       end for;
-      sum(x_pc[3, :]) = sum(x_pc[2, :]);
+      //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
+      xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, x_pc[1, :], K_c);
     //sum y = 1
     else
     //above dew point region

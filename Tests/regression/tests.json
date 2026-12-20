@@ -256,8 +256,6 @@
    "files": [
     "Sample_Flowsheets/Acetic_Acid_Esterification.mo"
    ],
-   "expect": "fail",
-   "reason": "Uses old Mixer port names (inlet[]/outlet); Mixer now has In[]/Out.",
    "timeout": 180
   },
   {
@@ -266,8 +264,6 @@
    "files": [
     "Sample_Flowsheets/DiethylEther_from_Ethanol.mo"
    ],
-   "expect": "fail",
-   "reason": "Uses old Mixer port names (inlet[]/outlet); Mixer now has In[]/Out.",
    "timeout": 180
   },
   {
@@ -276,8 +272,6 @@
    "files": [
     "Sample_Flowsheets/Methanol_Water_Distillation.mo"
    ],
-   "expect": "fail",
-   "reason": "DistCol tray[2] placeholder: array dimension mismatch on Bin_tray.",
    "timeout": 180
   },
   {

@@ -1,0 +1,6 @@
+within Simulator.Files.ChemsepDatabase;
+
+model Pentaethyleneglycoldimethylether
+    extends Modelica.Icons.Record;
+  extends GeneralProperties(SN = 485, name = "Pentaethyleneglycoldimethylether", CAS = "1191-87-3", Tc = 769.8, Pc = 1.667E+06, Vc = 0.821, Cc = 0.214, Tb = 615.1, Tm = 261.6, TT = 261.6, TP = 0.000000538, MW = 266.331, LVB = 0.2599, AF = 1.13878, SP = 20280, DM = 9.12E-30, SH = -1115377548, IGHF = -1.006E+09, GEF = -5.521E+08, AS = 858400, HFMP = 3.59E+07, HOC = -6.751E+09, LiqDen = {105, 0.31133, 0.25559, 769.8, 0.34857, 0}, VP = {101, 140.13, -17794, -15.547, 3.0855E-18, 6}, AVP = {10, 22.2836, 4013.64, -46.7355, 0, 0}, LiqCp = {100, 733220, -1352.6, 2.4419, 0, 0}, HOV = {106, 1.5572E+08, 0.9235, -0.52618, 0.0091786, 0}, VapCp = {16, 192000, -551.819, 13.7954, 0, 0}, LiqVis = {101, 37.491, -1990.7, -6.6882, 1.6124E+10, -4}, VapVis = {102, 4.2445E-08, 0.86111, 65.781, 0, 0}, LiqK = {100, 0.14373, -0.00013453, -1.2619E-09, 0, 0}, VapK = {102, 0.0001446, 0.9323, 801.5, 0, 0}, Sigma = {106, 0.078363, 1.5459, 0.54929, -0.85792, 0}, Racketparam = 0.236775, UniquacR = 10.0096, UniquacQ = 8.536, ChaoSeadAF = 1.13878, ChaoSeadSP = 20280, ChaoSeadLV = 0.2599);
+end Pentaethyleneglycoldimethylether;

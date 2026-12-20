@@ -1,0 +1,6 @@
+within Simulator.Files.ChemsepDatabase;
+
+model OneOneOneThreeThreeThreeHexafluoropropane
+    extends Modelica.Icons.Record;
+  extends GeneralProperties(SN = 616, name = "OneOneOneThreeThreeThreeHexafluoropropane", CAS = "690-39-1", Tc = 398.05, Pc = 3.2E+06, Vc = 0.266, Cc = 0.259, Tb = 289.15, Tm = 175.15, TT = 179.75, TP = 145, MW = 152.038, LVB = 0.1118, AF = 2.171, SP = 13500, DM = 6.61E-30, SH = -1368000000, IGHF = -1.368E+09, GEF = -1.255E+09, AS = 377300, HFMP = 8.58E+06, HOC = -5.434E+07, LiqDen = {105, 1.0424, 0.27688, 398.07, 0.28571, 0}, VP = {101, 67.322, -4923.7, -6.7337, 8.6307E-17, 6}, AVP = {10, 21.3251, 2269.35, -41.0858, 0, 0}, LiqCp = {100, 279680, -1541.7, 4.8514, 0, 0}, HOV = {106, 3.4783E+07, -0.0499, 0.67897, -0.27624, 0}, VapCp = {107, 105150, 148240, 1858.2, 167760, 820.12}, LiqVis = {101, -11.924, 1116.7, 0, 0, 0}, VapVis = {102, 0.000027895, 0.16153, 1461.6, 0, 0}, LiqK = {100, 0.14518, -0.00025835, 0, 0, 0}, VapK = {102, 0.0000014704, 1.5306, -285.69, 59964, 0}, Sigma = {106, 0.05421, 1.2535, 0, 0, 0}, Racketparam = 0, UniquacR = 3.4864, UniquacQ = 3.3, ChaoSeadAF = 2.171, ChaoSeadSP = 13500, ChaoSeadLV = 0.1118);
+end OneOneOneThreeThreeThreeHexafluoropropane;

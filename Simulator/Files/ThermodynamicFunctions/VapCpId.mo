@@ -6,5 +6,5 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real T(unit = "K") "Temperature";
     output Real Cpvap(unit = "J/mol.K") "specific heat";
   algorithm
-    Cpvap := (VapCp[2] + exp(VapCp[3] / T + VapCp[4] + VapCp[5] * T + VapCp[6] * T ^ 2)) / 1000;
+    Cpvap := Simulator.Files.ThermodynamicFunctions.Correlation(VapCp, T) / 1000;
   end VapCpId;

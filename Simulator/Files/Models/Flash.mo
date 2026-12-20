@@ -24,9 +24,9 @@ within Simulator.Files.Models;
     x_pc[1, :] .* F_p[1] = x_pc[2, :] .* F_p[2] + x_pc[3, :] .* F_p[3];
 
   //Bubble point calculation
-    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* exp(C[:].VP[2] + C[:].VP[3] / T + C[:].VP[4] * log(T) + C[:].VP[5] .* T .^ C[:].VP[6]) ./ philiqbubl_c[:]);
+    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T) ./ philiqbubl_c[:]);
   //Dew point calculation
-    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* exp(C[:].VP[2] + C[:].VP[3] / T + C[:].VP[4] * log(T) + C[:].VP[5] .* T .^ C[:].VP[6])) .* phivapdew_c[:]);
+    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
     if P >= Pbubl then
       x_pc[3, :] = zeros(Nc);
   //    sum(x_pc[2, :]) = 1;

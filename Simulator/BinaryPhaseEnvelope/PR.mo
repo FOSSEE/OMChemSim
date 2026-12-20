@@ -84,7 +84,7 @@ package PR
     sum_xa_bubl = {sum({x[j] * aij_bubl[i, j] for j in 1:Nc}) for i in 1:Nc};
     liqfugcoeff_bubl = exp(AL_bubl / (BL_bubl * sqrt(8)) * log((ZL_bubl + 2.4142135 * BL_bubl) / (ZL_bubl - 0.414213 * BL_bubl)) .* (b / bmL_bubl .- 2 * sum_xa_bubl / amL_bubl) .+ (ZL_bubl - 1) * (b / bmL_bubl) .- log(ZL_bubl - BL_bubl));
     liqfugcoeff_bubl[:] = gammaBubl[:] .* P ./ Psat_bubl[:];
-    P = sum(gammaBubl[:] .* x[:] .* exp(C[:].VP[2] + C[:].VP[3] / Tbubl + C[:].VP[4] * log(Tbubl) + C[:].VP[5] .* Tbubl .^ C[:].VP[6]) ./ liqfugcoeff_bubl[:]);
+    P = sum(gammaBubl[:] .* x[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tbubl) ./ liqfugcoeff_bubl[:]);
   //Calculation of Temperatures at different compositions
     Tr = T ./ C.Tc;
     b = 0.0778 * R * C.Tc ./ C.Pc;

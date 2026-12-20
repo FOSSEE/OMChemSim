@@ -153,7 +153,7 @@ package UNIQUAC
     (gammaBubl1, gammaBubl2) = BinaryPhaseEnvelope.UNIQUAC.Gamma(Choice, N, NOC, z1, z2, R, Q, tow, towk);
 //Bubble point calculation
     for i in 1:N + 1 loop
-      P[i] = gammaBubl1[i] * z1[i] * exp(comp[1].VP[2] + comp[1].VP[3] / T + comp[1].VP[4] * log(T) + comp[1].VP[5] * T ^ comp[1].VP[6]) + gammaBubl2[i] * z2[i] * exp(comp[2].VP[2] + comp[2].VP[3] / T + comp[2].VP[4] * log(T) + comp[2].VP[5] * T ^ comp[2].VP[6]);
+      P[i] = gammaBubl1[i] * z1[i] * Simulator.Files.ThermodynamicFunctions.Psat(comp[1].VP, T) + gammaBubl2[i] * z2[i] * Simulator.Files.ThermodynamicFunctions.Psat(comp[2].VP, T);
     end for;
 //Phase Equlibria
     for i in 1:N + 1 loop
@@ -238,7 +238,7 @@ package UNIQUAC
     (gammaBubl1, gammaBubl2) = BinaryPhaseEnvelope.UNIQUAC.Gamma(Choice, N, NOC, z1, z2, R, Q, tow, towk);
 //Bubble point calculation
     for i in 1:N + 1 loop
-      P = gammaBubl1[i] * z1[i] * exp(comp[1].VP[2] + comp[1].VP[3] / T[i] + comp[1].VP[4] * log(T[i]) + comp[1].VP[5] * T[i] ^ comp[1].VP[6]) + gammaBubl2[i] * z2[i] * exp(comp[2].VP[2] + comp[2].VP[3] / T[i] + comp[2].VP[4] * log(T[i]) + comp[2].VP[5] * T[i] ^ comp[2].VP[6]);
+      P = gammaBubl1[i] * z1[i] * Simulator.Files.ThermodynamicFunctions.Psat(comp[1].VP, T[i]) + gammaBubl2[i] * z2[i] * Simulator.Files.ThermodynamicFunctions.Psat(comp[2].VP, T[i]);
     end for;
 //Phase Equilibria
     for i in 1:N + 1 loop

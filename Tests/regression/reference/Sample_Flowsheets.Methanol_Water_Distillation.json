@@ -1,0 +1,4710 @@
+{
+ "test": "Sample_Flowsheets.Methanol_Water_Distillation",
+ "model": "Methanol_Water_Distillation.Flowsheet",
+ "created": "2026-12-20T21:00:58",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {
+  "COOL1.En.Q": {
+   "end": 101829.327813
+  },
+  "COOL1.Fin": {
+   "end": 23.2525
+  },
+  "COOL1.Fout": {
+   "end": 23.2525
+  },
+  "COOL1.Hin": {
+   "end": -34116.99658
+  },
+  "COOL1.Hout": {
+   "end": -38496.281724
+  },
+  "COOL1.In.F": {
+   "end": 23.2525
+  },
+  "COOL1.In.H": {
+   "end": -34116.99658
+  },
+  "COOL1.In.P": {
+   "end": 101325.0
+  },
+  "COOL1.In.S": {
+   "end": -96.87078773
+  },
+  "COOL1.In.T": {
+   "end": 339.736678252
+  },
+  "COOL1.In.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "COOL1.In.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "COOL1.In.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "COOL1.In.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "COOL1.In.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "COOL1.In.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "COOL1.In.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "COOL1.Out.F": {
+   "end": 23.2525
+  },
+  "COOL1.Out.H": {
+   "end": -38496.281724
+  },
+  "COOL1.Out.P": {
+   "end": 101325.0
+  },
+  "COOL1.Out.S": {
+   "end": -110.139338997
+  },
+  "COOL1.Out.T": {
+   "end": 298.0
+  },
+  "COOL1.Out.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "COOL1.Out.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "COOL1.Out.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "COOL1.Out.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "COOL1.Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "COOL1.Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "COOL1.Out.xvap": {
+   "end": 0.0
+  },
+  "COOL1.Pin": {
+   "end": 101325.0
+  },
+  "COOL1.Pout": {
+   "end": 101325.0
+  },
+  "COOL1.Q": {
+   "end": 101829.327813
+  },
+  "COOL1.Sin": {
+   "end": -96.87078773
+  },
+  "COOL1.Sout": {
+   "end": -110.139338997
+  },
+  "COOL1.Tdel": {
+   "end": 41.7366782518
+  },
+  "COOL1.Tin": {
+   "end": 339.736678252
+  },
+  "COOL1.Tout": {
+   "end": 298.0
+  },
+  "COOL1.x_c[1]": {
+   "end": 0.901243143377
+  },
+  "COOL1.x_c[2]": {
+   "end": 0.0987568566235
+  },
+  "COOL1.xvapin": {
+   "end": 4.1489704555e-14
+  },
+  "COOL1.xvapout": {
+   "end": 0.0
+  },
+  "DC1.Bot.F": {
+   "end": 36.7475
+  },
+  "DC1.Bot.H": {
+   "end": -38155.6075099
+  },
+  "DC1.Bot.P": {
+   "end": 101325.0
+  },
+  "DC1.Bot.S": {
+   "end": -100.90787422
+  },
+  "DC1.Bot.T": {
+   "end": 371.941662728
+  },
+  "DC1.Bot.x_pc[1,1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.Bot.x_pc[1,2]": {
+   "end": 0.982479248693
+  },
+  "DC1.Bot.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.Bot.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "DC1.Bot.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.Bot.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "DC1.Bot.xvap": {
+   "end": 1.72123443785e-14
+  },
+  "DC1.Cduty.Q": {
+   "end": 2525083.76664
+  },
+  "DC1.Dist.F": {
+   "end": 23.2525
+  },
+  "DC1.Dist.H": {
+   "end": -34116.99658
+  },
+  "DC1.Dist.P": {
+   "end": 101325.0
+  },
+  "DC1.Dist.S": {
+   "end": -96.87078773
+  },
+  "DC1.Dist.T": {
+   "end": 339.736678252
+  },
+  "DC1.Dist.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.Dist.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.Dist.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.Dist.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.Dist.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "DC1.Dist.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "DC1.Dist.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "DC1.In_s[1].F": {
+   "end": 60.0
+  },
+  "DC1.In_s[1].H": {
+   "end": -39453.0525733
+  },
+  "DC1.In_s[1].P": {
+   "end": 101325.0
+  },
+  "DC1.In_s[1].S": {
+   "end": -103.550986471
+  },
+  "DC1.In_s[1].T": {
+   "end": 325.15
+  },
+  "DC1.In_s[1].x_pc[1,1]": {
+   "end": 0.36
+  },
+  "DC1.In_s[1].x_pc[1,2]": {
+   "end": 0.64
+  },
+  "DC1.In_s[1].x_pc[2,1]": {
+   "end": 0.36
+  },
+  "DC1.In_s[1].x_pc[2,2]": {
+   "end": 0.64
+  },
+  "DC1.In_s[1].x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.In_s[1].x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.In_s[1].xvap": {
+   "end": 0.0
+  },
+  "DC1.RR": {
+   "end": 2.0
+  },
+  "DC1.Rduty.Q": {
+   "end": -2696838.27109
+  },
+  "DC1.condenser.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.condenser.En.Q": {
+   "end": 2525083.76664
+  },
+  "DC1.condenser.Fin": {
+   "end": 0.0
+  },
+  "DC1.condenser.Fliqout": {
+   "end": 46.505
+  },
+  "DC1.condenser.Fout": {
+   "end": 23.2525
+  },
+  "DC1.condenser.Fvapin": {
+   "end": 69.7575
+  },
+  "DC1.condenser.Hin": {
+   "end": 0.0
+  },
+  "DC1.condenser.Hliqout": {
+   "end": -34116.99658
+  },
+  "DC1.condenser.Hliqout_c[1]": {
+   "end": -33380.5701282
+  },
+  "DC1.condenser.Hliqout_c[2]": {
+   "end": -40837.5354155
+  },
+  "DC1.condenser.Hout": {
+   "end": -34116.99658
+  },
+  "DC1.condenser.Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Hvapin": {
+   "end": 2081.0289605
+  },
+  "DC1.condenser.In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.condenser.In_Vap.F": {
+   "end": 69.7575
+  },
+  "DC1.condenser.In_Vap.H": {
+   "end": 2081.0289605
+  },
+  "DC1.condenser.In_Vap.x_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.In_Vap.x_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.K_c[1]": {
+   "end": 1.08048918331
+  },
+  "DC1.condenser.K_c[2]": {
+   "end": 0.265465436478
+  },
+  "DC1.condenser.Out.F": {
+   "end": 23.2525
+  },
+  "DC1.condenser.Out.H": {
+   "end": -34116.99658
+  },
+  "DC1.condenser.Out.P": {
+   "end": 101325.0
+  },
+  "DC1.condenser.Out.S": {
+   "end": -96.87078773
+  },
+  "DC1.condenser.Out.T": {
+   "end": 339.736678252
+  },
+  "DC1.condenser.Out.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.Out.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.Out.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.Out.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.Out.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "DC1.condenser.Out.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "DC1.condenser.Out.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "DC1.condenser.Out_Liq.F": {
+   "end": 46.505
+  },
+  "DC1.condenser.Out_Liq.H": {
+   "end": -34116.99658
+  },
+  "DC1.condenser.Out_Liq.x_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.Out_Liq.x_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.P": {
+   "end": 101325.0
+  },
+  "DC1.condenser.Pbubl": {
+   "end": 101325.0
+  },
+  "DC1.condenser.Pdew": {
+   "end": 84009.0136367
+  },
+  "DC1.condenser.Pvap_c[1]": {
+   "end": 109480.566499
+  },
+  "DC1.condenser.Pvap_c[2]": {
+   "end": 26898.2853511
+  },
+  "DC1.condenser.Q": {
+   "end": 2525083.76664
+  },
+  "DC1.condenser.Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.condenser.T": {
+   "end": 339.736678252
+  },
+  "DC1.condenser.gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.condenser.gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.condenser.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.condenser.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.condenser.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.condenser.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.condenser.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.condenser.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.condenser.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.condenser.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.condenser.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "DC1.condenser.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "DC1.condenser.xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.condenser.xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.condenser.xliqout_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.xliqout_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.xout_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.xout_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.condenser.xvapin_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.condenser.xvapin_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.reboiler.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.En.Q": {
+   "end": -2696838.27109
+  },
+  "DC1.reboiler.Fin": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Fliqin": {
+   "end": 103.234086816
+  },
+  "DC1.reboiler.Fout": {
+   "end": 36.7475
+  },
+  "DC1.reboiler.Fvapout": {
+   "end": 66.4865868162
+  },
+  "DC1.reboiler.Hin": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Hliqin": {
+   "end": -38063.9923265
+  },
+  "DC1.reboiler.Hout": {
+   "end": -38155.6075099
+  },
+  "DC1.reboiler.Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Hvapout": {
+   "end": 2548.78431532
+  },
+  "DC1.reboiler.Hvapout_c[1]": {
+   "end": 3481.64156681
+  },
+  "DC1.reboiler.Hvapout_c[2]": {
+   "end": 2490.77507382
+  },
+  "DC1.reboiler.In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.reboiler.In_Liq.F": {
+   "end": 103.234086816
+  },
+  "DC1.reboiler.In_Liq.H": {
+   "end": -38063.9923265
+  },
+  "DC1.reboiler.In_Liq.x_c[1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.reboiler.In_Liq.x_c[2]": {
+   "end": 0.956058782821
+  },
+  "DC1.reboiler.K_c[1]": {
+   "end": 3.34140654566
+  },
+  "DC1.reboiler.K_c[2]": {
+   "end": 0.958245223145
+  },
+  "DC1.reboiler.Out.F": {
+   "end": 36.7475
+  },
+  "DC1.reboiler.Out.H": {
+   "end": -38155.6075099
+  },
+  "DC1.reboiler.Out.P": {
+   "end": 101325.0
+  },
+  "DC1.reboiler.Out.S": {
+   "end": -100.90787422
+  },
+  "DC1.reboiler.Out.T": {
+   "end": 371.941662728
+  },
+  "DC1.reboiler.Out.x_pc[1,1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.reboiler.Out.x_pc[1,2]": {
+   "end": 0.982479248693
+  },
+  "DC1.reboiler.Out.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.reboiler.Out.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "DC1.reboiler.Out.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.reboiler.Out.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "DC1.reboiler.Out.xvap": {
+   "end": 1.72123443785e-14
+  },
+  "DC1.reboiler.Out_Vap.F": {
+   "end": 66.4865868162
+  },
+  "DC1.reboiler.Out_Vap.H": {
+   "end": 2548.78431532
+  },
+  "DC1.reboiler.Out_Vap.x_c[1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.reboiler.Out_Vap.x_c[2]": {
+   "end": 0.941456046899
+  },
+  "DC1.reboiler.P": {
+   "end": 101325.0
+  },
+  "DC1.reboiler.Pbubl": {
+   "end": 107704.850847
+  },
+  "DC1.reboiler.Pdew": {
+   "end": 100235.559515
+  },
+  "DC1.reboiler.Pvap_c[1]": {
+   "end": 338568.018239
+  },
+  "DC1.reboiler.Pvap_c[2]": {
+   "end": 97094.1972352
+  },
+  "DC1.reboiler.Q": {
+   "end": -2696838.27109
+  },
+  "DC1.reboiler.Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.T": {
+   "end": 371.941662728
+  },
+  "DC1.reboiler.gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.reboiler.x_pc[1,1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.reboiler.x_pc[1,2]": {
+   "end": 0.956058782821
+  },
+  "DC1.reboiler.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.reboiler.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "DC1.reboiler.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.reboiler.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "DC1.reboiler.xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.reboiler.xliqin_c[1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.reboiler.xliqin_c[2]": {
+   "end": 0.956058782821
+  },
+  "DC1.reboiler.xout_c[1]": {
+   "end": 0.0175207513065
+  },
+  "DC1.reboiler.xout_c[2]": {
+   "end": 0.982479248693
+  },
+  "DC1.reboiler.xvapout_c[1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.reboiler.xvapout_c[2]": {
+   "end": 0.941456046899
+  },
+  "DC1.tray[1].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Fdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Fin": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Fliq_s[1]": {
+   "end": 46.505
+  },
+  "DC1.tray[1].Fliq_s[2]": {
+   "end": 44.7965832882
+  },
+  "DC1.tray[1].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Fvap_s[1]": {
+   "end": 68.0490832882
+  },
+  "DC1.tray[1].Fvap_s[2]": {
+   "end": 69.7575
+  },
+  "DC1.tray[1].Hdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hin": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hliq_s[1]": {
+   "end": -34116.99658
+  },
+  "DC1.tray[1].Hliq_s[2]": {
+   "end": -35153.2967876
+  },
+  "DC1.tray[1].Hliqout_c[1]": {
+   "end": -32838.3465776
+  },
+  "DC1.tray[1].Hliqout_c[2]": {
+   "end": -40475.0273265
+  },
+  "DC1.tray[1].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Hvap_s[1]": {
+   "end": 2307.60957647
+  },
+  "DC1.tray[1].Hvap_s[2]": {
+   "end": 2081.0289605
+  },
+  "DC1.tray[1].Hvapout_c[1]": {
+   "end": 2138.30084911
+  },
+  "DC1.tray[1].Hvapout_c[2]": {
+   "end": 1558.37262363
+  },
+  "DC1.tray[1].In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[1].In_Liq.F": {
+   "end": 46.505
+  },
+  "DC1.tray[1].In_Liq.H": {
+   "end": -34116.99658
+  },
+  "DC1.tray[1].In_Liq.x_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.tray[1].In_Liq.x_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.tray[1].In_Vap.F": {
+   "end": 68.0490832882
+  },
+  "DC1.tray[1].In_Vap.H": {
+   "end": 2307.60957647
+  },
+  "DC1.tray[1].In_Vap.x_c[1]": {
+   "end": 0.766700966499
+  },
+  "DC1.tray[1].In_Vap.x_c[2]": {
+   "end": 0.233299033501
+  },
+  "DC1.tray[1].K_c[1]": {
+   "end": 1.29328347476
+  },
+  "DC1.tray[1].K_c[2]": {
+   "end": 0.325784365705
+  },
+  "DC1.tray[1].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[1].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.T": {
+   "end": 344.441135663
+  },
+  "DC1.tray[1].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Out_Liq.F": {
+   "end": 44.7965832882
+  },
+  "DC1.tray[1].Out_Liq.H": {
+   "end": -35153.2967876
+  },
+  "DC1.tray[1].Out_Liq.x_c[1]": {
+   "end": 0.696864346422
+  },
+  "DC1.tray[1].Out_Liq.x_c[2]": {
+   "end": 0.303135653578
+  },
+  "DC1.tray[1].Out_Vap.F": {
+   "end": 69.7575
+  },
+  "DC1.tray[1].Out_Vap.H": {
+   "end": 2081.0289605
+  },
+  "DC1.tray[1].Out_Vap.x_c[1]": {
+   "end": 0.901243143377
+  },
+  "DC1.tray[1].Out_Vap.x_c[2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.tray[1].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[1].Pbubl": {
+   "end": 113525.660939
+  },
+  "DC1.tray[1].Pdew": {
+   "end": 85612.8469491
+  },
+  "DC1.tray[1].Pdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Pvap_c[1]": {
+   "end": 131041.94808
+  },
+  "DC1.tray[1].Pvap_c[2]": {
+   "end": 33010.1008551
+  },
+  "DC1.tray[1].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Sdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].T": {
+   "end": 344.441135663
+  },
+  "DC1.tray[1].Tdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[1].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[1].x_pc[1,1]": {
+   "end": 0.821320441913
+  },
+  "DC1.tray[1].x_pc[1,2]": {
+   "end": 0.178679558087
+  },
+  "DC1.tray[1].x_pc[2,1]": {
+   "end": 0.696864346422
+  },
+  "DC1.tray[1].x_pc[2,2]": {
+   "end": 0.303135653578
+  },
+  "DC1.tray[1].x_pc[3,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.tray[1].x_pc[3,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.tray[1].xdmy1_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xdmy1_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xdmy1_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xdmy1_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xliq_sc[1,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.tray[1].xliq_sc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.tray[1].xliq_sc[2,1]": {
+   "end": 0.696864346422
+  },
+  "DC1.tray[1].xliq_sc[2,2]": {
+   "end": 0.303135653578
+  },
+  "DC1.tray[1].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[1].xvap_sc[1,1]": {
+   "end": 0.766700966499
+  },
+  "DC1.tray[1].xvap_sc[1,2]": {
+   "end": 0.233299033501
+  },
+  "DC1.tray[1].xvap_sc[2,1]": {
+   "end": 0.901243143377
+  },
+  "DC1.tray[1].xvap_sc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "DC1.tray[1].xvapdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Fdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Fin": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Fliq_s[1]": {
+   "end": 44.7965832882
+  },
+  "DC1.tray[2].Fliq_s[2]": {
+   "end": 43.2071445895
+  },
+  "DC1.tray[2].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Fvap_s[1]": {
+   "end": 66.4596445895
+  },
+  "DC1.tray[2].Fvap_s[2]": {
+   "end": 68.0490832882
+  },
+  "DC1.tray[2].Hdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hin": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hliq_s[1]": {
+   "end": -35153.2967876
+  },
+  "DC1.tray[2].Hliq_s[2]": {
+   "end": -36297.5531389
+  },
+  "DC1.tray[2].Hliqout_c[1]": {
+   "end": -32039.0984982
+  },
+  "DC1.tray[2].Hliqout_c[2]": {
+   "end": -39947.0364649
+  },
+  "DC1.tray[2].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Hvap_s[1]": {
+   "end": 2459.60805166
+  },
+  "DC1.tray[2].Hvap_s[2]": {
+   "end": 2307.60957647
+  },
+  "DC1.tray[2].Hvapout_c[1]": {
+   "end": 2465.54627488
+  },
+  "DC1.tray[2].Hvapout_c[2]": {
+   "end": 1788.57519599
+  },
+  "DC1.tray[2].In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[2].In_Liq.F": {
+   "end": 44.7965832882
+  },
+  "DC1.tray[2].In_Liq.H": {
+   "end": -35153.2967876
+  },
+  "DC1.tray[2].In_Liq.x_c[1]": {
+   "end": 0.696864346422
+  },
+  "DC1.tray[2].In_Liq.x_c[2]": {
+   "end": 0.303135653578
+  },
+  "DC1.tray[2].In_Vap.F": {
+   "end": 66.4596445895
+  },
+  "DC1.tray[2].In_Vap.H": {
+   "end": 2459.60805166
+  },
+  "DC1.tray[2].In_Vap.x_c[1]": {
+   "end": 0.615352211247
+  },
+  "DC1.tray[2].In_Vap.x_c[2]": {
+   "end": 0.384647788753
+  },
+  "DC1.tray[2].K_c[1]": {
+   "end": 1.66133754851
+  },
+  "DC1.tray[2].K_c[2]": {
+   "end": 0.433235631294
+  },
+  "DC1.tray[2].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[2].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.T": {
+   "end": 351.245954788
+  },
+  "DC1.tray[2].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Out_Liq.F": {
+   "end": 43.2071445895
+  },
+  "DC1.tray[2].Out_Liq.H": {
+   "end": -36297.5531389
+  },
+  "DC1.tray[2].Out_Liq.x_c[1]": {
+   "end": 0.461496200568
+  },
+  "DC1.tray[2].Out_Liq.x_c[2]": {
+   "end": 0.538503799432
+  },
+  "DC1.tray[2].Out_Vap.F": {
+   "end": 68.0490832882
+  },
+  "DC1.tray[2].Out_Vap.H": {
+   "end": 2307.60957647
+  },
+  "DC1.tray[2].Out_Vap.x_c[1]": {
+   "end": 0.766700966499
+  },
+  "DC1.tray[2].Out_Vap.x_c[2]": {
+   "end": 0.233299033501
+  },
+  "DC1.tray[2].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[2].Pbubl": {
+   "end": 124554.522396
+  },
+  "DC1.tray[2].Pdew": {
+   "end": 84279.9207298
+  },
+  "DC1.tray[2].Pdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Pvap_c[1]": {
+   "end": 168335.027103
+  },
+  "DC1.tray[2].Pvap_c[2]": {
+   "end": 43897.6003409
+  },
+  "DC1.tray[2].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Sdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].T": {
+   "end": 351.245954788
+  },
+  "DC1.tray[2].Tdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[2].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[2].x_pc[1,1]": {
+   "end": 0.648172532608
+  },
+  "DC1.tray[2].x_pc[1,2]": {
+   "end": 0.351827467392
+  },
+  "DC1.tray[2].x_pc[2,1]": {
+   "end": 0.461496200568
+  },
+  "DC1.tray[2].x_pc[2,2]": {
+   "end": 0.538503799432
+  },
+  "DC1.tray[2].x_pc[3,1]": {
+   "end": 0.766700966499
+  },
+  "DC1.tray[2].x_pc[3,2]": {
+   "end": 0.233299033501
+  },
+  "DC1.tray[2].xdmy1_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xdmy1_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xdmy1_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xdmy1_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xliq_sc[1,1]": {
+   "end": 0.696864346422
+  },
+  "DC1.tray[2].xliq_sc[1,2]": {
+   "end": 0.303135653578
+  },
+  "DC1.tray[2].xliq_sc[2,1]": {
+   "end": 0.461496200568
+  },
+  "DC1.tray[2].xliq_sc[2,2]": {
+   "end": 0.538503799432
+  },
+  "DC1.tray[2].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[2].xvap_sc[1,1]": {
+   "end": 0.615352211247
+  },
+  "DC1.tray[2].xvap_sc[1,2]": {
+   "end": 0.384647788753
+  },
+  "DC1.tray[2].xvap_sc[2,1]": {
+   "end": 0.766700966499
+  },
+  "DC1.tray[2].xvap_sc[2,2]": {
+   "end": 0.233299033501
+  },
+  "DC1.tray[2].xvapdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Fdmy1": {
+   "end": 60.0
+  },
+  "DC1.tray[3].Fin": {
+   "end": 60.0
+  },
+  "DC1.tray[3].Fliq_s[1]": {
+   "end": 43.2071445895
+  },
+  "DC1.tray[3].Fliq_s[2]": {
+   "end": 105.926655348
+  },
+  "DC1.tray[3].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Fvap_s[1]": {
+   "end": 69.1791553479
+  },
+  "DC1.tray[3].Fvap_s[2]": {
+   "end": 66.4596445895
+  },
+  "DC1.tray[3].Hdmy1": {
+   "end": -39453.0525733
+  },
+  "DC1.tray[3].Hin": {
+   "end": -39453.0525733
+  },
+  "DC1.tray[3].Hliq_s[1]": {
+   "end": -36297.5531389
+  },
+  "DC1.tray[3].Hliq_s[2]": {
+   "end": -37033.1469316
+  },
+  "DC1.tray[3].Hliqout_c[1]": {
+   "end": -31327.0660612
+  },
+  "DC1.tray[3].Hliqout_c[2]": {
+   "end": -39483.0717938
+  },
+  "DC1.tray[3].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Hvap_s[1]": {
+   "end": 2546.4905679
+  },
+  "DC1.tray[3].Hvap_s[2]": {
+   "end": 2459.60805166
+  },
+  "DC1.tray[3].Hvapout_c[1]": {
+   "end": 2753.49012195
+  },
+  "DC1.tray[3].Hvapout_c[2]": {
+   "end": 1989.46110922
+  },
+  "DC1.tray[3].In.F": {
+   "end": 60.0
+  },
+  "DC1.tray[3].In.H": {
+   "end": -39453.0525733
+  },
+  "DC1.tray[3].In.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[3].In.S": {
+   "end": -103.550986471
+  },
+  "DC1.tray[3].In.T": {
+   "end": 325.15
+  },
+  "DC1.tray[3].In.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "DC1.tray[3].In.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "DC1.tray[3].In.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "DC1.tray[3].In.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "DC1.tray[3].In.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].In.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].In.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[3].In_Liq.F": {
+   "end": 43.2071445895
+  },
+  "DC1.tray[3].In_Liq.H": {
+   "end": -36297.5531389
+  },
+  "DC1.tray[3].In_Liq.x_c[1]": {
+   "end": 0.461496200568
+  },
+  "DC1.tray[3].In_Liq.x_c[2]": {
+   "end": 0.538503799432
+  },
+  "DC1.tray[3].In_Vap.F": {
+   "end": 69.1791553479
+  },
+  "DC1.tray[3].In_Vap.H": {
+   "end": 2546.4905679
+  },
+  "DC1.tray[3].In_Vap.x_c[1]": {
+   "end": 0.450637401607
+  },
+  "DC1.tray[3].In_Vap.x_c[2]": {
+   "end": 0.549362598393
+  },
+  "DC1.tray[3].K_c[1]": {
+   "end": 2.04855921906
+  },
+  "DC1.tray[3].K_c[2]": {
+   "end": 0.549797600378
+  },
+  "DC1.tray[3].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[3].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.T": {
+   "end": 357.176246008
+  },
+  "DC1.tray[3].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Out_Liq.F": {
+   "end": 105.926655348
+  },
+  "DC1.tray[3].Out_Liq.H": {
+   "end": -37033.1469316
+  },
+  "DC1.tray[3].Out_Liq.x_c[1]": {
+   "end": 0.300382925483
+  },
+  "DC1.tray[3].Out_Liq.x_c[2]": {
+   "end": 0.699617074517
+  },
+  "DC1.tray[3].Out_Vap.F": {
+   "end": 66.4596445895
+  },
+  "DC1.tray[3].Out_Vap.H": {
+   "end": 2459.60805166
+  },
+  "DC1.tray[3].Out_Vap.x_c[1]": {
+   "end": 0.615352211247
+  },
+  "DC1.tray[3].Out_Vap.x_c[2]": {
+   "end": 0.384647788753
+  },
+  "DC1.tray[3].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[3].Pbubl": {
+   "end": 119765.498078
+  },
+  "DC1.tray[3].Pdew": {
+   "end": 80573.7032232
+  },
+  "DC1.tray[3].Pdmy1": {
+   "end": 101325.0
+  },
+  "DC1.tray[3].Pvap_c[1]": {
+   "end": 207570.262871
+  },
+  "DC1.tray[3].Pvap_c[2]": {
+   "end": 55708.2418583
+  },
+  "DC1.tray[3].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Sdmy1": {
+   "end": -103.550986471
+  },
+  "DC1.tray[3].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].T": {
+   "end": 357.176246008
+  },
+  "DC1.tray[3].Tdmy1": {
+   "end": 325.15
+  },
+  "DC1.tray[3].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[3].x_pc[1,1]": {
+   "end": 0.421812220015
+  },
+  "DC1.tray[3].x_pc[1,2]": {
+   "end": 0.578187779985
+  },
+  "DC1.tray[3].x_pc[2,1]": {
+   "end": 0.300382925483
+  },
+  "DC1.tray[3].x_pc[2,2]": {
+   "end": 0.699617074517
+  },
+  "DC1.tray[3].x_pc[3,1]": {
+   "end": 0.615352211247
+  },
+  "DC1.tray[3].x_pc[3,2]": {
+   "end": 0.384647788753
+  },
+  "DC1.tray[3].xdmy1_pc[1,1]": {
+   "end": 0.36
+  },
+  "DC1.tray[3].xdmy1_pc[1,2]": {
+   "end": 0.64
+  },
+  "DC1.tray[3].xdmy1_pc[2,1]": {
+   "end": 0.36
+  },
+  "DC1.tray[3].xdmy1_pc[2,2]": {
+   "end": 0.64
+  },
+  "DC1.tray[3].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].xin_c[1]": {
+   "end": 0.36
+  },
+  "DC1.tray[3].xin_c[2]": {
+   "end": 0.64
+  },
+  "DC1.tray[3].xliq_sc[1,1]": {
+   "end": 0.461496200568
+  },
+  "DC1.tray[3].xliq_sc[1,2]": {
+   "end": 0.538503799432
+  },
+  "DC1.tray[3].xliq_sc[2,1]": {
+   "end": 0.300382925483
+  },
+  "DC1.tray[3].xliq_sc[2,2]": {
+   "end": 0.699617074517
+  },
+  "DC1.tray[3].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[3].xvap_sc[1,1]": {
+   "end": 0.450637401607
+  },
+  "DC1.tray[3].xvap_sc[1,2]": {
+   "end": 0.549362598393
+  },
+  "DC1.tray[3].xvap_sc[2,1]": {
+   "end": 0.615352211247
+  },
+  "DC1.tray[3].xvap_sc[2,2]": {
+   "end": 0.384647788753
+  },
+  "DC1.tray[3].xvapdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Fdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Fin": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Fliq_s[1]": {
+   "end": 105.926655348
+  },
+  "DC1.tray[4].Fliq_s[2]": {
+   "end": 104.568399377
+  },
+  "DC1.tray[4].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Fvap_s[1]": {
+   "end": 67.8208993772
+  },
+  "DC1.tray[4].Fvap_s[2]": {
+   "end": 69.1791553479
+  },
+  "DC1.tray[4].Hdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hin": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hliq_s[1]": {
+   "end": -37033.1469316
+  },
+  "DC1.tray[4].Hliq_s[2]": {
+   "end": -37527.7346786
+  },
+  "DC1.tray[4].Hliqout_c[1]": {
+   "end": -30686.5549709
+  },
+  "DC1.tray[4].Hliqout_c[2]": {
+   "end": -39070.8958387
+  },
+  "DC1.tray[4].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Hvap_s[1]": {
+   "end": 2576.58497704
+  },
+  "DC1.tray[4].Hvap_s[2]": {
+   "end": 2546.4905679
+  },
+  "DC1.tray[4].Hvapout_c[1]": {
+   "end": 3009.43176806
+  },
+  "DC1.tray[4].Hvapout_c[2]": {
+   "end": 2166.74389394
+  },
+  "DC1.tray[4].In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[4].In_Liq.F": {
+   "end": 105.926655348
+  },
+  "DC1.tray[4].In_Liq.H": {
+   "end": -37033.1469316
+  },
+  "DC1.tray[4].In_Liq.x_c[1]": {
+   "end": 0.300382925483
+  },
+  "DC1.tray[4].In_Liq.x_c[2]": {
+   "end": 0.699617074517
+  },
+  "DC1.tray[4].In_Vap.F": {
+   "end": 67.8208993772
+  },
+  "DC1.tray[4].In_Vap.H": {
+   "end": 2576.58497704
+  },
+  "DC1.tray[4].In_Vap.x_c[1]": {
+   "end": 0.27428506414
+  },
+  "DC1.tray[4].In_Vap.x_c[2]": {
+   "end": 0.72571493586
+  },
+  "DC1.tray[4].K_c[1]": {
+   "end": 2.44841412585
+  },
+  "DC1.tray[4].K_c[2]": {
+   "end": 0.673282018854
+  },
+  "DC1.tray[4].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[4].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.T": {
+   "end": 362.403430542
+  },
+  "DC1.tray[4].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Out_Liq.F": {
+   "end": 104.568399377
+  },
+  "DC1.tray[4].Out_Liq.H": {
+   "end": -37527.7346786
+  },
+  "DC1.tray[4].Out_Liq.x_c[1]": {
+   "end": 0.184052769852
+  },
+  "DC1.tray[4].Out_Liq.x_c[2]": {
+   "end": 0.815947230148
+  },
+  "DC1.tray[4].Out_Vap.F": {
+   "end": 69.1791553479
+  },
+  "DC1.tray[4].Out_Vap.H": {
+   "end": 2546.4905679
+  },
+  "DC1.tray[4].Out_Vap.x_c[1]": {
+   "end": 0.450637401607
+  },
+  "DC1.tray[4].Out_Vap.x_c[2]": {
+   "end": 0.549362598393
+  },
+  "DC1.tray[4].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[4].Pbubl": {
+   "end": 120416.451779
+  },
+  "DC1.tray[4].Pdew": {
+   "end": 86398.0934423
+  },
+  "DC1.tray[4].Pdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Pvap_c[1]": {
+   "end": 248085.561302
+  },
+  "DC1.tray[4].Pvap_c[2]": {
+   "end": 68220.3005604
+  },
+  "DC1.tray[4].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Sdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].T": {
+   "end": 362.403430542
+  },
+  "DC1.tray[4].Tdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[4].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[4].x_pc[1,1]": {
+   "end": 0.290195844399
+  },
+  "DC1.tray[4].x_pc[1,2]": {
+   "end": 0.709804155601
+  },
+  "DC1.tray[4].x_pc[2,1]": {
+   "end": 0.184052769852
+  },
+  "DC1.tray[4].x_pc[2,2]": {
+   "end": 0.815947230148
+  },
+  "DC1.tray[4].x_pc[3,1]": {
+   "end": 0.450637401607
+  },
+  "DC1.tray[4].x_pc[3,2]": {
+   "end": 0.549362598393
+  },
+  "DC1.tray[4].xdmy1_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xdmy1_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xdmy1_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xdmy1_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xliq_sc[1,1]": {
+   "end": 0.300382925483
+  },
+  "DC1.tray[4].xliq_sc[1,2]": {
+   "end": 0.699617074517
+  },
+  "DC1.tray[4].xliq_sc[2,1]": {
+   "end": 0.184052769852
+  },
+  "DC1.tray[4].xliq_sc[2,2]": {
+   "end": 0.815947230148
+  },
+  "DC1.tray[4].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[4].xvap_sc[1,1]": {
+   "end": 0.27428506414
+  },
+  "DC1.tray[4].xvap_sc[1,2]": {
+   "end": 0.72571493586
+  },
+  "DC1.tray[4].xvap_sc[2,1]": {
+   "end": 0.450637401607
+  },
+  "DC1.tray[4].xvap_sc[2,2]": {
+   "end": 0.549362598393
+  },
+  "DC1.tray[4].xvapdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Fdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Fin": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Fliq_s[1]": {
+   "end": 104.568399377
+  },
+  "DC1.tray[5].Fliq_s[2]": {
+   "end": 103.690145485
+  },
+  "DC1.tray[5].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Fvap_s[1]": {
+   "end": 66.9426454852
+  },
+  "DC1.tray[5].Fvap_s[2]": {
+   "end": 67.8208993772
+  },
+  "DC1.tray[5].Hdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hin": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hliq_s[1]": {
+   "end": -37527.7346786
+  },
+  "DC1.tray[5].Hliq_s[2]": {
+   "end": -37874.0727652
+  },
+  "DC1.tray[5].Hliqout_c[1]": {
+   "end": -30101.9154664
+  },
+  "DC1.tray[5].Hliqout_c[2]": {
+   "end": -38698.9753046
+  },
+  "DC1.tray[5].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Hvap_s[1]": {
+   "end": 2566.27657413
+  },
+  "DC1.tray[5].Hvap_s[2]": {
+   "end": 2576.58497704
+  },
+  "DC1.tray[5].Hvapout_c[1]": {
+   "end": 3240.37472368
+  },
+  "DC1.tray[5].Hvapout_c[2]": {
+   "end": 2325.70463238
+  },
+  "DC1.tray[5].In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[5].In_Liq.F": {
+   "end": 104.568399377
+  },
+  "DC1.tray[5].In_Liq.H": {
+   "end": -37527.7346786
+  },
+  "DC1.tray[5].In_Liq.x_c[1]": {
+   "end": 0.184052769852
+  },
+  "DC1.tray[5].In_Liq.x_c[2]": {
+   "end": 0.815947230148
+  },
+  "DC1.tray[5].In_Vap.F": {
+   "end": 66.9426454852
+  },
+  "DC1.tray[5].In_Vap.H": {
+   "end": 2566.27657413
+  },
+  "DC1.tray[5].In_Vap.x_c[1]": {
+   "end": 0.139005595818
+  },
+  "DC1.tray[5].In_Vap.x_c[2]": {
+   "end": 0.860994404182
+  },
+  "DC1.tray[5].K_c[1]": {
+   "end": 2.85857419081
+  },
+  "DC1.tray[5].K_c[2]": {
+   "end": 0.802739122386
+  },
+  "DC1.tray[5].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[5].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.T": {
+   "end": 367.085217987
+  },
+  "DC1.tray[5].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Out_Liq.F": {
+   "end": 103.690145485
+  },
+  "DC1.tray[5].Out_Liq.H": {
+   "end": -37874.0727652
+  },
+  "DC1.tray[5].Out_Liq.x_c[1]": {
+   "end": 0.0959517038326
+  },
+  "DC1.tray[5].Out_Liq.x_c[2]": {
+   "end": 0.904048296167
+  },
+  "DC1.tray[5].Out_Vap.F": {
+   "end": 67.8208993772
+  },
+  "DC1.tray[5].Out_Vap.H": {
+   "end": 2576.58497704
+  },
+  "DC1.tray[5].Out_Vap.x_c[1]": {
+   "end": 0.27428506414
+  },
+  "DC1.tray[5].Out_Vap.x_c[2]": {
+   "end": 0.72571493586
+  },
+  "DC1.tray[5].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[5].Pbubl": {
+   "end": 116014.564732
+  },
+  "DC1.tray[5].Pdew": {
+   "end": 92399.8856279
+  },
+  "DC1.tray[5].Pdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Pvap_c[1]": {
+   "end": 289645.029884
+  },
+  "DC1.tray[5].Pvap_c[2]": {
+   "end": 81337.5415758
+  },
+  "DC1.tray[5].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Sdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].T": {
+   "end": 367.085217987
+  },
+  "DC1.tray[5].Tdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[5].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[5].x_pc[1,1]": {
+   "end": 0.166470362819
+  },
+  "DC1.tray[5].x_pc[1,2]": {
+   "end": 0.833529637181
+  },
+  "DC1.tray[5].x_pc[2,1]": {
+   "end": 0.0959517038326
+  },
+  "DC1.tray[5].x_pc[2,2]": {
+   "end": 0.904048296167
+  },
+  "DC1.tray[5].x_pc[3,1]": {
+   "end": 0.27428506414
+  },
+  "DC1.tray[5].x_pc[3,2]": {
+   "end": 0.72571493586
+  },
+  "DC1.tray[5].xdmy1_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xdmy1_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xdmy1_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xdmy1_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xliq_sc[1,1]": {
+   "end": 0.184052769852
+  },
+  "DC1.tray[5].xliq_sc[1,2]": {
+   "end": 0.815947230148
+  },
+  "DC1.tray[5].xliq_sc[2,1]": {
+   "end": 0.0959517038326
+  },
+  "DC1.tray[5].xliq_sc[2,2]": {
+   "end": 0.904048296167
+  },
+  "DC1.tray[5].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[5].xvap_sc[1,1]": {
+   "end": 0.139005595818
+  },
+  "DC1.tray[5].xvap_sc[1,2]": {
+   "end": 0.860994404182
+  },
+  "DC1.tray[5].xvap_sc[2,1]": {
+   "end": 0.27428506414
+  },
+  "DC1.tray[5].xvap_sc[2,2]": {
+   "end": 0.72571493586
+  },
+  "DC1.tray[5].xvapdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Cpres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Cpres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Cpres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].En.Q": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Fdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Fin": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Fliq_s[1]": {
+   "end": 103.690145485
+  },
+  "DC1.tray[6].Fliq_s[2]": {
+   "end": 103.234086816
+  },
+  "DC1.tray[6].Fout": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Fvap_s[1]": {
+   "end": 66.4865868162
+  },
+  "DC1.tray[6].Fvap_s[2]": {
+   "end": 66.9426454852
+  },
+  "DC1.tray[6].Hdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hin": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hliq_s[1]": {
+   "end": -37874.0727652
+  },
+  "DC1.tray[6].Hliq_s[2]": {
+   "end": -38063.9923265
+  },
+  "DC1.tray[6].Hliqout_c[1]": {
+   "end": -29704.0456266
+  },
+  "DC1.tray[6].Hliqout_c[2]": {
+   "end": -38448.2220832
+  },
+  "DC1.tray[6].Hout": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Hvap_s[1]": {
+   "end": 2548.78431532
+  },
+  "DC1.tray[6].Hvap_s[2]": {
+   "end": 2566.27657413
+  },
+  "DC1.tray[6].Hvapout_c[1]": {
+   "end": 3396.02818138
+  },
+  "DC1.tray[6].Hvapout_c[2]": {
+   "end": 2432.31505709
+  },
+  "DC1.tray[6].In_Dmy.F": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.H": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.P": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.S": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.T": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Dmy.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[6].In_Liq.F": {
+   "end": 103.690145485
+  },
+  "DC1.tray[6].In_Liq.H": {
+   "end": -37874.0727652
+  },
+  "DC1.tray[6].In_Liq.x_c[1]": {
+   "end": 0.0959517038326
+  },
+  "DC1.tray[6].In_Liq.x_c[2]": {
+   "end": 0.904048296167
+  },
+  "DC1.tray[6].In_Vap.F": {
+   "end": 66.4865868162
+  },
+  "DC1.tray[6].In_Vap.H": {
+   "end": 2548.78431532
+  },
+  "DC1.tray[6].In_Vap.x_c[1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.tray[6].In_Vap.x_c[2]": {
+   "end": 0.941456046899
+  },
+  "DC1.tray[6].K_c[1]": {
+   "end": 3.16344436371
+  },
+  "DC1.tray[6].K_c[2]": {
+   "end": 0.900566387394
+  },
+  "DC1.tray[6].Out.F": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.H": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.P": {
+   "end": 101325.0
+  },
+  "DC1.tray[6].Out.S": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.T": {
+   "end": 370.222366407
+  },
+  "DC1.tray[6].Out.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out.xvap": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Out_Liq.F": {
+   "end": 103.234086816
+  },
+  "DC1.tray[6].Out_Liq.H": {
+   "end": -38063.9923265
+  },
+  "DC1.tray[6].Out_Liq.x_c[1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.tray[6].Out_Liq.x_c[2]": {
+   "end": 0.956058782821
+  },
+  "DC1.tray[6].Out_Vap.F": {
+   "end": 66.9426454852
+  },
+  "DC1.tray[6].Out_Vap.H": {
+   "end": 2566.27657413
+  },
+  "DC1.tray[6].Out_Vap.x_c[1]": {
+   "end": 0.139005595818
+  },
+  "DC1.tray[6].Out_Vap.x_c[2]": {
+   "end": 0.860994404182
+  },
+  "DC1.tray[6].P": {
+   "end": 101325.0
+  },
+  "DC1.tray[6].Pbubl": {
+   "end": 109899.291673
+  },
+  "DC1.tray[6].Pdew": {
+   "end": 96886.9592886
+  },
+  "DC1.tray[6].Pdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Pvap_c[1]": {
+   "end": 320536.000153
+  },
+  "DC1.tray[6].Pvap_c[2]": {
+   "end": 91249.8892027
+  },
+  "DC1.tray[6].Q": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Sdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Sres_p[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Sres_p[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].Sres_p[3]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].T": {
+   "end": 370.222366407
+  },
+  "DC1.tray[6].Tdmy1": {
+   "end": 0.0
+  },
+  "DC1.tray[6].gma_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].gma_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].gmadew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].gmadew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "DC1.tray[6].x_pc[1,1]": {
+   "end": 0.0813368171027
+  },
+  "DC1.tray[6].x_pc[1,2]": {
+   "end": 0.918663182897
+  },
+  "DC1.tray[6].x_pc[2,1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.tray[6].x_pc[2,2]": {
+   "end": 0.956058782821
+  },
+  "DC1.tray[6].x_pc[3,1]": {
+   "end": 0.139005595818
+  },
+  "DC1.tray[6].x_pc[3,2]": {
+   "end": 0.860994404182
+  },
+  "DC1.tray[6].xdmy1_pc[1,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xdmy1_pc[1,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xdmy1_pc[2,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xdmy1_pc[2,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xdmy1_pc[3,1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xdmy1_pc[3,2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xin_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xin_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xliq_sc[1,1]": {
+   "end": 0.0959517038326
+  },
+  "DC1.tray[6].xliq_sc[1,2]": {
+   "end": 0.904048296167
+  },
+  "DC1.tray[6].xliq_sc[2,1]": {
+   "end": 0.0439412171786
+  },
+  "DC1.tray[6].xliq_sc[2,2]": {
+   "end": 0.956058782821
+  },
+  "DC1.tray[6].xout_c[1]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xout_c[2]": {
+   "end": 0.0
+  },
+  "DC1.tray[6].xvap_sc[1,1]": {
+   "end": 0.0585439531005
+  },
+  "DC1.tray[6].xvap_sc[1,2]": {
+   "end": 0.941456046899
+  },
+  "DC1.tray[6].xvap_sc[2,1]": {
+   "end": 0.139005595818
+  },
+  "DC1.tray[6].xvap_sc[2,2]": {
+   "end": 0.860994404182
+  },
+  "DC1.tray[6].xvapdmy1": {
+   "end": 0.0
+  },
+  "E1.In.Q": {
+   "end": 130276.202768
+  },
+  "E1.Out.Q": {
+   "end": 130276.202768
+  },
+  "E1.Q": {
+   "end": 130276.202768
+  },
+  "E2.In.Q": {
+   "end": 2525083.76664
+  },
+  "E2.Out.Q": {
+   "end": 2525083.76664
+  },
+  "E2.Q": {
+   "end": 2525083.76664
+  },
+  "E3.In.Q": {
+   "end": -2696838.27109
+  },
+  "E3.Out.Q": {
+   "end": -2696838.27109
+  },
+  "E3.Q": {
+   "end": -2696838.27109
+  },
+  "E4.In.Q": {
+   "end": 101829.327813
+  },
+  "E4.Out.Q": {
+   "end": 101829.327813
+  },
+  "E4.Q": {
+   "end": 101829.327813
+  },
+  "HEAT1.En.Q": {
+   "end": 130276.202768
+  },
+  "HEAT1.Fin": {
+   "end": 60.0
+  },
+  "HEAT1.Fout": {
+   "end": 60.0
+  },
+  "HEAT1.Hin": {
+   "end": -41624.3226194
+  },
+  "HEAT1.Hout": {
+   "end": -39453.0525733
+  },
+  "HEAT1.In.F": {
+   "end": 60.0
+  },
+  "HEAT1.In.H": {
+   "end": -41624.3226194
+  },
+  "HEAT1.In.P": {
+   "end": 101325.0
+  },
+  "HEAT1.In.S": {
+   "end": -110.380691721
+  },
+  "HEAT1.In.T": {
+   "end": 300.0
+  },
+  "HEAT1.In.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "HEAT1.In.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "HEAT1.In.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "HEAT1.In.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "HEAT1.In.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "HEAT1.In.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "HEAT1.In.xvap": {
+   "end": 0.0
+  },
+  "HEAT1.Out.F": {
+   "end": 60.0
+  },
+  "HEAT1.Out.H": {
+   "end": -39453.0525733
+  },
+  "HEAT1.Out.P": {
+   "end": 101325.0
+  },
+  "HEAT1.Out.S": {
+   "end": -103.550986471
+  },
+  "HEAT1.Out.T": {
+   "end": 325.15
+  },
+  "HEAT1.Out.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "HEAT1.Out.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "HEAT1.Out.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "HEAT1.Out.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "HEAT1.Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "HEAT1.Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "HEAT1.Out.xvap": {
+   "end": 0.0
+  },
+  "HEAT1.Pin": {
+   "end": 101325.0
+  },
+  "HEAT1.Pout": {
+   "end": 101325.0
+  },
+  "HEAT1.Q": {
+   "end": 130276.202768
+  },
+  "HEAT1.Tdel": {
+   "end": 25.15
+  },
+  "HEAT1.Tin": {
+   "end": 300.0
+  },
+  "HEAT1.Tout": {
+   "end": 325.15
+  },
+  "HEAT1.x_c[1]": {
+   "end": 0.36
+  },
+  "HEAT1.x_c[2]": {
+   "end": 0.64
+  },
+  "HEAT1.xvapin": {
+   "end": 0.0
+  },
+  "HEAT1.xvapout": {
+   "end": 0.0
+  },
+  "S1.Cp_p[1]": {
+   "end": 77.6532362184
+  },
+  "S1.Cp_p[2]": {
+   "end": 77.6532362184
+  },
+  "S1.Cp_p[3]": {
+   "end": 0.0
+  },
+  "S1.Cp_pc[1,1]": {
+   "end": 27.9551650386
+  },
+  "S1.Cp_pc[1,2]": {
+   "end": 49.6980711798
+  },
+  "S1.Cp_pc[2,1]": {
+   "end": 81.4055075477
+  },
+  "S1.Cp_pc[2,2]": {
+   "end": 75.5425835956
+  },
+  "S1.Cp_pc[3,1]": {
+   "end": 44.7025028804
+  },
+  "S1.Cp_pc[3,2]": {
+   "end": 33.5492319621
+  },
+  "S1.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "S1.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "S1.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "S1.F_p[1]": {
+   "end": 60.0
+  },
+  "S1.F_p[2]": {
+   "end": 60.0
+  },
+  "S1.F_p[3]": {
+   "end": 0.0
+  },
+  "S1.F_pc[1,1]": {
+   "end": 21.6
+  },
+  "S1.F_pc[1,2]": {
+   "end": 38.4
+  },
+  "S1.F_pc[2,1]": {
+   "end": 21.6
+  },
+  "S1.F_pc[2,2]": {
+   "end": 38.4
+  },
+  "S1.F_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.F_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.Fm_p[1]": {
+   "end": 1383.89256
+  },
+  "S1.Fm_p[2]": {
+   "end": 1383.89256
+  },
+  "S1.Fm_p[3]": {
+   "end": 0.0
+  },
+  "S1.Fm_pc[1,1]": {
+   "end": 692.10504
+  },
+  "S1.Fm_pc[1,2]": {
+   "end": 691.78752
+  },
+  "S1.Fm_pc[2,1]": {
+   "end": 692.10504
+  },
+  "S1.Fm_pc[2,2]": {
+   "end": 691.78752
+  },
+  "S1.Fm_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.Fm_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.H_p[1]": {
+   "end": -41624.3226194
+  },
+  "S1.H_p[2]": {
+   "end": -41624.3226194
+  },
+  "S1.H_p[3]": {
+   "end": 0.0
+  },
+  "S1.H_pc[1,1]": {
+   "end": -14984.756143
+  },
+  "S1.H_pc[1,2]": {
+   "end": -26639.5664764
+  },
+  "S1.H_pc[2,1]": {
+   "end": -37688.2044715
+  },
+  "S1.H_pc[2,2]": {
+   "end": -43838.3890776
+  },
+  "S1.H_pc[3,1]": {
+   "end": 82.5828607487
+  },
+  "S1.H_pc[3,2]": {
+   "end": 62.0581237678
+  },
+  "S1.Hres_p[1]": {
+   "end": 0.0
+  },
+  "S1.Hres_p[2]": {
+   "end": 0.0
+  },
+  "S1.Hres_p[3]": {
+   "end": 0.0
+  },
+  "S1.In.F": {
+   "end": 60.0
+  },
+  "S1.In.H": {
+   "end": -41624.3226194
+  },
+  "S1.In.P": {
+   "end": 101325.0
+  },
+  "S1.In.S": {
+   "end": -110.380691721
+  },
+  "S1.In.T": {
+   "end": 300.0
+  },
+  "S1.In.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S1.In.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S1.In.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S1.In.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S1.In.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.In.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.In.xvap": {
+   "end": 0.0
+  },
+  "S1.K_c[1]": {
+   "end": 0.18280229155
+  },
+  "S1.K_c[2]": {
+   "end": 0.0349474888267
+  },
+  "S1.MW_p[1]": {
+   "end": 23.064876
+  },
+  "S1.MW_p[2]": {
+   "end": 23.064876
+  },
+  "S1.MW_p[3]": {
+   "end": 0.0
+  },
+  "S1.Out.F": {
+   "end": 60.0
+  },
+  "S1.Out.H": {
+   "end": -41624.3226194
+  },
+  "S1.Out.P": {
+   "end": 101325.0
+  },
+  "S1.Out.S": {
+   "end": -110.380691721
+  },
+  "S1.Out.T": {
+   "end": 300.0
+  },
+  "S1.Out.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S1.Out.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S1.Out.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S1.Out.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S1.Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.Out.xvap": {
+   "end": 0.0
+  },
+  "S1.P": {
+   "end": 101325.0
+  },
+  "S1.Pbubl": {
+   "end": 8934.35394432
+  },
+  "S1.Pdew": {
+   "end": 4995.67838538
+  },
+  "S1.Pvap_c[1]": {
+   "end": 18522.4421913
+  },
+  "S1.Pvap_c[2]": {
+   "end": 3541.05430537
+  },
+  "S1.S_p[1]": {
+   "end": -110.380691721
+  },
+  "S1.S_p[2]": {
+   "end": -110.380691721
+  },
+  "S1.S_p[3]": {
+   "end": 0.0
+  },
+  "S1.S_pc[1,1]": {
+   "end": -39.7370490196
+  },
+  "S1.S_pc[1,2]": {
+   "end": -70.6436427016
+  },
+  "S1.S_pc[2,1]": {
+   "end": -103.00283251
+  },
+  "S1.S_pc[2,2]": {
+   "end": -114.530737528
+  },
+  "S1.S_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.S_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.Sres_p[1]": {
+   "end": 0.0
+  },
+  "S1.Sres_p[2]": {
+   "end": 0.0
+  },
+  "S1.Sres_p[3]": {
+   "end": 0.0
+  },
+  "S1.T": {
+   "end": 300.0
+  },
+  "S1.gma_c[1]": {
+   "end": 1.0
+  },
+  "S1.gma_c[2]": {
+   "end": 1.0
+  },
+  "S1.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "S1.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "S1.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "S1.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "S1.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "S1.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "S1.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "S1.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "S1.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S1.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S1.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S1.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S1.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S1.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S1.xliq": {
+   "end": 1.0
+  },
+  "S1.xm_pc[1,1]": {
+   "end": 0.500114719888
+  },
+  "S1.xm_pc[1,2]": {
+   "end": 0.499885280112
+  },
+  "S1.xm_pc[2,1]": {
+   "end": 0.500114719888
+  },
+  "S1.xm_pc[2,2]": {
+   "end": 0.499885280112
+  },
+  "S1.xm_pc[3,1]": {
+   "end": -0.0
+  },
+  "S1.xm_pc[3,2]": {
+   "end": -0.0
+  },
+  "S1.xmliq": {
+   "end": 1.0
+  },
+  "S1.xmvap": {
+   "end": 0.0
+  },
+  "S1.xvap": {
+   "end": 0.0
+  },
+  "S2.Cp_p[1]": {
+   "end": 79.723842762
+  },
+  "S2.Cp_p[2]": {
+   "end": 79.723842762
+  },
+  "S2.Cp_p[3]": {
+   "end": 0.0
+  },
+  "S2.Cp_pc[1,1]": {
+   "end": 28.7005833943
+  },
+  "S2.Cp_pc[1,2]": {
+   "end": 51.0232593677
+  },
+  "S2.Cp_pc[2,1]": {
+   "end": 87.1073246135
+  },
+  "S2.Cp_pc[2,2]": {
+   "end": 75.5706342205
+  },
+  "S2.Cp_pc[3,1]": {
+   "end": 46.457061109
+  },
+  "S2.Cp_pc[3,2]": {
+   "end": 33.6827602857
+  },
+  "S2.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "S2.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "S2.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "S2.F_p[1]": {
+   "end": 60.0
+  },
+  "S2.F_p[2]": {
+   "end": 60.0
+  },
+  "S2.F_p[3]": {
+   "end": 0.0
+  },
+  "S2.F_pc[1,1]": {
+   "end": 21.6
+  },
+  "S2.F_pc[1,2]": {
+   "end": 38.4
+  },
+  "S2.F_pc[2,1]": {
+   "end": 21.6
+  },
+  "S2.F_pc[2,2]": {
+   "end": 38.4
+  },
+  "S2.F_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.F_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.Fm_p[1]": {
+   "end": 1383.89256
+  },
+  "S2.Fm_p[2]": {
+   "end": 1383.89256
+  },
+  "S2.Fm_p[3]": {
+   "end": 0.0
+  },
+  "S2.Fm_pc[1,1]": {
+   "end": 692.10504
+  },
+  "S2.Fm_pc[1,2]": {
+   "end": 691.78752
+  },
+  "S2.Fm_pc[2,1]": {
+   "end": 692.10504
+  },
+  "S2.Fm_pc[2,2]": {
+   "end": 691.78752
+  },
+  "S2.Fm_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.Fm_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.H_p[1]": {
+   "end": -39453.0525733
+  },
+  "S2.H_p[2]": {
+   "end": -39453.0525733
+  },
+  "S2.H_p[3]": {
+   "end": 0.0
+  },
+  "S2.H_pc[1,1]": {
+   "end": -14203.0989264
+  },
+  "S2.H_pc[1,2]": {
+   "end": -25249.9536469
+  },
+  "S2.H_pc[2,1]": {
+   "end": -35013.6771097
+  },
+  "S2.H_pc[2,2]": {
+   "end": -41950.2012715
+  },
+  "S2.H_pc[3,1]": {
+   "end": 1228.77045637
+  },
+  "S2.H_pc[3,2]": {
+   "end": 907.434620837
+  },
+  "S2.Hres_p[1]": {
+   "end": 0.0
+  },
+  "S2.Hres_p[2]": {
+   "end": 0.0
+  },
+  "S2.Hres_p[3]": {
+   "end": 0.0
+  },
+  "S2.In.F": {
+   "end": 60.0
+  },
+  "S2.In.H": {
+   "end": -39453.0525733
+  },
+  "S2.In.P": {
+   "end": 101325.0
+  },
+  "S2.In.S": {
+   "end": -103.550986471
+  },
+  "S2.In.T": {
+   "end": 325.15
+  },
+  "S2.In.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S2.In.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S2.In.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S2.In.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S2.In.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.In.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.In.xvap": {
+   "end": 0.0
+  },
+  "S2.K_c[1]": {
+   "end": 0.595957966684
+  },
+  "S2.K_c[2]": {
+   "end": 0.134711877143
+  },
+  "S2.MW_p[1]": {
+   "end": 23.064876
+  },
+  "S2.MW_p[2]": {
+   "end": 23.064876
+  },
+  "S2.MW_p[3]": {
+   "end": 0.0
+  },
+  "S2.Out.F": {
+   "end": 60.0
+  },
+  "S2.Out.H": {
+   "end": -39453.0525733
+  },
+  "S2.Out.P": {
+   "end": 101325.0
+  },
+  "S2.Out.S": {
+   "end": -103.550986471
+  },
+  "S2.Out.T": {
+   "end": 325.15
+  },
+  "S2.Out.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S2.Out.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S2.Out.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S2.Out.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S2.Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.Out.xvap": {
+   "end": 0.0
+  },
+  "S2.P": {
+   "end": 101325.0
+  },
+  "S2.Pbubl": {
+   "end": 30474.5545597
+  },
+  "S2.Pdew": {
+   "end": 18921.7462778
+  },
+  "S2.Pvap_c[1]": {
+   "end": 60385.4409743
+  },
+  "S2.Pvap_c[2]": {
+   "end": 13649.6809515
+  },
+  "S2.S_p[1]": {
+   "end": -103.550986471
+  },
+  "S2.S_p[2]": {
+   "end": -103.550986471
+  },
+  "S2.S_p[3]": {
+   "end": 0.0
+  },
+  "S2.S_pc[1,1]": {
+   "end": -37.2783551297
+  },
+  "S2.S_pc[1,2]": {
+   "end": -66.2726313417
+  },
+  "S2.S_pc[2,1]": {
+   "end": -94.7217742017
+  },
+  "S2.S_pc[2,2]": {
+   "end": -108.517418373
+  },
+  "S2.S_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.S_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.Sres_p[1]": {
+   "end": 0.0
+  },
+  "S2.Sres_p[2]": {
+   "end": 0.0
+  },
+  "S2.Sres_p[3]": {
+   "end": 0.0
+  },
+  "S2.T": {
+   "end": 325.15
+  },
+  "S2.gma_c[1]": {
+   "end": 1.0
+  },
+  "S2.gma_c[2]": {
+   "end": 1.0
+  },
+  "S2.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "S2.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "S2.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "S2.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "S2.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "S2.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "S2.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "S2.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "S2.x_pc[1,1]": {
+   "end": 0.36
+  },
+  "S2.x_pc[1,2]": {
+   "end": 0.64
+  },
+  "S2.x_pc[2,1]": {
+   "end": 0.36
+  },
+  "S2.x_pc[2,2]": {
+   "end": 0.64
+  },
+  "S2.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S2.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S2.xliq": {
+   "end": 1.0
+  },
+  "S2.xm_pc[1,1]": {
+   "end": 0.500114719888
+  },
+  "S2.xm_pc[1,2]": {
+   "end": 0.499885280112
+  },
+  "S2.xm_pc[2,1]": {
+   "end": 0.500114719888
+  },
+  "S2.xm_pc[2,2]": {
+   "end": 0.499885280112
+  },
+  "S2.xm_pc[3,1]": {
+   "end": -0.0
+  },
+  "S2.xm_pc[3,2]": {
+   "end": -0.0
+  },
+  "S2.xmliq": {
+   "end": 1.0
+  },
+  "S2.xmvap": {
+   "end": 0.0
+  },
+  "S2.xvap": {
+   "end": 0.0
+  },
+  "S3.Cp_p[1]": {
+   "end": 89.5100878031
+  },
+  "S3.Cp_p[2]": {
+   "end": 89.5100878031
+  },
+  "S3.Cp_p[3]": {
+   "end": 47.1424518705
+  },
+  "S3.Cp_pc[1,1]": {
+   "end": 80.6703528956
+  },
+  "S3.Cp_pc[1,2]": {
+   "end": 8.83973490753
+  },
+  "S3.Cp_pc[2,1]": {
+   "end": 91.0317908542
+  },
+  "S3.Cp_pc[2,2]": {
+   "end": 75.623209586
+  },
+  "S3.Cp_pc[3,1]": {
+   "end": 47.5023557086
+  },
+  "S3.Cp_pc[3,2]": {
+   "end": 33.7742303625
+  },
+  "S3.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "S3.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "S3.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "S3.F_p[1]": {
+   "end": 23.2525
+  },
+  "S3.F_p[2]": {
+   "end": 23.2525
+  },
+  "S3.F_p[3]": {
+   "end": 9.64739355165e-13
+  },
+  "S3.F_pc[1,1]": {
+   "end": 20.9561561914
+  },
+  "S3.F_pc[1,2]": {
+   "end": 2.29634380864
+  },
+  "S3.F_pc[2,1]": {
+   "end": 20.9561561914
+  },
+  "S3.F_pc[2,2]": {
+   "end": 2.29634380864
+  },
+  "S3.F_pc[3,1]": {
+   "end": 9.39447234942e-13
+  },
+  "S3.F_pc[3,2]": {
+   "end": 2.52921202234e-14
+  },
+  "S3.Fm_p[1]": {
+   "end": 712.844383684
+  },
+  "S3.Fm_p[2]": {
+   "end": 712.844383684
+  },
+  "S3.Fm_p[3]": {
+   "end": 3.05573194907e-11
+  },
+  "S3.Fm_pc[1,1]": {
+   "end": 671.475061068
+  },
+  "S3.Fm_pc[1,2]": {
+   "end": 41.3693226157
+  },
+  "S3.Fm_pc[2,1]": {
+   "end": 671.475061068
+  },
+  "S3.Fm_pc[2,2]": {
+   "end": 41.3693226157
+  },
+  "S3.Fm_pc[3,1]": {
+   "end": 3.01016743573e-11
+  },
+  "S3.Fm_pc[3,2]": {
+   "end": 4.5564513346e-13
+  },
+  "S3.H_p[1]": {
+   "end": -34116.99658
+  },
+  "S3.H_p[2]": {
+   "end": -34116.99658
+  },
+  "S3.H_p[3]": {
+   "end": 1900.53605112
+  },
+  "S3.H_pc[1,1]": {
+   "end": -30747.7092403
+  },
+  "S3.H_pc[1,2]": {
+   "end": -3369.28733967
+  },
+  "S3.H_pc[2,1]": {
+   "end": -33380.5701282
+  },
+  "S3.H_pc[2,2]": {
+   "end": -40837.5354155
+  },
+  "S3.H_pc[3,1]": {
+   "end": 1914.02755744
+  },
+  "S3.H_pc[3,2]": {
+   "end": 1399.40928905
+  },
+  "S3.Hres_p[1]": {
+   "end": 0.0
+  },
+  "S3.Hres_p[2]": {
+   "end": 0.0
+  },
+  "S3.Hres_p[3]": {
+   "end": 0.0
+  },
+  "S3.In.F": {
+   "end": 23.2525
+  },
+  "S3.In.H": {
+   "end": -34116.99658
+  },
+  "S3.In.P": {
+   "end": 101325.0
+  },
+  "S3.In.S": {
+   "end": -96.87078773
+  },
+  "S3.In.T": {
+   "end": 339.736678252
+  },
+  "S3.In.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S3.In.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.In.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S3.In.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.In.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "S3.In.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "S3.In.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "S3.K_c[1]": {
+   "end": 1.08048918331
+  },
+  "S3.K_c[2]": {
+   "end": 0.265465436478
+  },
+  "S3.MW_p[1]": {
+   "end": 30.6566770749
+  },
+  "S3.MW_p[2]": {
+   "end": 30.6566770749
+  },
+  "S3.MW_p[3]": {
+   "end": 31.6741711916
+  },
+  "S3.Out.F": {
+   "end": 23.2525
+  },
+  "S3.Out.H": {
+   "end": -34116.99658
+  },
+  "S3.Out.P": {
+   "end": 101325.0
+  },
+  "S3.Out.S": {
+   "end": -96.87078773
+  },
+  "S3.Out.T": {
+   "end": 339.736678252
+  },
+  "S3.Out.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S3.Out.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.Out.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S3.Out.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.Out.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "S3.Out.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "S3.Out.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "S3.P": {
+   "end": 101325.0
+  },
+  "S3.Pbubl": {
+   "end": 101325.0
+  },
+  "S3.Pdew": {
+   "end": 84009.0136367
+  },
+  "S3.Pvap_c[1]": {
+   "end": 109480.566499
+  },
+  "S3.Pvap_c[2]": {
+   "end": 26898.2853511
+  },
+  "S3.S_p[1]": {
+   "end": -96.87078773
+  },
+  "S3.S_p[2]": {
+   "end": -96.87078773
+  },
+  "S3.S_p[3]": {
+   "end": 6.97208356625
+  },
+  "S3.S_pc[1,1]": {
+   "end": -87.3041332352
+  },
+  "S3.S_pc[1,2]": {
+   "end": -9.56665449486
+  },
+  "S3.S_pc[2,1]": {
+   "end": -97.6616958173
+  },
+  "S3.S_pc[2,2]": {
+   "end": -89.6530560702
+  },
+  "S3.S_pc[3,1]": {
+   "end": 6.22640324609
+  },
+  "S3.S_pc[3,2]": {
+   "end": 34.6695367152
+  },
+  "S3.Sres_p[1]": {
+   "end": 0.0
+  },
+  "S3.Sres_p[2]": {
+   "end": 0.0
+  },
+  "S3.Sres_p[3]": {
+   "end": 0.0
+  },
+  "S3.T": {
+   "end": 339.736678252
+  },
+  "S3.gma_c[1]": {
+   "end": 1.0
+  },
+  "S3.gma_c[2]": {
+   "end": 1.0
+  },
+  "S3.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "S3.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "S3.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "S3.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "S3.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "S3.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "S3.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "S3.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "S3.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S3.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S3.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S3.x_pc[3,1]": {
+   "end": 0.973783467951
+  },
+  "S3.x_pc[3,2]": {
+   "end": 0.0262165320487
+  },
+  "S3.xliq": {
+   "end": 1.0
+  },
+  "S3.xm_pc[1,1]": {
+   "end": 0.94196584337
+  },
+  "S3.xm_pc[1,2]": {
+   "end": 0.0580341566303
+  },
+  "S3.xm_pc[2,1]": {
+   "end": 0.94196584337
+  },
+  "S3.xm_pc[2,2]": {
+   "end": 0.0580341566303
+  },
+  "S3.xm_pc[3,1]": {
+   "end": 0.985088838254
+  },
+  "S3.xm_pc[3,2]": {
+   "end": 0.0149111617463
+  },
+  "S3.xmliq": {
+   "end": 1.0
+  },
+  "S3.xmvap": {
+   "end": 4.2866746502e-14
+  },
+  "S3.xvap": {
+   "end": 4.1489704555e-14
+  },
+  "S4.Cp_p[1]": {
+   "end": 76.4048822795
+  },
+  "S4.Cp_p[2]": {
+   "end": 76.4048822795
+  },
+  "S4.Cp_p[3]": {
+   "end": 34.9370137581
+  },
+  "S4.Cp_pc[1,1]": {
+   "end": 1.33867094103
+  },
+  "S4.Cp_pc[1,2]": {
+   "end": 75.0662113385
+  },
+  "S4.Cp_pc[2,1]": {
+   "end": 101.117354587
+  },
+  "S4.Cp_pc[2,2]": {
+   "end": 75.9641797588
+  },
+  "S4.Cp_pc[3,1]": {
+   "end": 49.8591438796
+  },
+  "S4.Cp_pc[3,2]": {
+   "end": 34.0090888817
+  },
+  "S4.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "S4.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "S4.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "S4.F_p[1]": {
+   "end": 36.7475
+  },
+  "S4.F_p[2]": {
+   "end": 36.7475
+  },
+  "S4.F_p[3]": {
+   "end": 6.32510625048e-13
+  },
+  "S4.F_pc[1,1]": {
+   "end": 0.643843808637
+  },
+  "S4.F_pc[1,2]": {
+   "end": 36.1036561914
+  },
+  "S4.F_pc[2,1]": {
+   "end": 0.643843808637
+  },
+  "S4.F_pc[2,2]": {
+   "end": 36.1036561914
+  },
+  "S4.F_pc[3,1]": {
+   "end": 3.70296723684e-14
+  },
+  "S4.F_pc[3,2]": {
+   "end": 5.9548095268e-13
+  },
+  "S4.Fm_p[1]": {
+   "end": 671.048176316
+  },
+  "S4.Fm_p[2]": {
+   "end": 671.048176316
+  },
+  "S4.Fm_p[3]": {
+   "end": 1.19142690659e-11
+  },
+  "S4.Fm_pc[1,1]": {
+   "end": 20.629978932
+  },
+  "S4.Fm_pc[1,2]": {
+   "end": 650.418197384
+  },
+  "S4.Fm_pc[2,1]": {
+   "end": 20.629978932
+  },
+  "S4.Fm_pc[2,2]": {
+   "end": 650.418197384
+  },
+  "S4.Fm_pc[3,1]": {
+   "end": 1.18650105906e-12
+  },
+  "S4.Fm_pc[3,2]": {
+   "end": 1.07277680068e-11
+  },
+  "S4.H_p[1]": {
+   "end": -38155.6075099
+  },
+  "S4.H_p[2]": {
+   "end": -38155.6075099
+  },
+  "S4.H_p[3]": {
+   "end": 2548.78431532
+  },
+  "S4.H_pc[1,1]": {
+   "end": -668.514910131
+  },
+  "S4.H_pc[1,2]": {
+   "end": -37487.0925998
+  },
+  "S4.H_pc[2,1]": {
+   "end": -29483.8283627
+  },
+  "S4.H_pc[2,2]": {
+   "end": -38310.2531027
+  },
+  "S4.H_pc[3,1]": {
+   "end": 3481.64156681
+  },
+  "S4.H_pc[3,2]": {
+   "end": 2490.77507382
+  },
+  "S4.Hres_p[1]": {
+   "end": 0.0
+  },
+  "S4.Hres_p[2]": {
+   "end": 0.0
+  },
+  "S4.Hres_p[3]": {
+   "end": 0.0
+  },
+  "S4.In.F": {
+   "end": 36.7475
+  },
+  "S4.In.H": {
+   "end": -38155.6075099
+  },
+  "S4.In.P": {
+   "end": 101325.0
+  },
+  "S4.In.S": {
+   "end": -100.90787422
+  },
+  "S4.In.T": {
+   "end": 371.941662728
+  },
+  "S4.In.x_pc[1,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.In.x_pc[1,2]": {
+   "end": 0.982479248693
+  },
+  "S4.In.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.In.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "S4.In.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "S4.In.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "S4.In.xvap": {
+   "end": 1.72123443785e-14
+  },
+  "S4.K_c[1]": {
+   "end": 3.34140654566
+  },
+  "S4.K_c[2]": {
+   "end": 0.958245223145
+  },
+  "S4.MW_p[1]": {
+   "end": 18.2610565703
+  },
+  "S4.MW_p[2]": {
+   "end": 18.2610565703
+  },
+  "S4.MW_p[3]": {
+   "end": 18.8364726126
+  },
+  "S4.Out.F": {
+   "end": 36.7475
+  },
+  "S4.Out.H": {
+   "end": -38155.6075099
+  },
+  "S4.Out.P": {
+   "end": 101325.0
+  },
+  "S4.Out.S": {
+   "end": -100.90787422
+  },
+  "S4.Out.T": {
+   "end": 371.941662728
+  },
+  "S4.Out.x_pc[1,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.Out.x_pc[1,2]": {
+   "end": 0.982479248693
+  },
+  "S4.Out.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.Out.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "S4.Out.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "S4.Out.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "S4.Out.xvap": {
+   "end": 1.72123443785e-14
+  },
+  "S4.P": {
+   "end": 101325.0
+  },
+  "S4.Pbubl": {
+   "end": 101325.0
+  },
+  "S4.Pdew": {
+   "end": 98322.8561433
+  },
+  "S4.Pvap_c[1]": {
+   "end": 338568.018239
+  },
+  "S4.Pvap_c[2]": {
+   "end": 97094.1972352
+  },
+  "S4.S_p[1]": {
+   "end": -100.90787422
+  },
+  "S4.S_p[2]": {
+   "end": -100.90787422
+  },
+  "S4.S_p[3]": {
+   "end": 9.48883684761
+  },
+  "S4.S_pc[1,1]": {
+   "end": -1.76798176908
+  },
+  "S4.S_pc[1,2]": {
+   "end": -99.1398924509
+  },
+  "S4.S_pc[2,1]": {
+   "end": -54.6221779748
+  },
+  "S4.S_pc[2,2]": {
+   "end": -101.73329641
+  },
+  "S4.S_pc[3,1]": {
+   "end": 34.0085758046
+  },
+  "S4.S_pc[3,2]": {
+   "end": 7.96408967299
+  },
+  "S4.Sres_p[1]": {
+   "end": 0.0
+  },
+  "S4.Sres_p[2]": {
+   "end": 0.0
+  },
+  "S4.Sres_p[3]": {
+   "end": 0.0
+  },
+  "S4.T": {
+   "end": 371.941662728
+  },
+  "S4.gma_c[1]": {
+   "end": 1.0
+  },
+  "S4.gma_c[2]": {
+   "end": 1.0
+  },
+  "S4.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "S4.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "S4.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "S4.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "S4.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "S4.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "S4.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "S4.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "S4.x_pc[1,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.x_pc[1,2]": {
+   "end": 0.982479248693
+  },
+  "S4.x_pc[2,1]": {
+   "end": 0.0175207513065
+  },
+  "S4.x_pc[2,2]": {
+   "end": 0.982479248693
+  },
+  "S4.x_pc[3,1]": {
+   "end": 0.0585439531005
+  },
+  "S4.x_pc[3,2]": {
+   "end": 0.941456046899
+  },
+  "S4.xliq": {
+   "end": 1.0
+  },
+  "S4.xm_pc[1,1]": {
+   "end": 0.0307429178114
+  },
+  "S4.xm_pc[1,2]": {
+   "end": 0.969257082189
+  },
+  "S4.xm_pc[2,1]": {
+   "end": 0.0307429178114
+  },
+  "S4.xm_pc[2,2]": {
+   "end": 0.969257082189
+  },
+  "S4.xm_pc[3,1]": {
+   "end": 0.0995865589825
+  },
+  "S4.xm_pc[3,2]": {
+   "end": 0.900413441018
+  },
+  "S4.xmliq": {
+   "end": 1.0
+  },
+  "S4.xmvap": {
+   "end": 1.77547149167e-14
+  },
+  "S4.xvap": {
+   "end": 1.72123443785e-14
+  },
+  "S5.Cp_p[1]": {
+   "end": 80.4702079568
+  },
+  "S5.Cp_p[2]": {
+   "end": 80.4702079568
+  },
+  "S5.Cp_p[3]": {
+   "end": 0.0
+  },
+  "S5.Cp_pc[1,1]": {
+   "end": 72.5232231671
+  },
+  "S5.Cp_pc[1,2]": {
+   "end": 7.94698478965
+  },
+  "S5.Cp_pc[2,1]": {
+   "end": 81.0102423193
+  },
+  "S5.Cp_pc[2,2]": {
+   "end": 75.5419196019
+  },
+  "S5.Cp_pc[3,1]": {
+   "end": 44.5661299057
+  },
+  "S5.Cp_pc[3,2]": {
+   "end": 33.5399730799
+  },
+  "S5.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "S5.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "S5.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "S5.F_p[1]": {
+   "end": 23.2525
+  },
+  "S5.F_p[2]": {
+   "end": 23.2525
+  },
+  "S5.F_p[3]": {
+   "end": 0.0
+  },
+  "S5.F_pc[1,1]": {
+   "end": 20.9561561914
+  },
+  "S5.F_pc[1,2]": {
+   "end": 2.29634380864
+  },
+  "S5.F_pc[2,1]": {
+   "end": 20.9561561914
+  },
+  "S5.F_pc[2,2]": {
+   "end": 2.29634380864
+  },
+  "S5.F_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.F_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.Fm_p[1]": {
+   "end": 712.844383684
+  },
+  "S5.Fm_p[2]": {
+   "end": 712.844383684
+  },
+  "S5.Fm_p[3]": {
+   "end": 0.0
+  },
+  "S5.Fm_pc[1,1]": {
+   "end": 671.475061068
+  },
+  "S5.Fm_pc[1,2]": {
+   "end": 41.3693226157
+  },
+  "S5.Fm_pc[2,1]": {
+   "end": 671.475061068
+  },
+  "S5.Fm_pc[2,2]": {
+   "end": 41.3693226157
+  },
+  "S5.Fm_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.Fm_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.H_p[1]": {
+   "end": -38496.281724
+  },
+  "S5.H_p[2]": {
+   "end": -38496.281724
+  },
+  "S5.H_p[3]": {
+   "end": -0.0
+  },
+  "S5.H_pc[1,1]": {
+   "end": -34694.5099493
+  },
+  "S5.H_pc[1,2]": {
+   "end": -3801.77177476
+  },
+  "S5.H_pc[2,1]": {
+   "end": -37894.5745365
+  },
+  "S5.H_pc[2,2]": {
+   "end": -43987.388829
+  },
+  "S5.H_pc[3,1]": {
+   "end": -6.68568518591
+  },
+  "S5.H_pc[3,2]": {
+   "end": -5.03104750165
+  },
+  "S5.Hres_p[1]": {
+   "end": 0.0
+  },
+  "S5.Hres_p[2]": {
+   "end": 0.0
+  },
+  "S5.Hres_p[3]": {
+   "end": 0.0
+  },
+  "S5.In.F": {
+   "end": 23.2525
+  },
+  "S5.In.H": {
+   "end": -38496.281724
+  },
+  "S5.In.P": {
+   "end": 101325.0
+  },
+  "S5.In.S": {
+   "end": -110.139338997
+  },
+  "S5.In.T": {
+   "end": 298.0
+  },
+  "S5.In.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S5.In.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.In.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S5.In.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.In.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.In.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.In.xvap": {
+   "end": 0.0
+  },
+  "S5.K_c[1]": {
+   "end": 0.164783755283
+  },
+  "S5.K_c[2]": {
+   "end": 0.0310403572211
+  },
+  "S5.MW_p[1]": {
+   "end": 30.6566770749
+  },
+  "S5.MW_p[2]": {
+   "end": 30.6566770749
+  },
+  "S5.MW_p[3]": {
+   "end": 0.0
+  },
+  "S5.Out.F": {
+   "end": 23.2525
+  },
+  "S5.Out.H": {
+   "end": -38496.281724
+  },
+  "S5.Out.P": {
+   "end": 101325.0
+  },
+  "S5.Out.S": {
+   "end": -110.139338997
+  },
+  "S5.Out.T": {
+   "end": 298.0
+  },
+  "S5.Out.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S5.Out.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.Out.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S5.Out.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.Out.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.Out.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.Out.xvap": {
+   "end": 0.0
+  },
+  "S5.P": {
+   "end": 101325.0
+  },
+  "S5.Pbubl": {
+   "end": 15358.4055426
+  },
+  "S5.Pdew": {
+   "end": 11712.7751378
+  },
+  "S5.Pvap_c[1]": {
+   "end": 16696.714004
+  },
+  "S5.Pvap_c[2]": {
+   "end": 3145.16419543
+  },
+  "S5.S_p[1]": {
+   "end": -110.139338997
+  },
+  "S5.S_p[2]": {
+   "end": -110.139338997
+  },
+  "S5.S_p[3]": {
+   "end": 0.0
+  },
+  "S5.S_pc[1,1]": {
+   "end": -99.2623240873
+  },
+  "S5.S_pc[1,2]": {
+   "end": -10.87701491
+  },
+  "S5.S_pc[2,1]": {
+   "end": -111.306472549
+  },
+  "S5.S_pc[2,2]": {
+   "end": -99.4882192
+  },
+  "S5.S_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.S_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.Sres_p[1]": {
+   "end": 0.0
+  },
+  "S5.Sres_p[2]": {
+   "end": 0.0
+  },
+  "S5.Sres_p[3]": {
+   "end": 0.0
+  },
+  "S5.T": {
+   "end": 298.0
+  },
+  "S5.gma_c[1]": {
+   "end": 1.0
+  },
+  "S5.gma_c[2]": {
+   "end": 1.0
+  },
+  "S5.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "S5.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "S5.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "S5.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "S5.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "S5.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "S5.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "S5.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "S5.x_pc[1,1]": {
+   "end": 0.901243143377
+  },
+  "S5.x_pc[1,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.x_pc[2,1]": {
+   "end": 0.901243143377
+  },
+  "S5.x_pc[2,2]": {
+   "end": 0.0987568566235
+  },
+  "S5.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "S5.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "S5.xliq": {
+   "end": 1.0
+  },
+  "S5.xm_pc[1,1]": {
+   "end": 0.94196584337
+  },
+  "S5.xm_pc[1,2]": {
+   "end": 0.0580341566303
+  },
+  "S5.xm_pc[2,1]": {
+   "end": 0.94196584337
+  },
+  "S5.xm_pc[2,2]": {
+   "end": 0.0580341566303
+  },
+  "S5.xm_pc[3,1]": {
+   "end": -0.0
+  },
+  "S5.xm_pc[3,2]": {
+   "end": -0.0
+  },
+  "S5.xmliq": {
+   "end": 1.0
+  },
+  "S5.xmvap": {
+   "end": 0.0
+  },
+  "S5.xvap": {
+   "end": 0.0
+  }
+ }
+}

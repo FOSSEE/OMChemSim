@@ -27,17 +27,20 @@ within Simulator.Files.Models;
     Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T) ./ philiqbubl_c[:]);
   //Dew point calculation
     Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
-    if P >= Pbubl then
+    //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
+    //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
+    if P >= Pbubl * (1 - 1e-7) then
       x_pc[3, :] = zeros(Nc);
   //    sum(x_pc[2, :]) = 1;
       F_p[3] = 0;
-    elseif P >= Pdew then
+    elseif P > Pdew * (1 + 1e-7) then
     //VLE region
       for i in 1:Nc loop
   //      x_pc[3, i] = K[i] * x_pc[2, i];
         x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
       end for;
-      sum(x_pc[3, :]) = sum(x_pc[2, :]);
+      //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
+      xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, x_pc[1, :], K_c);
     //sum y = 1
     else
     //above dew point region

@@ -81,10 +81,12 @@ equation
 //==================================================================================
 //Dew point calculation
   Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
-  if P >= Pbubl then
+  //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
+  //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
+  if P >= Pbubl * (1 - 1e-7) then
     x_pc[3, :] = zeros(Nc);
     F_p[3] = 0;
-  elseif P >= Pdew then
+  elseif P > Pdew * (1 + 1e-7) then
 //===================================================================================
 //VLE region
     for i in 1:Nc loop

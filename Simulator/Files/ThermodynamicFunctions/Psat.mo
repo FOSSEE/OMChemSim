@@ -6,5 +6,7 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real T(unit = "K") "Temperature";
     output Real Pvap(unit = "Pa") "Vapor pressure";
   algorithm
-    Pvap := exp(VP[2] + VP[3] / T + VP[4] * log(T) + VP[5] .* T .^ VP[6]);
+    //Equation 101 is written out so that the solver can differentiate it symbolically
+    Pvap := if VP[1] == 101 then exp(VP[2] + VP[3] / T + VP[4] * log(T) + VP[5] .* T .^ VP[6]) else Simulator.Files.ThermodynamicFunctions.Correlation(VP, T);
+    annotation(Inline = true);
   end Psat;

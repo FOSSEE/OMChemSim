@@ -48,11 +48,11 @@ end rigDist;
   Simulator.UnitOperations.Mixer MIX_01(C = C, NI = 2, Nc = Nc, outPress = "Inlet_Average")  annotation(
       Placement(visible = true, transformation(origin = {-48, 48}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   DiethylEther_from_Ethanol.CR REACT_01(BC_r = {2}, C = C, CalcMode = "Define_Out_Temperature", Coef_cr = {{1}, {-2}, {1}}, Nc = Nc, Nr = 1, Tdef = 298.15, X_r = {0.5})  annotation(
-      Placement(visible = true, transformation(origin = {38, 50}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {38, 50}, extent = {{-10, -20}, {10, 20}}, rotation = 0)));
   DiethylEther_from_Ethanol.rigDist.DistColumn DC_01(C = C, Ctype = "Total", InT_s = {4}, Nc = Nc, Ni = 1, Nt = 8)  annotation(
-      Placement(visible = true, transformation(origin = {66, -38}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {74, -40}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
   DiethylEther_from_Ethanol.rigDist.DistColumn DC_02(C = C, Ctype = "Total", InT_s = {7}, Nc = Nc, Ni = 1, Nt = 10)  annotation(
-      Placement(visible = true, transformation(origin = {-48, -38}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {-76, -38}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
   ms S_01(C = C, Nc = Nc)  annotation(
       Placement(visible = true, transformation(origin = {-84, 66}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   DiethylEther_from_Ethanol.ms S_02(C = C, Nc = Nc)  annotation(
@@ -62,46 +62,46 @@ end rigDist;
   ms S_04(C = C, Nc = Nc)  annotation(
       Placement(visible = true, transformation(origin = {80, 50}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   DiethylEther_from_Ethanol.ms S_05(C = C, Nc = Nc)  annotation(
-      Placement(visible = true, transformation(origin = {10, -4}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {10, -10}, extent = {{10, -10}, {-10, 10}})));
   DiethylEther_from_Ethanol.ms S_06(C = C, Nc = Nc)  annotation(
-      Placement(visible = true, transformation(origin = {8, -70}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {14, -38}, extent = {{10, -10}, {-10, 10}})));
   DiethylEther_from_Ethanol.ms S_07(C = C, Nc = Nc)  annotation(
-      Placement(visible = true, transformation(origin = {-106, -8}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {-130, -8}, extent = {{10, -10}, {-10, 10}})));
   DiethylEther_from_Ethanol.ms S_08(C = C, Nc = Nc)  annotation(
-      Placement(visible = true, transformation(origin = {-106, -66}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {-132, -68}, extent = {{10, -10}, {-10, 10}})));
   Simulator.Streams.EnergyStream E_01 annotation(
-      Placement(visible = true, transformation(origin = {20, 8}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {10, 14}, extent = {{10, -10}, {-10, 10}})));
   Simulator.Streams.EnergyStream E_02 annotation(
-      Placement(visible = true, transformation(origin = {18, -98}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {12, -100}, extent = {{-10, -10}, {10, 10}})));
   Simulator.Streams.EnergyStream E_03 annotation(
       Placement(visible = true, transformation(origin = {10, 28}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Simulator.Streams.EnergyStream E_04 annotation(
-      Placement(visible = true, transformation(origin = {-92, 22}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {-146, 22}, extent = {{10, -10}, {-10, 10}})));
   Simulator.Streams.EnergyStream E_05 annotation(
-      Placement(visible = true, transformation(origin = {-106, -98}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(transformation(origin = {-142, -98}, extent = {{-10, -10}, {10, 10}})));
   equation
     connect(S_06.Out, DC_02.In_s[1]) annotation(
-      Line(points = {{-2, -70}, {-6, -70}, {-6, -38}, {-22, -38}, {-22, -38}}, color = {0, 70, 70}));
+      Line(points = {{4, -38}, {-51, -38}}, color = {0, 70, 70}));
     connect(E_05.Out, DC_02.Rduty) annotation(
-      Line(points = {{-96, -98}, {-74, -98}, {-74, -98}, {-72, -98}}, color = {255, 0, 0}));
+      Line(points = {{-132, -98}, {-101, -98}}, color = {255, 0, 0}));
     connect(E_02.Out, DC_01.Rduty) annotation(
-      Line(points = {{28, -98}, {40, -98}, {40, -98}, {42, -98}}, color = {255, 0, 0}));
+      Line(points = {{22, -100}, {49, -100}}, color = {255, 0, 0}));
     connect(DC_02.Cduty, E_04.In) annotation(
-      Line(points = {{-72, 22}, {-82, 22}}, color = {255, 0, 0}));
+      Line(points = {{-101, 22}, {-136, 22}}, color = {255, 0, 0}));
     connect(DC_01.Cduty, E_01.In) annotation(
-      Line(points = {{42, 22}, {30, 22}, {30, 8}, {30, 8}}, color = {255, 0, 0}));
+      Line(points = {{49, 20}, {35.5, 20}, {35.5, 14}, {20, 14}}, color = {255, 0, 0}));
     connect(E_03.Out, REACT_01.energy) annotation(
       Line(points = {{20, 28}, {38, 28}, {38, 38}, {38, 38}}, color = {255, 0, 0}));
     connect(S_08.In, DC_02.Bot) annotation(
-      Line(points = {{-96, -66}, {-72, -66}, {-72, -68}, {-74, -68}, {-74, -68}}, color = {0, 70, 70}));
+      Line(points = {{-122, -68}, {-101, -68}}, color = {0, 70, 70}));
     connect(S_07.In, DC_02.Dist) annotation(
-      Line(points = {{-96, -8}, {-72, -8}, {-72, -8}, {-72, -8}}, color = {0, 70, 70}));
+      Line(points = {{-120, -8}, {-101, -8}}, color = {0, 70, 70}));
     connect(S_06.In, DC_01.Bot) annotation(
-      Line(points = {{18, -70}, {40, -70}, {40, -68}, {40, -68}}, color = {0, 70, 70}));
+      Line(points = {{24, -38}, {33.5, -38}, {33.5, -70}, {49, -70}}, color = {0, 70, 70}));
     connect(S_05.In, DC_01.Dist) annotation(
-      Line(points = {{20, -4}, {40, -4}, {40, -8}, {42, -8}}, color = {0, 70, 70}));
+      Line(points = {{20, -10}, {49, -10}}, color = {0, 70, 70}));
     connect(S_04.Out, DC_01.In_s[1]) annotation(
-      Line(points = {{90, 50}, {128, 50}, {128, -38}, {92, -38}, {92, -38}}, color = {0, 70, 70}));
+      Line(points = {{90, 50}, {128, 50}, {128, -40}, {99, -40}}, color = {0, 70, 70}));
     connect(REACT_01.Out, S_04.In) annotation(
       Line(points = {{48, 50}, {70, 50}, {70, 50}, {70, 50}}, color = {0, 70, 70}));
     connect(S_03.Out, REACT_01.In) annotation(

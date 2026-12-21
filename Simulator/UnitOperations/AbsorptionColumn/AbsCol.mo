@@ -1,6 +1,6 @@
 within Simulator.UnitOperations.AbsorptionColumn;
 
-model AbsCol "Model of an absorption column representing fractionating towers where mixture is separated in equilibrium stages" //Model seems to be broken, doesn't run on the old frontend either.
+model AbsCol "Model of an absorption column representing fractionating towers where mixture is separated in equilibrium stages"
     extends Simulator.Files.Icons.AbsorptionColumn;
     import data = Simulator.Files.ChemsepDatabase;
     parameter data.GeneralProperties C[Nc] "Component instances array" annotation(
@@ -41,7 +41,7 @@ model AbsCol "Model of an absorption column representing fractionating towers wh
     end for;
 //tray pressures
   for i in 2:Nt - 1 loop
-    tray[i].P = tray[1].P + i * (tray[Nt].P - tray[1].P) / (Nt - 1);
+    tray[i].P = tray[1].P + (i - 1) * (tray[Nt].P - tray[1].P) / (Nt - 1);
   end for;
     tray[1].P = In_Top.P;
     tray[Nt].P = In_Bot.P;

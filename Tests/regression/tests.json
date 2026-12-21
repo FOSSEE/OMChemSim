@@ -56,10 +56,21 @@
   },
   {
    "name": "Examples.Absorption.AbsorptionSimulation",
-   "model": "Simulator.Examples.Absorption.AbsorptionSimulation",
-   "expect": "fail",
-   "reason": "AbsCol is marked broken in its source; the simulation does not finish.",
-   "timeout": 120
+   "model": "Simulator.Examples.Absorption.AbsorptionSimulation"
+  },
+  {
+   "name": "AbsorptionChecks.AgainstMESH",
+   "model": "AbsorptionChecks.AgainstMESH",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
+   "name": "AbsorptionChecks.PressureProfile",
+   "model": "AbsorptionChecks.PressureProfile",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
   },
   {
    "name": "Examples.CSTR.CSTRSimulation_Ex1",

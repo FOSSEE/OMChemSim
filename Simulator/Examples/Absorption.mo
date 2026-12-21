@@ -35,9 +35,11 @@ package Absorption "Example of Simulating an Absorption Column"
       Placement(visible = true, transformation(origin = {-90, 42}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.AbsColumn B1(Nc = Nc, C = C, Nt = 10) annotation(
       Placement(visible = true, transformation(origin = {-20, -6}, extent = {{-16, -16}, {16, 16}}, rotation = 0)));
-    Simulator.Examples.Absorption.MS S3(Nc = Nc, C = C) annotation(
+//The column outlets share their temperatures and compositions with the end trays, whose guesses
+//assume half vaporisation (air is supercritical, so the default guess temperature would be about 220 K)
+    Simulator.Examples.Absorption.MS S3(Nc = Nc, C = C, HalfVapourGuess = true) annotation(
       Placement(visible = true, transformation(origin = {52, 80}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Simulator.Examples.Absorption.MS S4(Nc = Nc, C = C) annotation(
+    Simulator.Examples.Absorption.MS S4(Nc = Nc, C = C, HalfVapourGuess = true) annotation(
       Placement(visible = true, transformation(origin = {52, -94}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.MS S2(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-88, -54}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

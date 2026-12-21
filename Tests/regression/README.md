@@ -134,16 +134,11 @@ Any field in `defaults` can be overridden per test:
 4. When a known failure is fixed, the test shows `XPASS`: remove its
    `"expect": "fail"` and create its reference.
 
-## Known failures at the time the references were made
+## Known failures
 
-| Test | Reason |
-|---|---|
-| `Examples.Absorption.AbsorptionSimulation` | `AbsCol` is marked broken in its source; the simulation does not finish |
-| `Examples.Compressor.CompressorSimulation` | Initialisation fails: bubble-point guess `Tbg` becomes NaN, then `log(T)` with T < 0 |
-| `Examples.Expander.ExpanderSimulation` | Initialisation fails: division by zero on `Pmin` in `InitialGuess` |
-| `Sample_Flowsheets.Acetic_Acid_Esterification` | Uses the old Mixer port names `inlet[]`/`outlet` |
-| `Sample_Flowsheets.DiethylEther_from_Ethanol` | Uses the old Mixer port names `inlet[]`/`outlet` |
-| `Sample_Flowsheets.Methanol_Water_Distillation` | `DistCol` `tray[2]` placeholder gives an array-dimension mismatch |
+None at present: every test is expected to `PASS`. The failures that the suite started with
+(the Absorption example, the Compressor and Expander examples and three sample flowsheets) have been
+fixed. When a new known failure is added, list it here with its reason.
 
 On GitHub Actions, each failing test is also written as an annotation, so the
 failures and their largest differences appear on the run page and in pull

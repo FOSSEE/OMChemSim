@@ -8,10 +8,10 @@ model AbsTray "Model of a tray used in absorption column"
     Real T(min = 0, start = Tg);
     Real Fvap_s[2](each min = 0, start={Fg,Fg});
     Real Fliq_s[2](each min = 0, start={Fliqg,Fliqg});
-    Real xvap_sc[2, Nc](each min = 0, each max = 1, each start=xvapg);
-    Real xliq_sc[2, Nc](each min = 0, each max = 1, each start=xliqg);
+    Real xvap_sc[2, Nc](each min = 0, each max = 1, start = {yg, yg}) "Vapour compositions (start: guessed vapour composition, not the vapour fraction)";
+    Real xliq_sc[2, Nc](each min = 0, each max = 1, start = {xg, xg}) "Liquid compositions (start: guessed liquid composition, not the liquid fraction)";
     Real Hvap_s[2](start={Hvapg,Hvapg}), Hliq_s[2](start={Hliqg,Hliqg}), Hvapout_c[Nc], Hliqout_c[Nc];
-    Real x_pc[3, Nc](each min =0, each max = 1, each start=xliqg);
+    Real x_pc[3, Nc](each min = 0, each max = 1, start = {xguess, xg, yg});
     Real Pdew(min = 0, start = Pmax);
     Real Pbubl(min = 0, start = Pmin);
     //Thermodynamics packages variables
@@ -28,7 +28,7 @@ model AbsTray "Model of a tray used in absorption column"
     Simulator.Files.Interfaces.trayConn In_Vap(Nc = Nc) annotation(
       Placement(visible = true, transformation(origin = {50, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {50, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   
-    extends GuessModels.InitialGuess;
+    extends GuessModels.InitialGuess(HalfVapourGuess = true);
   equation
 //connector equation
     In_Liq.F = Fliq_s[1];

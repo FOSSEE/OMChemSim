@@ -6,6 +6,7 @@ model InitialGuess
       extends GuessInput;
       parameter Integer Nc "Number of components";
       parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
+      parameter Boolean HalfVapourGuess = false "Guess the temperature at which the mixture is half vaporised and a vapour fraction of 0.5 (for mixtures with a supercritical gas, where the default guess temperature is far too low)" annotation(Evaluate = true);
       //==========================================================================================
       //Guess variables for Pressures and Temperatures
       protected
@@ -48,7 +49,12 @@ model InitialGuess
      xguess[i] = 1/Nc;
      end for;
 //Initial guess for tray temperature
-      Temp = (Tbg + Tdg) / 2;
+      if HalfVapourGuess then
+//Between the bubble and dew temperatures; unlike their average it is not pulled far down by a supercritical component
+        Temp = Simulator.GuessModels.HalfVapourTemperature(C[:].VP, xguess, Pg, Tbg, Tdg);
+      else
+        Temp = (Tbg + Tdg) / 2;
+      end if;
 //Generation of Dew Temperatures for DC_guess
       Pg = 1 / sum(xguess[:] ./ Psatdg);
 //Generation of Bubble Temperature for DC guess-(Temperatures)
@@ -67,7 +73,10 @@ model InitialGuess
       end for;
       xliqg = 1 - xvapg;
 //=============================================================================
-      if Pg >= Pmax then
+      if HalfVapourGuess then
+//Temp is where the guessed feed is half vaporised, so the phase compositions below follow from Raoult's law and sum to 1
+        xvapg = 0.5;
+      elseif Pg >= Pmax then
         xvapg = 0;
       elseif Pg >= Pmin then
         xvapg = (Pg - Pmin) / (Pmax - Pmin);

@@ -65,12 +65,12 @@ package NRTL
   model Txy
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;
-    parameter data.Onehexene ohex;
-    parameter data.Acetone acet;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
     parameter Integer Nc = 2;
     parameter Real BIP[Nc, Nc, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(Nc, C.CAS);
-    parameter data.GeneralProperties C[Nc] = {ohex, acet};
-    base points[41](each P = 1013250, each Nc = Nc, each C = C, each BIP = BIP);
+    parameter data.GeneralProperties C[Nc] = {eth, wat};
+    base points[41](each P = 101325, each Nc = Nc, each C = C, each BIP = BIP, each T(start = 360));
     Real x[41, Nc], y[41, Nc], T[41];
   equation
     points[:].x = x;
@@ -84,12 +84,12 @@ package NRTL
   model Pxy
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;
-    parameter data.Onehexene ohex;
-    parameter data.Acetone acet;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
     parameter Integer Nc = 2;
     parameter Real BIP[Nc, Nc, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(Nc, C.CAS);
-    parameter data.GeneralProperties C[Nc] = {ohex, acet};
-    base points[41](each T = 424, each Nc = Nc, each C = C, each BIP = BIP);
+    parameter data.GeneralProperties C[Nc] = {eth, wat};
+    base points[41](each T = 350, each Nc = Nc, each C = C, each BIP = BIP, each P(start = 70000));
     Real x[41, Nc], y[41, Nc], P[41];
   equation
     points[:].x = x;

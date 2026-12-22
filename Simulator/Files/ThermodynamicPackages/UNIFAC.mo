@@ -7,7 +7,7 @@ within Simulator.Files.ThermodynamicPackages;
     //Stream Parameters
     parameter Integer Nc "Number of components";
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
-    Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1); 
+    Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1); 
     Real P(unit = "Pa", min = 0) "Pressure";
     Real T(unit = "K") "Temperature";
     Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";

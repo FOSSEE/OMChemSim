@@ -6,14 +6,14 @@ partial model PhaseProperties "Phase flows and fractions, and molar heat capacit
   extends Simulator.Files.Models.PhaseEquilibrium;
   import Simulator.Files.ThermodynamicFunctions;
   Real F_p[3](each unit = "mol/s", each min = 0) "Molar flow: 1 mixture, 2 liquid, 3 vapour";
-  Real xliq(unit = "-", min = 0, max = 1) "Liquid phase mole fraction";
-  Real xvap(unit = "-", min = 0, max = 1) "Vapour phase mole fraction";
-  Real Cp_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar heat capacity in phase";
+  Real xliq(unit = "1", min = 0, max = 1) "Liquid phase mole fraction";
+  Real xvap(unit = "1", min = 0, max = 1) "Vapour phase mole fraction";
+  Real Cp_pc[3, Nc](each unit = "kJ/(kmol.K)") "Component molar heat capacity in phase";
   Real H_pc[3, Nc](each unit = "kJ/kmol") "Component molar enthalpy in phase";
-  Real S_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar entropy in phase";
-  Real Cp_p[3](each unit = "kJ/[kmol.K]") "Phase molar heat capacity";
+  Real S_pc[3, Nc](each unit = "kJ/(kmol.K)") "Component molar entropy in phase";
+  Real Cp_p[3](each unit = "kJ/(kmol.K)") "Phase molar heat capacity";
   Real H_p[3](each unit = "kJ/kmol") "Phase molar enthalpy";
-  Real S_p[3](each unit = "kJ/[kmol.K]") "Phase molar entropy";
+  Real S_p[3](each unit = "kJ/(kmol.K)") "Phase molar entropy";
 equation
 //Phase mole fractions
   xliq = F_p[2] / F_p[1];

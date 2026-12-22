@@ -17,7 +17,7 @@ partial model PhaseEquilibrium "Variables shared with the thermodynamic package,
   //State at which the package is evaluated
   Real P(unit = "Pa", min = 0) "Pressure";
   Real T(unit = "K") "Temperature";
-  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1) "Component mole fractions: 1 mixture, 2 liquid, 3 vapour";
+  Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1) "Component mole fractions: 1 mixture, 2 liquid, 3 vapour";
   Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure of the mixture x_pc[1, :] at T";
   Real Pdew(unit = "Pa", min = 0) "Dew point pressure of the mixture x_pc[1, :] at T";
 equation

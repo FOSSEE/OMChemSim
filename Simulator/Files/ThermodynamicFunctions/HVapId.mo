@@ -7,7 +7,7 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real HOV[6] "from chemsep database";
     input Real Tc "critical temp, from chemsep database";
     input Real T(unit = "K") "Temperature";
-    output Real Hvap(unit = "J/mol") "Molar Enthalpy";
+    output Real Hvap(unit = "kJ/kmol") "Molar Enthalpy";
   protected
     Integer n = 100;
     Real Cp[n - 1];

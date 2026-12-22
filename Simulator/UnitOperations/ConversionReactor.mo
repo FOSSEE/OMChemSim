@@ -36,7 +36,7 @@ model ConversionReactor "Model of a conversion reactor to calculate the outlet s
  
   Real Fout(unit = "mol/s", min = 0, start = Fg) "Outlet stream molar flow rate";   
   Real Hout(unit = "kJ/kmol",start=Htotg) "Outlet stream molar enthalpy";
-  Real xout_c[Nc](each unit = "=", each min = 0, each max = 1, start=xg) "Outlet stream component mole fraction";  
+  Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Outlet stream component mole fraction";  
   Real Pout(unit = "Pa", min = 0, start =Pg) "Outlet stream pressure";
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
   Real Fout_cr[Nc, Nr](each unit = "mol/s") "Molar flor rate of components after each reaction";

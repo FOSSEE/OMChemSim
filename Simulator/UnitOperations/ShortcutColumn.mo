@@ -24,31 +24,31 @@ model ShortcutColumn "Model of a shortcut column to calculate minimum reflux in 
   //==============================================================================
   //Model Variables
   Real F_p[3](each unit = "mol/s", each min = 0, each start = Fg) "Inlet stream molar flow";
-  Real x_pc[3, Nc](each unit = "-",  start = {xguess,xg,yg}, each min = 0, each max = 1) "Inlet stream mole fraction";
+  Real x_pc[3, Nc](each unit = "1",  start = {xguess,xg,yg}, each min = 0, each max = 1) "Inlet stream mole fraction";
   Real H_p[3](each unit = "kJ/kmol",start={Htotg,Hliqg,Hvapg}) "Inlet stream molar enthalpy ";
-  Real S_p[3](each unit = "kJ/[kmol.K]") "Inlet stream molar entropy";
+  Real S_p[3](each unit = "kJ/(kmol.K)") "Inlet stream molar entropy";
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure";
   Real Tin(unit = "K", min = 0, start = Tg)"Inlet stream temperature";
-  Real xin_pc[3, Nc](each unit = "-", each min = 0, each max = 1, start={xguess,xg,yg}) "Inlet stream components mole fraction";
+  Real xin_pc[3, Nc](each unit = "1", each min = 0, each max = 1, start={xguess,xg,yg}) "Inlet stream components mole fraction";
   
-  Real Ntmin(unit = "-", min = 0, start = 10) "Minimum Number of trays";
+  Real Ntmin(unit = "1", min = 0, start = 10) "Minimum Number of trays";
   Real d_c[Nc](each unit = "mol/s", each min = 0) "Component flows in the distillate";
   Real lnrHK(start = -2) "ln of the heavy key's distillate-to-bottoms flow ratio";
-  Real RRmin(unit = "-", start = 1) "Minimum Reflux Ratio";
-  Real alpha_c[Nc](each unit = "-") "Relative Volatility";
-  Real theta(unit = "-", start = 1) "Fraction";
+  Real RRmin(unit = "1", start = 1) "Minimum Reflux Ratio";
+  Real alpha_c[Nc](each unit = "1") "Relative Volatility";
+  Real theta(unit = "1", start = 1) "Fraction";
   Real T(start=Tg) "Thermodynamic Adjustment", P(start=Pg) "Thermodynamic Adjustment";
   Real Tcond(unit = "K", start = min(C[:].Tb), min = 0)"Condenser temperature";
   Real Pcond(unit = "Pa", min = 0, start = 101325) "Condenser pressure";
   Real Preb(unit = "Pa", min = 0, start = 101325)"Reboiler pressure";
   Real Treb(unit = "K", start = max(C[:].Tb), min = 0) "Reboiler temperature";
-  Real xvap_p[3](each unit = "-", each min = 0, each max = 1, each start = xvapg) "Vapor Phase Mole Fraction";
+  Real xvap_p[3](each unit = "1", each min = 0, each max = 1, each start = xvapg) "Vapor Phase Mole Fraction";
   Real Hliqcond(unit = "kJ/kmol",start=Hliqg) "Enthalpy of liquid in condenser";
   Real Hvapcond(unit = "kJ/kmol",start=Hvapg) "Enthalpy of vapor in condenser";
   Real Hvapcond_c[Nc](each unit = "kJ/kmol") "Component enthalpy of vapor in condenser";
   Real Hliqcond_c[Nc](each unit = "kJ/kmol") "Component enthalpy of vapor in condenser";
-  Real xliqcond_c[Nc](each unit = "-", each min = 0, each max = 1,  start = xg)"Component mole fraction in liquid phase in condenser";
-  Real xvapcond_c[Nc](each unit = "-", each min = 0, each max = 1,  start = yg)"Component mole fraction in vapor phase in condenser";
+  Real xliqcond_c[Nc](each unit = "1", each min = 0, each max = 1,  start = xg)"Component mole fraction in liquid phase in condenser";
+  Real xvapcond_c[Nc](each unit = "1", each min = 0, each max = 1,  start = yg)"Component mole fraction in vapor phase in condenser";
   
   Real Pdew(unit = "Pa", min = 0, start = Pmax)"Dew point pressure";
   Real Pbubl(unit = "Pa", min = 0, start = Pmin)"Bubble point pressure";

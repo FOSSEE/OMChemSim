@@ -37,34 +37,34 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   Real Thin(unit = "K", start=Tg) "Hot inlet stream temperature";
   Real Fhin(unit = "mol/s", start=Fg) "Hot inlet stream molar flow rate";
   Real Hhin(unit = "kJ/kmol", start=Htotg) "Hot inlet stream molar enthalpy";
-  Real Shin(unit = "kJ/[kmol.K]") "Hot inlet stream molar entropy";
-  Real xhin_pc[2, Nc](each unit = "-", start={xg,xg}) "Hot intlet stream component mole fraction";
-  Real xvaphin(unit = "-", start=xvapg) "Hot inlet stream vapor phase mole fraction";
+  Real Shin(unit = "kJ/(kmol.K)") "Hot inlet stream molar entropy";
+  Real xhin_pc[2, Nc](each unit = "1", start={xg,xg}) "Hot intlet stream component mole fraction";
+  Real xvaphin(unit = "1", start=xvapg) "Hot inlet stream vapor phase mole fraction";
   //Hot Stream Outlet
   Real Phout(unit = "Pa", start=Pg) "Hot outlet stream pressure";
   Real Thout(unit = "K", start=Tg) "Hot outlet stream temperature";
   Real Fhout(unit = "mol/s", start=Fg) "Hot outlet stream molar flow rate";
   Real Hhout(unit = "kJ/kmol", start=Htotg) "Hot outlet stream molar enthalpy";
-  Real Shout(unit = "kJ/[kmol.K]") "Hot outlet stream molar entropy";
-  Real xhout_pc[2, Nc](each unit = "-", start={xg,xg}) "Hot outlet stream component mole fraction";
-  Real xvaphout(unit = "-") "Hot outlet stream vapor phase mole fraction";
+  Real Shout(unit = "kJ/(kmol.K)") "Hot outlet stream molar entropy";
+  Real xhout_pc[2, Nc](each unit = "1", start={xg,xg}) "Hot outlet stream component mole fraction";
+  Real xvaphout(unit = "1") "Hot outlet stream vapor phase mole fraction";
   //Cold Stream Inlet
   Real Pcin(unit = "Pa", start=Pg) "Cold inlet stream pressure";
   Real Tcin(unit = "K", start=Tg) "Cold inlet stream temperature";
   Real Fcin[1](unit = {"mol/s"}, start={Fg}) "Cold inlet stream molar flow rate";
   Real Hcin(unit = "kJ/kmol", start=Htotg) "Cold inlet stream molar enthalpy";
-  Real Scin(unit = "kJ/[kmol.K]") "Cold inlet stream molar entropy";
-  Real xcin_pc[2, Nc](each unit = "-") "Cold inlet stream component mole fraction";
-  Real xvapcin(unit = "-", start=xvapg) "Cold inlet stream vapor phase mole fraction";
+  Real Scin(unit = "kJ/(kmol.K)") "Cold inlet stream molar entropy";
+  Real xcin_pc[2, Nc](each unit = "1") "Cold inlet stream component mole fraction";
+  Real xvapcin(unit = "1", start=xvapg) "Cold inlet stream vapor phase mole fraction";
   //Cold Stream Outlet
   Real Pcout(unit = "Pa", start=Pg) "Cold outlet stream pressure";
   Real Tcout(unit = "K", start=Tg)"Cold outlet stream temperature";
   Real couttT(unit = "K", start=Tg) ;
   Real Fcout[1](unit = {"mol/s"}, start={Fg}) "Cold outlet stream molar flow rate";
   Real Hcout(unit = "kJ/kmol", start=Htotg) "Cold outlet stream molar enthalpy";
-  Real Scout(unit = "kJ/kmol.K") "Cold outlet stream molar entropy";
-  Real xcout_pc[2, Nc](each unit = "-", start={xg,xg}) "Cold outlet stream component mole fraction";
-  Real xvapcout(unit = "-", start=xvapg) "Cold outlet stream vapor phase mole fraction";
+  Real Scout(unit = "kJ/(kmol.K)") "Cold outlet stream molar entropy";
+  Real xcout_pc[2, Nc](each unit = "1", start={xg,xg}) "Cold outlet stream component mole fraction";
+  Real xvapcout(unit = "1", start=xvapg) "Cold outlet stream vapor phase mole fraction";
   
   Real Qact(start = 2000) "Actual Heat Load";
   Real Qmax, Qmaxh, Qmaxc;
@@ -76,7 +76,7 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   Real Hcin_p[3](start={Htotg,Hliqg,Hvapg});
   Real Hdel;
   //Heat Exchanger Effeciency
-  Real Eff(unit = "-", start=xliqg) "Heat exchanger efficiency";
+  Real Eff(start=xliqg) "Heat exchanger efficiency, %";
   //LMTD
   Real Tdel1(start = Tg), Tdel2(start = Tg);
   Real LMTDf "Final Log Mean Temperature Difference";
@@ -144,66 +144,66 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
   parameter Real Pt(unit = "mm") = 25.39999 "Tube Spacing" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
-  parameter Real n(unit = "-") = 2 "Tube Passes per Shell" annotation(
+  parameter Real n(unit = "1") = 2 "Tube Passes per Shell" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
-  parameter Real Nts(unit = "-") =500 "Tubes per Shell" annotation(
+  parameter Real Nts(unit = "1") =500 "Tubes per Shell" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
-  parameter Real Tube_F(unit = "K.m^2/W") = 0.00035222 "Fouling Fractor" annotation(
+  parameter Real Tube_F(unit = "m2.K/W") = 0.00035222 "Fouling Fractor" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
-  parameter Real kt(unit = "W/m.K") = 70 "Thermal Conductivity" annotation(
+  parameter Real kt(unit = "W/(m.K)") = 70 "Thermal Conductivity" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
   parameter Real Epsilon(unit = "mm") = 0.045 "Roughness" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
   
   //===========================================================================================
   //Shell Side Specifications
-  parameter Real Shells(unit = "-") = 1 "Shells in Series" annotation(
+  parameter Real Shells(unit = "1") = 1 "Shells in Series" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
-  parameter Real nt(unit = "-") = 2 "Shell Passes" annotation(
+  parameter Real nt(unit = "1") = 2 "Shell Passes" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
   parameter Real Dsi(unit = "mm") = 736.5996 "Shell Internal Diameter" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
-  parameter Real Baffle_Cut(unit = "%") = 25 "Baffle Cut" annotation(
+  parameter Real Baffle_Cut = 25 "Baffle cut, % of the shell diameter" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
   parameter Real Baffle_Spacing(unit = "mm") = 406.40003 "Baffle Spacing" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
-  parameter Real Shell_F(unit = "K.m^2/W") = 0.0005283309 "Fouling Factor" annotation(
+  parameter Real Shell_F(unit = "m2.K/W") = 0.0005283309 "Fouling Factor" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
   //==========================================================================================
   //Thermo-Physical Properties evaluated at repsective temperatures
   //==============================================================================================
   //Density of individual components in units = mol/m^3
-  Real rho1[Nc](each unit = "mol/m^3");
-  Real rho2[Nc](each unit = "mol/m^3");
-  Real rho3[Nc](each unit = "mol/m^3");
-  Real rho4[Nc](each unit = "mol/m^3");
+  Real rho1[Nc](each unit = "mol/m3");
+  Real rho2[Nc](each unit = "mol/m3");
+  Real rho3[Nc](each unit = "mol/m3");
+  Real rho4[Nc](each unit = "mol/m3");
   //Density of Inlet and Outlet Streams in units = kg/m^3
-  Real rho_cin(unit = "kg/m^3");
-  Real rho_hin(unit = "kg/m^3");
-  Real rho_cout(unit = "kg/m^3");
-  Real rho_hout(unit = "kg/m^3");
+  Real rho_cin(unit = "kg/m3");
+  Real rho_hin(unit = "kg/m3");
+  Real rho_cout(unit = "kg/m3");
+  Real rho_hout(unit = "kg/m3");
   //Viscocity of individual components in units = Pas
-  Real mu1[Nc](each unit = "Pas");
-  Real mu2[Nc](each unit = "Pas");
-  Real mu3[Nc](each unit = "Pas");
-  Real mu4[Nc](each unit = "Pas");
+  Real mu1[Nc](each unit = "Pa.s");
+  Real mu2[Nc](each unit = "Pa.s");
+  Real mu3[Nc](each unit = "Pa.s");
+  Real mu4[Nc](each unit = "Pa.s");
   //Viscocity of Inlet and Outlet Streams in units = Pas
-  Real mu_cin(unit = "Pas");
-  Real mu_hin(unit = "Pas");
-  Real mu_cout(unit = "Pas");
-  Real mu_hout(unit = "Pas");
+  Real mu_cin(unit = "Pa.s");
+  Real mu_hin(unit = "Pa.s");
+  Real mu_cout(unit = "Pa.s");
+  Real mu_hout(unit = "Pa.s");
   //Thermal Conductivity of induvidual components in units = W/m.K
-  Real k1[Nc](each unit = "W/m.K");
-  Real k2[Nc](each unit = "W/m.K");
-  Real k3[Nc](each unit = "W/m.K");
-  Real k4[Nc](each unit = "W/m.K");
+  Real k1[Nc](each unit = "W/(m.K)");
+  Real k2[Nc](each unit = "W/(m.K)");
+  Real k3[Nc](each unit = "W/(m.K)");
+  Real k4[Nc](each unit = "W/(m.K)");
   //Thermal Conductivity of Inlet and Outlet streams in units = W/m.K
-  Real k_cin(unit = "W/m.K");
-  Real k_hin(unit = "W/m.K");
-  Real k_cout(unit = "W/m.K");
-  Real k_hout(unit = "W/m.K");
+  Real k_cin(unit = "W/(m.K)");
+  Real k_hin(unit = "W/(m.K)");
+  Real k_cout(unit = "W/(m.K)");
+  Real k_hout(unit = "W/(m.K)");
   //==============================================================================================
-  Real Area(unit = "m^2") "Flow area in the inner section of the tubes";
+  Real Area(unit = "m2") "Flow area in the inner section of the tubes";
   Real Atc;
      
   Real E_D "Roughness Factor";
@@ -216,7 +216,7 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   Real Ret "Reynolds Number for the flow in the tubes";
   Real Prt "Prandtl Number for tube side fluid";
   Real Pdelt(unit = "Pa",start=Pg) "Tube side Pressure Drop";
-  Real hi(unit = "W/m^2.K") "Tube Side Heat Transfer Coefficient";
+  Real hi(unit = "W/(m2.K)") "Tube Side Heat Transfer Coefficient";
   //Parameters for Tube Layout Geometry
   Real xx, yy;
   Real Nh, Y, Np;
@@ -240,12 +240,12 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   Real Cx;
   Real Pdels(unit = "Pa",start=Pg) "Shell side Pressure Drop";
   Real Fh;
-  Real Ssh(unit = "m^2") "Effective area of flow section";
+  Real Ssh(unit = "m2") "Effective area of flow section";
   Real Gsh;
   Real Rsh;
   Real lb;
   Real Ec;
-  Real he(unit = "W/m^2.K") "Shell Side Heat Transfer Coefficient";
+  Real he(unit = "W/(m2.K)") "Shell Side Heat Transfer Coefficient";
   
   protected
   parameter Real aa1 = 0.9078565328950;
@@ -431,7 +431,7 @@ f5 = 1 / he;
 //==============================================================================================================
 //============================================================================================================
 //Computation of Friction Factor for Shell Side Flow
-  if Layout == "Triangle" and Layout == "Rotated Triangle" then
+  if Layout == "Triangle" or Layout == "Rotated Triangle" then
     if Res < 100 then
       jh = 0.497 * Rsh ^ 0.54;
     else
@@ -515,7 +515,7 @@ f5 = 1 / he;
   end if;
 //==============================================================================================================
 //Cx values with respect to Tube_Layout
-  if Layout == "Triangle" and Layout == "Rotated Triangle" then
+  if Layout == "Triangle" or Layout == "Rotated Triangle" then
     Cx = 1.154;
   elseif Layout == "Square" then
     Cx = 1;
@@ -538,7 +538,7 @@ f5 = 1 / he;
 //=============================================================================================================
 //======================================================================================================
 //Shell-Side Calculations
-  if Layout == "Triangle" and Layout == "Rotated Triangle" then
+  if Layout == "Triangle" or Layout == "Rotated Triangle" then
     nsc = 1.1 * Nts ^ 0.5;
   else
     nsc = 1.19 * Nts ^ 0.5;
@@ -549,7 +549,7 @@ f5 = 1 / he;
 //Calculation of Shell Side Pressure Drop
   xx = Dsi / Baffle_Spacing;
   yy = Pt / Do;
-  if Layout == "Triangle" and Layout == "Rotated Triangle" then
+  if Layout == "Triangle" or Layout == "Rotated Triangle" then
     Nh = aa1 * xx ^ bb1 * yy ^ cc1;
     Y = aa2 * xx ^ bb2 * yy ^ cc2;
     Np = aa3 * xx ^ bb3 * yy ^ cc3;

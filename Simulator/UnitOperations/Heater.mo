@@ -12,20 +12,20 @@ model Heater "Model of a heater to heat a material stream"
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure";
   Real Tin(unit = "K", min = 0, start = Tg) "Inlet stream temperature";
   Real Hin(unit = "kJ/kmol",start=Htotg) "inlet stream molar enthalpy";
-  Real xvapin(unit = "-", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mole fraction";
+  Real xvapin(unit = "1", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mole fraction";
   
-  Real x_c[Nc](each unit = "-", each min = 0, each max = 1) "Component mole fraction";
+  Real x_c[Nc](each unit = "1", each min = 0, each max = 1) "Component mole fraction";
   Real Q(unit = "W") "Heat added";
   Real Fout(unit = "mol/s", min = 0, start = Fg) "outlet stream molar flow rate";
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
   Real Tdel(unit = "K") "Temperature Increase";
-  Real xvapout(unit = "-", min = 0, max = 1, start = xvapg) "Outlet stream vapor mole fraction";
+  Real xvapout(unit = "1", min = 0, max = 1, start = xvapg) "Outlet stream vapor mole fraction";
   Real Hout(unit = "kJ/kmol",start=Htotg) "outlet mixture molar enthalpy";
   //========================================================================================
   parameter Real Pdel(unit = "Pa") "Pressure drop" annotation(
     Dialog(tab = "Heater Specifications", group = "Calculation Parameters"));
-  parameter Real Eff(unit = "-") "Efficiency" annotation(
+  parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Heater Specifications", group = "Calculation Parameters"));
   //========================================================================================
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(

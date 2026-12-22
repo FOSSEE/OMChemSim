@@ -8,7 +8,7 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
     Dialog(tab = "Pump Specifications", group = "Component Parameters"));
   parameter Integer Nc "Number of components" annotation(
     Dialog(tab = "Pump Specifications", group = "Component Parameters"));
-  parameter Real Eff(unit = "-") "Efficiency" annotation(
+  parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Pump Specifications", group = "Calculation Parameters"));
   //===========================================================================
   //Model Variables
@@ -16,7 +16,7 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
   Real Tin(unit = "K", min = 0, start = Tg) "Inlet stream temperature";
   Real Hin(unit = "kJ/kmol",start=Htotg) "Inlet stream molar enthalpy";
   Real Fin(unit = "mol/s", min = 0, start = Fg) "Inlet stream molar flow";
-  Real xin_c[Nc](each unit = "-", each min = 0, each max = 1, start=xg) "Inlet stream components molar fraction";
+  Real xin_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Inlet stream components molar fraction";
   Real Tdel(unit = "K") "Temperature increase";
   Real Pdel(unit = "K") "Pressure increase";
   Real Q(unit = "W") "Power required";
@@ -28,7 +28,7 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
   Real Hout(unit = "kJ/kmol",start=Htotg) "Outlet stream molar enthalpy";
   Real Fout(unit = "mol/s", min = 0, start = Fg) "Outlet stream molar flow";
-  Real xout_c[Nc](each unit = "-", each min = 0, each max = 1, start=xg) "Outlet stream molar fraction";
+  Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Outlet stream molar fraction";
   //============================================================================
   //Instantiation of Connectors
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(

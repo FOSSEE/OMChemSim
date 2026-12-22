@@ -293,6 +293,40 @@
    ]
   },
   {
+   "name": "CondenserChecks.DistColumnOldTextOption",
+   "model": "CondenserChecks.DistColumnOldTextOption",
+   "files": [
+    "Tests/regression/models/CondenserChecks.mo"
+   ]
+  },
+  {
+   "name": "CondenserChecks.DistColumnMisspeltTextOption",
+   "model": "CondenserChecks.DistColumnMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/CondenserChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated Ctype option: the column's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "CondenserChecks.ShortcutOldTextOption",
+   "model": "CondenserChecks.ShortcutOldTextOption",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo",
+    "Tests/regression/models/CondenserChecks.mo"
+   ]
+  },
+  {
+   "name": "CondenserChecks.ShortcutMisspeltTextOption",
+   "model": "CondenserChecks.ShortcutMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo",
+    "Tests/regression/models/CondenserChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated Ctype option: the shortcut column's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.Splitter.SplitterSimulation",
    "model": "Simulator.Examples.Splitter.SplitterSimulation"
   },

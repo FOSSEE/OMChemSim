@@ -25,7 +25,7 @@ package Distillation "Example of Simulating a Distillation Column"
 
   model DistColumn "Extension of Distillation Column along with instances of Condenser, Tray and Reboiler"
     extends Simulator.UnitOperations.DistillationColumn.DistCol(
-    redeclare Condenser condenser(Nc = Nc, C = C, Ctype = Ctype),
+    redeclare Condenser condenser(Nc = Nc, C = C),
     redeclare Reboiler reboiler(Nc = Nc, C = C),
     redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
   annotation(
@@ -46,7 +46,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter data.Benzene benz;
     parameter data.Toluene tol;
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {benz, tol};
-    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3}, Ctype = "Partial") annotation(
+    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3}, CondType = Simulator.Types.CondenserType.Partial) annotation(
       Placement(visible = true, transformation(origin = {-22, 8}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -88,7 +88,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter data.Benzene benz;
     parameter data.Toluene tol;
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {benz, tol};
-    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {7}, Ctype = "Total") annotation(
+    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {7}, CondType = Simulator.Types.CondenserType.Total) annotation(
       Placement(visible = true, transformation(origin = {-26, 6.66134e-16}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -183,7 +183,7 @@ package Distillation "Example of Simulating a Distillation Column"
       Placement(visible = true, transformation(origin = {38, 64}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Streams.EnergyStream E2 annotation(
       Placement(visible = true, transformation(origin = {48, -56}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 22, Ni = 1, InT_s = {10}, condenser.Ctype = "Partial") annotation(
+    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 22, Ni = 1, InT_s = {10}, CondType = Simulator.Types.CondenserType.Partial) annotation(
       Placement(visible = true, transformation(origin = {-10, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(B1.Rduty, E2.In) annotation(

@@ -146,8 +146,8 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     parameter data.Propadiene prop;
   
     //extends Simulator.Files.ThermodynamicPackages.GraysonStreed(Nc = 4, C = {eth, acet, dich, prop}, W_c = {0.0949, 0.1841, 0.244612, 0.3125}, SP_c = {0.00297044, 0.00449341, 0.00437069, 0.00419199}, V_c = {61, 42.1382, 84.7207, 60.4292});
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed(Nc = 4, C = {eth, acet, dich, prop});
     extends Simulator.Streams.MaterialStream(Nc = 4, C = {eth, acet, dich, prop});
+    extends Simulator.Files.ThermodynamicPackages.GraysonStreed(Nc = 4, C = {eth, acet, dich, prop});
     //Equations
   equation
     P = 101325;
@@ -164,8 +164,8 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     parameter data.Ethane eth;
     parameter data.Propane prop;
     parameter data.Nbutane but;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson(Nc = 4, C = {meth, eth, prop, but});
     extends Simulator.Streams.MaterialStream(Nc = 4, C = {meth, eth, prop, but});
+    extends Simulator.Files.ThermodynamicPackages.PengRobinson(Nc = 4, C = {meth, eth, prop, but});
   equation
     P = 1500000;
     T = 280;

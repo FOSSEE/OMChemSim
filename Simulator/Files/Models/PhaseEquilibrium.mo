@@ -3,6 +3,9 @@ within Simulator.Files.Models;
 partial model PhaseEquilibrium "Variables shared with the thermodynamic package, and the bubble and dew pressures of a mixture"
   //A thermodynamic package (Simulator.Files.ThermodynamicPackages) is extended alongside this model and
   //supplies the equations for the package variables below from T, P and x_pc.
+  //Extend the stream or unit operation BEFORE the thermodynamic package: the package declares T, P,
+  //x_pc and its own variables again without start values, and the first declaration is the one kept,
+  //so with the package first all the start values (the initial guesses) are lost.
   //Start values depend on the model, so they are given in its extends clause, e.g.
   //  extends Simulator.Files.Models.PhaseEquilibrium(T(start = Tg), P(start = Pg), Pbubl(start = Pmin), Pdew(start = Pmax));
   parameter Integer Nc "Number of components";

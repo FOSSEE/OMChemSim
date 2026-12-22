@@ -410,6 +410,13 @@
    "files": [
     "Tests/regression/models/CorrelationChecks.mo"
    ]
+  },
+  {
+   "name": "GuessChecks.HighPressurePH",
+   "model": "GuessChecks.HighPressurePH",
+   "files": [
+    "Tests/regression/models/GuessChecks.mo"
+   ]
   }
  ]
 }

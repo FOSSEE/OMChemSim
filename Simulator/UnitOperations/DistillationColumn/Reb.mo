@@ -5,8 +5,8 @@ within Simulator.UnitOperations.DistillationColumn;
     parameter Integer Nc "Number of components";
     parameter ChemsepDatabase.GeneralProperties C[Nc];
     parameter Boolean Bin = false;
-    Real P(unit = "Pa", min = 0, start = Pg) "Pressure";
-    Real T(unit = "K", min = 0, start = Tg) "Temperature";
+    //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
+    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(each start = 1 / (Nc + 1)), Pdew(start = sum(C[:].Pc) / Nc), Pbubl(start = sum(C[:].Pc) / Nc));
     Real Fin(unit = "mol/s", min = 0, start = Fg) "Feed molar flow";
     Real Hin(unit = "kJ/kmol",start=Htotg) "Feed molar enthalpy";
     Real Hliqin(unit = "kJ/kmol",start=Hliqg) "Inlet liquid molar enthalpy";
@@ -22,14 +22,7 @@ within Simulator.UnitOperations.DistillationColumn;
     Real Hvapout_c[Nc](each unit = "kJ/kmol") "Outlet vapor component molar enthalpy";
     Real Q(unit = "W") "Heat load";
     Real Hout(unit = "kJ/kmol") "Side draw molar enthalpy";
-    Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1, each start = 1/(Nc + 1)) "Component mole fraction";
-    Real Pdew(unit = "Pa", min = 0, start = sum(C[:].Pc)/Nc) "Dew point pressure";
-    Real Pbubl(unit = "Pa", min = 0, start = sum(C[:].Pc)/Nc) "Bubble point pressure";
 
-    //Thermodynamics packages variables
-    Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3]; 
-    Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
-    Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];  
    
     replaceable Simulator.Files.Interfaces.matConn In(Nc = Nc) if Bin annotation(
       Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -45,18 +38,17 @@ within Simulator.UnitOperations.DistillationColumn;
       Placement(visible = true, transformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     
     extends GuessModels.InitialGuess;
+    protected
+      Simulator.Files.Interfaces.matConn Feed(Nc = Nc) "Feed: In, or the zero feed In_Dmy";
     
   equation
 //connector equation
-    if Bin then
-      In.x_pc[1, :] = xin_c[:];
-      In.H = Hin;
-      In.F = Fin;
-    else
-      In_Dmy.x_pc[1, :] = xin_c[:];
-      In_Dmy.H = Hin;
-      In_Dmy.F = Fin;
-    end if;
+//Feed: Feed is connected to the feed connector In if there is a feed (Bin), otherwise to In_Dmy, which is all zeros
+    connect(In, Feed);
+    connect(In_Dmy, Feed);
+    xin_c[:] = Feed.x_pc[1, :];
+    Hin = Feed.H;
+    Fin = Feed.F;
     Out.P = P;
     Out.T = T;
     Out.x_pc[1, :] = xout_c;
@@ -74,10 +66,7 @@ within Simulator.UnitOperations.DistillationColumn;
      x_pc[2, :] = xout_c[:];
 //This equation is temporarily valid since this is only "partial" reboiler. Rewrite equation when "total" reboiler functionality is added
     x_pc[3, :] = xvapout_c[:];
-//Bubble point calculation
-    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Pvap_c[:] ./ philiqbubl_c[:]);
-//Dew point calculation
-    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Pvap_c[:]) .* phivapdew_c[:]);
+//Bubble and dew point pressures: in PhaseEquilibrium
 //molar balance
 //  Fin + Fliqin = Fout + Fvapout;
     for i in 1:Nc loop

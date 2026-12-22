@@ -4,32 +4,16 @@ model MaterialStream "Model representing Material Stream"
   //1 -  Mixture, 2 - Liquid phase, 3 - Gas Phase
   extends Simulator.Files.Icons.MaterialStream;
   import Simulator.Files.*;
-  //Thermodynamics packages variables
-  Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
-  Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
-  Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
+  //Thermodynamic package variables, bubble and dew points, phase flows and phase properties
+  extends Simulator.Files.Models.PhaseProperties(P(start = Pg), T(start = Tg), Pbubl(start = Pmin), Pdew(start = Pmax), x_pc(start = {xguess, xg, yg}), F_p(start = {Fg, Fliqg, Fvapg}), xliq(start = xliqg), xvap(start = xvapg), Cp_p(start = {Hmixg, Hliqg, Hvapg}), H_p(start = {Hmixg, Hliqg, Hvapg}));
   //Stream variables
-  Real P(unit = "Pa", min = 0, start = Pg) "Pressure";
-  Real T(unit = "K", start = Tg) "Temperature";
-  Real Pbubl(unit = "Pa", min = 0, start = Pmin) "Bubble point pressure";
-  Real Pdew(unit = "Pa", min = 0, start = Pmax) "dew point pressure";
-  Real xliq(unit = "-", start = xliqg, min = 0, max = 1) "Liquid Phase mole fraction";
-  Real xvap(unit = "-", start = xvapg, min = 0, max = 1) "Vapor Phase mole fraction";
   Real xmliq(unit = "-", start = xliqg, min = 0, max = 1) "Liquid Phase mass fraction";
   Real xmvap(unit = "-",start =xvapg, min = 0, max = 1) "Vapor Phase Mass fraction";
-  Real F_p[3](each unit = "mol/s", each min = 0, start={Fg,Fliqg,Fvapg}) "Total molar flow in phase";
   Real Fm_p[3](each unit = "kg/s", each min = 0, each start = Fg) "Total mass flow in phase";
   Real MW_p[3](each unit = "-", each start = 0, each min = 0) "Average Molecular weight in phase";
-  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1, start={xguess,xg,yg}) "Component mole fraction in phase";
   Real xm_pc[3, Nc](each unit ="-", start={xguess,xg,yg}, each min = 0, each max = 1) "Component mass fraction in phase";
   Real F_pc[3, Nc](each unit = "mol/s", each start = Fg, each min = 0) "Component molar flow in phase";
   Real Fm_pc[3, Nc](each unit = "kg/s", each min = 0, each start = Fg) "Component mass flow in phase";
-  Real Cp_p[3](each unit = "kJ/[kmol.K]",start={Hmixg,Hliqg,Hvapg}) "Phase molar specific heat";
-  Real Cp_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar specific heat in phase";
-  Real H_p[3](each unit = "kJ/kmol",start={Hmixg,Hliqg,Hvapg}) "Phase molar enthalpy";
-  Real H_pc[3, Nc](each unit = "kJ/kmol") "Component molar enthalpy in phase";
-  Real S_p[3](each unit = "kJ/[kmol.K]") "Phase molar entropy";
-  Real S_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar entropy in phase";
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
     Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(
@@ -78,9 +62,7 @@ equation
     Fm_pc[1, :] = xm_pc[1, :] .* Fm_p[1];
     xm_pc[3, :] = xm_pc[1, :];
   end if;
-//phase molar and mass fractions
-  xliq = F_p[2] / F_p[1];
-  xvap = F_p[3] / F_p[1];
+//phase mass fractions (the mole fractions xliq and xvap are defined in PhaseProperties)
   assert(xvap > -1e-6 and xvap < 1 + 1e-6, "Vapour fraction of the stream is " + String(xvap) + ", outside [0, 1]: the flash has no physical solution. Check the specifications and the property package (its K-values must be consistent with its bubble- and dew-point pressures).");
   xmliq = Fm_p[2] / Fm_p[1];
   xmvap = Fm_p[3] / Fm_p[1];
@@ -89,30 +71,8 @@ equation
     Fm_pc[:, i] = F_pc[:, i] * C[i].MW;
   end for;
   Fm_p[:] = F_p[:] .* MW_p[:];
-//Energy Balance
-  for i in 1:Nc loop
-//Specific Heat and Enthalpy calculation
-    Cp_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, T);
-    Cp_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, T);
-    H_pc[2, i] = ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
-    H_pc[3, i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
-    (S_pc[2, i], S_pc[3, i]) = ThermodynamicFunctions.SId(C[i].VapCp, C[i].HOV, C[i].Tb, C[i].Tc, T, P, x_pc[2, i], x_pc[3, i], C[i].VP);
-  end for;
-  for i in 2:3 loop
-    Cp_p[i] = sum(x_pc[i, :] .* Cp_pc[i, :]) + Cpres_p[i];
-    H_p[i] = sum(x_pc[i, :] .* H_pc[i, :]) + Hres_p[i];
-    S_p[i] = sum(x_pc[i, :] .* S_pc[i, :]) + Sres_p[i];
-  end for;
-  Cp_p[1] = xliq * Cp_p[2] + xvap * Cp_p[3];
-  Cp_pc[1, :] = x_pc[1, :] .* Cp_p[1];
-  H_p[1] = xliq * H_p[2] + xvap * H_p[3];
-  H_pc[1, :] = x_pc[1, :] .* H_p[1];
-  S_p[1] = xliq * S_p[2] + xvap * S_p[3];
-  S_pc[1, :] = x_pc[1, :] * S_p[1];
-//Bubble point calculation
-  Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T) ./ philiqbubl_c[:]);
-//Dew point calculation
-  Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
+//Phase heat capacities, enthalpies and entropies: in PhaseProperties
+//Bubble and dew point pressures: in PhaseEquilibrium
   if P >= Pbubl * (1 - 1e-7) then
 //below bubble point region
     x_pc[3, :] = zeros(Nc);

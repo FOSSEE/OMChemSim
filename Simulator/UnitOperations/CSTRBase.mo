@@ -1,0 +1,188 @@
+within Simulator.UnitOperations;
+
+partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic package: extend it together with one (CSTR uses Raoult's law)"
+  //===============================================================================
+  //Header Files and Parameters
+  import data = Simulator.Files.ChemsepDatabase;
+  parameter data.GeneralProperties C[Nc] "Component instances array" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  import Simulator.Files.*;
+  import Simulator.Files.ThermodynamicFunctions.*;
+  extends Simulator.Files.Icons.CSTR;
+  parameter String Mode "Required mode of operation: Isothermal, Define_Out_Temperature, Adiabatic" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter Integer Nc "Number of Components" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  //parameter Integer Nr "Number of Reactions";
+  // parameter Integer BC_r[Nr] "Base component";
+  parameter Real Pdel(unit = "Pa") "Pressure Drop" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter Real Tdef(unit = "K") "Define outlet Temperature , applicable if Define_Out_Temperature mode is chosen" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  //parameter Real Coef_cr[Nc, Nr] "Stochiometry";
+  parameter Real Phase "Reaction Phase: 1-Mixture, 2-Liquid, 3-Vapour" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
+  parameter Real VHspace(unit = "m^3") = 0 "Reactor Headspace" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter Real V(unit = "m^3") "Reactor Volume" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  //===============================================================================
+  //Model Variables
+  Real Pin(unit = "Pa") "Inlet Pressure";
+  Real Tin(unit = "K") "Inlet Temperature";
+  Real Pout(unit = "Pa") "Outlet Pressure";
+  Real Tout(unit = "K") "Outlet Temperature";
+  Real Hin(unit = "kJ/kmol") "Mixture Mol Enthalpy in the inlet";
+  Real Hout(unit = "kJ/kmol") "Mixture Mol Enthalpy in the outlet";
+  Real Fin(unit = "mol/s") "Inlet total mole flow";
+  Real Fout_p[3](each unit = "mol/s") "Outlet total mole flow";
+  Real Fout_pc[3, Nc](each unit = "mol/s") "Component mole flow at outlet";
+  Real xin_pc[1, Nc](each unit = "-") "Component mole fraction at inlet";
+  Real xout_pc[3, Nc](each unit = "-") "Component mol-frac at outlet";
+  Real Q(unit = "W") "Energy supplied/removed";
+  Real Hr(unit = "kJ/kmol") "Heat of Reaction";
+  Real VFrac;
+  Real C_c[Nc](each unit = "mol/m^3") "Concentration of Component";
+  Real rholiq_c[Nc](each unit = "mol/m^3");
+  Real rholiq(unit = "mol/m^3");
+  Real Fvout_p[3](each unit = "m^3/s") "Mixture Volumetric Flow rate";
+  Real FO_cr[Nc, Nr](each unit = "mol/s") "Inlet Flow";
+  Real F_cr[Nc, Nr](each unit = "mol/s") "Outlet Flow";
+  Real X(unit = "-") "Conversion of Base componet";
+  Real k_r[Nr] "Rate constant";
+  Real r_r[Nr](each unit = "mol/m^3.S") "Rate of Reaction";
+  Real VRxn(unit = "m^3") "Volume of Reaction Mixture";
+  Real xvap(unit = "-") "Vapor Phase Mole Fraction";
+  //Thermodynamic package variables, T, P, x_pc (= outlet conditions) and the bubble and dew points of the outlet
+  extends Simulator.Files.Models.PhaseEquilibrium;
+  //===============================================================================
+  //Instatiation of Connectors
+  Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
+    Placement(visible = true, transformation(origin = {-94, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-98, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(
+    Placement(visible = true, transformation(origin = {94, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  Simulator.Files.Interfaces.enConn En annotation(
+    Placement(visible = true, transformation(origin = {0, -44}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {0, -142}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  extends Simulator.Files.Models.ReactionManager.KineticReaction(Nr = 1, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.5}, Ef_r = {0});
+
+
+equation
+//===============================================================================
+//Connector-Equations
+  In.P = Pin;
+  In.T = Tin;
+  In.F = Fin;
+  In.H = Hin;
+  In.x_pc[1, :] = xin_pc[1, :];
+  Out.P = Pout;
+  Out.T = Tout;
+  Out.F = Fout_p[1];
+  Out.H = Hout;
+  Out.x_pc[1, :] = xout_pc[1, :];
+  En.Q = Q;
+//===============================================================================
+//Flash of Outlet Stream
+  T = Tout;
+  P = Pout;
+  x_pc = xout_pc;
+//Bubble and dew point pressures of the outlet: in PhaseEquilibrium
+//===============================================================================
+//Below bubble point region
+  if Pout >= Pbubl then
+    xout_pc[3, :] = zeros(Nc);
+    Fout_p[3] = 0;
+    xout_pc[2, :] = xout_pc[1, :];
+//===============================================================================
+//Above dew point region
+  elseif Pout <= Pdew then
+    xout_pc[2, :] = zeros(Nc);
+    Fout_p[2] = 0;
+    xout_pc[3, :] = xout_pc[1, :];
+  else
+//===============================================================================
+//VLE region
+    if Phase == 1 or Phase == 3 then
+      for i in 1:Nc loop
+        xout_pc[3, i] = K_c[i] * xout_pc[2, i];
+        xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
+      end for;
+    elseif Phase == 2 then
+      for i in 1:Nc loop
+        xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
+        xout_pc[1, i] * Fout_p[1] = xout_pc[2, i] * Fout_p[2] + xout_pc[3, i] * Fout_p[3];
+      end for;
+    end if;
+    sum(xout_pc[2, :]) - sum(xout_pc[3, :]) = 0;
+  end if;
+//===============================================================================
+//Mole Balance
+  FO_cr[:, 1] = xin_pc[1, :] * Fin;
+  for i in 1:Nc loop
+    F_cr[i, 1] = FO_cr[i, 1] + Coef_cr[i, 1] * r_r[1] * VRxn / abs(Coef_cr[BC_r[Nr],1]);
+  end for;
+  VRxn = (FO_cr[BC_r[1], 1] * X) / r_r[1] ;
+  sum(F_cr[:, 1]) = Fout_p[1];
+  for i in 1:Nc loop
+    xout_pc[1, i] = F_cr[i, Nr] / Fout_p[1];
+    Fout_pc[:, i] = Fout_p[:] .* xout_pc[:, i];
+  end for;
+  Fout_p[1] = Fout_p[2] + Fout_p[3];
+  xvap = Fout_p[3] / Fout_p[1];
+  k_r[:] = Simulator.Files.Models.ReactionManager.Arhenious(Nr, Af_r[:], Ef_r[:], Tout);
+//===============================================================================
+//Calculation of Mixer Density and Volumetric Flowrate
+  for i in 1:Nc loop
+    rholiq_c[i] = Simulator.Files.ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, Tout, Pout);
+  end for;
+rholiq = 1 / sum(xout_pc[2, :] ./ rholiq_c[:]);
+Fvout_p[1] = Fvout_p[2] + Fvout_p[3];
+Fvout_p[2] = Fout_p[2] / rholiq;
+Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
+//===============================================================================
+//Volume of Reaction
+  if Phase == 1 then
+    VRxn = V;
+    VFrac = 0;
+    C_c[:] = Fout_pc[1, :] ./ Fvout_p[1];
+  elseif Phase == 2 then
+    VRxn = V * VFrac;
+    VFrac = Fvout_p[2] / Fvout_p[1];
+    C_c[:] = Fout_pc[2, :] ./ Fvout_p[2];
+  elseif Phase == 3 then
+    VRxn = V * VFrac;
+    VFrac = Fvout_p[3] / Fvout_p[1];
+    C_c[:] = P .* xout_pc[3, :] / (8.314 * T);
+  end if;
+//===============================================================================
+//Rate Equation
+  for i in 1:Nr loop
+    r_r[i] = k_r[i] * product(C_c[:] .^ DO_cr[:, i]);
+  end for;
+  Pout = Pin - Pdel;
+//===============================================================================
+//Energy Balance
+//===============================================================================
+//Isothermal Operation
+  if Mode == "Isothermal" then
+    Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
+    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+    Tin = Tout;
+//===============================================================================
+//Outlet Temperature Defined
+  elseif Mode == "Define_Out_Temperature" then
+    Tout = Tdef;
+    Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
+    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+//===============================================================================
+//Adiabatic Operation
+  elseif Mode == "Adiabatic" then
+    Q = 0;
+    Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
+    Fin * Hin + Q = Fout_p[1] * Hout + Hr;
+  end if;
+//===============================================================================
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Body of the <a href=\"modelica://Simulator.UnitOperations.CSTR\">CSTR</a> model without a thermodynamic package. <code>CSTR</code> extends it with Raoult's law. For other thermodynamics, extend it together with the package, for example</p><pre>model CSTR_NRTL
+  extends Simulator.UnitOperations.CSTRBase;
+  extends Simulator.Files.ThermodynamicPackages.NRTL;
+end CSTR_NRTL;</pre></body></html>"));
+end CSTRBase;

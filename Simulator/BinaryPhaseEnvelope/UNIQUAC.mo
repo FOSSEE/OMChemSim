@@ -40,8 +40,8 @@ package UNIQUAC
       for i in 1:N + 1 loop
         teta1_bubl[i] := z1[i] * Q[1] * (1 / q_bubl[i]);
         teta2_bubl[i] := z2[i] * Q[2] * (1 / q_bubl[i]);
-        S1_bubl[i] := teta1_bubl[i] * tow[1, 1] + teta2_bubl[i] * tow[1, 2];
-        S2_bubl[i] := teta1_bubl[i] * tow[2, 1] + teta2_bubl[i] * tow[2, 2];
+        S1_bubl[i] := teta1_bubl[i] * tow[1, 1] + teta2_bubl[i] * tow[2, 1];
+        S2_bubl[i] := teta1_bubl[i] * tow[1, 2] + teta2_bubl[i] * tow[2, 2];
         sum1_bubl[i] := teta1_bubl[i] * (tow[1, 1] / S1_bubl[i]) + teta2_bubl[i] * (tow[1, 2] / S2_bubl[i]);
         sum2_bubl[i] := teta1_bubl[i] * (tow[2, 1] / S1_bubl[i]) + teta2_bubl[i] * (tow[2, 2] / S2_bubl[i]);
         gammar1_bubl[i] := exp(Q[1] * (1 - log(S1_bubl[i]) - sum1_bubl[i]));
@@ -55,8 +55,8 @@ package UNIQUAC
       for i in 1:N + 1 loop
         teta1_bubl[i] := z1[i] * Q[1] * (1 / q_bubl[i]);
         teta2_bubl[i] := z2[i] * Q[2] * (1 / q_bubl[i]);
-        S1_bubl[i] := teta1_bubl[i] * towk[i, 1, 1] + teta2_bubl[i] * towk[i, 1, 2];
-        S2_bubl[i] := teta1_bubl[i] * towk[i, 2, 1] + teta2_bubl[i] * towk[i, 2, 2];
+        S1_bubl[i] := teta1_bubl[i] * towk[i, 1, 1] + teta2_bubl[i] * towk[i, 2, 1];
+        S2_bubl[i] := teta1_bubl[i] * towk[i, 1, 2] + teta2_bubl[i] * towk[i, 2, 2];
         sum1_bubl[i] := teta1_bubl[i] * (towk[i, 1, 1] / S1_bubl[i]) + teta2_bubl[i] * (towk[i, 1, 2] / S2_bubl[i]);
         sum2_bubl[i] := teta1_bubl[i] * (towk[i, 2, 1] / S1_bubl[i]) + teta2_bubl[i] * (towk[i, 2, 2] / S2_bubl[i]);
         gammar1_bubl[i] := exp(Q[1] * (1 - log(S1_bubl[i]) - sum1_bubl[i]));
@@ -102,7 +102,7 @@ package UNIQUAC
     Real towk[N + 1, NOC, NOC];
     parameter Integer N = 40 "Number of points of data generation";
     Real delta "Increment step";
-    parameter Real a[NOC, NOC] = Simulator.Files.ThermodynamicFunctions.BIPUNIQUAC(NOC, comp.name) "Interaction Parameters";
+    parameter Real a[NOC, NOC] = Simulator.Files.ThermodynamicFunctions.BIPUNIQUAC(NOC, comp.CAS) "Interaction Parameters";
     //UNIQUAC parameters instantiated from Chemsep Database
     parameter Real R[NOC] = comp.UniquacR;
     parameter Real Q[NOC] = comp.UniquacQ;
@@ -184,7 +184,7 @@ package UNIQUAC
     //UNIQUAC Parameters
     parameter Real R[NOC] = comp.UniquacR;
     parameter Real Q[NOC] = comp.UniquacQ;
-    parameter Real a[NOC, NOC] = Simulator.Files.ThermodynamicFunctions.BIPUNIQUAC(NOC, comp.name) "Interaction temperatures";
+    parameter Real a[NOC, NOC] = Simulator.Files.ThermodynamicFunctions.BIPUNIQUAC(NOC, comp.CAS) "Interaction temperatures";
     //Variable Section
     Real delta "Increment step";
     //Empherical parameter (towk) at different temperatures

@@ -408,6 +408,72 @@
    ]
   },
   {
+   "name": "ReactorModeChecks.CSTROldTextOption",
+   "model": "ReactorModeChecks.CSTROldTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorModeChecks.CSTRMisspeltTextOption",
+   "model": "ReactorModeChecks.CSTRMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorModeChecks.ConversionOldTextOption",
+   "model": "ReactorModeChecks.ConversionOldTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorModeChecks.ConversionMisspeltTextOption",
+   "model": "ReactorModeChecks.ConversionMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorModeChecks.PFROldTextOption",
+   "model": "ReactorModeChecks.PFROldTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorModeChecks.PFRMisspeltTextOption",
+   "model": "ReactorModeChecks.PFRMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorModeChecks.EquilibriumOldTextOption",
+   "model": "ReactorModeChecks.EquilibriumOldTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorModeChecks.EquilibriumMisspeltTextOption",
+   "model": "ReactorModeChecks.EquilibriumMisspeltTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorModeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "PFRChecks.LiquidFirstOrder",
    "model": "PFRChecks.LiquidFirstOrder",
    "files": [

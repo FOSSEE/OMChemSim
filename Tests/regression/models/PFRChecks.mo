@@ -10,7 +10,7 @@ package PFRChecks "PFR checks against closed-form design equations (EO + H2O -> 
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, Mode = "Isothermal", Nc = Nc, Nr = 1, Pdel = 0, Phase = "Mixture", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {1e-4}, Ef_r = {0});
+    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, Phase = "Mixture", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {1e-4}, Ef_r = {0});
     Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
     Simulator.Streams.EnergyStream E;
     Real Vexact(unit = "m3") "Closed-form reactor volume";
@@ -38,7 +38,7 @@ package PFRChecks "PFR checks against closed-form design equations (EO + H2O -> 
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, Mode = "Isothermal", Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
     Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
     Simulator.Streams.EnergyStream E;
     Real theta "C_B0/C_A0";
@@ -65,8 +65,8 @@ package PFRChecks "PFR checks against closed-form design equations (EO + H2O -> 
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR Ba(C = C, Mode = "Isothermal", Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
-    Simulator.UnitOperations.PFR.PFR Bb(C = C, Mode = "Isothermal", Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    Simulator.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    Simulator.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, Phase = "Liquid", Tdef = 300, Basis = "Molar Concentration", BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
     Simulator.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc), Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
     Simulator.Streams.EnergyStream Ea, Eb;
     Real dV, dQ, dF;
@@ -94,7 +94,7 @@ package PFRChecks "PFR checks against closed-form design equations (EO + H2O -> 
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, Mode = "Isothermal", Nc = Nc, Nr = 1, Pdel = 0, Phase = "Vapour", Tdef = 450, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.05}, Ef_r = {0});
+    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, Phase = "Vapour", Tdef = 450, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.05}, Ef_r = {0});
     Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
     Simulator.Streams.EnergyStream E;
     Real Vexact(unit = "m3") "Closed-form reactor volume";

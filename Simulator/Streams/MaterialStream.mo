@@ -9,11 +9,11 @@ model MaterialStream "Model representing Material Stream"
   //Stream variables
   Real xmliq(unit = "1", start = xliqg, min = 0, max = 1) "Liquid Phase mass fraction";
   Real xmvap(unit = "1",start =xvapg, min = 0, max = 1) "Vapor Phase Mass fraction";
-  Real Fm_p[3](each unit = "kg/s", each min = 0, each start = Fg) "Total mass flow in phase";
+  Real Fm_p[3](each unit = "g/s", each min = 0, each start = Fg) "Total mass flow in phase (molar flow x molecular weight in kg/kmol, so g/s)";
   Real MW_p[3](each unit = "kg/kmol", each start = 0, each min = 0) "Average Molecular weight in phase";
   Real xm_pc[3, Nc](each unit ="1", start={xguess,xg,yg}, each min = 0, each max = 1) "Component mass fraction in phase";
   Real F_pc[3, Nc](each unit = "mol/s", each start = Fg, each min = 0) "Component molar flow in phase";
-  Real Fm_pc[3, Nc](each unit = "kg/s", each min = 0, each start = Fg) "Component mass flow in phase";
+  Real Fm_pc[3, Nc](each unit = "g/s", each min = 0, each start = Fg) "Component mass flow in phase (molar flow x molecular weight in kg/kmol, so g/s)";
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
     Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(

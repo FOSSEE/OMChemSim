@@ -14,18 +14,18 @@ model CompoundSeparator
   Real xin_c[Nc](each unit = "1", each min = 0, each max = 1, start=xguess) "Inlet stream component mole fraction";
   Real Fin(unit = "mol/s", min = 0, start = 100) "Inlet stream molar flow";
   Real Fin_c[Nc](each unit = "mol/s", each min = 0, each start = Fg) "Inlet stream compound molar flow";
-  Real Fmin_c[Nc](each unit = "kg/s", each min = 0, each start =Fg) "Inlet stream compound mass flow";
+  Real Fmin_c[Nc](each unit = "g/s", each min = 0, each start =Fg) "Inlet stream compound mass flow (molar flow x molecular weight in kg/kmol, so g/s)";
   Real Hin(unit = "kJ/kmol", start=Htotg) "Inlet mixture molar enthalpy";
   
   Real Q "energy required";
-  Real SepVal_c[Nc] "Separation factor value";
+  Real SepVal_c[Nc] "Separation factor value: molar flow in mol/s (Molar_Flow), mass flow in g/s (Mass_Flow) or percent of the inlet flow (the _Percent options)";
  
   Real Pout_s[2](each unit = "Pa", each min = 0, start={Pg,Pg}) "Outlet stream pressure";
   Real Tout_s[2](each unit = "K", each min = 0, start={Tg,Tg}) "Outlet stream temperature";
   Real xout_sc[2, Nc](each unit = "1", each min = 0, each max = 1,start = fill(xg,2))  "Component mole fraction at outlet stream";
   Real Fout_s[2](each unit = "mol/s", each min = 0,  start = {Fg,Fg}) "Outlet stream molar flow";
   Real Fout_sc[2, Nc](each unit = "mol/s", each min = 0, each start = Fg) "Outlet compounds molar flow";
-  Real Fmout_sc[2, Nc](each unit = "kg/s", each min = 0, each start = Fg) "Outlet compound mass flow";
+  Real Fmout_sc[2, Nc](each unit = "g/s", each min = 0, each start = Fg) "Outlet compound mass flow (molar flow x molecular weight in kg/kmol, so g/s)";
   Real Hout_s[2](each unit = "kJ/kmol", start={Hvapg,Hliqg}) "Outlet mixture molar enthalpy";
  
   parameter String SepFact_c[Nc] "Separation factor: ''Molar_Flow'', ''Mass_Flow'', ''Inlet_Molar_Flow_Percent'', ''Inlet_Mass_Flow_Percent''" annotation(

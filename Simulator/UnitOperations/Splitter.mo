@@ -20,14 +20,14 @@ model Splitter "Model of a splitter to split one material stream into multiple o
   Real Fin(unit = "mol/s", min = 0, start = Fg) "Inlet Mixture Molar Flow";
   
   Real SplRat_s[No](each min = 0, each max = 1) "Split ratio";
-  Real MW(each min = 0) "Average molecular weight";
-  Real SpecVal_s[No] "Specification value"; 
+  Real MW(unit = "kg/kmol", min = 0) "Average molecular weight";
+  Real SpecVal_s[No] "Specification value: split ratio (Split_Ratio), molar flow in mol/s (Molar_Flow) or mass flow in g/s (Mass_Flow)"; 
   
   Real Pout_s[No](each unit = "Pa", each min = 0, each start = Pg) "Outlet Pressure";
   Real Tout_s[No](each unit = "K", each min = 0, each start = Tg) "Outlet Temperature";
   Real xout_sc[No, Nc](each unit = "1", each min = 0, each max = 1) "Outlet Mixture Molar Fraction";
   Real Fout_c[No](each unit = "mol/s", each min = 0, each start = Fg) "Outlet Mixture Molar Flow";
-  Real Fmout_c[No](each unit = "kg/s", each min = 0, each start = Fg) "Outlet Mixture Mass Flow";
+  Real Fmout_c[No](each unit = "g/s", each min = 0, each start = Fg) "Outlet Mixture Mass Flow (molar flow x molecular weight in kg/kmol, so g/s)";
   //==============================================================================
   //Instantiation of Connectors
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(

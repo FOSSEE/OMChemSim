@@ -5,7 +5,7 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real HOV[6] "from chemsep database";
     input Real Tc(unit = "K") "Critical Temperature";
     input Real T(unit = "K") "Temperature";
-    output Real Hvap(unit = "J/mol") "Heat of Vaporization";
+    output Real Hvap(unit = "kJ/kmol") "Heat of Vaporization";
   protected
     Real Tr = T / Tc;
   algorithm

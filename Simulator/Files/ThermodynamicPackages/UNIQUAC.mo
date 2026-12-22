@@ -6,7 +6,7 @@ within Simulator.Files.ThermodynamicPackages;
     //Components parameters
     parameter Integer Nc "Number of components";
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
-    Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1);
+    Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
     Real P(unit = "Pa", min = 0) "Pressure";
     Real T(unit = "K") "Temperature";
     Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
@@ -71,7 +71,7 @@ within Simulator.Files.ThermodynamicPackages;
     //Residual Energy Parameters
     Real Cpres_p[3], Hres_p[3], Sres_p[3];
     //Transport Properties at the input conditions
-    Real Density[Nc](each unit = "kmol/m^3");
+    Real Density[Nc](each unit = "kmol/m3");
     Real A[Nc], B[Nc], D[Nc], E[Nc], Ff[Nc];
     Real Cc[Nc];
     Real A_bubl[Nc], B_bubl[Nc], C_bubl[Nc], D_bubl[Nc], E_bubl[Nc], F_bubl[Nc];

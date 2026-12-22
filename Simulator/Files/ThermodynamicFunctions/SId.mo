@@ -12,8 +12,8 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real xliq "Mole fraction of the component in the liquid";
     input Real xvap "Mole fraction of the component in the vapour";
     input Real VP[6] "Vapour pressure coefficients";
-    output Real Sliq(unit = "kJ/[kmol.K]") "Partial molar entropy in the liquid (0 when xliq <= 0)";
-    output Real Svap(unit = "kJ/[kmol.K]") "Partial molar entropy in the vapour (0 when xvap <= 0)";
+    output Real Sliq(unit = "kJ/(kmol.K)") "Partial molar entropy in the liquid (0 when xliq <= 0)";
+    output Real Svap(unit = "kJ/(kmol.K)") "Partial molar entropy in the vapour (0 when xvap <= 0)";
   protected
     constant Real Tref = 298.15, Pref = 101325;
     constant Real tg[8] = {-0.9602898564975363, -0.7966664774136267, -0.5255324099163290, -0.1834346424956498, 0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363} "Gauss-Legendre nodes";

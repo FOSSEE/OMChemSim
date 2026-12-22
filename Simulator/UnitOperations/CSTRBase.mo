@@ -21,9 +21,9 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   //parameter Real Coef_cr[Nc, Nr] "Stochiometry";
   parameter Real Phase "Reaction Phase: 1-Mixture, 2-Liquid, 3-Vapour" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
-  parameter Real VHspace(unit = "m^3") = 0 "Reactor Headspace" annotation(
+  parameter Real VHspace(unit = "m3") = 0 "Reactor Headspace" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
-  parameter Real V(unit = "m^3") "Reactor Volume" annotation(
+  parameter Real V(unit = "m3") "Reactor Volume" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   //===============================================================================
   //Model Variables
@@ -36,22 +36,22 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
   Real Fin(unit = "mol/s") "Inlet total mole flow";
   Real Fout_p[3](each unit = "mol/s") "Outlet total mole flow";
   Real Fout_pc[3, Nc](each unit = "mol/s") "Component mole flow at outlet";
-  Real xin_pc[1, Nc](each unit = "-") "Component mole fraction at inlet";
-  Real xout_pc[3, Nc](each unit = "-") "Component mol-frac at outlet";
+  Real xin_pc[1, Nc](each unit = "1") "Component mole fraction at inlet";
+  Real xout_pc[3, Nc](each unit = "1") "Component mol-frac at outlet";
   Real Q(unit = "W") "Energy supplied/removed";
   Real Hr(unit = "kJ/kmol") "Heat of Reaction";
   Real VFrac;
-  Real C_c[Nc](each unit = "mol/m^3") "Concentration of Component";
-  Real rholiq_c[Nc](each unit = "mol/m^3");
-  Real rholiq(unit = "mol/m^3");
-  Real Fvout_p[3](each unit = "m^3/s") "Mixture Volumetric Flow rate";
+  Real C_c[Nc](each unit = "mol/m3") "Concentration of Component";
+  Real rholiq_c[Nc](each unit = "mol/m3");
+  Real rholiq(unit = "mol/m3");
+  Real Fvout_p[3](each unit = "m3/s") "Mixture Volumetric Flow rate";
   Real FO_cr[Nc, Nr](each unit = "mol/s") "Inlet Flow";
   Real F_cr[Nc, Nr](each unit = "mol/s") "Outlet Flow";
-  Real X(unit = "-") "Conversion of Base componet";
+  Real X(unit = "1") "Conversion of Base componet";
   Real k_r[Nr] "Rate constant";
-  Real r_r[Nr](each unit = "mol/m^3.S") "Rate of Reaction";
-  Real VRxn(unit = "m^3") "Volume of Reaction Mixture";
-  Real xvap(unit = "-") "Vapor Phase Mole Fraction";
+  Real r_r[Nr](each unit = "mol/(m3.s)") "Rate of Reaction";
+  Real VRxn(unit = "m3") "Volume of Reaction Mixture";
+  Real xvap(unit = "1") "Vapor Phase Mole Fraction";
   //Thermodynamic package variables, T, P, x_pc (= outlet conditions) and the bubble and dew points of the outlet
   extends Simulator.Files.Models.PhaseEquilibrium;
   //===============================================================================

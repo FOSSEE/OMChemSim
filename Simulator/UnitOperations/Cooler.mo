@@ -12,8 +12,8 @@ model Cooler "Model of a cooler to heat a material stream"
   Real Pin(unit = "Pa", min = 0, start =Pg) "Inlet stream pressure";
   Real Tin(unit = "K", min = 0, start = Tg) "Inlet stream temperature";
   Real Hin(unit = "kJ/kmol") "Inlet stream molar enthalpy";
-  Real Sin(unit = "kJ/[kmol.K]") "Inlet stream molar entropy";
-  Real xvapin(unit = "-", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mole fraction";
+  Real Sin(unit = "kJ/(kmol.K)") "Inlet stream molar entropy";
+  Real xvapin(unit = "1", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mole fraction";
   
   Real Q(unit = "W") "Heat removed";
   Real Tdel(unit = "K") "Temperature drop";
@@ -21,14 +21,14 @@ model Cooler "Model of a cooler to heat a material stream"
   Real Fout(unit = "mol/s", min = 0, start = Fg) "Outlet stream molar flow rate";
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
-  Real xvapout(unit = "-", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mole fraction";
+  Real xvapout(unit = "1", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mole fraction";
   Real Hout(unit = "kJ/kmol") "Outlet stream molar enthalpy";
-  Real Sout(unit = "kJ/[kmol.K]") "Outlet stream molar entropy"; 
-  Real x_c[Nc](each unit = "-", each min = 0, each max = 1, start=xg) "Component mole fraction";
+  Real Sout(unit = "kJ/(kmol.K)") "Outlet stream molar entropy"; 
+  Real x_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Component mole fraction";
   //========================================================================================
   parameter Real Pdel(unit = "Pa") "Pressure drop" annotation(
     Dialog(tab = "Cooler Specifications", group = "Calculation Parameters"));
-  parameter Real Eff(unit = "-") "Efficiency" annotation(
+  parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Cooler Specifications", group = "Calculation Parameters"));
 
 //========================================================================================

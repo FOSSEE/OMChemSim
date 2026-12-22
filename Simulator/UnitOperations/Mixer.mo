@@ -11,12 +11,12 @@ model Mixer "Model of a mixer to mix multiple material streams"
     Dialog(tab = "Mixer Specifications", group = "Calculation Parameters"));
   
   Real Pin[NI](each unit = "Pa", each min = 0, each start = Pg) "Inlet stream pressure";
-  Real xin_sc[NI, Nc](each unit = "-", each min = 0, each max = 1) "Inlet stream component mol fraction";
+  Real xin_sc[NI, Nc](each unit = "1", each min = 0, each max = 1) "Inlet stream component mol fraction";
   Real Fin_s[NI](each unit = "mol/s", each min = 0, each start = Fg) "Inlet stream Molar Flow";
   Real Hin_s[NI](each unit = "kJ/kmol") "Inlet stream molar enthalpy";
   Real Tin_s[NI](each unit = "K", each min = 0, each start = Tg) "Inlet stream temperature";
-  Real Sin_s[NI](each unit = "kJ/[kmol.K]") "Inlet stream molar entropy";
-  Real xvapin_s[NI](each unit = "-", each min = 0, each max = 1, each start = xvapg) "Inlet stream vapor phase mol fraction";
+  Real Sin_s[NI](each unit = "kJ/(kmol.K)") "Inlet stream molar entropy";
+  Real xvapin_s[NI](each unit = "1", each min = 0, each max = 1, each start = xvapg) "Inlet stream vapor phase mol fraction";
   
   parameter String outPress "Calculation mode for outet pressure: ''Inlet_Minimum'', ''Inlet_Average'', ''Inlet_Maximum''" annotation(
     Dialog(tab = "Mixer Specifications", group = "Calculation Parameters"));
@@ -25,9 +25,9 @@ model Mixer "Model of a mixer to mix multiple material streams"
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
   Real Hout(unit = "kJ/kmol") "Outlet stream molar enthalpy";
   Real Tout(unit = "K", each min = 0, each start = Tg) "Outlet stream temperature";
-  Real Sout(unit = "kJ/[kmol.K]") "Outlet stream molar entropy";
-  Real xvapout(unit = "-", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mol fraction";
-  Real xout_c[Nc](each unit = "-", each min = 0, each max = 1, start = xguess) "Outlet stream component mol fraction";
+  Real Sout(unit = "kJ/(kmol.K)") "Outlet stream molar entropy";
+  Real xvapout(unit = "1", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mol fraction";
+  Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start = xguess) "Outlet stream component mol fraction";
  //================================================================================
   //  Files.Interfaces.matConn inlet[NI](each Nc = Nc);
   Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(

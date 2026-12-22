@@ -7,7 +7,7 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real HOV[6] "from chemsep database";
     input Real Tc "critical temp, from chemsep database";
     input Real T(unit = "K") "Temperature";
-    output Real Hliq(unit = "J/mol") "Molar Enthalpy";
+    output Real Hliq(unit = "kJ/kmol") "Molar Enthalpy";
   algorithm
     Hliq := HVapId(SH, VapCp, HOV, Tc, T) - ThermodynamicFunctions.HV(HOV, Tc, T);
   end HLiqId;

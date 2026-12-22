@@ -166,6 +166,13 @@
    "model": "Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation"
   },
   {
+   "name": "HeatExchangerChecks.TriangleLayout",
+   "model": "HeatExchangerChecks.TriangleLayout",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "Examples.Heater.HeaterSimulation",
    "model": "Simulator.Examples.Heater.HeaterSimulation"
   },

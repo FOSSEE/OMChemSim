@@ -8,15 +8,15 @@ within Simulator.UnitOperations.DistillationColumn;
     //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
     extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(start = {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
     Real Fin(unit = "mol/s", min = 0, start = Fg) "Feed molar flow";
-    Real xin_c[Nc](each unit = "-", each min = 0, each max = 1,start=xg) "Feed components mole fraction"; 
+    Real xin_c[Nc](each unit = "1", each min = 0, each max = 1,start=xg) "Feed components mole fraction"; 
     Real Hin(unit = "kJ/kmol",start=Htotg) "Feed molar enthalpy"; 
     
     Real Fout(unit = "mol/s", min = 0, start = Fg) "Sidedraw molar flow";
     Real Fvap_s[2](each unit = "mol/s", each min = 0,start={Fg,Fg}) "Vapor molar flow";
     Real Fliq_s[2](each unit = "mol/s", each min = 0,start={Fg,Fg}) "Liquid molar flow";  
-    Real xout_c[Nc](each unit = "-", each min = 0, each max = 1, start=xg) "Components mole fraction at sidedraw";
-    Real xvap_sc[2, Nc](each unit = "-", each min = 0, each max = 1, start={yg,yg}) "Components vapor mole fraction";
-    Real xliq_sc[2, Nc](each unit = "-", each min = 0, each max = 1, start={xg,xg}) "Components liquid mole fraction";
+    Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Components mole fraction at sidedraw";
+    Real xvap_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start={yg,yg}) "Components vapor mole fraction";
+    Real xliq_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start={xg,xg}) "Components liquid mole fraction";
  
     Real Hvap_s[2](each unit = "kJ/kmol",each start=Hvapg) "Vapor molar enthalpy";
     Real Hliq_s[2](each unit = "kJ/kmol",each start=Hliqg) "Liquid molar enthalpy";

@@ -14,8 +14,8 @@ model AdiabaticCompressor "Model of an adiabatic compressor to provide energy to
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure"; 
   Real Tin(unit = "K", min = 0, start = Tg) "Inlet stream temperature";
   Real Hin(unit = "kJ/kmol",start=Htotg) "Inlet stream molar enthalpy";
-  Real Sin(unit = "kJ/[kmol/K]") "Inlet stream molar entropy";
-  Real xvapin(unit = "-", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mol fraction";   
+  Real Sin(unit = "kJ/(kmol.K)") "Inlet stream molar entropy";
+  Real xvapin(unit = "1", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mol fraction";   
   
   Real Fout(min = 0, start = Fg) "Outlet stream molar flow rate";
   Real Q(unit = "W") "Power required";
@@ -25,11 +25,11 @@ model AdiabaticCompressor "Model of an adiabatic compressor to provide energy to
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
   Real Tout(unit = "Pa", min = 0, start = Tg) "Outlet stream temperature";
   Real Hout(unit = "kJ/kmol",start=Htotg) "Outlet stream molar enthalpy";
-  Real Sout(unit = "kJ/[kmol.K]") "Outlet stream molar entropy";
-  Real xvapout(unit = "-", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mole fraction";
-  Real x_c[Nc](each unit = "-", each min = 0, each max = 1,start=xg) "Component mole fraction";
+  Real Sout(unit = "kJ/(kmol.K)") "Outlet stream molar entropy";
+  Real xvapout(unit = "1", min = 0, max = 1, start = xvapg) "Outlet stream vapor phase mole fraction";
+  Real x_c[Nc](each unit = "1", each min = 0, each max = 1,start=xg) "Component mole fraction";
  
-  parameter Real Eff(unit = "-") "Efficiency" annotation(
+  parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Compressor Specifications", group = "Calculation Parameters"));
 
 //========================================================================================

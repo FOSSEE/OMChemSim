@@ -20,7 +20,7 @@ model PengRobinson "Peng-Robinson equation of state property package"
   parameter Real w_c[Nc] = C.AF "Acentric factors";
   //====================================================================
   //Variables shared with the material stream
-  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1);
+  Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
   Real P(unit = "Pa", min = 0) "Pressure";
   Real T(unit = "K") "Temperature";
   Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
@@ -33,8 +33,8 @@ model PengRobinson "Peng-Robinson equation of state property package"
   Real Pdewc(unit = "Pa") "Dew pressure from the equation of state";
   Real Kbubl_c[Nc], Kdew_c[Nc] "K-values at the bubble and dew points";
   Boolean bublok, dewok "Saturation iterations converged (false: no bubble or dew point, e.g. above the cricondentherm)";
-  Real HdepL(unit = "J/mol"), HdepV(unit = "J/mol") "Enthalpy departures from the ideal gas";
-  Real SdepL(unit = "J/(mol.K)"), SdepV(unit = "J/(mol.K)") "Entropy departures from the ideal gas at T, P";
+  Real HdepL(unit = "kJ/kmol"), HdepV(unit = "kJ/kmol") "Enthalpy departures from the ideal gas";
+  Real SdepL(unit = "kJ/(kmol.K)"), SdepV(unit = "kJ/(kmol.K)") "Entropy departures from the ideal gas at T, P";
 
   function compressibility "Peng-Robinson compressibility factor: smallest (liquid) or largest (vapour) real root above B"
     extends Modelica.Icons.Function;
@@ -124,8 +124,8 @@ model PengRobinson "Peng-Robinson equation of state property package"
     input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc];
     input Real x[Nc], T, P;
     input Boolean liquid;
-    output Real H(unit = "J/mol");
-    output Real S(unit = "J/(mol.K)");
+    output Real H(unit = "kJ/kmol");
+    output Real S(unit = "kJ/(kmol.K)");
   protected
     constant Real R = Modelica.Constants.R, s2 = sqrt(2);
     Real am, dam, ax[Nc], bm, b[Nc], A, B, Z, L;

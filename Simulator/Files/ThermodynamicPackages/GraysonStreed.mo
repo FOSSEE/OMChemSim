@@ -22,7 +22,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   parameter Integer Kind_c[Nc] = {if Modelica.Utilities.Strings.isEqual(C[i].CAS, "1333-74-0") then 1 elseif Modelica.Utilities.Strings.isEqual(C[i].CAS, "74-82-8") then 2 else 0 for i in 1:Nc} "Correlation set: 0 general, 1 hydrogen, 2 methane";
   //====================================================================
   //Variables shared with the material stream
-  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1);
+  Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
   Real P(unit = "Pa", min = 0) "Pressure";
   Real T(unit = "K") "Temperature";
   Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";

@@ -1,0 +1,24 @@
+{
+ "test": "WilsonChecks.Volumes",
+ "model": "WilsonChecks.Volumes",
+ "created": "2026-12-22T21:50:06",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {
+  "V[1]": {
+   "end": 4.06220427056e-05
+  },
+  "V[2]": {
+   "end": 1.8082020085e-05
+  },
+  "V[3]": {
+   "end": 3.7895983806e-05
+  },
+  "V[4]": {
+   "end": 0.000131206205316
+  }
+ }
+}

@@ -4,6 +4,6 @@ package ThermodynamicPackages "Library of diferent Thermodynamic Property Packag
   extends Modelica.Icons.VariantsPackage;
 
   annotation(
-    Documentation(info = "<html><head></head><body>This is a package of different thermodynamic property packages that have been modeled in OpenModelica for Chemical Process Simulation. Currently, following thermodynamic packages are available:<div><br></div><div><ol><li>Raoults Law</li><li>NRTL</li><li>UNIQUAC<br></li><li>UNIFAC</li><li>Peng-Robinson (1976)</li><li>Peng-Robinson (1978)</li><li>Soave-Redlich-Kwong</li><li>Grayson Streed</li></ol></div><div>The three cubic equations of state share their equations through <a href=\"modelica://Simulator.Files.ThermodynamicPackages.CubicEquationOfState\">CubicEquationOfState</a>.</div></body></html>"));
+    Documentation(info = "<html><head></head><body>This is a package of different thermodynamic property packages that have been modeled in OpenModelica for Chemical Process Simulation. Currently, following thermodynamic packages are available:<div><br></div><div><ol><li>Raoults Law</li><li>NRTL</li><li>Wilson</li><li>UNIQUAC<br></li><li>UNIFAC</li><li>Peng-Robinson (1976)</li><li>Peng-Robinson (1978)</li><li>Soave-Redlich-Kwong</li><li>Grayson Streed</li></ol></div><div>The three cubic equations of state share their equations through <a href=\"modelica://Simulator.Files.ThermodynamicPackages.CubicEquationOfState\">CubicEquationOfState</a>.</div></body></html>"));
   
 end ThermodynamicPackages;

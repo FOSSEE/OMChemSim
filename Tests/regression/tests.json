@@ -31,6 +31,14 @@
    "model": "Simulator.BinaryPhaseEnvelope.NRTL.Pxy"
   },
   {
+   "name": "BinaryPhaseEnvelope.Wilson.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.Wilson.Txy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.Wilson.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.Wilson.Pxy"
+  },
+  {
    "name": "BinaryPhaseEnvelope.PR.Pxy",
    "model": "Simulator.BinaryPhaseEnvelope.PR.Pxy"
   },
@@ -215,6 +223,10 @@
   {
    "name": "Examples.MaterialStream.NRTL",
    "model": "Simulator.Examples.MaterialStream.NRTL"
+  },
+  {
+   "name": "Examples.MaterialStream.Wilson",
+   "model": "Simulator.Examples.MaterialStream.Wilson"
   },
   {
    "name": "Examples.MaterialStream.GraysonStreed",
@@ -561,6 +573,41 @@
    "model": "PR78Checks.ValveExpansion",
    "files": [
     "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "WilsonChecks.Liquid",
+   "model": "WilsonChecks.Liquid",
+   "files": [
+    "Tests/regression/models/WilsonChecks.mo"
+   ]
+  },
+  {
+   "name": "WilsonChecks.TwoPhase",
+   "model": "WilsonChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/WilsonChecks.mo"
+   ]
+  },
+  {
+   "name": "WilsonChecks.Vapour",
+   "model": "WilsonChecks.Vapour",
+   "files": [
+    "Tests/regression/models/WilsonChecks.mo"
+   ]
+  },
+  {
+   "name": "WilsonChecks.TernaryTwoPhase",
+   "model": "WilsonChecks.TernaryTwoPhase",
+   "files": [
+    "Tests/regression/models/WilsonChecks.mo"
+   ]
+  },
+  {
+   "name": "WilsonChecks.Volumes",
+   "model": "WilsonChecks.Volumes",
+   "files": [
+    "Tests/regression/models/WilsonChecks.mo"
    ]
   },
   {

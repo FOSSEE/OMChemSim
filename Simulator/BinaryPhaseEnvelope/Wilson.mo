@@ -1,0 +1,72 @@
+within Simulator.BinaryPhaseEnvelope;
+package Wilson "Binary phase envelopes (Txy, Pxy) with the Wilson activity coefficient model"
+  extends Modelica.Icons.ExamplesPackage;
+  model BubblePoint "Bubble point of a binary liquid: modified Raoult's law with Wilson activity coefficients"
+    import Simulator.Files.ThermodynamicFunctions.*;
+    final parameter Integer Nc = 2;
+    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
+    parameter Real A[Nc, Nc] "Interaction parameters (cal/mol)";
+    parameter Real V[Nc](each unit = "m3/mol") "Liquid molar volumes";
+    parameter Real x1 "Mole fraction of component 1 in the liquid";
+    Real T(unit = "K") "Temperature";
+    Real P(unit = "Pa") "Pressure";
+    Real x[Nc] "Liquid mole fractions";
+    Real y[Nc] "Vapour mole fractions";
+    Real gma[Nc] "Activity coefficients";
+  equation
+    x = {x1, 1 - x1};
+    gma = gammaWilson(Nc, A, V, x, x, T);
+    y = gma .* x .* {Psat(C[i].VP, T) for i in 1:Nc} / P;
+    sum(y) = 1;
+  end BubblePoint;
+
+  model Txy "Bubble and dew temperatures of ethanol/water at 1 atm"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 2;
+    parameter data.GeneralProperties C[Nc] = {eth, wat};
+    parameter Real P(unit = "Pa") = 101325 "System pressure";
+    parameter Integer N = 21 "Number of points";
+    parameter Real A[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPWilson(Nc, C.CAS) "Interaction parameters (cal/mol)";
+    parameter Real V[Nc](each unit = "m3/mol") = {Simulator.Files.ThermodynamicFunctions.WilsonVolume(C[i].LiqDen, C[i].Tc, C[i].Pc, C[i].Tb, C[i].AF, C[i].Racketparam) for i in 1:Nc} "Liquid molar volumes";
+    parameter Real x1[N] = {(i - 1) / (N - 1) for i in 1:N} "Liquid mole fraction of component 1";
+    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each P = P, each T(start = 360));
+    Real x[N, Nc] "Liquid mole fractions (bubble curve)";
+    Real y[N, Nc] "Vapour mole fractions (dew curve)";
+    Real T[N](each unit = "K") "Temperature";
+  equation
+    for i in 1:N loop
+      x[i, :] = points[i].x;
+      y[i, :] = points[i].y;
+      T[i] = points[i].T;
+    end for;
+  end Txy;
+
+  model Pxy "Bubble and dew pressures of ethanol/water at 350 K"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 2;
+    parameter data.GeneralProperties C[Nc] = {eth, wat};
+    parameter Real T(unit = "K") = 350 "System temperature";
+    parameter Integer N = 21 "Number of points";
+    parameter Real A[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPWilson(Nc, C.CAS) "Interaction parameters (cal/mol)";
+    parameter Real V[Nc](each unit = "m3/mol") = {Simulator.Files.ThermodynamicFunctions.WilsonVolume(C[i].LiqDen, C[i].Tc, C[i].Pc, C[i].Tb, C[i].AF, C[i].Racketparam) for i in 1:Nc} "Liquid molar volumes";
+    parameter Real x1[N] = {(i - 1) / (N - 1) for i in 1:N} "Liquid mole fraction of component 1";
+    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each T = T, each P(start = 70000));
+    Real x[N, Nc] "Liquid mole fractions (bubble curve)";
+    Real y[N, Nc] "Vapour mole fractions (dew curve)";
+    Real P[N](each unit = "Pa") "Pressure";
+  equation
+    for i in 1:N loop
+      x[i, :] = points[i].x;
+      y[i, :] = points[i].y;
+      P[i] = points[i].P;
+    end for;
+  end Pxy;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Txy and Pxy diagrams of ethanol/water with the Wilson equation (parameters from BIPWilson, volumes at 298.15 K), on the same system and conditions as the <a href=\"modelica://Simulator.BinaryPhaseEnvelope.NRTL\">NRTL</a> envelopes so the two can be compared. Each point is a bubble point of the liquid x: y<sub>i</sub> = &gamma;<sub>i</sub>x<sub>i</sub>P<sub>i</sub><sup>sat</sup>/P, &Sigma;y = 1.</p></body></html>"));
+end Wilson;

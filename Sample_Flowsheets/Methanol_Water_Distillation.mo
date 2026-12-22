@@ -24,7 +24,7 @@ package rigDist
   model DistColumn
     
     extends Simulator.UnitOperations.DistillationColumn.DistCol(
-      redeclare Condenser condenser(Nc = Nc, C = C, Ctype = Ctype),
+      redeclare Condenser condenser(Nc = Nc, C = C),
       redeclare Reboiler reboiler(Nc = Nc, C = C),
       redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
       
@@ -40,7 +40,7 @@ model Flowsheet
     parameter data.GeneralProperties C[Nc] = {meth, wat};
     Simulator.UnitOperations.Heater HEAT1(C = C, Eff = 1, Nc = Nc, Pdel = 0)  annotation(
       Placement(visible = true, transformation(origin = {-66, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Methanol_Water_Distillation.rigDist.DistColumn DC1(C = C, Ctype = "Total", InT_s = {4}, Nc = Nc, Nt = 8)  annotation(
+    Methanol_Water_Distillation.rigDist.DistColumn DC1(C = C, CondType = Simulator.Types.CondenserType.Total, InT_s = {4}, Nc = Nc, Nt = 8)  annotation(
       Placement(visible = true, transformation(origin = {2, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.UnitOperations.Cooler COOL1(C = C, Eff = 1, Nc = Nc, Pdel = 0)  annotation(
       Placement(visible = true, transformation(origin = {62, 30}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

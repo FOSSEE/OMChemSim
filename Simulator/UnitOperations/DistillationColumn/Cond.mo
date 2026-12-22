@@ -27,7 +27,12 @@ within Simulator.UnitOperations.DistillationColumn;
     
     //String sideDrawType(start = "Null");
     //L or V
-    parameter String Ctype "Condenser type: Partial or Total";
+    parameter Simulator.Types.CondenserType CondType = Simulator.Types.CondenserType.Total "Condenser type: total (liquid distillate) or partial (vapour distillate)";
+    parameter String Ctype = "" "Deprecated, removed in version 3.0: use CondType. If set, it overrides CondType: ''Total'' or ''Partial''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+  protected
+    final parameter Simulator.Types.CondenserType CondType_used = if Ctype == "Total" then Simulator.Types.CondenserType.Total elseif Ctype == "Partial" then Simulator.Types.CondenserType.Partial else CondType "CondType, or the value given by the deprecated Ctype" annotation(Evaluate = true);
+  public
     replaceable Simulator.Files.Interfaces.matConn In(Nc = Nc) if Bin annotation(
       Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Files.Interfaces.matConn In_Dmy(Nc = Nc, P = 0, T = 0, x_pc = zeros(3, Nc), F = 0, H = 0, S = 0, xvap = 0) if not Bin annotation(
@@ -75,9 +80,10 @@ within Simulator.UnitOperations.DistillationColumn;
 //Fin + Fvapin = Fout + Fliqout;
     Fin .* xin_c[:] + Fvapin .* xvapin_c[:] = Fout .* xout_c[:] + Fliqout .* xliqout_c[:];
 //equillibrium
-    if Ctype == "Partial" then
+    assert(Ctype == "" or Ctype == "Total" or Ctype == "Partial", "Condenser: Ctype = \"" + Ctype + "\" is not one of \"Total\", \"Partial\". Better: leave Ctype empty and set CondType = Simulator.Types.CondenserType.Total or Partial.");
+    if CondType_used == Simulator.Types.CondenserType.Partial then
       xout_c[:] = K_c[:] .* xliqout_c[:];
-    elseif Ctype == "Total" then
+    else
       xout_c[:] = xliqout_c[:];
     end if;
 //summation equation
@@ -86,9 +92,9 @@ within Simulator.UnitOperations.DistillationColumn;
 // Enthalpy balance
     Fin * Hin + Fvapin * Hvapin = Fout * Hout + Fliqout * Hliqout + Q;
 //Temperature calculation
-    if Ctype == "Total" then
+    if CondType_used == Simulator.Types.CondenserType.Total then
       P = sum(xout_c[:] .* Pvap_c[:]);
-    elseif Ctype == "Partial" then
+    else
       1 / P = sum(xout_c[:] ./ Pvap_c[:]);
     end if;
 // outlet liquid molar enthalpy calculation

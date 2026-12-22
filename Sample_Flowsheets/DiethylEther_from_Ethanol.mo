@@ -29,7 +29,7 @@ package rigDist
   model DistColumn
     
     extends Simulator.UnitOperations.DistillationColumn.DistCol(
-      redeclare Condenser condenser(Nc = Nc, C = C, Ctype = Ctype),
+      redeclare Condenser condenser(Nc = Nc, C = C),
       redeclare Reboiler reboiler(Nc = Nc, C = C),
       redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
       
@@ -45,13 +45,13 @@ end rigDist;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {dieth, eth, wat};
-  Simulator.UnitOperations.Mixer MIX_01(C = C, NI = 2, Nc = Nc, outPress = "Inlet_Average")  annotation(
+  Simulator.UnitOperations.Mixer MIX_01(C = C, NI = 2, Nc = Nc, PressureCalc = Simulator.Types.OutletPressure.InletAverage)  annotation(
       Placement(visible = true, transformation(origin = {-48, 48}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   DiethylEther_from_Ethanol.CR REACT_01(BC_r = {2}, C = C, CalcMode = "Define_Out_Temperature", Coef_cr = {{1}, {-2}, {1}}, Nc = Nc, Nr = 1, Tdef = 298.15, X_r = {0.5})  annotation(
       Placement(visible = true, transformation(origin = {38, 50}, extent = {{-10, -20}, {10, 20}}, rotation = 0)));
-  DiethylEther_from_Ethanol.rigDist.DistColumn DC_01(C = C, Ctype = "Total", InT_s = {4}, Nc = Nc, Ni = 1, Nt = 8)  annotation(
+  DiethylEther_from_Ethanol.rigDist.DistColumn DC_01(C = C, CondType = Simulator.Types.CondenserType.Total, InT_s = {4}, Nc = Nc, Ni = 1, Nt = 8)  annotation(
       Placement(transformation(origin = {74, -40}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
-  DiethylEther_from_Ethanol.rigDist.DistColumn DC_02(C = C, Ctype = "Total", InT_s = {7}, Nc = Nc, Ni = 1, Nt = 10)  annotation(
+  DiethylEther_from_Ethanol.rigDist.DistColumn DC_02(C = C, CondType = Simulator.Types.CondenserType.Total, InT_s = {7}, Nc = Nc, Ni = 1, Nt = 10)  annotation(
       Placement(transformation(origin = {-76, -38}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
   ms S_01(C = C, Nc = Nc)  annotation(
       Placement(visible = true, transformation(origin = {-84, 66}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

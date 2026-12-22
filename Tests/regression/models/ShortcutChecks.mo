@@ -16,7 +16,7 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
     Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, Ctype = "Partial");
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Partial);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -37,7 +37,7 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
     Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, Ctype = "Total");
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -59,7 +59,7 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
     Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, Ctype = "Total");
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -81,7 +81,7 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
     Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 3, LKey = 2, Ctype = "Total");
+    SC B1(Nc = Nc, C = C, HKey = 3, LKey = 2, CondType = Simulator.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation

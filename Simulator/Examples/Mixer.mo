@@ -30,7 +30,7 @@ package Mixer "Example of Simulating a Mixer"
       Placement(visible = true, transformation(origin = {-84, -52}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Mixer.MS S6(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-82, -86}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Simulator.UnitOperations.Mixer B1(Nc = Nc, NI = 6, C = C, outPress = "Inlet_Average") annotation(
+    Simulator.UnitOperations.Mixer B1(Nc = Nc, NI = 6, C = C, PressureCalc = Simulator.Types.OutletPressure.InletAverage) annotation(
       Placement(visible = true, transformation(origin = {-8, 2}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
     Simulator.Examples.Mixer.MS S7(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {62, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

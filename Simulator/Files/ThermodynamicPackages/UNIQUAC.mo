@@ -14,7 +14,7 @@ within Simulator.Files.ThermodynamicPackages;
     //Parameter Section
     //Binary Interaction Parameters
     //Function :BIP_UNIQUAC is used to obtain the interaction parameters
-    parameter Real a[Nc, Nc] = ThermodynamicFunctions.BIPUNIQUAC(Nc, C.name);
+    parameter Real a[Nc, Nc] = ThermodynamicFunctions.BIPUNIQUAC(Nc, C.CAS);
     //Uniquac Parameters R and Q called from Chemsep Database
     parameter Real R[Nc] = C.UniquacR;
     parameter Real Q[Nc] = C.UniquacQ;
@@ -102,25 +102,18 @@ within Simulator.Files.ThermodynamicPackages;
       end if;
     end for;
     for i in 1:Nc loop
-      if theta_c[i] == 0 then
-        S_c[i] = 1;
-      else
-        S_c[i] = sum(theta_c[:] .* tow[i, :]);
-      end if;
-      if S_c[i] == 1 then
-        Sum_c[i] = 0;
-      else
+// Abrams-Prausnitz: S_i = sum_j theta_j tau_ji, Sum_i = sum_j theta_j tau_ij / S_j (as in DWSIM).
+// With no liquid composition (q = 0) the residual part is set to 1.
+      if q > 0 then
+        S_c[i] = sum(theta_c[:] .* tow[:, i]);
         Sum_c[i] = sum(theta_c[:] .* tow[i, :] ./ S_c[:]);
+      else
+        S_c[i] = 1;
+        Sum_c[i] = 1;
       end if;
     end for;
     for i in 1:Nc loop
-      if S_c[i] == 1 then
-        Cc[i] = 0;
-      elseif S_c[i] > 0 then
-        Cc[i] = log(S_c[i]);
-      else
-        Cc[i] = 0;
-      end if;
+      Cc[i] = log(S_c[i]);
       gmares_c[i] = exp(Q[i] * (1 - Cc[i] - Sum_c[i]));
     end for;
 // //===================================================================
@@ -200,26 +193,20 @@ within Simulator.Files.ThermodynamicPackages;
       else
         thetadew_c[i] = xliqdew_c[i] * Q[i] * (1 / qdew);
       end if;
-      if thetadew_c[i] == 0 then
-        Sdew_c[i] = 1;
+      if qdew > 0 then
+        Sdew_c[i] = sum(thetadew_c[:] .* tow[:, i]);
       else
-        Sdew_c[i] = sum(thetadew_c[:] .* tow[i, :]);
+        Sdew_c[i] = 1;
       end if;
     end for;
 //===================================================================================================
     for i in 1:Nc loop
-      if Sdew_c[i] == 1 then
-        sum_dew[i] = 0;
-      else
+      if qdew > 0 then
         sum_dew[i] = sum(thetadew_c[:] .* tow[i, :] ./ Sdew_c[:]);
-      end if;
-      if Sdew_c[i] == 1 then
-        C_dew[i] = 0;
-      elseif Sdew_c[i] > 0 then
-        C_dew[i] = log(Sdew_c[i]);
       else
-        C_dew[i] = 0;
+        sum_dew[i] = 1;
       end if;
+      C_dew[i] = log(Sdew_c[i]);
        gmardew_c[i] = exp(Q[i] * (1 - C_dew[i] - sum_dew[i]));
     end for;
 //===============================================================================================
@@ -275,23 +262,14 @@ within Simulator.Files.ThermodynamicPackages;
       else
         thetabubl_c[i] = x_pc[1, i] * Q[i] * (1 / qbubl);
       end if;
-      if thetabubl_c[i] == 0 then
-        Sbubl_c[i] = 1;
-      else
-        Sbubl_c[i] = sum(thetabubl_c[:] .* tow[i, :]);
-      end if;
-      if Sbubl_c[i] == 1 then
-        Sumbubl_c[i] = 0;
-      else
+      if qbubl > 0 then
+        Sbubl_c[i] = sum(thetabubl_c[:] .* tow[:, i]);
         Sumbubl_c[i] = sum(thetabubl_c[:] .* tow[i, :] ./ Sbubl_c[:]);
-      end if;
-      if Sbubl_c[i] == 1 then
-        C_bubl[i] = 0;
-      elseif Sbubl_c[i] > 0 then
-        C_bubl[i] = log(Sbubl_c[i]);
       else
-        C_bubl[i] = 0;
+        Sbubl_c[i] = 1;
+        Sumbubl_c[i] = 1;
       end if;
+      C_bubl[i] = log(Sbubl_c[i]);
       log( gmarbubl_c[i]) = Q[i] * (1 - C_bubl[i] - Sumbubl_c[i]);
 //=========================================================================================================
       if rbubl == 0 then

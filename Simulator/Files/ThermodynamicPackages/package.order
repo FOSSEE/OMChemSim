@@ -2,5 +2,8 @@ RaoultsLaw
 NRTL
 UNIQUAC
 UNIFAC
+CubicEquationOfState
 PengRobinson
+PengRobinson1978
+SoaveRedlichKwong
 GraysonStreed

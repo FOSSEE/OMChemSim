@@ -8,6 +8,11 @@ package Types "Choices for the options of unit operations (enumerations)"
       InletAverage "Average of the inlet pressures",
       InletMaximum "Maximum of the inlet pressures") "How the outlet pressure of a mixer is calculated";
 
+  type SplitSpec = enumeration(
+      SplitRatio "Split ratio: fraction of the inlet flow going to each outlet",
+      MolarFlow "Molar flow of each outlet, mol/s",
+      MassFlow "Mass flow of each outlet, g/s") "What the specification values of a splitter give";
+
   annotation(
-    Documentation(info = "<html><head></head><body><p>Enumerations for the options of the unit operations. An option declared with one of these types shows as a drop-down list in OMEdit, and a misspelt value is a compile-time error (\"not found\") instead of a model that silently takes a different branch or fails with \"too few equations\".</p><p>Options are being moved from text (<code>parameter String</code>) to these types one unit operation at a time. During version 2.x the old text option of a converted unit still works; it is removed in version 3.0.</p><p><b>Deprecated options to remove before version 3.0</b> (each is on its unit\'s \"Deprecated\" tab in OMEdit; remove the parameter, its translation into the enumeration and its assert, and the corresponding MixerChecks-style tests):</p><ul><li>Mixer.outPress (replaced by Mixer.PressureCalc)</li></ul></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Enumerations for the options of the unit operations. An option declared with one of these types shows as a drop-down list in OMEdit, and a misspelt value is a compile-time error (\"not found\") instead of a model that silently takes a different branch or fails with \"too few equations\".</p><p>Options are being moved from text (<code>parameter String</code>) to these types one unit operation at a time. During version 2.x the old text option of a converted unit still works; it is removed in version 3.0.</p><p><b>Deprecated options to remove before version 3.0</b> (each is on its unit\'s \"Deprecated\" tab in OMEdit; remove the parameter, its translation into the enumeration and its assert, and the corresponding MixerChecks-style tests):</p><ul><li>Mixer.outPress (replaced by Mixer.PressureCalc)</li><li>Splitter.CalcType (replaced by Splitter.SplitCalc)</li></ul></body></html>"));
 end Types;

@@ -10,8 +10,13 @@ model Splitter "Model of a splitter to split one material stream into multiple o
     Dialog(tab = "Splitter Specifications", group = "Component Parameters"));
   parameter Integer No "Number of outlet streams" annotation(
     Dialog(tab = "Splitter Specifications", group = "Splitter Parameters"));
-  parameter String CalcType "Calculation type: ''Split_Ratio'', ''Mass_Flow'' or ''Molar_Flow''" annotation(
+  parameter Simulator.Types.SplitSpec SplitCalc = Simulator.Types.SplitSpec.SplitRatio "What the specification values SpecVal_s give: split ratio, molar flow (mol/s) or mass flow (g/s) of each outlet" annotation(
     Dialog(tab = "Splitter Specifications", group = "Splitter Parameters"));
+  parameter String CalcType = "" "Deprecated, removed in version 3.0: use SplitCalc. If set, it overrides SplitCalc: ''Split_Ratio'', ''Mass_Flow'' or ''Molar_Flow''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.SplitSpec SplitCalc_used = if CalcType == "Split_Ratio" then Simulator.Types.SplitSpec.SplitRatio elseif CalcType == "Molar_Flow" then Simulator.Types.SplitSpec.MolarFlow elseif CalcType == "Mass_Flow" then Simulator.Types.SplitSpec.MassFlow else SplitCalc "SplitCalc, or the value given by the deprecated CalcType" annotation(Evaluate = true);
+public
   //=============================================================================
   //Model Variables
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet pressure";
@@ -52,11 +57,12 @@ model Splitter "Model of a splitter to split one material stream into multiple o
   end for;
 //================================================================================
 //Specification value assigning equation
-  if CalcType == "Split_Ratio" then
+  assert(CalcType == "" or CalcType == "Split_Ratio" or CalcType == "Molar_Flow" or CalcType == "Mass_Flow", "Splitter: CalcType = \"" + CalcType + "\" is not one of \"Split_Ratio\", \"Molar_Flow\", \"Mass_Flow\". Better: leave CalcType empty and set SplitCalc = Simulator.Types.SplitSpec.SplitRatio, MolarFlow or MassFlow.");
+  if SplitCalc_used == Simulator.Types.SplitSpec.SplitRatio then
     SplRat_s[:] = SpecVal_s[:];
-  elseif CalcType == "Molar_Flow" then
+  elseif SplitCalc_used == Simulator.Types.SplitSpec.MolarFlow then
     Fout_c[:] = SpecVal_s[:];
-  elseif CalcType == "Mass_Flow" then
+  else
     Fmout_c[:] = SpecVal_s[:];
   end if;
 //=================================================================================
@@ -76,5 +82,5 @@ algorithm
     MW := MW + C[i].MW * xin_c[i];
   end for;
 annotation(
-    Documentation(info = "<html><head></head><body><!--StartFragment--><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13.3333px; orphans: 2; widows: 2;\">The <b>Splitter</b> is used to split up to a material streams into two, while executing all the mass and energy balances.</span><div><div style=\"orphans: 2; widows: 2;\"><div style=\"orphans: auto; widows: auto;\"><br></div><div style=\"orphans: auto; widows: auto;\"><br></div><div style=\"orphans: auto; widows: auto;\"><div><div style=\"orphans: 2; widows: 2;\"><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">The only calculation parameter for splitter is the calculation type (<b>CalcType</b>) variable which is</span></font><span style=\"font-size: 12px;\">&nbsp;of type&nbsp;</span><i style=\"font-size: 12px;\">parameter String</i><span style=\"font-size: 12px;\">. It can have either of the string values among the following types:</span></div><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\"><b>Split_Ratio</b>: Mass and molar flow rate of the outlet streams are to be calculated depending on the specified split ratio</span></font></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\"><b>Mass_Flow</b>: Molar flow rate of the outlet streams are to be calculated depending on the specified mass flow rates of outlet stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\"><b>Molar_Flow</b>: Mass f</span><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">low rate of the outlet streams are to be calculated depending on the specified molar flow rate of the outlet stream</span></li></ol><div><span style=\"font-size: 12px; orphans: auto; widows: auto;\"><b>CalcType</b>&nbsp;has</span><span style=\"font-size: 12px; orphans: auto; widows: auto;\">&nbsp;been declared of type&nbsp;</span><i style=\"font-size: 12px; orphans: auto; widows: auto;\">parameter String.&nbsp;</i></div><div><span style=\"font-size: 12px; orphans: auto; widows: auto;\">During simulation, it can specified directly under</span><b style=\"font-size: 12px; orphans: auto; widows: auto;\">&nbsp;Splitter Specifications</b><span style=\"font-size: 12px; orphans: auto; widows: auto;\">&nbsp;by double clicking on the splitter model instance.</span></div></div></div><div><br></div><div><br></div><div>Depending on the CalcType specified in the Splitter Specification, its value has to be specified through the variable Specification Value (<b>SpecVal_s</b>). It is declared of type&nbsp;<i>Real.</i></div><div><div>During simulation, value of this variable need to be defined in the equation section.</div></div></div></div><div style=\"orphans: 2; widows: 2;\"><div><span style=\"font-size: 12px; orphans: auto; widows: auto;\"><br></span></div><div><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\"><br></span></font></div><div><span style=\"font-size: 12px; orphans: auto; widows: auto;\">For detailed explanation</span><span style=\"font-size: 12px; orphans: auto; widows: auto;\">&nbsp;on how to use this model to simulate a Splitter,</span><span style=\"font-size: 12px; orphans: auto; widows: auto;\">&nbsp;go to <a href=\"modelica://Simulator.Examples.Splitter\">Splitter Example</a>.</span></div><!--EndFragment--></div></div></body></html>"));
+    Documentation(info = "<html><head></head><body><p>The <b>Splitter</b> splits one material stream into <b>No</b> outlet streams with the inlet composition, temperature and pressure.</p><p>The calculation parameter <b>SplitCalc</b>, of type <a href=\"modelica://Simulator.Types.SplitSpec\">Simulator.Types.SplitSpec</a> (a drop-down list in OMEdit), says what the specification values <b>SpecVal_s</b> give for each outlet:</p><ol><li><b>SplitRatio</b> (default): fraction of the inlet molar flow going to the outlet</li><li><b>MolarFlow</b>: molar flow of the outlet, mol/s</li><li><b>MassFlow</b>: mass flow of the outlet, g/s</li></ol><p>For example: <code>Splitter B1(..., No = 2, SplitCalc = Simulator.Types.SplitSpec.MolarFlow)</code> with <code>B1.SpecVal_s = {20, 80};</code> in the equation section.</p><p>The older text option <b>CalcType</b> (<i>\"Split_Ratio\"</i>, <i>\"Molar_Flow\"</i> or <i>\"Mass_Flow\"</i>) still works in version 2.x and overrides SplitCalc when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><p>For detailed explanation on how to use this model to simulate a Splitter, go to <a href=\"modelica://Simulator.Examples.Splitter\">Splitter Example</a>.</p></body></html>"));
     end Splitter;

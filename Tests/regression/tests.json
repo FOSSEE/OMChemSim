@@ -297,6 +297,22 @@
    "model": "Simulator.Examples.Splitter.SplitterSimulation"
   },
   {
+   "name": "SplitterChecks.OldTextOption",
+   "model": "SplitterChecks.OldTextOption",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ]
+  },
+  {
+   "name": "SplitterChecks.MisspeltTextOption",
+   "model": "SplitterChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated CalcType option: the Splitter's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.Valve.ValveSimulation",
    "model": "Simulator.Examples.Valve.ValveSimulation"
   },

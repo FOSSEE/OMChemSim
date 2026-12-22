@@ -12,6 +12,7 @@ Dens
 BIPNRTL
 TowUNIQUAC
 BIPUNIQUAC
+BIPWilson
 BIPPR
 BIPSRK
 CubicEOS
@@ -25,3 +26,5 @@ EOSConstantIII
 EOSConstant1V
 EOSConstants
 LiquidFugacityCoeffcient
+WilsonVolume
+gammaWilson

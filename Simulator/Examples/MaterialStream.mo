@@ -137,6 +137,21 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://Simulator.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Ethanol, 1-Hexane</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;NRTL</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash and NRTL property package. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (1-Hexane):</b> 0.5</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;330 K</div></div></div><div style=\"font-size: 12px;\"><b>Pressure:</b> 101325 Pa</div></body></html>"));
       end NRTL;
 
+  model Wilson "Material stream simulated with Wilson property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Water wat;
+    extends Simulator.Streams.MaterialStream(Nc = 2, C = {meth, wat});
+    extends Simulator.Files.ThermodynamicPackages.Wilson(Nc = 2, C = {meth, wat});
+  equation
+    P = 101325;
+    T = 350;
+    x_pc[1, :] = {0.5, 0.5};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of methanol and water at 1 atm and 350 K with the Wilson activity coefficient model, when temperature, pressure, composition and flow are known. The equimolar liquid boils at 346.1 K and the vapour condenses at 357.8 K.</span></body></html>"));
+  end Wilson;
+
   model GraysonStreed "Material stream simulated with Grayson-Streed property package"
     //Acentric factors, solubility parameters and liquid volumes default to the ChemSep Chao-Seader data
     import data = Simulator.Files.ChemsepDatabase;
@@ -220,6 +235,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.BelBubl\" style=\"font-size: 12px;\">BelBubl</a>: Created to simulate a material stream with Raoults Law when temperature and vapor phase mole fraction conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.UNIQUAC\" style=\"font-size: 12px;\">UNIQUAC</a>: Created to simulate a material stream with UNIQUAC when temperature and pressure conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.NRTL\" style=\"font-size: 12px;\">NRTL</a>: Created to simulate a material stream with NRTL when temperature and pressure conditions are known</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.Wilson\" style=\"font-size: 12px;\">Wilson</a>: Created to simulate a material stream with the Wilson activity coefficient model when temperature and pressure conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.GraysonStreed\" style=\"font-size: 12px;\">GraysonStreed</a>: Created to simulate a material stream with Grayson-Streed when temperature and pressure conditions are known. Grayson Streed parameters are also defined.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson\" style=\"font-size: 12px;\">PengRobinson</a>: Created to simulate a material stream with the Peng-Robinson equation of state when temperature and pressure conditions are known.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.SoaveRedlichKwong\" style=\"font-size: 12px;\">SoaveRedlichKwong</a>: Created to simulate a material stream with the Soave-Redlich-Kwong equation of state when temperature and pressure conditions are known.</li>

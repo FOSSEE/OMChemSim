@@ -5,8 +5,8 @@ within Simulator.UnitOperations.DistillationColumn;
     parameter ChemsepDatabase.GeneralProperties C[Nc];
     parameter Integer Nc "Number of components";
     parameter Boolean Bin = true;
-    Real P(unit = "Pa", min = 0, start = Pg) "Pressure";
-    Real T(unit = "K", min = 0, start = Tg) "Temperature";
+    //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
+    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(start = {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
     Real Fin(unit = "mol/s", min = 0, start = Fg) "Feed molar flow";
     Real xin_c[Nc](each unit = "-", each min = 0, each max = 1,start=xg) "Feed components mole fraction"; 
     Real Hin(unit = "kJ/kmol",start=Htotg) "Feed molar enthalpy"; 
@@ -24,16 +24,9 @@ within Simulator.UnitOperations.DistillationColumn;
     Real Hout(unit = "kJ/kmol",start=Htotg) "Side draw molar enthalpy";
     Real Hvapout_c[Nc](each unit = "kJ/kmol",each start=Hvapg) "Outlet components vapor molar enthalpy";
     Real Hliqout_c[Nc](each unit = "kJ/kmol",each start=Hliqg) "Outlet components liquid molar enthalpy";
-    Real x_pc[3, Nc](each min =0, each max = 1,start={xguess,xguess,xguess});
     
-    Real Pdew(unit = "Pa", min = 0, start = Pmax) "Dew pressure";
-    Real Pbubl(unit = "Pa", min = 0, start = Pmin) "Bubble pressure";
     Real Pdmy1, Tdmy1, xdmy1_pc[3,Nc], Fdmy1,Hdmy1, Sdmy1, xvapdmy1;
     
-    //Thermodynamics packages variables  
-    Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3]; 
-    Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
-    Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];  
     
   //this is adjustment done since OpenModelica 1.11 is not handling array modification properly
     String OutType(start = "Null");
@@ -102,10 +95,7 @@ within Simulator.UnitOperations.DistillationColumn;
     x_pc[1, :] = (Fout .* xout_c[:] + Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :]) / (Fliq_s[2] + Fvap_s[2] + Fout);
    x_pc[2, :] = xliq_sc[2,:];
    x_pc[3, :] = xvap_sc[2,:];
-//Bubble point calculation
-    Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Pvap_c[:] ./ philiqbubl_c[:]);
-//Dew point calculation
-    Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Pvap_c[:]) .* phivapdew_c[:]);
+//Bubble and dew point pressures: in PhaseEquilibrium
 //molar balance
 //Fin + Fvap_s[1] + Fliq_s[1] = Fout + Fvap_s[2] + Fliq_s[2];
     Fin .* xin_c[:] + Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :] = Fout .* xout_c[:] + Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :];

@@ -4,6 +4,8 @@ model Flash "Model of a flash column to separate vapor and liquid phases from a 
   //==============================================================================
   //Header Files and Parameters
   extends Simulator.Files.Icons.Flash;
+  //Thermodynamic package variables, bubble and dew points, phase split and phase properties
+  extends Simulator.Files.Models.Flash;
   import Simulator.Files.*;
   parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
     Dialog(tab = "Flash Specifications", group = "Component Parameters"));
@@ -17,26 +19,6 @@ model Flash "Model of a flash column to separate vapor and liquid phases from a 
     Dialog(tab = "Flash Specifications", group = "Calculation Parameters"));
   parameter Real Pdef(unit = "Pa") = 101325 "Separation pressure if BPdef is true" annotation(
     Dialog(tab = "Flash Specifications", group = "Calculation Parameters"));
-  //Thermodynamics packages variables  
-  Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3]; 
-  Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
-  Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
-  //==============================================================================
-  //Model Variables
-  Real T(unit = "K", start = Tg, min = 0) "Flash column temperature";
-  Real P(unit = "Pa", start = Pg, min = 0) "Flash column pressure";
-  Real Pbubl(unit = "Pa", min = 0, start = Pmin) "Bubble point pressure";
-  Real Pdew(unit = "Pa", min = 0, start = Pmax) "Dew point pressure";
-  Real F_p[3](each unit = "mol/s", each min = 0,start = {Fg,Fliqg,Fvapg})"Feed stream mole flow";
-  Real x_pc[3, Nc](each unit = "-", each min = 0, each max = 1, start={xguess,xg,yg}) "Component mole fraction";
-  Real Cp_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar specific heat";
-  Real H_pc[3, Nc](each unit = "kJ/kmol") "Comopent molar enthalpy";
-  Real S_pc[3, Nc](each unit = "kJ/[kmol.K]") "Component molar entropy";
-  Real Cp_p[3](each unit = "kJ/[kmol.K]") "Molar specific heat in phase";
-  Real H_p[3](each unit = "kJ/kmol") "Molar enthalpy in phase";
-  Real S_p[3](each unit = "kJ/[kmol.K]") "Molar entropy in phase";
-  Real xliq(unit = "-", min = 0, max = 1, start = xliqg)"Liquid phase mole fraction";
-  Real xvap(unit = "-", min = 0, max = 1, start = xvapg) "Vapor phase mole fraction";
   //===============================================================================
   //Instantiation of Connectors
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
@@ -45,9 +27,7 @@ model Flash "Model of a flash column to separate vapor and liquid phases from a 
     Placement(visible = true, transformation(origin = {102, 72}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 80}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   Simulator.Files.Interfaces.matConn Out2(Nc = Nc) annotation(
     Placement(visible = true, transformation(origin = {100, -72}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, -80}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-  
-  extends GuessModels.InitialGuess;
-  
+
 equation
 //================================================================================
 //Connector equation
@@ -71,63 +51,6 @@ equation
   Out1.P = P;
   Out1.F = F_p[3];
   Out1.x_pc[1, :] = x_pc[3, :];
-//=================================================================================
-//Mole Balance
-  F_p[1] = F_p[2] + F_p[3];
-  x_pc[1, :] .* F_p[1] = x_pc[2, :] .* F_p[2] + x_pc[3, :] .* F_p[3];
-//==================================================================================
-//Bubble point calculation
-  Pbubl = sum(gmabubl_c[:] .* x_pc[1, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T) ./ philiqbubl_c[:]);
-//==================================================================================
-//Dew point calculation
-  Pdew = 1 / sum(x_pc[1, :] ./ (gmadew_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T)) .* phivapdew_c[:]);
-  //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
-  //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
-  if P >= Pbubl * (1 - 1e-7) then
-    x_pc[3, :] = zeros(Nc);
-    F_p[3] = 0;
-  elseif P > Pdew * (1 + 1e-7) then
-//===================================================================================
-//VLE region
-    for i in 1:Nc loop
-      x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
-    end for;
-    //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
-    xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, x_pc[1, :], K_c);
-  else
-//==================================================================================
-//above dew point region
-    x_pc[2, :] = zeros(Nc);
-    F_p[2] = 0;
-  end if;
-//===================================================================================
-//Energy Balance / Specific Heat and Enthalpy calculation from Thermodynamic Functions
-  for i in 1:Nc loop
-    Cp_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, T);
-    Cp_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, T);
-    H_pc[2, i] = ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
-    H_pc[3, i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
-    (S_pc[2, i], S_pc[3, i]) = ThermodynamicFunctions.SId(C[i].VapCp, C[i].HOV, C[i].Tb, C[i].Tc, T, P, x_pc[2, i], x_pc[3, i], C[i].VP);
-  end for;
-//=======================================================================================
-//Specific Heat and Enthalpy calculation for Liquid and Vapor Phase
-  for i in 2:3 loop
-    Cp_p[i] = sum(x_pc[i, :] .* Cp_pc[i, :]) + Cpres_p[i];
-    H_p[i] = sum(x_pc[i, :] .* H_pc[i, :]) + Hres_p[i];
-    S_p[i] = sum(x_pc[i, :] .* S_pc[i, :]) + Sres_p[i];
-  end for;
-//========================================================================================
-//Specific Heat and Enthalpy calculation for Mixture Phase
-  Cp_p[1] = xliq * Cp_p[2] + xvap * Cp_p[3];
-  Cp_pc[1, :] = x_pc[1, :] .* Cp_p[1];
-  H_p[1] = xliq * H_p[2] + xvap * H_p[3];
-  H_pc[1, :] = x_pc[1, :] .* H_p[1];
-  S_p[1] = xliq * S_p[2] + xvap * S_p[3];
-  S_pc[1, :] = x_pc[1, :] * S_p[1];
-//=======================================================================================
-//phase molar fractions
-  xliq = F_p[2] / F_p[1];
-  xvap = F_p[3] / F_p[1];
 annotation(
     Icon(coordinateSystem(extent = {{-100, -200}, {100, 200}})),
     Diagram(coordinateSystem(extent = {{-100, -200}, {100, 200}})),

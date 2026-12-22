@@ -18,8 +18,13 @@ model Mixer "Model of a mixer to mix multiple material streams"
   Real Sin_s[NI](each unit = "kJ/(kmol.K)") "Inlet stream molar entropy";
   Real xvapin_s[NI](each unit = "1", each min = 0, each max = 1, each start = xvapg) "Inlet stream vapor phase mol fraction";
   
-  parameter String outPress "Calculation mode for outet pressure: ''Inlet_Minimum'', ''Inlet_Average'', ''Inlet_Maximum''" annotation(
+  parameter Simulator.Types.OutletPressure PressureCalc = Simulator.Types.OutletPressure.InletMinimum "Outlet pressure: minimum, average or maximum of the inlet pressures" annotation(
     Dialog(tab = "Mixer Specifications", group = "Calculation Parameters"));
+  parameter String outPress = "" "Deprecated, removed in version 3.0: use PressureCalc. If set, it overrides PressureCalc: ''Inlet_Minimum'', ''Inlet_Average'', ''Inlet_Maximum''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.OutletPressure PressureCalc_used = if outPress == "Inlet_Minimum" then Simulator.Types.OutletPressure.InletMinimum elseif outPress == "Inlet_Average" then Simulator.Types.OutletPressure.InletAverage elseif outPress == "Inlet_Maximum" then Simulator.Types.OutletPressure.InletMaximum else PressureCalc "PressureCalc, or the value given by the deprecated outPress" annotation(Evaluate = true);
+public
   
   Real Fout(unit = "mol/s", each min = 0, each start = Fg) "Outlet stream molar flow";
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
@@ -57,11 +62,12 @@ equation
   Out.xvap = xvapout;
 //===================================================================================
 //Output Pressure
-  if outPress == "Inlet_Minimum" then
+  assert(outPress == "" or outPress == "Inlet_Minimum" or outPress == "Inlet_Average" or outPress == "Inlet_Maximum", "Mixer: outPress = \"" + outPress + "\" is not one of \"Inlet_Minimum\", \"Inlet_Average\", \"Inlet_Maximum\". Better: leave outPress empty and set PressureCalc = Simulator.Types.OutletPressure.InletMinimum, InletAverage or InletMaximum.");
+  if PressureCalc_used == Simulator.Types.OutletPressure.InletMinimum then
     Pout = min(Pin);
-  elseif outPress == "Inlet_Average" then
+  elseif PressureCalc_used == Simulator.Types.OutletPressure.InletAverage then
     Pout = sum(Pin) / NI;
-  elseif outPress == "Inlet_Maximum" then
+  else
     Pout = max(Pin);
   end if;
 //Molar Balance
@@ -76,15 +82,15 @@ annotation(
     Documentation(info = "<html>
   <p>The <b>Mixer</b> is used to mix up to any number of material streams into one, while executing all the mass and energy balances.</p>
   
-    <p>The only calculation parameter for mixer is the outlet pressure calculation mode (<b>outPress</b>) variable which is of type <i>parameter String</i>. It can have either of the string values among the following modes:
+    <p>The only calculation parameter for the mixer is the outlet pressure calculation, <b>PressureCalc</b>, of type <a href=\"modelica://Simulator.Types.OutletPressure\">Simulator.Types.OutletPressure</a> (a drop-down list in OMEdit):</p>
     <ol>
-    <li><b>Inlet_Minimum</b>: Outlet pressure is taken as minimum of all inlet streams pressure</li>
-    <li><b>Inlet_Average</b>: Outlet pressure is calculated as average of all inlet streams pressure</li>
-    <li><b>Inlet_Maximum</b>: Outlet pressure is taken as maximum of all inlet streams pressure</li>
+    <li><b>InletMinimum</b> (default): outlet pressure is the minimum of the inlet pressures</li>
+    <li><b>InletAverage</b>: outlet pressure is the average of the inlet pressures</li>
+    <li><b>InletMaximum</b>: outlet pressure is the maximum of the inlet pressures</li>
     </ol>
-   
-   <div><b>outPress</b> has been declared of type <i>parameter String.&nbsp;</i></div>
-    <div>During simulation, it can specified directly under <b>Mixer Specifications</b>by double clicking on the mixer model instance.</div></p>
+    <p>For example: <code>Mixer B1(..., PressureCalc = Simulator.Types.OutletPressure.InletAverage)</code>.</p>
+    <p>The older text option <b>outPress</b> (<i>\"Inlet_Minimum\"</i>, <i>\"Inlet_Average\"</i> or <i>\"Inlet_Maximum\"</i>) still works in version 2.x and overrides PressureCalc when set; any other text stops the simulation with a message. It will be removed in version 3.0.</p>
+    <p>During simulation, it can be specified under <b>Mixer Specifications</b> by double clicking on the mixer model instance.</p>
 <p>&nbsp;</p>
   <p>  For detailed explanation on how to use this model to simulate a Mixer, go to <a href=\"modelica://Simulator.Examples.Mixer\">Mixer Example</a></p>
     </html>"));

@@ -237,6 +237,22 @@
    "model": "Simulator.Examples.Mixer.MixerSimulation"
   },
   {
+   "name": "MixerChecks.OldTextOption",
+   "model": "MixerChecks.OldTextOption",
+   "files": [
+    "Tests/regression/models/MixerChecks.mo"
+   ]
+  },
+  {
+   "name": "MixerChecks.MisspeltTextOption",
+   "model": "MixerChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/MixerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated outPress option: the Mixer's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.PFR.PFRSimulation",
    "model": "Simulator.Examples.PFR.PFRSimulation"
   },

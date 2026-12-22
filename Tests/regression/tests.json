@@ -39,6 +39,14 @@
    "model": "Simulator.BinaryPhaseEnvelope.PR.Txy"
   },
   {
+   "name": "BinaryPhaseEnvelope.SRK.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.SRK.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.SRK.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.SRK.Txy"
+  },
+  {
    "name": "BinaryPhaseEnvelope.UNIFAC.Pxy",
    "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy"
   },
@@ -215,6 +223,14 @@
   {
    "name": "Examples.MaterialStream.PengRobinson",
    "model": "Simulator.Examples.MaterialStream.PengRobinson"
+  },
+  {
+   "name": "Examples.MaterialStream.SoaveRedlichKwong",
+   "model": "Simulator.Examples.MaterialStream.SoaveRedlichKwong"
+  },
+  {
+   "name": "Examples.MaterialStream.PengRobinson1978",
+   "model": "Simulator.Examples.MaterialStream.PengRobinson1978"
   },
   {
    "name": "Examples.Mixer.MixerSimulation",
@@ -402,6 +418,83 @@
    "model": "PRChecks.ValveExpansion",
    "files": [
     "Tests/regression/models/PRChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.Liquid",
+   "model": "SRKChecks.Liquid",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.TwoPhase",
+   "model": "SRKChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.Vapour",
+   "model": "SRKChecks.Vapour",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.TwoPhaseHot",
+   "model": "SRKChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.PHInversion",
+   "model": "SRKChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "SRKChecks.ValveExpansion",
+   "model": "SRKChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/SRKChecks.mo"
+   ]
+  },
+  {
+   "name": "PR78Checks.Liquid",
+   "model": "PR78Checks.Liquid",
+   "files": [
+    "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "PR78Checks.TwoPhase",
+   "model": "PR78Checks.TwoPhase",
+   "files": [
+    "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "PR78Checks.Vapour",
+   "model": "PR78Checks.Vapour",
+   "files": [
+    "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "PR78Checks.PHInversion",
+   "model": "PR78Checks.PHInversion",
+   "files": [
+    "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "PR78Checks.ValveExpansion",
+   "model": "PR78Checks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/PR78Checks.mo"
    ]
   },
   {

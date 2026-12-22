@@ -1,0 +1,82 @@
+within Simulator.Files.ThermodynamicPackages;
+
+partial model CubicEquationOfState "Property package for a cubic equation of state (Peng-Robinson, Soave-Redlich-Kwong)"
+  //====================================================================
+  //  Common part of PengRobinson, PengRobinson1978 and SoaveRedlichKwong: each sets
+  //  the kind of equation (eos) and the binary interaction parameters (kij_c).
+  //  The equations themselves are in Simulator.Files.ThermodynamicFunctions.CubicEOS.
+  //  K_i = phi_liq,i / phi_vap,i, both from the equation of state
+  //  (van der Waals mixing rules).
+  //  The bubble- and dew-point quantities are computed with the same model, so
+  //  the phase-region test of the stream agrees with its flash K-values.
+  //  Enthalpy and entropy of both phases are ideal gas + equation-of-state departure;
+  //  Hres_p and Sres_p carry the departure together with the terms that cancel the
+  //  ideal-liquid part (heat of vaporisation, vapour pressure) of the stream's
+  //  liquid component properties. Heat capacity is ideal (Cpres_p = 0).
+  //====================================================================
+  import Simulator.Files.ThermodynamicFunctions.*;
+  import Simulator.Files.ThermodynamicFunctions.CubicEOS.{flashK, saturation, departure};
+  parameter Integer Nc "Number of components";
+  parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Simulator.Files.ThermodynamicFunctions.CubicEOS.Kind eos "Cubic equation of state";
+  parameter Real kij_c[Nc, Nc] "Binary interaction parameters";
+  parameter Real Tc_c[Nc](each unit = "K") = C.Tc;
+  parameter Real Pc_c[Nc](each unit = "Pa") = C.Pc;
+  parameter Real w_c[Nc] = C.AF "Acentric factors";
+  //====================================================================
+  //Variables shared with the material stream
+  Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
+  Real P(unit = "Pa", min = 0) "Pressure";
+  Real T(unit = "K") "Temperature";
+  Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
+  Real Pdew(unit = "Pa", min = 0) "dew point pressure";
+  Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
+  Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
+  Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
+  //Internal variables
+  Real Pbublc(unit = "Pa") "Bubble pressure from the equation of state";
+  Real Pdewc(unit = "Pa") "Dew pressure from the equation of state";
+  Real Kbubl_c[Nc], Kdew_c[Nc] "K-values at the bubble and dew points";
+  Boolean bublok, dewok "Saturation iterations converged (false: no bubble or dew point, e.g. above the cricondentherm)";
+  Real HdepL(unit = "kJ/kmol"), HdepV(unit = "kJ/kmol") "Enthalpy departures from the ideal gas";
+  Real SdepL(unit = "kJ/(kmol.K)"), SdepV(unit = "kJ/(kmol.K)") "Entropy departures from the ideal gas at T, P";
+
+equation
+  for i in 1:Nc loop
+    Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
+    gma_c[i] = 1;
+  end for;
+//Flash at T and P: K-values from an internal flash of the feed, so the stream's Rachford-Rice
+//equation sees K-values that depend on z, T and P only (at the solution these are
+//phi_liq(x)/phi_vap(y) for the stream's own x and y)
+  K_c = flashK(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T, P, Pbubl, Kbubl_c, Pdew, Kdew_c);
+//Bubble and dew points of the feed, solved inside a function so that the trivial solution
+//(incipient phase = feed, both on the same root of the cubic) cannot be reached.
+//The stream computes Pbubl = sum(gmabubl_c z Psat / philiqbubl_c) and
+//Pdew = 1 / sum(z phivapdew_c / (gmadew_c Psat)); with the K-values at the saturation point
+//these reproduce Pbublc and Pdewc.
+  (Pbublc, Kbubl_c, bublok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T, true);
+  (Pdewc, Kdew_c, dewok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T, false);
+//Without a bubble point (temperature above the mixture critical point) the dew pressure bounds
+//the liquid side; without either (above the cricondentherm) the fluid is treated as vapour.
+  for i in 1:Nc loop
+    gmabubl_c[i] = if bublok then Kbubl_c[i] * Pbublc / Pvap_c[i] elseif dewok then Pdewc / Pvap_c[i] else 1e12 / Pvap_c[i];
+    philiqbubl_c[i] = 1;
+    gmadew_c[i] = if dewok then Kdew_c[i] * Pdewc / Pvap_c[i] elseif bublok then Pbublc / Pvap_c[i] else 1e12 / Pvap_c[i];
+    phivapdew_c[i] = 1;
+  end for;
+//Enthalpy and entropy: ideal gas + departure. The stream's liquid component properties are
+//ideal gas - heat of vaporisation (enthalpy) and ideal gas at Psat - heat of vaporisation / T
+//(entropy), so those terms are added back here.
+  (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[2, :], T, P, true);
+  (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[3, :], T, P, false);
+  Hres_p[1] = 0;
+  Sres_p[1] = 0;
+  Hres_p[2] = HdepL + sum(x_pc[2, i] * HV(C[i].HOV, C[i].Tc, T) for i in 1:Nc);
+  Sres_p[2] = SdepL + sum(x_pc[2, i] * (HV(C[i].HOV, C[i].Tc, T) / T + Modelica.Constants.R * log(Pvap_c[i] / P)) for i in 1:Nc);
+  Hres_p[3] = HdepV;
+  Sres_p[3] = SdepV;
+  Cpres_p[:] = zeros(3);
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Common part of the cubic equation-of-state property packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong\">SoaveRedlichKwong</a>. A package that extends it sets <code>eos</code> and the binary interaction parameters <code>kij_c</code>; the equations are in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.CubicEOS\">CubicEOS</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy and entropy of both phases are ideal gas plus the equation-of-state departure. The heat capacity is that of the ideal-gas and liquid correlations (no departure term).</p></body></html>"));
+end CubicEquationOfState;

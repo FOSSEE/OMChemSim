@@ -174,6 +174,40 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
   annotation(
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Peng-Robinson equation of state when temperature, pressure, composition and flow are known.</span></body></html>"));
   end PengRobinson;
+
+  model SoaveRedlichKwong "Material stream simulated with Soave-Redlich-Kwong property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter data.Nbutane but;
+    extends Simulator.Streams.MaterialStream(Nc = 4, C = {meth, eth, prop, but});
+    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong(Nc = 4, C = {meth, eth, prop, but});
+  equation
+    P = 1500000;
+    T = 280;
+    x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Soave-Redlich-Kwong equation of state when temperature, pressure, composition and flow are known. The stream is the same as in the PengRobinson example, so the two equations can be compared.</span></body></html>"));
+  end SoaveRedlichKwong;
+
+  model PengRobinson1978 "Material stream simulated with Peng-Robinson (1978) property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Propane prop;
+    parameter data.Ndecane dec;
+    parameter data.Nhexadecane hex;
+    extends Simulator.Streams.MaterialStream(Nc = 4, C = {meth, prop, dec, hex});
+    extends Simulator.Files.ThermodynamicPackages.PengRobinson1978(Nc = 4, C = {meth, prop, dec, hex});
+  equation
+    P = 2000000;
+    T = 450;
+    x_pc[1, :] = {0.2, 0.2, 0.3, 0.3};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of methane, propane, n-decane and n-hexadecane with the Peng-Robinson (1978) equation of state when temperature, pressure, composition and flow are known. n-Hexadecane has an acentric factor above 0.491, so the 1978 alpha function gives different results from the 1976 one.</span></body></html>"));
+  end PengRobinson1978;
   annotation(
     Documentation(info = "<html>
 <p>This is a package consisting of examples demonstrating different ways in which a material stream can be defined and simulated. Following are the different examples of material stream simulation which are available in this package:
@@ -188,6 +222,8 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.NRTL\" style=\"font-size: 12px;\">NRTL</a>: Created to simulate a material stream with NRTL when temperature and pressure conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.GraysonStreed\" style=\"font-size: 12px;\">GraysonStreed</a>: Created to simulate a material stream with Grayson-Streed when temperature and pressure conditions are known. Grayson Streed parameters are also defined.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson\" style=\"font-size: 12px;\">PengRobinson</a>: Created to simulate a material stream with the Peng-Robinson equation of state when temperature and pressure conditions are known.</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.SoaveRedlichKwong\" style=\"font-size: 12px;\">SoaveRedlichKwong</a>: Created to simulate a material stream with the Soave-Redlich-Kwong equation of state when temperature and pressure conditions are known.</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson1978\" style=\"font-size: 12px;\">PengRobinson1978</a>: Created to simulate a material stream of light and heavy hydrocarbons with the Peng-Robinson (1978) equation of state when temperature and pressure conditions are known.</li>
 </ol>
 </p>
 <p>&nbsp;</p>

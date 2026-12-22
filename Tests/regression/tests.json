@@ -293,6 +293,13 @@
    ]
   },
   {
+   "name": "CSTRChecks.WithNRTL",
+   "model": "CSTRChecks.WithNRTL",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
    "name": "ReactionInvariance.PFR",
    "model": "ReactionInvariance.PFR",
    "files": [

@@ -25,10 +25,6 @@ within Simulator.UnitOperations.DistillationColumn;
     Real Hvapout_c[Nc](each unit = "kJ/kmol",each start=Hvapg) "Outlet components vapor molar enthalpy";
     Real Hliqout_c[Nc](each unit = "kJ/kmol",each start=Hliqg) "Outlet components liquid molar enthalpy";
     
-    Real Pdmy1, Tdmy1, xdmy1_pc[3,Nc], Fdmy1,Hdmy1, Sdmy1, xvapdmy1;
-    
-    
-  //this is adjustment done since OpenModelica 1.11 is not handling array modification properly
     String OutType(start = "Null");
     //L or V
     replaceable Simulator.Files.Interfaces.matConn In(Nc = Nc) if Bin annotation(
@@ -48,31 +44,17 @@ within Simulator.UnitOperations.DistillationColumn;
     Simulator.Files.Interfaces.enConn En annotation(
       Placement(visible = true, transformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   extends GuessModels.InitialGuess;
+  protected
+    Simulator.Files.Interfaces.matConn Feed(Nc = Nc) "Feed of the tray: In, or the zero feed In_Dmy";
         
   equation
 //connector equation
-    if Bin then
-      In.P = Pdmy1;
-//this is adjustment done since OpenModelica 1.11 is not handling array modification properly
-      In.T = Tdmy1;
-      In.x_pc = xdmy1_pc;
-      In.F = Fdmy1;
-      In.H = Hdmy1;
-      In.S = Sdmy1;
-      In.xvap = xvapdmy1;
-    else
-      In_Dmy.P = Pdmy1;
-      In_Dmy.T = Tdmy1;
-      In_Dmy.x_pc = xdmy1_pc;
-      In_Dmy.F = Fdmy1;
-      In_Dmy.H = Hdmy1;
-      In_Dmy.S = Sdmy1;
-      In_Dmy.xvap = xvapdmy1;
-    end if;
-//this is adjustment done since OpenModelica 1.11 is not handling array modification properly
-    xdmy1_pc[1, :] = xin_c[:];
-    Hdmy1 = Hin;
-    Fdmy1 = Fin;
+//Feed: Feed is connected to the feed connector In if the tray has a feed (Bin), otherwise to In_Dmy, which is all zeros
+    connect(In, Feed);
+    connect(In_Dmy, Feed);
+    xin_c[:] = Feed.x_pc[1, :];
+    Hin = Feed.H;
+    Fin = Feed.F;
     
     Out.P = P;
     Out.T = T;

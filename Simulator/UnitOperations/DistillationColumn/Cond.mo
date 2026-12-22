@@ -42,18 +42,17 @@ within Simulator.UnitOperations.DistillationColumn;
       Placement(visible = true, transformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     
     extends GuessModels.InitialGuess;
+    protected
+      Simulator.Files.Interfaces.matConn Feed(Nc = Nc) "Feed: In, or the zero feed In_Dmy";
     
   equation
 //connector equation
-    if Bin then
-      In.x_pc[1, :] = xin_c[:];
-      In.H = Hin;
-      In.F = Fin;
-    else
-      In_Dmy.x_pc[1, :] = xin_c[:];
-      In_Dmy.H = Hin;
-      In_Dmy.F = Fin;
-    end if;
+//Feed: Feed is connected to the feed connector In if there is a feed (Bin), otherwise to In_Dmy, which is all zeros
+    connect(In, Feed);
+    connect(In_Dmy, Feed);
+    xin_c[:] = Feed.x_pc[1, :];
+    Hin = Feed.H;
+    Fin = Feed.F;
     
     Out.P = P;
     Out.T = T;

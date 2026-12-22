@@ -39,8 +39,7 @@ within Simulator.UnitOperations.DistillationColumn;
     //  Placement(visible = true, transformation(origin = {-34, -54}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-70, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0))); //Commented out since energy connectors don't have Nc parameters
     replaceable Simulator.UnitOperations.DistillationColumn.Cond condenser(Nc = Nc, C = C, Ctype = Ctype, Bin = Bin_t[1]);
     replaceable Simulator.UnitOperations.DistillationColumn.Reb  reboiler(Nc = Nc, C = C, Bin = Bin_t[Nt]);
-    parameter Boolean Bin_tray[Nt-2] = Bin_t[2:Nt-1]; //Temporary workaround until bug is fixed
-    replaceable Simulator.UnitOperations.DistillationColumn.DistTray tray[2](each Nc = Nc, each C = C, Bin = Bin_tray);
+    replaceable Simulator.UnitOperations.DistillationColumn.DistTray tray[2](each Nc = Nc, each C = C, Bin = Bin_t[2:Nt - 1]);
     
   equation
   for i in 1:Ni loop
@@ -49,14 +48,7 @@ within Simulator.UnitOperations.DistillationColumn;
     elseif InT_s[i] == Nt then
       connect(In_s[i], reboiler.In);
     elseif InT_s[i] > 1 and InT_s[i] < Nt then
-//this is adjustment done since OpenModelica 1.11 is not handling array modification properly
-      In_s[i].P = tray[InT_s[i] - 1].Pdmy1;
-      In_s[i].T = tray[InT_s[i] - 1].Tdmy1;
-      In_s[i].F = tray[InT_s[i] - 1].Fdmy1;
-      In_s[i].x_pc = tray[InT_s[i] - 1].xdmy1_pc;
-      In_s[i].H = tray[InT_s[i] - 1].Hdmy1;
-      In_s[i].S = tray[InT_s[i] - 1].Sdmy1;
-      In_s[i].xvap = tray[InT_s[i] - 1].xvapdmy1;
+      connect(In_s[i], tray[InT_s[i] - 1].In);
     end if;
   end for;
     connect(condenser.Out, Dist);

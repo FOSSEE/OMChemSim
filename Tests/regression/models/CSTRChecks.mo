@@ -13,7 +13,7 @@ package CSTRChecks "Checks for the CSTR model"
     parameter data.GeneralProperties C[Nc] = {aca, meth, mea, wat};
     parameter Integer Nc = 4;
     Simulator.Examples.CSTR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
-    Reactor B1(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, Mode = "Define_Out_Temperature", Nc = Nc, Nr = 1, Pdel = 0, Phase = 2, Tdef = 330, V = 1);
+    Reactor B1(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, Phase = 2, Tdef = 330, V = 1);
   equation
     connect(B1.Out, S2.In);
     connect(S1.Out, B1.In);

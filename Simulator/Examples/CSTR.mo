@@ -18,7 +18,7 @@ package CSTR "Example of Simulating a Continuous Stirred Tank Reactor"
     parameter data.Ethyleneglycol eg;
     parameter data.GeneralProperties C[Nc] = {e, w, eg};
     parameter Integer Nc = 3;
-    Simulator.UnitOperations.CSTR B1(C = C, Mode = "Define_Out_Temperature", Nc = Nc, Pdel = 0, Phase = 1, Tdef = 350, V = 1) annotation(
+    Simulator.UnitOperations.CSTR B1(C = C, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Pdel = 0, Phase = 1, Tdef = 350, V = 1) annotation(
       Placement(visible = true, transformation(origin = {1, -1}, extent = {{-17, -17}, {17, 17}}, rotation = 0)));
     Simulator.Examples.CSTR.MS S1(C = C, Nc = Nc) annotation(
       Placement(visible = true, transformation(origin = {-50, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -50,7 +50,7 @@ package CSTR "Example of Simulating a Continuous Stirred Tank Reactor"
       Placement(visible = true, transformation(origin = {-62, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.CSTR.MS S2(C = C, Nc = Nc) annotation(
       Placement(visible = true, transformation(origin = {54, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Simulator.UnitOperations.CSTR B1(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, Mode = "Define_Out_Temperature", Nc = Nc, Nr = 1, Pdel = 0, Phase = 3, Tdef = 360, V = 10) annotation(
+    Simulator.UnitOperations.CSTR B1(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, Phase = 3, Tdef = 360, V = 10) annotation(
       Placement(visible = true, transformation(origin = {0, 0}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
   equation
     connect(B1.Out, S2.In) annotation(

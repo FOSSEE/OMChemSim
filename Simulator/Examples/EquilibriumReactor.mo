@@ -24,7 +24,7 @@ model EqReactorSimulation_Ex1 "Calculation of reaction conversion from equilibri
     Placement(visible = true, transformation(origin = {-108, 46}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
   Simulator.Examples.EquilibriumReactor.MS S2(Nc = Nc, C = C) annotation(
     Placement(visible = true, transformation(origin = {88, -46}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
-  Simulator.UnitOperations.EquilibriumReactor B1(Basis = "Activity",C = C, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5}, Mode = "Isothermal", Nc = Nc, Phase = "Vapour", Rmode = "ConstantK") annotation(
+  Simulator.UnitOperations.EquilibriumReactor B1(Basis = "Activity",C = C, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5}, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Phase = "Vapour", Rmode = "ConstantK") annotation(
     Placement(visible = true, transformation(origin = {-2, 10}, extent = {{28, 28}, {-28, -28}}, rotation = 180)));
 
   equation
@@ -54,7 +54,7 @@ model EqReactorSimulation_Ex2 "Calculation of reaction conversion from equilibri
     Placement(visible = true, transformation(origin = {-118, 48}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
   Simulator.Examples.EquilibriumReactor .MS S2(Nc = Nc, C = C) annotation(
     Placement(visible = true, transformation(origin = {88, -46}, extent = {{-20, -20}, {20, 20}}, rotation = 0)));
-  Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, Mode = "Adiabatic", Basis = "PartialPressure", Phase = "Vapour") annotation(
+  Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, OperatingMode = Simulator.Types.ReactorMode.Adiabatic, Basis = "PartialPressure", Phase = "Vapour") annotation(
     Placement(visible = true, transformation(origin = {-4, 10}, extent = {{28, 28}, {-28, -28}}, rotation = 180)));
   equation
   S1.T = 343.15;

@@ -9,8 +9,13 @@ model ConversionReactor "Model of a conversion reactor to calculate the outlet s
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
    parameter Integer Nc "Number of components" annotation(
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-   parameter String CalcMode = "Isothermal" "Required mode of operation: ''Isothermal'', ''Define_Out_Temperature'', ''Adiabatic''" annotation(
+  parameter Simulator.Types.ReactorMode OperatingMode = Simulator.Types.ReactorMode.Isothermal "Thermal mode: isothermal, outlet temperature Tdef, or adiabatic" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter String CalcMode = "" "Deprecated, removed in version 3.0: use OperatingMode. If set, it overrides OperatingMode: ''Isothermal'', ''Define_Out_Temperature'', ''Adiabatic''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.ReactorMode OperatingMode_used = if CalcMode == "Isothermal" then Simulator.Types.ReactorMode.Isothermal elseif CalcMode == "Define_Out_Temperature" then Simulator.Types.ReactorMode.OutletTemperature elseif CalcMode == "Adiabatic" then Simulator.Types.ReactorMode.Adiabatic else OperatingMode "OperatingMode, or the value given by the deprecated CalcMode" annotation(Evaluate = true);
+public
   parameter Real Tdef(unit = "K") = 300 "Defined outlet temperature, applicable if Define_Out_Temperature mode is chosen" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
@@ -51,6 +56,7 @@ model ConversionReactor "Model of a conversion reactor to calculate the outlet s
   
   extends GuessModels.InitialGuess;
 equation
+  assert(CalcMode == "" or CalcMode == "Isothermal" or CalcMode == "Define_Out_Temperature" or CalcMode == "Adiabatic", "Conversion reactor: CalcMode = \"" + CalcMode + "\" is not one of \"Isothermal\", \"Define_Out_Temperature\", \"Adiabatic\". Better: leave CalcMode empty and set OperatingMode = Simulator.Types.ReactorMode.Isothermal, OutletTemperature or Adiabatic.");
 //=============================================================================
 //Connector Equations
   In.P = Pin;
@@ -84,13 +90,13 @@ equation
   Pin - Pdel = Pout;
 //=============================================================================
 //Energy Balance
-  if CalcMode == "Isothermal" then
+  if OperatingMode_used == Simulator.Types.ReactorMode.Isothermal then
     Tin = Tout;
     energy.Q = Hout * Fout - Hin * Fin + sum(Hr_r .* Fin .* xin_c[BC_r] .* X_r);
-  elseif CalcMode == "Adiabatic" then
+  elseif OperatingMode_used == Simulator.Types.ReactorMode.Adiabatic then
     Hout * Fout + sum(Hr_r .* Fin .* xin_c[BC_r] .* X_r) = Hin * Fin;
     energy.Q = 0;
-  elseif CalcMode == "Define_Out_Temperature" then
+  else
     Tout = Tdef;
     energy.Q = Hout * Fout - Hin * Fin + sum(Hr_r .* Fin .* xin_c[BC_r] .* X_r);
   end if;
@@ -99,5 +105,5 @@ annotation(
     Icon(coordinateSystem(extent = {{-100, -200}, {100, 200}}, initialScale = 0.1)),
     Diagram(coordinateSystem(extent = {{-100, -200}, {100, 200}}, initialScale = 0.1)),
     __OpenModelica_commandLineOptions = "",
- Documentation(info = "<html><head></head><body><div>The <b>Conversion Reactor</b>&nbsp;is used to calculate the mole fraction of components at outlet stream when the conversion of base component for the reaction is defined.</div><div><br></div><div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The conversion reactor model have following connection ports:</span></div><div style=\"font-size: 12px;\"><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">heat added</span></li></ul></ol></div></div></div><div><br></div>To simulate a conversion reactor, following calculation parameters must be provided:<div><ol><li>Calculation Mode (<b>CalcMode</b>)</li><li>Outlet Temperature&nbsp;(<b>Tdef</b>)&nbsp;(If calculation mode is Define_Out_Temperature)</li><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>BC_r</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Conversion of Base Component (<b>X_r</b>)</li><li>Pressure Drop (<b>Pdel</b>)</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">All the above variables are of type <i>parameter Real</i> except the first one (<b>CalcMode</b>) which is of type&nbsp;<i>parameter String</i>. It can have either of the sting values among following:</span></div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><ol><li><b>Isothermal</b>: If the reactor is operated isothermally</li><li><b>Define_Out_Temperature</b>: If the reactor is operated at specified outlet temperature</li><li><b>Adiabatic</b>: If the reactor is operated adiabatically</li></ol></div></div><div><div style=\"font-size: 12px;\">During simulation, their values can specified directly under&nbsp;<b>Reactor Specifications</b>&nbsp;by double clicking on the reactor model instance.</div></div></div><div><br></div><div><br></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Conversion Reactor, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.CR\" style=\"font-size: 12px;\">Conversion Reactor Example</a><span style=\"font-size: 12px;\">.</span></div><div><br></div></body></html>"));
+ Documentation(info = "<html><head></head><body><div>The <b>Conversion Reactor</b>&nbsp;is used to calculate the mole fraction of components at outlet stream when the conversion of base component for the reaction is defined.</div><div><br></div><div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The conversion reactor model have following connection ports:</span></div><div style=\"font-size: 12px;\"><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">heat added</span></li></ul></ol></div></div></div><div><br></div>To simulate a conversion reactor, following calculation parameters must be provided:<div><ol><li>Operating Mode (<b>OperatingMode</b>)</li><li>Outlet Temperature&nbsp;(<b>Tdef</b>)&nbsp;(if OperatingMode is OutletTemperature)</li><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>BC_r</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Conversion of Base Component (<b>X_r</b>)</li><li>Pressure Drop (<b>Pdel</b>)</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">All the above variables are of type <i>parameter Real</i> except the first one (<b>OperatingMode</b>), which is of type <a href=\"modelica://Simulator.Types.ReactorMode\">Simulator.Types.ReactorMode</a> (a drop-down list in OMEdit; default Isothermal):</span></div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><ol><li><b>Isothermal</b>: If the reactor is operated isothermally</li><li><b>OutletTemperature</b>: If the reactor is operated at specified outlet temperature</li><li><b>Adiabatic</b>: If the reactor is operated adiabatically</li></ol><p>The older text option <b>CalcMode</b> (<i>\"Isothermal\"</i>, <i>\"Define_Out_Temperature\"</i> or <i>\"Adiabatic\"</i>) still works in version 2.x and overrides OperatingMode when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p></div></div><div><div style=\"font-size: 12px;\">During simulation, their values can specified directly under&nbsp;<b>Reactor Specifications</b>&nbsp;by double clicking on the reactor model instance.</div></div></div><div><br></div><div><br></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Conversion Reactor, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.CR\" style=\"font-size: 12px;\">Conversion Reactor Example</a><span style=\"font-size: 12px;\">.</span></div><div><br></div></body></html>"));
  end ConversionReactor;

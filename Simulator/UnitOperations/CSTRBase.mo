@@ -9,8 +9,13 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
   import Simulator.Files.*;
   import Simulator.Files.ThermodynamicFunctions.*;
   extends Simulator.Files.Icons.CSTR;
-  parameter String Mode "Required mode of operation: Isothermal, Define_Out_Temperature, Adiabatic" annotation(
+  parameter Simulator.Types.ReactorMode OperatingMode = Simulator.Types.ReactorMode.Isothermal "Thermal mode: isothermal, outlet temperature Tdef, or adiabatic" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter String Mode = "" "Deprecated, removed in version 3.0: use OperatingMode. If set, it overrides OperatingMode: ''Isothermal'', ''Define_Out_Temperature'', ''Adiabatic''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.ReactorMode OperatingMode_used = if Mode == "Isothermal" then Simulator.Types.ReactorMode.Isothermal elseif Mode == "Define_Out_Temperature" then Simulator.Types.ReactorMode.OutletTemperature elseif Mode == "Adiabatic" then Simulator.Types.ReactorMode.Adiabatic else OperatingMode "OperatingMode, or the value given by the deprecated Mode" annotation(Evaluate = true);
+public
   parameter Integer Nc "Number of Components" annotation(
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
   //parameter Integer Nr "Number of Reactions";
@@ -66,6 +71,7 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
 
 
 equation
+  assert(Mode == "" or Mode == "Isothermal" or Mode == "Define_Out_Temperature" or Mode == "Adiabatic", "CSTR: Mode = \"" + Mode + "\" is not one of \"Isothermal\", \"Define_Out_Temperature\", \"Adiabatic\". Better: leave Mode empty and set OperatingMode = Simulator.Types.ReactorMode.Isothermal, OutletTemperature or Adiabatic.");
 //===============================================================================
 //Connector-Equations
   In.P = Pin;
@@ -162,19 +168,19 @@ Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
 //Energy Balance
 //===============================================================================
 //Isothermal Operation
-  if Mode == "Isothermal" then
+  if OperatingMode_used == Simulator.Types.ReactorMode.Isothermal then
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
     Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
     Tin = Tout;
 //===============================================================================
 //Outlet Temperature Defined
-  elseif Mode == "Define_Out_Temperature" then
+  elseif OperatingMode_used == Simulator.Types.ReactorMode.OutletTemperature then
     Tout = Tdef;
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
     Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
 //===============================================================================
 //Adiabatic Operation
-  elseif Mode == "Adiabatic" then
+  else
     Q = 0;
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
     Fin * Hin + Q = Fout_p[1] * Hout + Hr;

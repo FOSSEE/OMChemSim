@@ -13,6 +13,6 @@ function PerformancePFR "Function to return the integral of the Integral functio
   output Real V "Reactor volume";
 algorithm
   V := Modelica.Math.Nonlinear.quadratureLobatto(function Integral(Nc = Nc, Base_comp = Base_comp, DO_c = DO_c, Co_c = Co_c, Coef_c = Coef_c, Fao = F, k = k), 0, X);
-  annotation(
+  annotation(obsolete = "Obsolete, removed in version 3.0: the PFR now uses DesignVolume (correct for every rate basis); this one is only right for MolarConcentration",
     Documentation(info = "<html><head></head><body>This function using an adaptive Lobattor rule calls the <a href = \"modelica://Modelica.Math.Nonlinear.quadratureLobatto\">QuadratureLobatto</a> function and return the integral of the <a href = \"modelica://Simulator.UnitOperations.PFR.Integral\">Integral</a> function used in performace equation of a PFR:<p>V = F<sub>A0</sub> &int;<sub>0</sub><sup>X</sup> dX / (-r<sub>A</sub>)</p><p>where A is the base component.</p></body></html>"));
 end PerformancePFR;

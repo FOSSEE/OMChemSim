@@ -27,7 +27,7 @@ package EquilibriumChecks "EquilibriumReactor checks against closed-form equilib
   model LiquidActivity "Phase = Liquid, Basis = Activity, K = 4: ideal solution gives x_EtOAc = x_H2O = 1/3"
     extends Modelica.Icons.Example;
     extends Esterification;
-    Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, Coef_cr = {{-1}, {-1}, {1}, {1}}, Kg = {4}, OperatingMode = Simulator.Types.ReactorMode.Isothermal, KBasis = Simulator.Types.EquilibriumBasis.Activity, ReactingPhase = Simulator.Types.ReactionPhase.Liquid, Rmode = "ConstantK");
+    Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, Coef_cr = {{-1}, {-1}, {1}, {1}}, Kg = {4}, OperatingMode = Simulator.Types.ReactorMode.Isothermal, KBasis = Simulator.Types.EquilibriumBasis.Activity, ReactingPhase = Simulator.Types.ReactionPhase.Liquid);
     Simulator.Streams.EnergyStream E1;
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In); connect(B1.enConn, E1.In);
@@ -40,7 +40,7 @@ package EquilibriumChecks "EquilibriumReactor checks against closed-form equilib
     extends Esterification;
     parameter Real Tdef = 320;
     parameter Real Kpp = 4 * product(Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tdef) ^ nu[i] for i in 1:Nc);
-    Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, Coef_cr = {{-1}, {-1}, {1}, {1}}, Kg = {Kpp}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Tdef = Tdef, KBasis = Simulator.Types.EquilibriumBasis.PartialPressure, ReactingPhase = Simulator.Types.ReactionPhase.Liquid, Rmode = "ConstantK");
+    Simulator.UnitOperations.EquilibriumReactor B1(C = C, Nc = Nc, Coef_cr = {{-1}, {-1}, {1}, {1}}, Kg = {Kpp}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Tdef = Tdef, KBasis = Simulator.Types.EquilibriumBasis.PartialPressure, ReactingPhase = Simulator.Types.ReactionPhase.Liquid);
     Simulator.Streams.EnergyStream E1;
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In); connect(B1.enConn, E1.In);
@@ -59,7 +59,7 @@ package EquilibriumChecks "EquilibriumReactor checks against closed-form equilib
     parameter Real nu[Nc] = {-2, -1, 1};
     parameter Real yMexact = 0.041959673806438065 "Independent calculation (brentq) at Pout = 81325 Pa";
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
-    Simulator.UnitOperations.EquilibriumReactor B1(KBasis = Simulator.Types.EquilibriumBasis.Activity, C = C, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5}, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Rmode = "ConstantK", Pdel = 20000);
+    Simulator.UnitOperations.EquilibriumReactor B1(KBasis = Simulator.Types.EquilibriumBasis.Activity, C = C, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5}, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Pdel = 20000);
     Simulator.Streams.EnergyStream E1;
     Real xi, Qbal(unit = "W");
   equation

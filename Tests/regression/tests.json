@@ -55,6 +55,14 @@
    "model": "Simulator.BinaryPhaseEnvelope.SRK.Txy"
   },
   {
+   "name": "BinaryPhaseEnvelope.LKP.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.LKP.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.LKP.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.LKP.Txy"
+  },
+  {
    "name": "BinaryPhaseEnvelope.UNIFAC.Pxy",
    "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy"
   },
@@ -103,6 +111,29 @@
   {
    "name": "Examples.CompoundSeparator.CompSepSimulation",
    "model": "Simulator.Examples.CompoundSeparator.CompSepSimulation"
+  },
+  {
+   "name": "CompoundSeparatorChecks.OldTextOptions",
+   "model": "CompoundSeparatorChecks.OldTextOptions",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.PartlyOldTextOption",
+   "model": "CompoundSeparatorChecks.PartlyOldTextOption",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.MisspeltTextOption",
+   "model": "CompoundSeparatorChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the compound separator's assertion must reject it (OpenModelica already does so while translating the model)"
   },
   {
    "name": "Examples.Compressor.CompressorSimulation",
@@ -166,6 +197,32 @@
    ]
   },
   {
+   "name": "EquilibriumConstantChecks.TemperatureFunction",
+   "model": "EquilibriumConstantChecks.TemperatureFunction",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumConstantChecks.OldTextOption",
+   "model": "EquilibriumConstantChecks.OldTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumConstantChecks.MisspeltTextOption",
+   "model": "EquilibriumConstantChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the equilibrium reaction's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.Expander.ExpanderSimulation",
    "model": "Simulator.Examples.Expander.ExpanderSimulation"
   },
@@ -187,6 +244,40 @@
    "files": [
     "Tests/regression/models/HeatExchangerChecks.mo"
    ]
+  },
+  {
+   "name": "HeatExchangerChecks.OldTextOptions",
+   "model": "HeatExchangerChecks.OldTextOptions",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltMode",
+   "model": "HeatExchangerChecks.MisspeltMode",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltCase",
+   "model": "HeatExchangerChecks.MisspeltCase",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltLayout",
+   "model": "HeatExchangerChecks.MisspeltLayout",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
   },
   {
    "name": "Examples.Heater.HeaterSimulation",
@@ -239,6 +330,14 @@
   {
    "name": "Examples.MaterialStream.SoaveRedlichKwong",
    "model": "Simulator.Examples.MaterialStream.SoaveRedlichKwong"
+  },
+  {
+   "name": "Examples.MaterialStream.PengRobinsonLeeKesler",
+   "model": "Simulator.Examples.MaterialStream.PengRobinsonLeeKesler"
+  },
+  {
+   "name": "Examples.MaterialStream.LeeKeslerPlocker",
+   "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker"
   },
   {
    "name": "Examples.MaterialStream.PengRobinson1978",
@@ -584,6 +683,125 @@
    ]
   },
   {
+   "name": "PFRBasisChecks.LiquidMolarConc",
+   "model": "PFRBasisChecks.LiquidMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassConc",
+   "model": "PFRBasisChecks.LiquidMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMoleFrac",
+   "model": "PFRBasisChecks.LiquidMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassFrac",
+   "model": "PFRBasisChecks.LiquidMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMolarConc2",
+   "model": "PFRBasisChecks.LiquidMolarConc2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassConc2",
+   "model": "PFRBasisChecks.LiquidMassConc2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMoleFrac2",
+   "model": "PFRBasisChecks.LiquidMoleFrac2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassFrac2",
+   "model": "PFRBasisChecks.LiquidMassFrac2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMassConc",
+   "model": "PFRBasisChecks.MixtureMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMoleFrac",
+   "model": "PFRBasisChecks.MixtureMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMassFrac",
+   "model": "PFRBasisChecks.MixtureMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMolarConc",
+   "model": "PFRBasisChecks.VapourMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMassConc",
+   "model": "PFRBasisChecks.VapourMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMoleFrac",
+   "model": "PFRBasisChecks.VapourMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMassFrac",
+   "model": "PFRBasisChecks.VapourMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMoleFrac",
+   "model": "PFRBasisChecks.CrackingMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMassFrac",
+   "model": "PFRBasisChecks.CrackingMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
    "name": "EntropyChecks.TwoPhaseGibbs",
    "model": "EntropyChecks.TwoPhaseGibbs",
    "files": [
@@ -721,6 +939,97 @@
    "model": "PR78Checks.ValveExpansion",
    "files": [
     "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Liquid",
+   "model": "LKPChecks.Liquid",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.TwoPhase",
+   "model": "LKPChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Vapour",
+   "model": "LKPChecks.Vapour",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.TwoPhaseHot",
+   "model": "LKPChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Hydrogen",
+   "model": "LKPChecks.Hydrogen",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.PHInversion",
+   "model": "LKPChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.ValveExpansion",
+   "model": "LKPChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.Liquid",
+   "model": "PRLKChecks.Liquid",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.TwoPhase",
+   "model": "PRLKChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.Vapour",
+   "model": "PRLKChecks.Vapour",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.TwoPhaseHot",
+   "model": "PRLKChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.PHInversion",
+   "model": "PRLKChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.ValveExpansion",
+   "model": "PRLKChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
    ]
   },
   {

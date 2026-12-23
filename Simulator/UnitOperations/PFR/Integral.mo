@@ -20,6 +20,6 @@ algorithm
     end if;
   end for;
   y := Fao / Rate;
-  annotation(
+  annotation(obsolete = "Obsolete, removed in version 3.0: the PFR now uses DesignIntegrand (correct for every rate basis); this one is only right for MolarConcentration",
     Documentation(info = "<html><head></head><body>Integrand F<sub>A0</sub>/(-r<sub>A</sub>) of the PFR performance equation, as a function of the conversion u of the base component A. Each concentration follows the stoichiometry, C<sub>i</sub> = C<sub>i0</sub> + (&nu;<sub>i</sub>/|&nu;<sub>A</sub>|) C<sub>A0</sub> u, at constant density, and -r<sub>A</sub> = k &prod; C<sub>i</sub><sup>DO<sub>i</sub></sup>.</body></html>"));
 end Integral;

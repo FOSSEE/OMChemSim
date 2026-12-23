@@ -207,6 +207,39 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Soave-Redlich-Kwong equation of state when temperature, pressure, composition and flow are known. The stream is the same as in the PengRobinson example, so the two equations can be compared.</span></body></html>"));
   end SoaveRedlichKwong;
 
+  model PengRobinsonLeeKesler "Material stream simulated with Peng-Robinson / Lee-Kesler property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter data.Nbutane but;
+    extends Simulator.Streams.MaterialStream(Nc = 4, C = {meth, eth, prop, but});
+    extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler(Nc = 4, C = {meth, eth, prop, but});
+  equation
+    P = 1500000;
+    T = 280;
+    x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with Peng-Robinson phase equilibrium and Lee-Kesler enthalpy and entropy, when temperature, pressure, composition and flow are known. The stream is the same as in the PengRobinson example: the phase split is identical, the enthalpies differ.</span></body></html>"));
+  end PengRobinsonLeeKesler;
+
+  model LeeKeslerPlocker "Material stream simulated with Lee-Kesler-Plocker property package"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Hydrogen hyd;
+    parameter data.Propane prop;
+    parameter data.Nhexane hex;
+    extends Simulator.Streams.MaterialStream(Nc = 3, C = {hyd, prop, hex});
+    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker(Nc = 3, C = {hyd, prop, hex});
+  equation
+    P = 3000000;
+    T = 350;
+    x_pc[1, :] = {0.15, 0.25, 0.6};
+    F_p[1] = 100;
+  annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of hydrogen, propane and n-hexane at 30 bar and 350 K with the Lee-Kesler-Plocker correlation, when temperature, pressure, composition and flow are known. Hydrogen uses its effective (quantum-corrected) critical constants.</span></body></html>"));
+  end LeeKeslerPlocker;
+
   model PengRobinson1978 "Material stream simulated with Peng-Robinson (1978) property package"
     import data = Simulator.Files.ChemsepDatabase;
     parameter data.Methane meth;
@@ -239,6 +272,8 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.GraysonStreed\" style=\"font-size: 12px;\">GraysonStreed</a>: Created to simulate a material stream with Grayson-Streed when temperature and pressure conditions are known. Grayson Streed parameters are also defined.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson\" style=\"font-size: 12px;\">PengRobinson</a>: Created to simulate a material stream with the Peng-Robinson equation of state when temperature and pressure conditions are known.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.SoaveRedlichKwong\" style=\"font-size: 12px;\">SoaveRedlichKwong</a>: Created to simulate a material stream with the Soave-Redlich-Kwong equation of state when temperature and pressure conditions are known.</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinsonLeeKesler\" style=\"font-size: 12px;\">PengRobinsonLeeKesler</a>: Created to simulate a material stream with Peng-Robinson phase equilibrium and Lee-Kesler enthalpy and entropy when temperature and pressure conditions are known.</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.LeeKeslerPlocker\" style=\"font-size: 12px;\">LeeKeslerPlocker</a>: Created to simulate a material stream containing hydrogen with the Lee-Kesler-Plocker correlation when temperature and pressure conditions are known.</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PengRobinson1978\" style=\"font-size: 12px;\">PengRobinson1978</a>: Created to simulate a material stream of light and heavy hydrocarbons with the Peng-Robinson (1978) equation of state when temperature and pressure conditions are known.</li>
 </ol>
 </p>

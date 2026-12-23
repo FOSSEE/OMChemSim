@@ -248,13 +248,244 @@ Additionally one of the following input variables must be defined:
 These variables are declared of type Real.
 During simulation, value of one of these variables need to be defined in the equation section.
 
-Simulating a Adiabatic Compressor
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Simulating an Adiabatic Compressor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Consider the following problem statement:
+
+- **Component System**: Benzene, Toluene
+- **Thermodynamics**: Raoult's Law
+- **Feed**: 100 mol/s of vapor, equimolar, at 410 K and 202650 Pa
+- **Specifications**: pressure increase of 10000 Pa and an efficiency of 75%
+
+The steps below create and simulate this compressor.
+
+1. Create a package named ``Compressor``.
+
+2. Create a model named ``MS`` inside ``Compressor``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+
+   .. code-block:: modelica
+
+      extends Simulator.Streams.MaterialStream;
+      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+
+3. Create a model named ``AdiabComp`` inside ``Compressor``. The compressor calculates the outlet state itself, so it also needs the property method:
+
+   .. code-block:: modelica
+
+      extends Simulator.UnitOperations.AdiabaticCompressor;
+      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+
+4. Create a model named ``CompressorSimulation`` inside ``Compressor``. Import ``ChemsepDatabase`` and create variables for the compounds:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Benzene ben;
+      parameter data.Toluene tol;
+
+5. Define the number of components ``Nc`` and the component array ``C``:
+
+   .. code-block:: modelica
+
+      parameter Integer Nc = 2;
+      parameter data.GeneralProperties C[Nc] = {ben, tol};
+
+6. Open the diagram view of ``CompressorSimulation``. Drag and drop ``MS`` twice and name the instances ``S1`` (feed) and ``S2`` (outlet). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``E1``.
+
+   .. image:: ../images/comp-ms-drop.png
+
+7. Drag and drop ``AdiabComp`` and name the instance ``B1``.
+
+   .. image:: ../images/comp-drop.png
+
+8. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 5. Repeat this for ``S2``.
+
+   .. image:: ../images/comp-in-par.png
+
+9. Double click on ``B1`` and go to the Compressor Specifications tab. Enter ``Nc`` and ``C`` in the same way, and enter ``0.75`` for the efficiency ``Eff``.
+
+   .. image:: ../images/comp-par.png
+
+10. Switch to text view. The following lines have been generated (annotations are left out here):
+
+    .. code-block:: modelica
+
+       MS S1(Nc = Nc, C = C);
+       MS S2(Nc = Nc, C = C);
+       Simulator.Streams.EnergyStream E1;
+       AdiabComp B1(Nc = Nc, C = C, Eff = 0.75);
+
+11. Switch back to diagram view and connect the streams to the compressor.
+
+    .. image:: ../images/comp-connected.png
+
+12. Switch to text view. The following lines have been generated in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       connect(S1.Out, B1.In);
+       connect(B1.Out, S2.In);
+       connect(E1.Out, B1.En);
+
+13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       S1.P = 202650;
+       S1.T = 410;
+       S1.x_pc[1, :] = {0.5, 0.5};
+       S1.F_p[1] = 100;
+
+14. Specify the pressure increase:
+
+    .. code-block:: modelica
+
+       B1.Pdel = 10000;
+
+15. Click on ``Simulate`` to simulate ``CompressorSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
+
+    +---------------------------------------+-----------------+
+    | Variable                              | Value           |
+    +=======================================+=================+
+    | Outlet pressure ``S2.P``, Pa          | 212650          |
+    +---------------------------------------+-----------------+
+    | Outlet temperature ``S2.T``, K        | 411.69          |
+    +---------------------------------------+-----------------+
+    | Power required ``B1.Q``, W            | 21927           |
+    +---------------------------------------+-----------------+
+
+.. note::
+   You can also find this package named ``Compressor`` in the ``Simulator`` library under the ``Examples`` package.
+   It also has an example that compresses natural gas from 10 to 30 bar.
 
 
 Expander
 ---------
 
+The **Adiabatic Expander** is used to extract energy from a vapor material stream by reducing its pressure.
 
-Simulating a Adiabatic Expander
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The adiabatic expander model has the following connection ports:
+
+- Two material streams: feed and outlet stream
+- One energy stream: power generated
+
+To simulate an adiabatic expander, the efficiency ``Eff`` must be provided as a calculation parameter. It is of type Real. During simulation, its value can be specified directly under ``Expander Specifications`` by double clicking on the expander instance.
+
+Additionally, one of the following variables must be specified in the equation section:
+
+- Outlet pressure ``Pout``
+- Pressure drop ``Pdel``
+- Power ``Q``. It is negative, because the expander generates power
+
+Simulating an Adiabatic Expander
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Consider the following problem statement:
+
+- **Component System**: Benzene, Toluene
+- **Thermodynamics**: Raoult's Law
+- **Feed**: 100 mol/s of vapor, equimolar, at 400 K and 131325 Pa
+- **Specifications**: pressure drop of 10000 Pa and an efficiency of 75%
+
+The steps below create and simulate this expander.
+
+1. Create a package named ``Expander``.
+
+2. Create a model named ``MS`` inside ``Expander``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+
+   .. code-block:: modelica
+
+      extends Simulator.Streams.MaterialStream;
+      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+
+3. Create a model named ``AdiabExp`` inside ``Expander``. The expander calculates the outlet state itself, so it also needs the property method:
+
+   .. code-block:: modelica
+
+      extends Simulator.UnitOperations.AdiabaticExpander;
+      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+
+4. Create a model named ``ExpanderSimulation`` inside ``Expander``. Import ``ChemsepDatabase`` and create variables for the compounds:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Benzene ben;
+      parameter data.Toluene tol;
+
+5. Define the number of components ``Nc`` and the component array ``C``:
+
+   .. code-block:: modelica
+
+      parameter Integer Nc = 2;
+      parameter data.GeneralProperties C[Nc] = {ben, tol};
+
+6. Open the diagram view of ``ExpanderSimulation``. Drag and drop ``MS`` twice and name the instances ``S1`` (feed) and ``S2`` (outlet). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``E1``.
+
+   .. image:: ../images/exp-ms-drop.png
+
+7. Drag and drop ``AdiabExp`` and name the instance ``B1``.
+
+   .. image:: ../images/exp-drop.png
+
+8. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 5. Repeat this for ``S2``.
+
+   .. image:: ../images/exp-in-par.png
+
+9. Double click on ``B1`` and go to the Expander Specifications tab. Enter ``Nc`` and ``C`` in the same way, and enter ``0.75`` for the efficiency ``Eff``.
+
+   .. image:: ../images/exp-par.png
+
+10. Switch to text view. The following lines have been generated (annotations are left out here):
+
+    .. code-block:: modelica
+
+       MS S1(Nc = Nc, C = C);
+       MS S2(Nc = Nc, C = C);
+       Simulator.Streams.EnergyStream E1;
+       AdiabExp B1(Nc = Nc, C = C, Eff = 0.75);
+
+11. Switch back to diagram view and connect the streams to the expander.
+
+    .. image:: ../images/exp-connected.png
+
+12. Switch to text view. The following lines have been generated in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       connect(S1.Out, B1.In);
+       connect(B1.Out, S2.In);
+       connect(E1.Out, B1.En);
+
+13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       S1.P = 131325;
+       S1.T = 400;
+       S1.x_pc[1, :] = {0.5, 0.5};
+       S1.F_p[1] = 100;
+
+14. Specify the pressure drop:
+
+    .. code-block:: modelica
+
+       B1.Pdel = 10000;
+
+15. Click on ``Simulate`` to simulate ``ExpanderSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
+
+    +---------------------------------------+-----------------+
+    | Variable                              | Value           |
+    +=======================================+=================+
+    | Outlet pressure ``S2.P``, Pa          | 121325          |
+    +---------------------------------------+-----------------+
+    | Outlet temperature ``S2.T``, K        | 398.44          |
+    +---------------------------------------+-----------------+
+    | Power ``B1.Q``, W                     | -19704          |
+    +---------------------------------------+-----------------+
+
+The power is negative because the expander generates it.
+
+.. note::
+   You can also find this package named ``Expander`` in the ``Simulator`` library under the ``Examples`` package.

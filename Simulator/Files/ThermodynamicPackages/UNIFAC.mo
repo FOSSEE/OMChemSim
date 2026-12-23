@@ -37,6 +37,7 @@ within Simulator.Files.ThermodynamicPackages;
     Real gmacom_c[Nc] "Combinatorial activity coefficient of comp i";
     Real gmares_c[Nc] "Residual activity coefficient of comp i";
     Real gma_c[Nc] " Activity coefficient";
+    Boolean retrograde "Pbubl is an upper dew point: never with this package";
     Real K_c[Nc] "Equlibrium constant of compound i";
     //Fugacity coefficient  at the Bubble and Dew Points
     Real philbubl_c[Nc], phivdew_c[Nc];
@@ -67,6 +68,7 @@ within Simulator.Files.ThermodynamicPackages;
     Real B[Nc, k];
     //==============================================================================
   equation
+    retrograde = false;
     Cpres_c[:] = zeros(3);
     Hres_c[:] = zeros(3);
     Sres_c[:] = zeros(3);

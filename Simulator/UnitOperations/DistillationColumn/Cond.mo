@@ -92,10 +92,13 @@ within Simulator.UnitOperations.DistillationColumn;
 // Enthalpy balance
     Fin * Hin + Fvapin * Hvapin = Fout * Hout + Fliqout * Hliqout + Q;
 //Temperature calculation: bubble point of the liquid (total condenser) or dew point of the
-//vapour distillate (partial condenser), with the K-values of the thermodynamic package.
+//vapour distillate (partial condenser), both with the thermodynamic package of the column.
 //With Raoult's law (K = Psat/P) these are P = sum(x Psat) and 1/P = sum(y/Psat).
+//Total condenser: Pbubl and not sum(K x) = 1, because the equation-of-state packages return the
+//K-values of the bubble point for any subcooled liquid, so that sum is 1 at every temperature below it.
+//Written as a ratio because it solves much faster than P = Pbubl (residual of order 1, not 1e5).
     if CondType_used == Simulator.Types.CondenserType.Total then
-      sum(K_c[:] .* xout_c[:]) = 1;
+      Pbubl / P = 1;
     else
       sum(xliqout_c[:]) = 1;
     end if;

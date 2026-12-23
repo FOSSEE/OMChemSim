@@ -91,11 +91,13 @@ within Simulator.UnitOperations.DistillationColumn;
     sum(xout_c[:]) = 1;
 // Enthalpy balance
     Fin * Hin + Fvapin * Hvapin = Fout * Hout + Fliqout * Hliqout + Q;
-//Temperature calculation
+//Temperature calculation: bubble point of the liquid (total condenser) or dew point of the
+//vapour distillate (partial condenser), with the K-values of the thermodynamic package.
+//With Raoult's law (K = Psat/P) these are P = sum(x Psat) and 1/P = sum(y/Psat).
     if CondType_used == Simulator.Types.CondenserType.Total then
-      P = sum(xout_c[:] .* Pvap_c[:]);
+      sum(K_c[:] .* xout_c[:]) = 1;
     else
-      1 / P = sum(xout_c[:] ./ Pvap_c[:]);
+      sum(xliqout_c[:]) = 1;
     end if;
 // outlet liquid molar enthalpy calculation
     for i in 1:Nc loop

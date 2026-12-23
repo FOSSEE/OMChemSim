@@ -66,11 +66,12 @@ Here are step by step explaination as to how to create and simulate this materia
  4. Extend ``MaterialStream`` model  available under ``Streams``. Here we must pass a few arguments such as 
  number of components ``Nc`` and component array ``C`` ::
  
-     extends Streams.MaterialStream(Nc = 3, C = {meth, eth, wat});
+     extends Simulator.Streams.MaterialStream(Nc = 3, C = {meth, eth, wat});
    
- 5. Extend the necessary property method from ``ThermodynamicPackages``. Here, we are extending the ``RaoultsLaw`` ::
+ 5. Extend the necessary property method from ``ThermodynamicPackages``. Here, we are extending the ``RaoultsLaw``.
+    Pass the same ``Nc`` and ``C`` as in step 4 ::
  
-     extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+     extends Simulator.Files.ThermodynamicPackages.RaoultsLaw(Nc = 3, C = {meth, eth, wat});
  
  6. Specify values of input variables in equation section. It is clear from the model name that we will be doing a TP flash
  therefore, we will pass temperature, pressure, molar flow rate and mole fraction of components as input variables ::
@@ -121,7 +122,7 @@ Molar flow rate of the stream is 100 mol/s and the components are in equimolar c
      parameter data.GeneralProperties C[Nc] = {benz, tol};
 	 
  10. Now, we will create an instance of the model ``MS``. 
-     To do this, open diagram view of ``MatStreamSimulation`` model, drag & drop ``MS`` as shown in fig. Name the model as ``ms1``
+     To do this, open diagram view of ``MatStreamSimulation`` model, drag & drop ``MS`` as shown in fig. Name the instance as ``S1``
  
  11. Switch to text view there will be generated code for instantiation of "MS". Pass the values of ``Nc`` and ``C`` 
      as argument of the material stream instance ``S1`` ::
@@ -130,10 +131,10 @@ Molar flow rate of the stream is 100 mol/s and the components are in equimolar c
 	  
  12. Specify values of input variables in equation section. Here, we will pass temperature, pressure, molar flow rate and mole fraction of components ::
  
-      P = 101325;
-      T = 368;
-      x_pc[1, :] = {0.5, 0,5};
-      F_p[1] = 100;
+      S1.P = 101325;
+      S1.T = 368;
+      S1.x_pc[1, :] = {0.5, 0.5};
+      S1.F_p[1] = 100;
 	 
 This completes the material stream package. Now click on ``Simulate`` button to simulate the ``MatStreamSimulation`` model. Switch to Plotting Perspective to view the results.
  

@@ -42,7 +42,7 @@ Simulating a Heater
  
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-        extends Simulator.Streams.MaterialStreams;
+        extends Simulator.Streams.MaterialStream;
         extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
 
@@ -154,11 +154,11 @@ Simulating a Cooler
 
  1. Create a package named ``Cooler``
  
- 2. Create a model named ``MS`` inside ``Heater``. This is to extend ``MaterialStream`` model
+ 2. Create a model named ``MS`` inside ``Cooler``. This is to extend ``MaterialStream`` model
  
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-	 extends Simulator.Streams.MaterialStreams;
+	 extends Simulator.Streams.MaterialStream;
 	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
 
@@ -179,7 +179,7 @@ Simulating a Cooler
         parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
     
  7. Now, create three instances of the ``MaterialStream`` model ``MS`` as we require one material stream which will 
-    go as input and two material streams which will come as output. To do this, open diagram view of ``HeaterSimulation`` model, drag & drop ``MS`` teice as shown in fig. Name the instances as ``S1`` and ``S2``.
+    go as input and two material streams which will come as output. To do this, open diagram view of ``CoolerSimulation`` model, drag & drop ``MS`` teice as shown in fig. Name the instances as ``S1`` and ``S2``.
 	
 		.. image:: ../images/cooler-ms-drop.png
 
@@ -204,8 +204,8 @@ Simulating a Cooler
 	 
  12. Switch to text view. Following lines of code will be autogenrated ::
 	 
-        Simulator.Examples.Heater.MS S1(Nc = Nc, C = C) annotation( ...);
-        Simulator.Examples.Heater.MS S2(Nc = Nc, C = C) annotation( ...);
+        Simulator.Examples.Cooler.MS S1(Nc = Nc, C = C) annotation( ...);
+        Simulator.Examples.Cooler.MS S2(Nc = Nc, C = C) annotation( ...);
         Simulator.UnitOperations.Cooler B1(Pdel = 0, Eff = 1, Nc = Nc, C = C)  annotation( ...);
         Simulator.Streams.EnergyStream E1 annotation ( ...);
   
@@ -228,7 +228,7 @@ Simulating a Cooler
 
  16. Now specify one of the variables mentioned earlier during model explaination to satisfy the degrees of freedom. As per the problem statement, amount of heat removed is to be specified. ::
 
- 	  B1.Q = 2000000;
+        B1.Q = 200000;
     
  17. This completes the Cooler package. Now click on ``Simulate`` button to simulate the ``CoolerSimulation`` model. Switch to Plotting Perspective to view the results.
  

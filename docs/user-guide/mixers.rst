@@ -32,7 +32,7 @@ Simulating a Mixer
  
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-	 extends Simulator.Streams.MaterialStreams;
+	 extends Simulator.Streams.MaterialStream;
 	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
 
@@ -181,7 +181,7 @@ Simulating a Splitter
  
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-	 extends Simulator.Streams.MaterialStreams;
+	 extends Simulator.Streams.MaterialStream;
 	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
 
@@ -229,7 +229,7 @@ Simulating a Splitter
 	  MS S1(Nc = Nc, C = C) annotation( ...);
 	  MS S2(Nc = Nc, C = C) annotation( ...);
 	  MS S3(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.Splitter B1(Nc = Nc, No = 6, C = C, CalcType = "Molar_Flow") annotation( ...);
+	  Simulator.UnitOperations.Splitter B1(Nc = Nc, No = 2, C = C, CalcType = "Molar_Flow") annotation( ...);
   
  12. Now, connect the streams with unit operations. For this, switch back to Diagram view.
  

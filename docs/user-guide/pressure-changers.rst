@@ -30,7 +30,7 @@ Simulating a Valve
  
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-	 extends Simulator.Streams.MaterialStreams;
+	 extends Simulator.Streams.MaterialStream;
 	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
 
@@ -140,7 +140,7 @@ Simulating a Centrifugal Pump
 
  3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
  
-	 extends Simulator.Streams.MaterialStreams;
+	 extends Simulator.Streams.MaterialStream;
 	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 	 
  4. Create another new model named ``PumpSimulation``

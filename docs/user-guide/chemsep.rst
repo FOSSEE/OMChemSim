@@ -148,7 +148,7 @@ Here, ``meth`` and ``eth`` are the instances created from the compound Methanol 
 3. Next step is to declare an integer variable to define the number of components to be used in the simulation. Here,
 varibale ``Nc`` is used to define the number of variables ::
  
-		parameter Interger Nc = 2;
+		parameter Integer Nc = 2;
 
 4. Next step is to declare an array variable of size equal to number of components ``Nc`` and assign the general properties of the 
 component instances created in step 2 to the array. Here, ``C`` is the array variable declared. 

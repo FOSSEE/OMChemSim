@@ -63,8 +63,8 @@ author = 'Priyam Nayak'
 # built documents.
 #
 # The short X.Y version.
-version = '0.9'
-release = '0.9'
+version = '2.1'
+release = '2.1.0'
 # # # The full version, including alpha/beta/rc tags.
 # release = '0'
 

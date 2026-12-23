@@ -820,6 +820,20 @@
    ]
   },
   {
+   "name": "PFRBasisChecks.CrackingMolarConc",
+   "model": "PFRBasisChecks.CrackingMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMassConc",
+   "model": "PFRBasisChecks.CrackingMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
    "name": "PFRBasisChecks.CrackingMoleFrac",
    "model": "PFRBasisChecks.CrackingMoleFrac",
    "files": [

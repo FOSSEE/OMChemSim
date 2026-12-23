@@ -1,4 +1,4 @@
-package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentration, mole and mass fraction) against independent checks: a separate Simpson integration of the design equation and, for first-order rates, the closed-form volume"
+package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentration, mole and mass fraction), with the change in volumetric flow along the reactor, against independent checks: a separate Simpson integration of the design equation and, for first-order rates, the closed-form volume"
   extends Modelica.Icons.ExamplesPackage;
 
   function SimpsonVolume "Independent check: composite Simpson integration of V = F_A0 * integral of dX/(-r_A), with each basis written from its definition"
@@ -7,7 +7,7 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     input Real nu[Nc] "Stoichiometric coefficients; component 1 is the base component A";
     input Real DO[Nc] "Orders of the reaction";
     input Real F0[Nc](each unit = "mol/s") "Inlet molar flows of the reacting phase";
-    input Real Q(unit = "m3/s") "Volumetric flow of the reacting phase (constant)";
+    input Real v[Nc](each unit = "m3/mol") "Molar volume of each component in the reacting phase: Q = sum(F_i*v_i)";
     input Real MW[Nc](each unit = "kg/kmol");
     input Simulator.Types.KineticBasis basis;
     input Real k;
@@ -15,7 +15,7 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     input Integer N = 2000 "Number of intervals (even)";
     output Real V(unit = "m3");
   protected
-    Real h, u, r, w;
+    Real h, u, r, w, Q;
     Real F[Nc], b[Nc];
   algorithm
     h := X / N;
@@ -23,6 +23,7 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     for j in 0:N loop
       u := j * h;
       F := F0 + nu / abs(nu[1]) * F0[1] * u;
+      Q := sum(F .* v);
       if basis == Simulator.Types.KineticBasis.MolarConcentration then
         b := F / Q;
       elseif basis == Simulator.Types.KineticBasis.MassConcentration then
@@ -66,6 +67,8 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     Simulator.Streams.EnergyStream E;
     Real F0[Nc](each unit = "mol/s") "Inlet molar flows of the reacting phase, from the feed stream";
     Real Q(unit = "m3/s") "Inlet volumetric flow of the reacting phase";
+    Real v[Nc](each unit = "m3/mol") "Molar volume of each component in the reacting phase: ideal gas, or a liquid whose component volumes add";
+    Real eps "Fractional change in volumetric flow at complete conversion of the base component";
     Real Vsimpson(unit = "m3") "Volume from the independent Simpson integration";
     Real Vclosed(unit = "m3") "Closed-form volume for a first-order rate (equal to Vsimpson otherwise)";
   protected
@@ -82,18 +85,21 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     B.X_r[1] = X;
     F0 = S1.F_pc[ip, :];
     Q = B.Fv_p[ip];
-    Vsimpson = SimpsonVolume(Nc, nu, DO, F0, Q, C[:].MW, basis, k, X);
+    v = if ip == 3 or ip == 1 and S1.xvap > 0.5 then fill(Q / sum(F0), Nc) else C[:].MW ./ (1000 * B.rholiq_c);
+    eps = F0[1] * sum(nu .* v) / abs(nu[1]) / Q;
+    Vsimpson = SimpsonVolume(Nc, nu, DO, F0, v, C[:].MW, basis, k, X);
     if not firstOrder then
       Vclosed = Vsimpson;
     elseif basis == Simulator.Types.KineticBasis.MolarConcentration then
-      Vclosed = Q / k * L;
+      Vclosed = Q / k * ((1 + eps) * L - eps * X);
     elseif basis == Simulator.Types.KineticBasis.MassConcentration then
-      Vclosed = 1000 * Q / (k * C[1].MW) * L;
+      Vclosed = 1000 * Q / (k * C[1].MW) * ((1 + eps) * L - eps * X);
     elseif basis == Simulator.Types.KineticBasis.MoleFraction then
       Vclosed = ((sum(F0) + delta * F0[1]) * L - delta * F0[1] * X) / k;
     else
       Vclosed = sum(F0 .* C[:].MW) / (k * C[1].MW) * L;
     end if;
+    assert(abs(sum(F0 .* v) - Q) < 1e-9 * Q, "The molar volumes do not add up to the inlet volumetric flow");
     assert(abs(B.V - Vsimpson) < rtol * Vsimpson, "PFR volume " + String(B.V) + " m3 differs from the independent integration " + String(Vsimpson) + " m3");
     assert(abs(B.V - Vclosed) < rtol * Vclosed, "PFR volume " + String(B.V) + " m3 differs from the closed form " + String(Vclosed) + " m3");
   end Case;
@@ -193,7 +199,15 @@ package PFRBasisChecks "PFR volume in each rate basis (molar and mass concentrat
     extends Isomerisation(basis = Simulator.Types.KineticBasis.MassFraction, k = 1);
   end VapourMassFrac;
 
-  // Vapour phase, moles increase: the fractions are exact
+  // Vapour phase, moles increase: the gas expands along the reactor
+  model CrackingMolarConc "Vapour, moles increase, first order, molar concentration: the concentrations fall as the gas expands"
+    extends EthaneCracking(basis = Simulator.Types.KineticBasis.MolarConcentration, k = 0.1);
+  end CrackingMolarConc;
+
+  model CrackingMassConc "Vapour, moles increase, first order, mass concentration"
+    extends EthaneCracking(basis = Simulator.Types.KineticBasis.MassConcentration, k = 1);
+  end CrackingMassConc;
+
   model CrackingMoleFrac "Vapour, moles increase, first order, mole fraction"
     extends EthaneCracking(basis = Simulator.Types.KineticBasis.MoleFraction, k = 1);
   end CrackingMoleFrac;

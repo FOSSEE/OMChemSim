@@ -345,6 +345,162 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     end for;
   end saturationLKP;
 
+  function stationaryPointLKP "Stationary point of the tangent plane distance of z at T, P, from a liquid-like or vapour-like start (Michelsen, 1982)"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc], w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real z[Nc], T, P;
+    input Real d[Nc] "ln(z) + ln(phi(z)) of the mixture";
+    input Real U0[Nc] "Start: mole numbers of the trial phase";
+    input Boolean liquid "Trial phase on the liquid (true) or vapour (false) root";
+    input Real tol;
+    output Real lnS "log of the sum of U: > 0 if the mixture is unstable with respect to this trial phase";
+    output Real U[Nc] "Mole numbers of the trial phase at the stationary point";
+    output Boolean nontrivial "false: the trial phase became the mixture itself";
+  protected
+    Real l[Nc], ln[Nc], lz[Nc], dl[Nc], dl0[Nc], e, lam;
+  algorithm
+    l := log({max(U0[i], 1e-250) for i in 1:Nc});
+    lz := log({max(z[i], 1e-250) for i in 1:Nc});
+    dl0 := zeros(Nc);
+    nontrivial := true;
+    for it in 1:1000 loop
+      ln := d - lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, exp(l), z, T, P, liquid);
+      dl := ln - l;
+      if sum((ln - lz) .^ 2) < 1e-4 then
+        l := ln;
+        nontrivial := false;
+        break;
+      end if;
+      e := max(abs(dl));
+      if not e < 1e6 then
+        nontrivial := false; // not a number: unphysical T or P during solver iterations
+        break;
+      end if;
+//Successive substitution, accelerated every fifth step along the dominant eigenvector
+      if mod(it, 5) == 0 and e > tol then
+        lam := sum(dl .* dl0) / max(sum(dl0 .* dl0), 1e-300);
+        if lam > 0 and lam < 0.98 then
+          ln := ln + dl * lam / (1 - lam);
+        end if;
+      end if;
+      l := ln;
+      dl0 := dl;
+      if e < tol then
+        break;
+      end if;
+    end for;
+    U := exp(l);
+    lnS := if nontrivial then log(sum(U)) else 0;
+  end stationaryPointLKP;
+
+  function upperBoundaryLKP "Upper pressure limit of the two-phase region of z at T: bubble point below the mixture critical temperature, upper (retrograde) dew point above it"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], Vc[Nc], w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real z[Nc], T;
+    output Real Psat(unit = "Pa") "Bubble pressure or upper dew pressure";
+    output Real K[Nc] "K-values there";
+    output Boolean found;
+    output Boolean retrograde "true: Psat is an upper dew point (z is the vapour)";
+  protected
+    Real lz[Nc], P, Pd, Kd[Nc], lo, hi, flo, fhi, f, step, tol, d[Nc], dL[Nc], dV[Nc];
+    Real UL[Nc], UV[Nc], UL1[Nc], UV1[Nc], sL, sV;
+    Boolean dewok, nL, nV, haslo, hashi, inside;
+    Integer side;
+  algorithm
+    retrograde := false;
+    (Psat, K, found) := saturationLKP(Nc, Tc, Pc, Vc, w, MW, H2, kij, z, T, true);
+    if not found then
+      (Pd, Kd, dewok) := saturationLKP(Nc, Tc, Pc, Vc, w, MW, H2, kij, z, T, false);
+      if dewok and Pd > 0 and Pd < 1e10 then
+//No bubble point from successive substitution, but there is a (lower) dew point: follow the
+//two-phase region up from it until the mixture is stable against both a liquid-like and a
+//vapour-like trial phase, then close in on that limit.
+        lz := log({max(z[i], 1e-250) for i in 1:Nc});
+        UL := exp(lz) ./ Kd;
+        UV := exp(lz) .* Kd;
+        lo := Pd;
+        hi := 0;
+        haslo := false;
+        hashi := false;
+        flo := 0;
+        fhi := 0;
+        side := 0;
+        step := 0.01;
+        P := Pd;
+        for k in 1:300 loop
+          if hi <= 0 then
+            P := P * (1 + step);
+            step := min(0.1, 1.5 * step);
+            tol := 1e-6;
+          else
+            P := if haslo and hashi then lo + (hi - lo) * flo / (flo - fhi) else (lo + hi) / 2;
+            tol := 1e-13;
+          end if;
+//Mixture on its stable root
+          dL := lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, z, z, T, P, true);
+          dV := lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, z, z, T, P, false);
+          d := lz + (if sum(z .* dL) < sum(z .* dV) then dL else dV);
+          (sL, UL1, nL) := stationaryPointLKP(Nc, Tc, Vc, w, MW, H2, kij, z, T, P, d, UL, true, tol);
+          (sV, UV1, nV) := stationaryPointLKP(Nc, Tc, Vc, w, MW, H2, kij, z, T, P, d, UV, false, tol);
+          f := if nL and nV then max(sL, sV) elseif nL then sL elseif nV then sV else 0;
+          inside := (nL or nV) and f > (if hi <= 0 then 1e-9 else 0);
+          if inside then
+            if haslo and hashi and side == 1 then
+              fhi := fhi / 2;
+            end if;
+            lo := P;
+            side := 1;
+            if hi > 0 then
+              flo := f;
+              haslo := true;
+            end if;
+            if nL then
+              UL := UL1;
+            end if;
+            if nV then
+              UV := UV1;
+            end if;
+            retrograde := nL and (not nV or sL >= sV);
+          else
+            if haslo and hashi and side == (-1) then
+              flo := flo / 2;
+            end if;
+            hi := P;
+            side := -1;
+            hashi := (nL or nV) and f < 0;
+            fhi := f;
+          end if;
+          if hi > 0 and ((nL or nV) and abs(f) < 1e-13 or hi / lo - 1 < 1e-13) then
+//K-values from this last pressure, also when it is just outside the two-phase region
+            if nL then
+              UL := UL1;
+            end if;
+            if nV then
+              UV := UV1;
+            end if;
+            break;
+          end if;
+          if hi <= 0 and P > 1e10 then
+            break;
+          end if;
+        end for;
+        found := hi > 0;
+        if found then
+          Psat := P;
+          K := if retrograde then exp(lz - log(UL)) else exp(log(UV) - lz);
+        else
+          retrograde := false;
+        end if;
+      end if;
+    end if;
+  end upperBoundaryLKP;
+
   function flashKLKP "K-values of a two-phase PT flash with LKP by successive substitution, started from K interpolated between the dew and bubble points"
     extends Modelica.Icons.Function;
     input Integer Nc;

@@ -1283,6 +1283,48 @@
    ]
   },
   {
+   "name": "RetrogradeChecks.RetrogradeSRK",
+   "model": "RetrogradeChecks.RetrogradeSRK",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
+   "name": "RetrogradeChecks.RetrogradePR",
+   "model": "RetrogradeChecks.RetrogradePR",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
+   "name": "RetrogradeChecks.RetrogradeLKP",
+   "model": "RetrogradeChecks.RetrogradeLKP",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
+   "name": "RetrogradeChecks.DenseFluid",
+   "model": "RetrogradeChecks.DenseFluid",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
+   "name": "RetrogradeChecks.NearCriticalBubble",
+   "model": "RetrogradeChecks.NearCriticalBubble",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
+   "name": "RetrogradeChecks.GasLetdown",
+   "model": "RetrogradeChecks.GasLetdown",
+   "files": [
+    "Tests/regression/models/RetrogradeChecks.mo"
+   ]
+  },
+  {
    "name": "CorrelationChecks.Functions",
    "model": "CorrelationChecks.Functions",
    "files": [

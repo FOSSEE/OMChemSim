@@ -81,8 +81,9 @@ within Simulator.UnitOperations.DistillationColumn;
       Hvapout_c[i] = Simulator.Files.ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
     end for;
     Hvapout = sum(xvapout_c[:] .* Hvapout_c[:]) + Hres_p[3];
-// bubble point calculations
-    P = sum(xout_c[:] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, T));
+// bubble point of the bottoms with the K-values of the thermodynamic package
+// (with Raoult's law, K = Psat/P, this is P = sum(x Psat))
+    sum(xvapout_c[:]) = 1;
 //    Fout = 10;
     Fin * Hin + Fliqin * Hliqin = Fout * Hout + Fvapout * Hvapout + Q;
     annotation(

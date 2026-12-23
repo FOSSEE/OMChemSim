@@ -17,7 +17,7 @@ It is developed and maintained by Prof. Kannan M. Moudgalya's research group at 
 - **Thermodynamic packages:** Raoult's Law, Peng-Robinson (1976 and 1978), Soave-Redlich-Kwong, Peng-Robinson/Lee-Kesler, Lee-Kesler-Plocker, NRTL, Wilson, UNIQUAC, UNIFAC, Grayson-Streed
 - **Unit operations:** Mixer, Splitter, Heater, Cooler, Heat Exchanger, Valve, Centrifugal Pump, Adiabatic Compressor and Expander, Flash, Compound Separator, Shortcut Column, Distillation Column, Absorption Column, Conversion, Equilibrium, CSTR and PFR reactors, Recycle Block
 - **Binary phase envelopes** with Peng-Robinson, Soave-Redlich-Kwong, Lee-Kesler-Plocker, NRTL, Wilson, UNIQUAC and UNIFAC
-- **Worked examples** for every unit operation, plus sample flowsheets
+- **Worked examples** for every unit operation, plus sample flowsheets; flash, valve, compressor, cooler and distillation also have examples with non-ideal thermodynamics (PR, SRK, PR 1978, PR/LK, LKP, NRTL, Wilson, UNIQUAC)
 
 ## Requirements
 

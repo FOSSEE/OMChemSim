@@ -396,6 +396,10 @@
    "model": "Simulator.Examples.PFR.PFRSimulation"
   },
   {
+   "name": "Examples.PFR.DiscretisedPFRSimulation",
+   "model": "Simulator.Examples.PFR.DiscretisedPFRSimulation"
+  },
+  {
    "name": "Examples.Pump.PumpSimulation",
    "model": "Simulator.Examples.Pump.PumpSimulation"
   },
@@ -603,6 +607,36 @@
    ],
    "expect": "fail",
    "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "HeatDutyChecks.CSTR",
+   "model": "HeatDutyChecks.CSTR",
+   "files": [
+    "Tests/regression/models/HeatDutyChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatDutyChecks.ConversionReactor",
+   "model": "HeatDutyChecks.ConversionReactor",
+   "files": [
+    "Tests/regression/models/HeatDutyChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatDutyChecks.EquilibriumReactor",
+   "model": "HeatDutyChecks.EquilibriumReactor",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/HeatDutyChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatDutyChecks.PFR",
+   "model": "HeatDutyChecks.PFR",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo",
+    "Tests/regression/models/HeatDutyChecks.mo"
+   ]
   },
   {
    "name": "ReactorPhaseChecks.CSTROldNumericOption",
@@ -820,6 +854,20 @@
    ]
   },
   {
+   "name": "PFRBasisChecks.CrackingMolarConc",
+   "model": "PFRBasisChecks.CrackingMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMassConc",
+   "model": "PFRBasisChecks.CrackingMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
    "name": "PFRBasisChecks.CrackingMoleFrac",
    "model": "PFRBasisChecks.CrackingMoleFrac",
    "files": [
@@ -832,6 +880,141 @@
    "files": [
     "Tests/regression/models/PFRBasisChecks.mo"
    ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.UpwindExact",
+   "model": "DiscretisedPFRChecks.UpwindExact",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.TrapezoidalExact",
+   "model": "DiscretisedPFRChecks.TrapezoidalExact",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.CrackingDesign",
+   "model": "DiscretisedPFRChecks.CrackingDesign",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.CrackingRating",
+   "model": "DiscretisedPFRChecks.CrackingRating",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.LiquidVsPFR",
+   "model": "DiscretisedPFRChecks.LiquidVsPFR",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.Adiabatic",
+   "model": "DiscretisedPFRChecks.Adiabatic",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.HeatDuty",
+   "model": "DiscretisedPFRChecks.HeatDuty",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.OutletTemperature",
+   "model": "DiscretisedPFRChecks.OutletTemperature",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.MixturePhase",
+   "model": "DiscretisedPFRChecks.MixturePhase",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The discretised PFR has no phase equilibrium in its cells yet, so ReactingPhase = Mixture must be rejected"
+  },
+  {
+   "name": "DiscretisedPFRChecks.LiquidFeedForVapour",
+   "model": "DiscretisedPFRChecks.LiquidFeedForVapour",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The discretised PFR's cells are single-phase, so a liquid feed for a vapour-phase reaction must be rejected"
+  },
+  {
+   "name": "DiscretisedPFRChecks.PressureDropExact",
+   "model": "DiscretisedPFRChecks.PressureDropExact",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.PressureDropDesign",
+   "model": "DiscretisedPFRChecks.PressureDropDesign",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.ReversibleExact",
+   "model": "DiscretisedPFRChecks.ReversibleExact",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.ConsecutiveExact",
+   "model": "DiscretisedPFRChecks.ConsecutiveExact",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.ConsecutiveTrapezoidal",
+   "model": "DiscretisedPFRChecks.ConsecutiveTrapezoidal",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.AdiabaticTwoReactions",
+   "model": "DiscretisedPFRChecks.AdiabaticTwoReactions",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ]
+  },
+  {
+   "name": "DiscretisedPFRChecks.PFRReversible",
+   "model": "DiscretisedPFRChecks.PFRReversible",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo",
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The PFR's design equation has no reverse reactions, so a reverse Arrhenius constant must be rejected"
+  },
+  {
+   "name": "DiscretisedPFRChecks.CSTRReversible",
+   "model": "DiscretisedPFRChecks.CSTRReversible",
+   "files": [
+    "Tests/regression/models/DiscretisedPFRChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The CSTR has no reverse reactions, so a reverse Arrhenius constant must be rejected"
   },
   {
    "name": "EntropyChecks.TwoPhaseGibbs",

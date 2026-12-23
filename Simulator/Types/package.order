@@ -2,6 +2,7 @@ OutletPressure
 SplitSpec
 CondenserType
 ReactorMode
+AxialScheme
 ReactionPhase
 KineticBasis
 EquilibriumBasis

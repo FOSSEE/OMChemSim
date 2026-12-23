@@ -3,7 +3,8 @@
 These are the cases in `Tests/regression/models/PFRBasisChecks.mo`. Each one runs the PFR in design
 mode (conversion given, volume calculated) and checks the volume against two independent results: a
 separate Simpson integration of the design equation and, for first-order rates, the closed-form
-volume. They can also be rebuilt in DWSIM, where the PFR works the other way round (volume given,
+volume. The volumetric flow follows the reaction along the reactor: the gas expands or contracts with
+the number of moles (ideal gas), and the liquid changes volume as the component volumes add. They can also be rebuilt in DWSIM, where the PFR works the other way round (volume given,
 conversion calculated): enter the volume from the table and compare the conversion of the base
 compound with 0.5.
 
@@ -31,28 +32,30 @@ all cases are isothermal with no pressure drop, and every rate is irreversible w
 The rate of the base compound is -r_A = k ∏ b_i^order_i in mol/(m3.s), where b_i is each component's
 value in the basis: molar concentration in mol/m3, mass concentration in kg/m3, or mole or mass
 fraction of the reacting phase. "Conversion expected in DWSIM" is what a correct calculation gives at
-the OMChemSim volume (see the notes below); "if DWSIM works as its code reads" applies the factors in
+the OMChemSim volume, with the volumetric flow updated along the reactor as DWSIM does (see the notes below); "if DWSIM works as its code reads" applies the factors in
 DWSIM's `GetConvFactors` (`DWSIM.UnitOperations/Reactors/BaseReactor.vb`) as they are written.
 
 | # | Case | System | Phase | Basis | Orders | k | OMChemSim volume for X = 0.5 (m3) | Conversion expected in DWSIM | If DWSIM works as its code reads |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `LiquidMolarConc` | A | Liquid | Molar concentration | 1 (base only) | 1e-3 1/s | 1.71625 | 0.516 | 0.516 |
-| 2 | `LiquidMassConc` | A | Liquid | Mass concentration | 1 (base only) | 1e-2 mol/(kg.s) | 3.89591 | 0.516 | ≈ 1.000 |
+| 1 | `LiquidMolarConc` | A | Liquid | Molar concentration | 1 (base only) | 1e-3 1/s | 1.64217 | 0.500 | 0.500 |
+| 2 | `LiquidMassConc` | A | Liquid | Mass concentration | 1 (base only) | 1e-2 mol/(kg.s) | 3.72774 | 0.500 | ≈ 1.000 |
 | 3 | `LiquidMoleFrac` | A | Liquid | Mole fraction | 1 (base only) | 10 mol/(m3.s) | 6.54518 | 0.500 | 0.500 |
 | 4 | `LiquidMassFrac` | A | Liquid | Mass fraction | 1 (base only) | 10 mol/(m3.s) | 3.65399 | 0.500 | ≈ 1.000 |
-| 5 | `LiquidMolarConc2` | A | Liquid | Molar concentration | 1 (EO), 1 (water) | 1e-7 m3/(mol.s) | 0.571807 | 0.532 | 0.532 |
-| 6 | `LiquidMassConc2` | A | Liquid | Mass concentration | 1 (EO), 1 (water) | 1e-4 m3.mol/(kg2.s) | 0.720504 | 0.532 | ≈ 1.000 |
+| 5 | `LiquidMolarConc2` | A | Liquid | Molar concentration | 1 (EO), 1 (water) | 1e-7 m3/(mol.s) | 0.522855 | 0.500 | 0.500 |
+| 6 | `LiquidMassConc2` | A | Liquid | Mass concentration | 1 (EO), 1 (water) | 1e-4 m3.mol/(kg2.s) | 0.658822 | 0.500 | ≈ 1.000 |
 | 7 | `LiquidMoleFrac2` | A | Liquid | Mole fraction | 1 (EO), 1 (water) | 10 mol/(m3.s) | 8.30455 | 0.500 | 0.500 |
 | 8 | `LiquidMassFrac2` | A | Liquid | Mass fraction | 1 (EO), 1 (water) | 10 mol/(m3.s) | 6.33801 | 0.500 | ≈ 1.000 |
-| 9 | `MixtureMassConc` | A | Mixture | Mass concentration | 1 (base only) | 1e-2 mol/(kg.s) | 3.89591 | 0.516 | ≈ 1.000 |
+| 9 | `MixtureMassConc` | A | Mixture | Mass concentration | 1 (base only) | 1e-2 mol/(kg.s) | 3.72774 | 0.500 | ≈ 1.000 |
 | 10 | `MixtureMoleFrac` | A | Mixture | Mole fraction | 1 (base only) | 10 mol/(m3.s) | 6.54518 | 0.500 | 0.500 |
 | 11 | `MixtureMassFrac` | A | Mixture | Mass fraction | 1 (base only) | 10 mol/(m3.s) | 3.65399 | 0.500 | ≈ 1.000 |
 | 12 | `VapourMolarConc` | B | Vapour | Molar concentration | 1 (base only) | 0.1 1/s | 2.30513 | 0.500 | 0.500 |
 | 13 | `VapourMassConc` | B | Vapour | Mass concentration | 1 (base only) | 1 mol/(kg.s) | 3.96601 | 0.500 | ≈ 1.000 |
 | 14 | `VapourMoleFrac` | B | Vapour | Mole fraction | 1 (base only) | 1 mol/(m3.s) | 6.93147 | 0.500 | 0.500 |
 | 15 | `VapourMassFrac` | B | Vapour | Mass fraction | 1 (base only) | 1 mol/(m3.s) | 5.13613 | 0.500 | ≈ 1.000 |
-| 16 | `CrackingMoleFrac` | C | Vapour | Mole fraction | 1 (base only) | 1 mol/(m3.s) | 7.89721 | 0.500 | 0.500 |
-| 17 | `CrackingMassFrac` | C | Vapour | Mass fraction | 1 (base only) | 1 mol/(m3.s) | 6.69455 | 0.500 | ≈ 1.000 |
+| 16 | `CrackingMolarConc` | C | Vapour | Molar concentration | 1 (base only) | 0.1 1/s | 6.56574 | 0.500 | 0.500 |
+| 17 | `CrackingMassConc` | C | Vapour | Mass concentration | 1 (base only) | 1 mol/(kg.s) | 21.8356 | 0.500 | ≈ 1.000 |
+| 18 | `CrackingMoleFrac` | C | Vapour | Mole fraction | 1 (base only) | 1 mol/(m3.s) | 7.89721 | 0.500 | 0.500 |
+| 19 | `CrackingMassFrac` | C | Vapour | Mass fraction | 1 (base only) | 1 mol/(m3.s) | 6.69455 | 0.500 | ≈ 1.000 |
 
 ## Setting a case up in DWSIM
 
@@ -79,26 +82,29 @@ DWSIM's `GetConvFactors` (`DWSIM.UnitOperations/Reactors/BaseReactor.vb`) as the
 
 ## Notes on the comparison
 
-- **Fraction bases (mole and mass fraction)** need no density, and OMChemSim's design equation is exact
-  for them, even when the number of moles changes (system C). DWSIM integrates along the volume, so
-  it should give 0.500 as well, apart from the round-off of its volume steps.
-- **Concentration bases in the liquid (cases 1, 2, 5, 6 and 9)** depend on the liquid density. OMChemSim's
-  design equation uses the inlet volumetric flow all along the reactor (constant density), while DWSIM
-  recalculates the density at each volume step. With OMChemSim's own component densities, that gives
-  the 0.516 and 0.532 in the table, so expect a few percent more than 0.5. DWSIM's density model also
-  differs from OMChemSim's: if DWSIM's inlet liquid volumetric flow Q is not 2.476e-3 m3/s, the
-  first-order cases at constant density give X = 1 − exp(−k V / Q) for molar concentration and
-  X = 1 − exp(−k V MW_A / (1000 Q)) for mass concentration (MW_A = 44.05 kg/kmol).
-- **Vapour concentration bases (cases 12 and 13)** compare directly: the gas is ideal in both programs,
-  and with no change in moles the volumetric flow stays at 0.3326 m3/s.
+- **Every case should give 0.500 in DWSIM**, apart from the differences below. OMChemSim's design
+  equation and DWSIM both let the volumetric flow follow the reaction, so the cases with a change in
+  volume (the liquid, which contracts as ethylene glycol forms, and system C, which expands as ethane
+  cracks) compare directly too.
+- **DWSIM's volume steps.** DWSIM holds the volumetric flow constant within each volume step (1 % of the
+  volume by default) and updates it between steps. That puts its conversion slightly above the exact one
+  when the gas expands: about 0.0003 for case 16. A smaller step (the PFR's `dV`) brings it
+  closer.
+- **Liquid density (cases 1, 2, 5, 6 and 9).** The concentration bases depend on the liquid density, and
+  DWSIM's density model differs from OMChemSim's: compare DWSIM's inlet liquid volumetric flow with
+  OMChemSim's 2.476e-3 m3/s. If they differ, the conversions differ by about the same proportion in k V/Q.
+  The fraction bases need no density and compare exactly.
+- **Vapour (systems B and C)** compares directly: the gas is ideal in both programs (Q = 0.3326 m3/s for
+  system B and 0.8314 m3/s for system C at the inlet).
 - **The mass bases in DWSIM** appear to be converted the wrong way: mass concentration uses a factor
   1000/MW of the phase, where C_i MW_i/1000 is needed, and mass fraction uses ρ 1000/MW (liquid) or
-  R T/P 1000/MW (vapour), where x_i MW_i/MW of the phase is needed. Read as written, in these cases they make the rate
-  from about 20 times (vapour, mass fraction) to about 10^9 times (liquid, mass fraction) too large, and the
-  conversion reaches about 1. If DWSIM shows that,
-  the cases above give a reproducible report for its developers.
-- **A known limitation of OMChemSim's PFR, not covered by the tests:** with a concentration basis and a
-  change in moles, the constant volumetric flow is only an approximation. For example, system C with
-  molar concentrations and k = 0.1 1/s: OMChemSim gives 5.76283 m3 for X = 0.5, but with the gas
-  expanding along the reactor (as DWSIM calculates it) the conversion at that volume is 0.4595. Solving
-  the balances along the reactor (an axially discretised PFR) would remove this approximation.
+  R T/P 1000/MW (vapour), where x_i MW_i/MW of the phase is needed. Read as written, in these cases they
+  make the rate from about 20 times (vapour, mass fraction) to about 10^9 times (liquid, mass fraction)
+  too large, and the conversion reaches about 1. If DWSIM shows that, the cases above give a
+  reproducible report for its developers.
+- **What OMChemSim's design equation still assumes.** It is evaluated at the inlet temperature and
+  pressure: the rate constant uses the inlet temperature and the pressure drop is applied at the outlet
+  only, so it is exact for isothermal operation without pressure drop. For a two-phase stream (Mixture
+  phase with a two-phase feed) the volumetric flow is held at its inlet value, because the phase split
+  along the reactor would need a flash at each point. A PFR solved along its length (axially
+  discretised) would remove these assumptions.

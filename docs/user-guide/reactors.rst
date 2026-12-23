@@ -298,158 +298,202 @@ Below listed points are the step by step explaination as to how to create and si
 
 		  
 Plug Flow Reactor
----------------------
+------------------
+The **Plug Flow Reactor (PFR)** is used to calculate the outlet stream of a tubular reactor from the reaction kinetics. For a given conversion of the base component, it calculates the reactor volume and the residence time.
 
-The **Plug Flow Reactor (PFR)** is used to calculate the mole fraction of components at outlet stream when the reaction kinetics is defined.
+The plug flow reactor model has the following connection ports:
 
-The plug flow reactor model have following connection ports:
+- Two material streams: feed and outlet stream
+- One energy stream: heat added
 
- - Two Material Streams: feed and outlet stream
- - One Energy Stream: heat added
+To simulate a plug flow reactor, the following calculation parameters must be provided:
 
-To simulate a plug flow reactor, following calculation parameters must be provided:
+- Operating mode ``OperatingMode``
+- Outlet temperature ``Tdef``. It is used only in the outlet temperature mode, but a value must always be given
+- Pressure drop ``Pdel``
+- Reacting phase ``ReactingPhase``
+- Basis of the reaction rate ``RateBasis``
+- Number of reactions ``Nr``. The model supports a single irreversible reaction, so this is 1
+- Base component ``BC_r``
+- Stoichiometric coefficients of the components ``Coef_cr``
+- Reaction order of the components ``DO_cr``
+- Pre-exponential factor ``Af_r``
+- Activation energy ``Ef_r``
 
- - Calculation Mode ``Mode``
- - Reaction Basis ``Basis``
- - Reaction Phase ``Phase``
- - Outlet Temperature ``Tdef`` (If calculation mode is Define Outlet Temperature)
- - Number of Reactions ``Nr``
- - Base Component ``Base_C``
- - Stoichiometric Coefficient of Components in Reaction ``Coef_cr``
- - Reaction Order ``DO_cr``
- - Pre-exponential Factor ``Af_r``
- - Activation Energy ``Ef_r``
- - Pressure Drop ``Pdel``
+``OperatingMode`` is chosen from ``Simulator.Types.ReactorMode``:
 
-Among the above variables, first three variables are of type parameter String. First one, Calculation Mode ``Mode`` can have either of the sting values among the following:
+- ``Isothermal``: the outlet leaves at the inlet temperature
+- ``OutletTemperature``: the outlet leaves at the given temperature ``Tdef``
+- ``Adiabatic``: no heat is exchanged
+- ``HeatDuty``: the heat added is specified, by an equation for ``Q`` or through the energy stream, and the outlet temperature is calculated
 
- - ``Isothermal``: If the reactor is operated isothermally
- - ``Define Outlet Temperature``: If the reactor is operated at specified outlet temperature
- - ``Adiabatic``: If the reactor is operated adiabatically
+``ReactingPhase`` is chosen from ``Simulator.Types.ReactionPhase``:
 
-Second one, Reaction Basis ``Basis`` can have either of the string values among the following:
+- ``Mixture``: the reaction takes place in the whole stream
+- ``Liquid``: the reaction takes place in the liquid phase
+- ``Vapour``: the reaction takes place in the vapour phase
 
- - ``Molar Concentration``: If the reaction rate is defined in terms of Molar Concentration
- - ``Mass Concentration``: If the reaction rate is defined in terms of Mass Concentration
- - ``Molar Fractions``: If the reaction rate is defined in terms of Molar Fractions
- - ``Mass Fractions``: If the reaction rate is defined in terms of Mass Fractions
+``RateBasis`` is chosen from ``Simulator.Types.KineticBasis``:
 
-Third one, Reaction Phase ``Phase``, can have either of the string values among the following:
+- ``MolarConcentration``: the reaction rate is defined in terms of molar concentrations
+- ``MassConcentration``: the reaction rate is defined in terms of mass concentrations
+- ``MoleFraction``: the reaction rate is defined in terms of mole fractions
+- ``MassFraction``: the reaction rate is defined in terms of mass fractions
 
- - ``Mixture``: If the reaction is a mixed phase reaction
- - ``Liquid``: If the reaction is a liquid phase reaction
- - ``Vapour``: If the reaction is a vapour phase reaction
+During simulation, these values can be specified under the ``Reactor Specifications`` and ``Reactions`` tabs by double clicking on the PFR instance.
 
-The other variables are of type parameter Real.
-During simulation, their values can specified directly under Reactor Specifications and Reactions by double clicking on the PFR model instance.
+.. note::
+   In version 2.0.0 and earlier, these three choices are the text options ``Mode``, ``Phase`` and ``Basis``.
+   They still work in later 2.x versions, but they are deprecated and will be removed in version 3.0.
 
+Additionally, the conversion of the base component ``X_r`` must be specified in the equation section.
+
+.. note::
+   This model evaluates the rate constant at the inlet temperature and applies the pressure drop at the outlet only.
+   It is therefore an approximation when the temperature changes along the reactor or when there is a pressure drop.
+   For these cases, and for several or reversible reactions, use ``DiscretisedPFR`` from the same package.
+   See ``DiscretisedPFRSimulation`` under ``Examples`` → ``PFR``.
 
 Simulating a Plug Flow Reactor
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Consider the following problem statement to be simulated using Conversion Reactor:
+Consider the following problem statement:
 
- - **Component System**: Hydrogen, Carbon Monoxide, Methanol
- - **Thermodynamics**: Raoult's Law
- - **Material Stream Information**
+- **Component System**: Ethylene Oxide, Water, Ethylene Glycol
+- **Thermodynamics**: Raoult's Law
+- **Material Stream Information**
 
-	 - **Molar Flow Rate**: 27.7778 mol/s
-	 - **Mole Fraction (Hydrogen)**: 0
-	 - **Mole Fraction (Carbon Monoxide)**: 0
-	 - **Mole Fraction (Methanol)**: 0
-	 - **Pressure**: 101325 Pa
-	 - **Temperature**: 366.5 K
+  - **Molar Flow Rate**: 100 mol/s
+  - **Mole Fraction (Ethylene Oxide)**: 0.2
+  - **Mole Fraction (Water)**: 0.8
+  - **Mole Fraction (Ethylene Glycol)**: 0
+  - **Pressure**: 100000 Pa
+  - **Temperature**: 360 K
 
-Simulate an equilibrium reactor where Hydrogen reacts with Carbon Monoxide to form Methanol. 
-The equilibirum constant is considered to be 0.5 and is defined on the basis of activity. 
-Assume the reactor to be operated isothermally and the reaction to be taking place in vapor phase.
+Simulate a plug flow reactor where Ethylene Oxide reacts with Water to form Ethylene Glycol.
+The conversion of Ethylene Oxide is 9.91%. The reaction is first order in Ethylene Oxide, with a rate constant of 0.005 1/s.
+Assume that the reactor is operated isothermally with a pressure drop of 90.56 Pa.
 
-Below listed points are the step by step explaination as to how to create and simulate this equilibrium reactor example.
+The steps below create and simulate this reactor.
 
- 1. Create a package named ``PFR``.
+1. Create a package named ``PFR``.
 
- 2. Create a model named ``MS`` inside ``PFR``. This is to extend ``MaterialStream`` model.
+2. Create a model named ``MS`` inside ``PFR``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
 
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
+   .. code-block:: modelica
 
-		extends Simulator.Streams.MaterialStream;
-		extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-		
- 4. Create another new model named ``PFRSimulation`` inside ``PFR``.
- 
- 5. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables for the compounds which are to be used from ``ChemsepDatabase``. ::
-	
-		import data = Simulator.Files.ChemsepDatabase;
-  		parameter data.Ethyleneoxide eth;
-  		parameter data.Ethyleneglycol eg;
-  		parameter data.Water wat;
+      extends Simulator.Streams.MaterialStream;
+      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
 
- 6. Define variables for Number of components ``Nc`` and component array ``C``. Also assign the variables created for the compounds to the component array. ::
-	
-		parameter Integer Nc = 3;
-		parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
-		
- 7. Now, create two instances of the ``MaterialStream`` model ``MS`` as we require two material streams which will go as input and comes out as output. To do this, open diagram view of ``PFRSimulation` model, drag & drop ``MS`` twice as shown in fig. Name the instances as ``S1`` and ``S2``.
+3. Create a model named ``PFRSimulation`` inside ``PFR``. Import ``ChemsepDatabase`` and create variables for the compounds:
 
-	 .. image:: ../images/pfr-ms-drop.png
-	
- 8. Now, Drag and drop the ``PFR`` model available under ``PFR`` package under ``UnitOperations``. Name the instance as ``B1``.
+   .. code-block:: modelica
 
-	 .. image:: ../images/pfr-drop.png
-	
- 9. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab. 
- There are two parameter ``Nc`` and ``C`` for which the values are to be entered. 
- As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are passed here instead of the values. 
- Repeat this for the other material stream.
-	 
-	  	.. image:: ../images/pfr-in-par.png
-	  
- 10. Now double click on ``B1``. Component Parameters window opens. 
- Go to Reactor Specifications tab and enter the values for parameters as mentioned below:
-     
-	 - ``Nc`` and ``C`` can be entered same as material stream 
-	 - ``Mode`` represents the operation mode for equilibrium reactor. Currently, plug flow reactor support three different modes of operation which are Isothermal,Adiabatic and Defined Outlet Temperature. As per the problem statement, Isothermal is to be used here. So enter ``"Isothermal"``.
-	 - ``Pdel`` represents the pressure drop across the PFR. Enter the value as ``90.65``.
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Ethyleneoxide eth;
+      parameter data.Ethyleneglycol eg;
+      parameter data.Water wat;
 
-	    .. TODO: add the screenshot images/pfr-par.png (PFR Reactor Specifications tab).
+4. Define the number of components ``Nc`` and the component array ``C``. It is advisable to put the base component first:
 
- 11. Go to Reactions tab and enter the reaction details as mentioned below:
-	 
-	 - ``Phase`` represents the reaction phase. Currently, the equilibrium reactor support two phases: vapour and liquid. As per the problem statement, it's a vapour phase reaction. So enter the ``Phase`` as ``Vapour``.
-	 - ``Basis`` represents the basis on which the equilibrium constant is defined. Currently, the equilibrium reactor support three basis: activity, mole fraction and partial pressure. As per the problem statement, the equilibrium constant is defined on basis of activity. SO enter the ``Basis`` as ``Activity``.
-	 - ``Nr`` represents the number of reactions. Enter the value as ``1``.
-	 - ``Bc_r`` represents the base component of the reaction. 
-	 - ``Coef_cr`` represents the stoichiometric coefficients of the components in the reaction. Enter the value as ``{{1}, {1}, {-1}, {-1}}``.
-	 - ``Rmode`` represents the different modes by which the equilibrium constant an be defined. Currently, equilibrium reactor supports two modes: Constant K and K as a function of temperature. As per the problem statement, equilibirum constant value is given. So enter ``Rmode`` as ``ConstantK``.
-	 - ``Kg`` represents the equilibrium constant value. Enter the value as ``{0.5}``.
-	   
-	 .. image:: ../images/eqx-par.png
-	 
- 12. Switch to text view. Following lines of code will be autogenrated ::
-	 
-	  Simulator.Examples.EquilibriumReactor.ms Inlet(Nc = Nc, C = C) annotation( ...);
-	  Simulator.Examples.EquilibriumReactor.ms Outlet(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.EquilibriumReactor Eqreactor(Basis = "Activity",C = C, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5}, Mode = "Isothermal", Nc = Nc, Phase = "Vapour", Rmode = "ConstantK") annotation( ...);
-  
- 13. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/eq-connected.png
- 
+   .. code-block:: modelica
 
- 14. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-		connect(Inlet.Out, Eqreactor.In) annotation( ...);
-		connect(Eqreactor.Out, Outlet.In) annotation( ...);
+      parameter Integer Nc = 3;
+      parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
 
- 15. Specify the pressure, temperature, component mole fractions and molar flow rate for the inlet material stream ::
+5. Open the diagram view of ``PFRSimulation``. Drag and drop ``MS`` twice and name the instances ``S1`` (feed) and ``S2`` (outlet). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``Energy``.
 
-  	  Inlet.T = 366.5;
-  	  Inlet.P = 101325;
-  	  Inlet.F_p[1] = 27.7778;
-  	  Inlet.x_pc[1, :] = {0.667,0.333,0};
+   .. image:: ../images/pfr-ms-drop.png
 
+6. Drag and drop the ``PFR`` model, available in the ``PFR`` package under ``UnitOperations``. Name the instance ``B1``.
 
- 15. This completes the ``EquilibriumReactor`` package. Now click on ``Simulate`` button to simulate the ``EqRxr`` model. Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this example named ``EquilibriumReactor`` in the ``Simulator`` library under ``Examples`` package.
+   .. image:: ../images/pfr-drop.png
+
+7. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 4. Repeat this for ``S2``.
+
+   .. image:: ../images/pfr-in-par.png
+
+8. Double click on ``B1`` and go to the Reactor Specifications tab. Enter the following values:
+
+   - ``Nc`` and ``C``: same as for the material streams
+   - ``OperatingMode``: ``Isothermal``
+   - ``Tdef``: ``360``. It has no effect in isothermal mode
+   - ``Pdel``, the pressure drop: ``90.56``
+
+   .. TODO: add the screenshot images/pfr-par.png (PFR Reactor Specifications tab).
+
+9. Go to the Reactions tab and enter the reaction details. ``Coef_cr`` and ``DO_cr`` have one row per component, in the order of ``C``:
+
+   - ``ReactingPhase``: ``Mixture``
+   - ``RateBasis``: ``MolarConcentration``
+   - ``Nr``, the number of reactions: ``1``
+   - ``BC_r``, the index of the base component in ``C``: ``{1}``, which is Ethylene Oxide
+   - ``Coef_cr``, the stoichiometric coefficients: ``{{-1}, {-1}, {1}}``
+   - ``DO_cr``, the reaction orders: ``{{1}, {0}, {0}}``
+   - ``Af_r``, the pre-exponential factor: ``{0.005}``
+   - ``Ef_r``, the activation energy: ``{0}``
+
+   .. TODO: add a screenshot of the PFR Reactions tab.
+
+10. Switch to text view. The following lines have been generated (annotations are left out here). Values that you left at their defaults are not written out:
+
+    .. code-block:: modelica
+
+       MS S1(Nc = Nc, C = C);
+       MS S2(Nc = Nc, C = C);
+       Simulator.Streams.EnergyStream Energy;
+       Simulator.UnitOperations.PFR.PFR B1(
+         Nc = Nc, C = C,
+         OperatingMode = Simulator.Types.ReactorMode.Isothermal, Tdef = 360, Pdel = 90.56,
+         ReactingPhase = Simulator.Types.ReactionPhase.Mixture,
+         RateBasis = Simulator.Types.KineticBasis.MolarConcentration,
+         Nr = 1, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}},
+         Af_r = {0.005}, Ef_r = {0});
+
+11. Switch back to diagram view and connect the streams to the reactor.
+
+    .. image:: ../images/pfr-connected.png
+
+12. Switch to text view. The following lines have been generated in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       connect(S1.Out, B1.In);
+       connect(B1.Out, S2.In);
+       connect(Energy.Out, B1.En);
+
+13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+
+    .. code-block:: modelica
+
+       S1.P = 100000;
+       S1.T = 360;
+       S1.x_pc[1, :] = {0.2, 0.8, 0};
+       S1.F_p[1] = 100;
+
+14. Specify the conversion of the base component:
+
+    .. code-block:: modelica
+
+       B1.X_r[1] = 0.0991;
+
+15. Click on ``Simulate`` to simulate ``PFRSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
+
+    +---------------------------------------------------------+---------+
+    | Variable                                                | Value   |
+    +=========================================================+=========+
+    | Reactor volume ``B1.V``, m3                             | 27.69   |
+    +---------------------------------------------------------+---------+
+    | Residence time ``B1.tr``, s                             | 20.87   |
+    +---------------------------------------------------------+---------+
+    | Outlet molar flow rate ``S2.F_p[1]``, mol/s             | 98.02   |
+    +---------------------------------------------------------+---------+
+    | Outlet mole fraction, Ethylene Oxide ``S2.x_pc[1, 1]``  | 0.184   |
+    +---------------------------------------------------------+---------+
+    | Outlet mole fraction, Water ``S2.x_pc[1, 2]``           | 0.796   |
+    +---------------------------------------------------------+---------+
+    | Outlet mole fraction, Ethylene Glycol ``S2.x_pc[1, 3]`` | 0.020   |
+    +---------------------------------------------------------+---------+
+
+.. note::
+   You can also find this package named ``PFR`` in the ``Simulator`` library under the ``Examples`` package.

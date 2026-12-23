@@ -25,7 +25,13 @@ public
   parameter Real Tdef(unit = "K") "Define outlet Temperature , applicable if Define_Out_Temperature mode is chosen" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   //parameter Real Coef_cr[Nc, Nr] "Stochiometry";
-  parameter Real Phase "Reaction Phase: 1-Mixture, 2-Liquid, 3-Vapour" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
+  parameter Simulator.Types.ReactionPhase ReactingPhase = Simulator.Types.ReactionPhase.Mixture "Phase in which the reaction takes place: mixture, liquid or vapour" annotation(
+    Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
+  parameter Real Phase = 0 "Deprecated, removed in version 3.0: use ReactingPhase. If set (not 0), it overrides ReactingPhase: 1-Mixture, 2-Liquid, 3-Vapour" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.ReactionPhase ReactingPhase_used = if Phase == 1 then Simulator.Types.ReactionPhase.Mixture elseif Phase == 2 then Simulator.Types.ReactionPhase.Liquid elseif Phase == 3 then Simulator.Types.ReactionPhase.Vapour else ReactingPhase "ReactingPhase, or the value given by the deprecated Phase" annotation(Evaluate = true);
+public
   parameter Real VHspace(unit = "m3") = 0 "Reactor Headspace" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter Real V(unit = "m3") "Reactor Volume" annotation(
@@ -72,6 +78,7 @@ public
 
 equation
   assert(Mode == "" or Mode == "Isothermal" or Mode == "Define_Out_Temperature" or Mode == "Adiabatic", "CSTR: Mode = \"" + Mode + "\" is not one of \"Isothermal\", \"Define_Out_Temperature\", \"Adiabatic\". Better: leave Mode empty and set OperatingMode = Simulator.Types.ReactorMode.Isothermal, OutletTemperature or Adiabatic.");
+  assert(Phase == 0 or Phase == 1 or Phase == 2 or Phase == 3, "CSTR: Phase = " + String(Phase) + " is not one of 1 (mixture), 2 (liquid), 3 (vapour). Better: leave Phase at 0 and set ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Liquid or Vapour.");
 //===============================================================================
 //Connector-Equations
   In.P = Pin;
@@ -106,12 +113,12 @@ equation
   else
 //===============================================================================
 //VLE region
-    if Phase == 1 or Phase == 3 then
+    if ReactingPhase_used == Simulator.Types.ReactionPhase.Mixture or ReactingPhase_used == Simulator.Types.ReactionPhase.Vapour then
       for i in 1:Nc loop
         xout_pc[3, i] = K_c[i] * xout_pc[2, i];
         xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
       end for;
-    elseif Phase == 2 then
+    else
       for i in 1:Nc loop
         xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
         xout_pc[1, i] * Fout_p[1] = xout_pc[2, i] * Fout_p[2] + xout_pc[3, i] * Fout_p[3];
@@ -145,15 +152,15 @@ Fvout_p[2] = Fout_p[2] / rholiq;
 Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
 //===============================================================================
 //Volume of Reaction
-  if Phase == 1 then
+  if ReactingPhase_used == Simulator.Types.ReactionPhase.Mixture then
     VRxn = V;
     VFrac = 0;
     C_c[:] = Fout_pc[1, :] ./ Fvout_p[1];
-  elseif Phase == 2 then
+  elseif ReactingPhase_used == Simulator.Types.ReactionPhase.Liquid then
     VRxn = V * VFrac;
     VFrac = Fvout_p[2] / Fvout_p[1];
     C_c[:] = Fout_pc[2, :] ./ Fvout_p[2];
-  elseif Phase == 3 then
+  else
     VRxn = V * VFrac;
     VFrac = Fvout_p[3] / Fvout_p[1];
     C_c[:] = P .* xout_pc[3, :] / (8.314 * T);

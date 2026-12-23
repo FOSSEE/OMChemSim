@@ -20,11 +20,11 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
     parameter Real rtol = 1e-6 "Relative tolerance of the invariance checks";
 
     // a: base = acetic acid (index 1), coefficients -1/-1/1/1
-    Simulator.UnitOperations.CSTR Ba(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, Phase = 3, Tdef = 360, V = 10);
+    Simulator.UnitOperations.CSTR Ba(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
     // b: base = methanol (index 2); equimolar feed, so the same extent
-    Simulator.UnitOperations.CSTR Bb(Af_r = {0.2}, BC_r = {2}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, Phase = 3, Tdef = 360, V = 10);
+    Simulator.UnitOperations.CSTR Bb(Af_r = {0.2}, BC_r = {2}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
     // c: the same reaction written as 2 AcOH + 2 MeOH -> 2 MeOAc + 2 H2O
-    Simulator.UnitOperations.CSTR Bc(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-2}, {-2}, {2}, {2}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, Phase = 3, Tdef = 360, V = 10);
+    Simulator.UnitOperations.CSTR Bc(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-2}, {-2}, {2}, {2}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
     Simulator.Examples.CSTR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
     Simulator.Examples.CSTR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
     Simulator.Examples.CSTR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);
@@ -60,11 +60,11 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
     parameter Real rtol = 1e-6 "Relative tolerance of the invariance checks";
 
     // a: base = ethylene oxide (index 1), EO + H2O -> EG
-    Simulator.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, Phase = "Mixture", Tdef = 360, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}});
+    Simulator.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}});
     // b: base = water (index 2); the same ethylene-oxide conversion is specified
-    Simulator.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, Phase = "Mixture", Tdef = 360, Basis = "Molar Concentration", BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}});
+    Simulator.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}});
     // c: 2 EO + 2 H2O -> 2 EG
-    Simulator.UnitOperations.PFR.PFR Bc(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, Phase = "Mixture", Tdef = 360, Basis = "Molar Concentration", BC_r = {1}, Coef_cr = {{-2}, {-2}, {2}});
+    Simulator.UnitOperations.PFR.PFR Bc(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-2}, {-2}, {2}});
     Simulator.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
     Simulator.Examples.PFR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
     Simulator.Examples.PFR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);

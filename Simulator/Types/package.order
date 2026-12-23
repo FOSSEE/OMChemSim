@@ -2,3 +2,6 @@ OutletPressure
 SplitSpec
 CondenserType
 ReactorMode
+ReactionPhase
+KineticBasis
+EquilibriumBasis

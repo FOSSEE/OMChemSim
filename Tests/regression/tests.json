@@ -474,6 +474,88 @@
    "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
   },
   {
+   "name": "ReactorPhaseChecks.CSTROldNumericOption",
+   "model": "ReactorPhaseChecks.CSTROldNumericOption",
+   "files": [
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorPhaseChecks.CSTRWrongNumericPhase",
+   "model": "ReactorPhaseChecks.CSTRWrongNumericPhase",
+   "files": [
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate invalid value of the deprecated numeric option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorPhaseChecks.PFROldTextOptions",
+   "model": "ReactorPhaseChecks.PFROldTextOptions",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorPhaseChecks.PFRMisspeltPhase",
+   "model": "ReactorPhaseChecks.PFRMisspeltPhase",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorPhaseChecks.PFRMisspeltBasis",
+   "model": "ReactorPhaseChecks.PFRMisspeltBasis",
+   "files": [
+    "Tests/regression/models/PFRChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorPhaseChecks.EquilibriumOldTextOptions",
+   "model": "ReactorPhaseChecks.EquilibriumOldTextOptions",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorPhaseChecks.EquilibriumMisspeltBasis",
+   "model": "ReactorPhaseChecks.EquilibriumMisspeltBasis",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the reactor's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ReactorPhaseChecks.EquilibriumOldMixtureText",
+   "model": "ReactorPhaseChecks.EquilibriumOldMixtureText",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The equilibrium reactor never supported Phase = \"Mixture\" (it ran as liquid): the reactor's assertion must reject it"
+  },
+  {
+   "name": "ReactorPhaseChecks.EquilibriumMixturePhase",
+   "model": "ReactorPhaseChecks.EquilibriumMixturePhase",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/ReactorPhaseChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The equilibrium reactor does not support ReactingPhase = Mixture: the reactor's assertion must reject it"
+  },
+  {
    "name": "PFRChecks.LiquidFirstOrder",
    "model": "PFRChecks.LiquidFirstOrder",
    "files": [

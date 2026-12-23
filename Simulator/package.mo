@@ -1,4 +1,4 @@
-package Simulator "OpenModelica Chemical Simulator (OMChemSim) - Version 0.9"
+package Simulator "OpenModelica Chemical Simulator (OMChemSim)"
   extends Modelica.Icons.Package;
   import SI = Modelica.Units.SI;
   import Cv = Modelica.Units.Conversions;
@@ -17,6 +17,7 @@ package Simulator "OpenModelica Chemical Simulator (OMChemSim) - Version 0.9"
 
 
   annotation(
+    version = "2.1.0",
     Documentation(info = "<html>
     <p>
     Package <b>OMChemSim (OpenModelica Chemical Simulator)</b> is a <b>standardized</b> and <b>free</b> package that is developed at FOSSEE, IIT Bombay. It provides model components for steady state chemical process simulation. Some typical examples are shown in the next figure:

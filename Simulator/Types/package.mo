@@ -20,7 +20,12 @@ package Types "Choices for the options of unit operations (enumerations)"
   type ReactorMode = enumeration(
       Isothermal "Isothermal: the outlet leaves at the inlet temperature",
       OutletTemperature "Outlet temperature: the outlet leaves at the given temperature Tdef",
-      Adiabatic "Adiabatic: no heat is exchanged (Q = 0)") "Thermal mode of operation of a reactor";
+      Adiabatic "Adiabatic: no heat is exchanged (Q = 0)",
+      HeatDuty "Heat duty: the heat added Q is specified (an equation for Q, or through the energy stream) and the outlet temperature is calculated") "Thermal mode of operation of a reactor";
+
+  type AxialScheme = enumeration(
+      Upwind "Upwind: each cell's rate at its outlet (stirred tanks in series); robust, the error falls as 1/N",
+      Trapezoidal "Trapezoidal: the average of the rates at each cell's inlet and outlet; the error falls as 1/N^2, but the profile can oscillate when a cell converts most of its feed") "Rate scheme of a discretised reactor";
 
   type ReactionPhase = enumeration(
       Mixture "Mixture: the reaction takes place in the whole stream",

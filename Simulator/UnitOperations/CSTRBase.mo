@@ -9,7 +9,7 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
   import Simulator.Files.*;
   import Simulator.Files.ThermodynamicFunctions.*;
   extends Simulator.Files.Icons.CSTR;
-  parameter Simulator.Types.ReactorMode OperatingMode = Simulator.Types.ReactorMode.Isothermal "Thermal mode: isothermal, outlet temperature Tdef, or adiabatic" annotation(
+  parameter Simulator.Types.ReactorMode OperatingMode = Simulator.Types.ReactorMode.Isothermal "Thermal mode: isothermal, outlet temperature Tdef, adiabatic, or a specified heat duty" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter String Mode = "" "Deprecated, removed in version 3.0: use OperatingMode. If set, it overrides OperatingMode: ''Isothermal'', ''Define_Out_Temperature'', ''Adiabatic''" annotation(
     Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
@@ -41,7 +41,7 @@ public
   Real Pin(unit = "Pa") "Inlet Pressure";
   Real Tin(unit = "K") "Inlet Temperature";
   Real Pout(unit = "Pa") "Outlet Pressure";
-  Real Tout(unit = "K") "Outlet Temperature";
+  Real Tout(unit = "K", min = 0, start = 298.15) "Outlet Temperature";
   Real Hin(unit = "kJ/kmol") "Mixture Mol Enthalpy in the inlet";
   Real Hout(unit = "kJ/kmol") "Mixture Mol Enthalpy in the outlet";
   Real Fin(unit = "mol/s") "Inlet total mole flow";
@@ -79,6 +79,7 @@ public
 equation
   assert(Mode == "" or Mode == "Isothermal" or Mode == "Define_Out_Temperature" or Mode == "Adiabatic", "CSTR: Mode = \"" + Mode + "\" is not one of \"Isothermal\", \"Define_Out_Temperature\", \"Adiabatic\". Better: leave Mode empty and set OperatingMode = Simulator.Types.ReactorMode.Isothermal, OutletTemperature or Adiabatic.");
   assert(Phase == 0 or Phase == 1 or Phase == 2 or Phase == 3, "CSTR: Phase = " + String(Phase) + " is not one of 1 (mixture), 2 (liquid), 3 (vapour). Better: leave Phase at 0 and set ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Liquid or Vapour.");
+  assert(sum(abs(Ab_r)) <= 0, "CSTR: only irreversible reactions are supported (Ab_r = 0).");
 //===============================================================================
 //Connector-Equations
   In.P = Pin;
@@ -183,6 +184,11 @@ Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
 //Outlet Temperature Defined
   elseif OperatingMode_used == Simulator.Types.ReactorMode.OutletTemperature then
     Tout = Tdef;
+    Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
+    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+//===============================================================================
+//Heat duty specified (an equation for Q, or through the energy stream)
+  elseif OperatingMode_used == Simulator.Types.ReactorMode.HeatDuty then
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
     Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
 //===============================================================================

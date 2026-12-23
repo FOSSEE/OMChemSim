@@ -13,16 +13,15 @@ within Simulator.Files.Models.ReactionManager;
   //Number of components involved in the reaction
   parameter Real Coef_cr[Nc, Nr] "Stoichiometric coefficient of the components" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
   parameter Real DO_cr[Nc, Nr] "Forward order of the components" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
-  //  parameter Real RO_cr[Nc, Nr];
-  //Reverse order of reactions
+  parameter Real RO_cr[Nc, Nr] = zeros(Nc, Nr) "Reverse order of the components (used only with a reverse Arrhenius constant)" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
   Real Schk_r[Nr];
   //Returns whether the specified stoichiometry is correct
   Real Hf_c[Nc];
   Real Hr_r[Nr];
   parameter Real Af_r[Nr] "Arrhenius constants of forward reaction" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
   parameter Real Ef_r[Nr] "Activation Energy of the forward reaction" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
-  //  parameter Real Ab_r[Nr] "Arrhenius constants of reverse reaction";
-  //  parameter Real Eb_r[Nr] "Activation Energy for the reverse reaction";
+  parameter Real Ab_r[Nr] = zeros(Nr) "Arrhenius constants of the reverse reactions (0: irreversible)" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
+  parameter Real Eb_r[Nr] = zeros(Nr) "Activation energy of the reverse reactions" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
 equation
 //Check of stoichiometric balance
   Schk_r = Stoichiometrycheck(Nr, Nc, C[:].MW, Coef_cr);
@@ -34,5 +33,5 @@ equation
   end for;
 
 annotation(
-    Documentation(info = "<html><head></head><body><div>The <b>Kinetic Reaction</b>&nbsp;defined is used either in the PFR or CSTR for the following purposes:</div><div><ul><li>Check if the stoichiometry specified for the reaction is balanced</li><li>Calculate the heat of formation</li><li>Calculate the heat of reaction</li></ul></div><div><br></div>In a kinetic reaction model, following calculation parameters are defined:<div><ol><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>BC_r</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Forward order of the components (<b>DO_cr</b>)</li><li>Arrehenius Constant of Forward Reaction (<b>Af_r</b>)</li><li>Activation Energy of Forward Reaction (<b>Ef_r</b>)</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">All the above variables are of type <i>parameter Real </i>or<i> parameter Integer.</i></span></div><div style=\"font-size: 12px; orphans: 2; widows: 2;\">During simulation, their values can specified directly under&nbsp;<b>Reactions </b>tab<b>&nbsp;</b>by double clicking on the reactor model instance.</div></div></div><div><br></div></body></html>"));
+    Documentation(info = "<html><head></head><body><div>The <b>Kinetic Reaction</b>&nbsp;defined is used either in the PFR or CSTR for the following purposes:</div><div><ul><li>Check if the stoichiometry specified for the reaction is balanced</li><li>Calculate the heat of formation</li><li>Calculate the heat of reaction</li></ul></div><div><br></div>In a kinetic reaction model, following calculation parameters are defined:<div><ol><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>BC_r</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Forward order of the components (<b>DO_cr</b>)</li><li>Arrehenius Constant of Forward Reaction (<b>Af_r</b>)</li><li>Activation Energy of Forward Reaction (<b>Ef_r</b>)</li><li>Reverse order of the components (<b>RO_cr</b>), Arrhenius constant (<b>Ab_r</b>) and activation energy (<b>Eb_r</b>) of the reverse reactions: all zero by default (irreversible reactions). Reverse reactions are used by the <a href=\"modelica://Simulator.UnitOperations.PFR.DiscretisedPFR\">discretised PFR</a>; the PFR and the CSTR reject them.</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">All the above variables are of type <i>parameter Real </i>or<i> parameter Integer.</i></span></div><div style=\"font-size: 12px; orphans: 2; widows: 2;\">During simulation, their values can specified directly under&nbsp;<b>Reactions </b>tab<b>&nbsp;</b>by double clicking on the reactor model instance.</div></div></div><div><br></div></body></html>"));
     end KineticReaction;

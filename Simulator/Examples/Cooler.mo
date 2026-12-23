@@ -42,6 +42,47 @@ package Cooler "Example of Simulating a Cooler"
   annotation(
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Cooler example where all the components are defined, material stream &amp; cooler specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://Simulator.UnitOperations.Cooler\" style=\"font-size: 12px;\">Cooler</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;353 K</div><div><br></div><b>Cooler Specification:</b>&nbsp;Heat removed: 2000000 W</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Efficiency: 100%</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Pressure Drop: 0 Pa</div></body></html>"));
       end CoolerSimulation;
+
+  model MSPR78 "Extension of MaterialStream with Peng-Robinson (1978)"
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.PengRobinson1978;
+    annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">Non-executable model: <a href=\"modelica://Simulator.Streams.MaterialStream\">MaterialStream</a> with the <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> property package, used in <a href=\"modelica://Simulator.Examples.Cooler.HeavyGasCooler\">HeavyGasCooler</a>.</span></body></html>"));
+  end MSPR78;
+
+  model HeavyGasCooler "Cooling a gas with heavy hydrocarbons until part of it condenses (Peng-Robinson 1978)"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Propane prop;
+    parameter data.Ndecane dec;
+    parameter data.Nhexadecane hex;
+    parameter Integer Nc = 4;
+    parameter data.GeneralProperties C[Nc] = {meth, prop, dec, hex};
+    Simulator.Examples.Cooler.MSPR78 S1(Nc = Nc, C = C) annotation(
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Cooler.MSPR78 S2(Nc = Nc, C = C, Tguess = 400, Pg = 2000000, zguess = {0.5, 0.3, 0.1, 0.1}) annotation(
+      Placement(visible = true, transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.UnitOperations.Cooler B1(Nc = Nc, C = C, Pdel = 0, Eff = 1) annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E1 annotation(
+      Placement(visible = true, transformation(origin = {30, -50}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  equation
+    connect(S1.Out, B1.In) annotation(
+      Line(points = {{-60, 0}, {-14, 0}}, color = {0, 70, 70}));
+    connect(B1.Out, S2.In) annotation(
+      Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
+    connect(B1.En, E1.In) annotation(
+      Line(points = {{0, -14}, {0, -50}, {20, -50}}, color = {255, 0, 0}));
+    S1.P = 2000000;
+    S1.T = 600;
+    S1.x_pc[1, :] = {0.5, 0.3, 0.1, 0.1};
+    S1.F_p[1] = 100;
+    B1.Tout = 400;
+    annotation(
+      Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Heavy gas cooler</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Propane, n-Decane, n-Hexadecane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson (1978)</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.5, 0.3, 0.1, 0.1</div><div><b>Pressure:</b>&nbsp;20 bar</div><div><b>Temperature:</b>&nbsp;600 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;outlet temperature 400 K, no pressure drop</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">n-Hexadecane has an acentric factor above 0.491, where the 1978 alpha function of Peng-Robinson differs from the 1976 one. Cooling to 400 K condenses about 24% of the stream and removes about 4.0 MW.</div></body></html>"));
+  end HeavyGasCooler;
+
   annotation(
-    Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">Following problem statement is simulated in this&nbsp;<b>Cooler</b>&nbsp;example</div><div style=\"font-size: 12px;\"><b><br></b></div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methanol, Ethanol, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b> 100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;353 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">Simulate a cooler to remove 2000000 W of heat from the above material stream. Assume the cooler efficiency to be 100% and zero pressure drop.</span><hr><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">This package is created to demnostrate the simualtion of a Cooler. Following models are created inside the package:</span></div><div><div style=\"font-size: 12px;\"><ol><li><a href=\"modelica://Simulator.Examples.Cooler.MS\">MS</a>&nbsp;(Non-executable model):&nbsp;created to extend the material stream along with the necessary thermodynamic package</li><li><a href=\"modelica://Simulator.Examples.Cooler.CoolerSimulation\">CoolerSimulation</a>&nbsp;(Executable model): All the components are defined, material stream &amp; cooler specifications are declared, models are connected to make the file executable.</li></ol></div></div></body></html>"));
+    Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">Following problem statement is simulated in this&nbsp;<b>Cooler</b>&nbsp;example</div><div style=\"font-size: 12px;\"><b><br></b></div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methanol, Ethanol, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b> 100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;353 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">Simulate a cooler to remove 2000000 W of heat from the above material stream. Assume the cooler efficiency to be 100% and zero pressure drop.</span><hr><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">This package is created to demnostrate the simualtion of a Cooler. Following models are created inside the package:</span></div><div><div style=\"font-size: 12px;\"><ol><li><a href=\"modelica://Simulator.Examples.Cooler.MS\">MS</a>&nbsp;(Non-executable model):&nbsp;created to extend the material stream along with the necessary thermodynamic package</li><li><a href=\"modelica://Simulator.Examples.Cooler.CoolerSimulation\">CoolerSimulation</a>&nbsp;(Executable model): All the components are defined, material stream &amp; cooler specifications are declared, models are connected to make the file executable.</li></ol></div></div><hr><div style=\"font-size: 12px;\"><b>Examples with non-ideal thermodynamics</b> (each with its own material stream models extended with the property package):</div><div style=\"font-size: 12px;\"><ul><li><a href=\"modelica://Simulator.Examples.Cooler.HeavyGasCooler\">HeavyGasCooler</a>: gas with heavy hydrocarbons partly condensed, Peng-Robinson (1978)</li></ul></div></body></html>"));
 end Cooler;

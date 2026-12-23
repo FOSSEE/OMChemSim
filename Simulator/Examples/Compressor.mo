@@ -46,6 +46,53 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
   annotation(
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Compressor example where all the components are defined, material stream &amp; compressor specifications are declared, model instances are connected</span><span style=\"font-size: 12px;\">.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;410 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Compressor Specification:&nbsp;</b></span><span style=\"font-size: 12px;\">Efficiency: 75%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;<span class=\"Apple-tab-span\" style=\"white-space:pre\">	</span>&nbsp;Pressure Increase: 10000 Pa</span></div></body></html>"));
       end CompressorSimulation;
+
+  model MSPRLK "Extension of MaterialStream with Peng-Robinson / Lee-Kesler"
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
+    annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">Non-executable model: <a href=\"modelica://Simulator.Streams.MaterialStream\">MaterialStream</a> with the <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a> property package, used in <a href=\"modelica://Simulator.Examples.Compressor.NaturalGasCompression\">NaturalGasCompression</a>.</span></body></html>"));
+  end MSPRLK;
+
+  model AdiabCompPRLK "Extension of AdiabaticCompressor with Peng-Robinson / Lee-Kesler"
+    extends Simulator.UnitOperations.AdiabaticCompressor;
+    extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
+    annotation(
+      Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">Non-executable model: <a href=\"modelica://Simulator.UnitOperations.AdiabaticCompressor\">AdiabaticCompressor</a> with the <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a> property package, used in <a href=\"modelica://Simulator.Examples.Compressor.NaturalGasCompression\">NaturalGasCompression</a>.</span></body></html>"));
+  end AdiabCompPRLK;
+
+  model NaturalGasCompression "Compressing natural gas from 10 to 30 bar (Peng-Robinson / Lee-Kesler)"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane meth;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, prop};
+    Simulator.Examples.Compressor.MSPRLK S1(Nc = Nc, C = C) annotation(
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Compressor.MSPRLK S2(Nc = Nc, C = C, Tguess = 390, Pg = 3000000, zguess = {0.85, 0.1, 0.05}) annotation(
+      Placement(visible = true, transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Compressor.AdiabCompPRLK B1(Nc = Nc, C = C, Eff = 0.75) annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E1 annotation(
+      Placement(visible = true, transformation(origin = {-30, -50}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  equation
+    connect(S1.Out, B1.In) annotation(
+      Line(points = {{-60, 0}, {-14, 0}}, color = {0, 70, 70}));
+    connect(B1.Out, S2.In) annotation(
+      Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
+    connect(E1.Out, B1.En) annotation(
+      Line(points = {{-20, -50}, {0, -50}, {0, -14}}, color = {255, 0, 0}));
+    S1.P = 1000000;
+    S1.T = 300;
+    S1.x_pc[1, :] = {0.85, 0.1, 0.05};
+    S1.F_p[1] = 100;
+    B1.Pdel = 2000000;
+    annotation(
+      Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Natural gas compression</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Ethane, Propane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson / Lee-Kesler</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.85, 0.1, 0.05</div><div><b>Pressure:</b>&nbsp;10 bar</div><div><b>Temperature:</b>&nbsp;300 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;pressure increase 20 bar, efficiency 75%</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Peng-Robinson / Lee-Kesler takes phase equilibrium from Peng-Robinson and enthalpy and entropy from Lee-Kesler, which is the usual choice for compressor calculations on light hydrocarbon gases. The gas leaves at about 398 K and the compressor takes about 400 kW.</div></body></html>"));
+  end NaturalGasCompression;
+
   annotation(
-    Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">Following problem statement is simulated in this&nbsp;<b>Adiabatic Compressor</b>&nbsp;example</div><div style=\"font-size: 12px;\"><b><br></b></div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Benzene, Toulene</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b> 100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;410 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">Simulate an adiabatic compressor to increase the pressure of a vapor material stream such that the pressure increase is 10000 Pa. Assume the compressor to be operated at efficiency of 75%.</span><hr><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">This package is created to demnostrate the simualtion of an Adiabatic Compressor. Following models are created inside the package:</span></div><div><div style=\"font-size: 12px;\"><ol><li><a href=\"modelica://Simulator.Examples.Compressor.MS\">MS</a>&nbsp;(Non-executable model):&nbsp;created to extend the material stream along with the necessary thermodynamic package</li><li><a href=\"modelica://Simulator.Examples.Compressor.AdiabComp\">AdiabComp</a>&nbsp;(Non-executable model):&nbsp;created to extend the adiabatic compressor along with the necessary thermodynamic package.</li><li><a href=\"modelica://Simulator.Examples.Compressor.CompressorSimulation\">CompressorSimulation</a>&nbsp;(Executable model): All the components are defined, material stream &amp; compressor specifications are declared, model instances are connected to make the file executable.</li></ol></div></div></body></html>"));
+    Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">Following problem statement is simulated in this&nbsp;<b>Adiabatic Compressor</b>&nbsp;example</div><div style=\"font-size: 12px;\"><b><br></b></div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Benzene, Toulene</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b> 100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;410 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">Simulate an adiabatic compressor to increase the pressure of a vapor material stream such that the pressure increase is 10000 Pa. Assume the compressor to be operated at efficiency of 75%.</span><hr><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">This package is created to demnostrate the simualtion of an Adiabatic Compressor. Following models are created inside the package:</span></div><div><div style=\"font-size: 12px;\"><ol><li><a href=\"modelica://Simulator.Examples.Compressor.MS\">MS</a>&nbsp;(Non-executable model):&nbsp;created to extend the material stream along with the necessary thermodynamic package</li><li><a href=\"modelica://Simulator.Examples.Compressor.AdiabComp\">AdiabComp</a>&nbsp;(Non-executable model):&nbsp;created to extend the adiabatic compressor along with the necessary thermodynamic package.</li><li><a href=\"modelica://Simulator.Examples.Compressor.CompressorSimulation\">CompressorSimulation</a>&nbsp;(Executable model): All the components are defined, material stream &amp; compressor specifications are declared, model instances are connected to make the file executable.</li></ol></div></div><hr><div style=\"font-size: 12px;\"><b>Examples with non-ideal thermodynamics</b> (each with its own material stream and unit models extended with the property package):</div><div style=\"font-size: 12px;\"><ul><li><a href=\"modelica://Simulator.Examples.Compressor.NaturalGasCompression\">NaturalGasCompression</a>: natural gas from 10 to 30 bar, Peng-Robinson / Lee-Kesler</li></ul></div></body></html>"));
 end Compressor;

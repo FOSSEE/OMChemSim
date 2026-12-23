@@ -14,9 +14,9 @@ It is developed and maintained by Prof. Kannan M. Moudgalya's research group at 
 ## Features
 
 - **Compound database:** pure-component properties for over 600 compounds, from the ChemSep database
-- **Thermodynamic packages:** Raoult's Law, Peng-Robinson (1976 and 1978), Soave-Redlich-Kwong, NRTL, Wilson, UNIQUAC, UNIFAC, Grayson-Streed
+- **Thermodynamic packages:** Raoult's Law, Peng-Robinson (1976 and 1978), Soave-Redlich-Kwong, Peng-Robinson/Lee-Kesler, Lee-Kesler-Plocker, NRTL, Wilson, UNIQUAC, UNIFAC, Grayson-Streed
 - **Unit operations:** Mixer, Splitter, Heater, Cooler, Heat Exchanger, Valve, Centrifugal Pump, Adiabatic Compressor and Expander, Flash, Compound Separator, Shortcut Column, Distillation Column, Absorption Column, Conversion, Equilibrium, CSTR and PFR reactors, Recycle Block
-- **Binary phase envelopes** with Peng-Robinson, Soave-Redlich-Kwong, NRTL, Wilson, UNIQUAC and UNIFAC
+- **Binary phase envelopes** with Peng-Robinson, Soave-Redlich-Kwong, Lee-Kesler-Plocker, NRTL, Wilson, UNIQUAC and UNIFAC
 - **Worked examples** for every unit operation, plus sample flowsheets
 
 ## Requirements

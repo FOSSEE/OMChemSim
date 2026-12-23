@@ -1,0 +1,393 @@
+within Simulator.Files.ThermodynamicFunctions;
+
+package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker property package and Lee-Kesler departures of PR/LK"
+  extends Modelica.Icons.FunctionsPackage;
+  //====================================================================
+  //  Lee-Kesler (1975): z = z(s) + (w/w(h)) (z(h) - z(s)), each fluid from a modified
+  //  Benedict-Webb-Rubin equation in reduced variables (simple fluid s, n-octane reference h).
+  //  Mixtures use pseudo-critical constants:
+  //    Lee-Kesler (1975), for the PR/LK departures:  eta = 1, k_ij = 1, Vc_i = (0.2905 - 0.085 w_i) R Tc_i/Pc_i
+  //    Plocker et al. (1978), for LKP:                eta = 1/4, k_ij from BIPLKP, Vc from the database
+  //  with v_ij = (Vc_i^(1/3) + Vc_j^(1/3))^3/8, t_ij = k_ij sqrt(Tc_i Tc_j),
+  //  Vcm = sum x_i x_j v_ij, Tcm = sum x_i x_j v_ij^eta t_ij / Vcm^eta,
+  //  wm = sum x_i w_i, Pcm = (0.2905 - 0.085 wm) R Tcm / Vcm.
+  //====================================================================
+  constant Real wh = 0.3978 "Acentric factor of the reference fluid";
+
+  function constants "Constants of the simple (reference = false) or reference (reference = true) fluid"
+    extends Modelica.Icons.Function;
+    input Boolean reference;
+    output Real b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma;
+  algorithm
+    if reference then
+      b1 := 0.2026579;
+      b2 := 0.331511;
+      b3 := 0.027655;
+      b4 := 0.203488;
+      c1 := 0.0313385;
+      c2 := 0.0503618;
+      c3 := 0.016901;
+      c4 := 0.041577;
+      d1 := 0.000048736;
+      d2 := 0.00000740336;
+      beta := 1.226;
+      gamma := 0.03754;
+    else
+      b1 := 0.1181193;
+      b2 := 0.265728;
+      b3 := 0.15479;
+      b4 := 0.030323;
+      c1 := 0.0236744;
+      c2 := 0.0186984;
+      c3 := 0;
+      c4 := 0.042724;
+      d1 := 0.0000155488;
+      d2 := 0.0000623689;
+      beta := 0.65392;
+      gamma := 0.060167;
+    end if;
+  end constants;
+
+  function residual "Pr Vr/Tr - z(Vr, Tr) of one fluid (zero at a root)"
+    extends Modelica.Icons.Function;
+    input Boolean reference;
+    input Real Tr, Pr, Vr;
+    output Real f;
+  protected
+    Real b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma, B, C, D;
+  algorithm
+    (b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma) := constants(reference);
+    B := b1 - b2 / Tr - b3 / Tr ^ 2 - b4 / Tr ^ 3;
+    C := c1 - c2 / Tr + c3 / Tr ^ 3;
+    D := d1 + d2 / Tr;
+    f := Pr * Vr / Tr - (1 + B / Vr + C / Vr ^ 2 + D / Vr ^ 5 + c4 / (Tr ^ 3 * Vr ^ 2) * (beta + gamma / Vr ^ 2) * exp(-gamma / Vr ^ 2));
+  end residual;
+
+  function reducedVolume "Reduced volume of one fluid: smallest root (liquid) or largest root (vapour)"
+    extends Modelica.Icons.Function;
+    input Boolean reference;
+    input Real Tr, Pr;
+    input Boolean liquid;
+    output Real Vr;
+  protected
+    Real lo, hi, flo, fhi, fm, Vm;
+  algorithm
+//Bracket by a geometric scan: the residual is -inf at Vr -> 0 and +inf at Vr -> inf, so the
+//first sign change from below is the smallest root and the first from above the largest.
+    if liquid then
+      lo := 1e-3;
+      flo := residual(reference, Tr, Pr, lo);
+      hi := lo;
+      fhi := flo;
+      while fhi < 0 and hi < 1e7 loop
+        lo := hi;
+        flo := fhi;
+        hi := hi * 1.02;
+        fhi := residual(reference, Tr, Pr, hi);
+      end while;
+    else
+      hi := max(10, 2 * Tr / max(Pr, 1e-12));
+      fhi := residual(reference, Tr, Pr, hi);
+      while fhi <= 0 and hi < 1e7 loop
+        hi := hi * 10;
+        fhi := residual(reference, Tr, Pr, hi);
+      end while;
+      lo := hi;
+      flo := fhi;
+      while flo > 0 and lo > 1e-3 loop
+        hi := lo;
+        fhi := flo;
+        lo := lo / 1.02;
+        flo := residual(reference, Tr, Pr, lo);
+      end while;
+    end if;
+//Bisection to machine precision
+    for k in 1:200 loop
+      Vm := (lo + hi) / 2;
+      if Vm <= lo or Vm >= hi then
+        break;
+      end if;
+      fm := residual(reference, Tr, Pr, Vm);
+      if fm < 0 then
+        lo := Vm;
+      else
+        hi := Vm;
+      end if;
+    end for;
+    Vr := (lo + hi) / 2;
+  end reducedVolume;
+
+  function fluid "z, ln(phi), (H - Hig)/(R Tc) and (S - Sig)/R of one fluid at Tr, Pr"
+    extends Modelica.Icons.Function;
+    input Boolean reference;
+    input Real Tr, Pr;
+    input Boolean liquid;
+    output Real z, lnphi, h, s;
+  protected
+    Real b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma, B, C, D, E, Vr;
+  algorithm
+    (b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma) := constants(reference);
+    Vr := reducedVolume(reference, Tr, Pr, liquid);
+    z := Pr * Vr / Tr;
+    B := b1 - b2 / Tr - b3 / Tr ^ 2 - b4 / Tr ^ 3;
+    C := c1 - c2 / Tr + c3 / Tr ^ 3;
+    D := d1 + d2 / Tr;
+    E := c4 / (2 * Tr ^ 3 * gamma) * (beta + 1 - (beta + 1 + gamma / Vr ^ 2) * exp(-gamma / Vr ^ 2));
+    lnphi := z - 1 - log(z) + B / Vr + C / (2 * Vr ^ 2) + D / (5 * Vr ^ 5) + E;
+    h := Tr * (z - 1 - (b2 + 2 * b3 / Tr + 3 * b4 / Tr ^ 2) / (Tr * Vr) - (c2 - 3 * c3 / Tr ^ 2) / (2 * Tr * Vr ^ 2) + d2 / (5 * Tr * Vr ^ 5) + 3 * E);
+    s := log(z) - (b1 + b3 / Tr ^ 2 + 2 * b4 / Tr ^ 3) / Vr - (c1 - 2 * c3 / Tr ^ 3) / (2 * Vr ^ 2) - d1 / (5 * Vr ^ 5) + 2 * E;
+  end fluid;
+
+  function corresponding "Corresponding-states interpolation between the two fluids"
+    extends Modelica.Icons.Function;
+    input Real Tr, Pr, w;
+    input Boolean liquid;
+    output Real z, lnphi, h "(H - Hig)/(R Tc)", s "(S - Sig)/R";
+    output Real dlnphidw "d ln(phi)/dw at constant Tr, Pr";
+  protected
+    Real z0, l0, h0, s0, z1, l1, h1, s1;
+  algorithm
+    (z0, l0, h0, s0) := fluid(false, Tr, Pr, liquid);
+    (z1, l1, h1, s1) := fluid(true, Tr, Pr, liquid);
+    z := z0 + w / wh * (z1 - z0);
+    lnphi := l0 + w / wh * (l1 - l0);
+    h := h0 + w / wh * (h1 - h0);
+    s := s0 + w / wh * (s1 - s0);
+    dlnphidw := (l1 - l0) / wh;
+  end corresponding;
+
+  function effective "Critical constants used in the LKP mixing rules: hydrogen gets the effective (quantum-corrected) constants of Gunn, Chueh and Prausnitz"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc] "m3/mol", w[Nc], MW[Nc] "g/mol";
+    input Boolean H2[Nc] "true for hydrogen";
+    input Real T;
+    output Real Tce[Nc], Vce[Nc], we[Nc];
+  algorithm
+    for i in 1:Nc loop
+      if H2[i] then
+        Tce[i] := 43.6 / (1 + 21.8 / (MW[i] * T));
+        Vce[i] := 51.5e-6 / (1 - 9.91 / (MW[i] * T));
+        we[i] := 0;
+      else
+        Tce[i] := Tc[i];
+        Vce[i] := Vc[i];
+        we[i] := w[i];
+      end if;
+    end for;
+  end effective;
+
+  function pseudoCritical "Pseudo-critical constants of a mixture"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc] "m3/mol", w[Nc], kij[Nc, Nc], x[Nc];
+    input Real eta "1/4 (Plocker) or 1 (Lee-Kesler)";
+    output Real Tcm, Pcm, Vcm, wm;
+    output Real v[Nc, Nc] "Pair critical volumes", t[Nc, Nc] "Pair critical temperatures";
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real W;
+  algorithm
+    for i in 1:Nc loop
+      for j in 1:Nc loop
+        v[i, j] := (Vc[i] ^ (1 / 3) + Vc[j] ^ (1 / 3)) ^ 3 / 8;
+        t[i, j] := sqrt(Tc[i] * Tc[j]) * (if i == j then 1 else kij[i, j]);
+      end for;
+    end for;
+    Vcm := 0;
+    W := 0;
+    for i in 1:Nc loop
+      for j in 1:Nc loop
+        Vcm := Vcm + x[i] * x[j] * v[i, j];
+        W := W + x[i] * x[j] * v[i, j] ^ eta * t[i, j];
+      end for;
+    end for;
+    Tcm := W / Vcm ^ eta;
+    wm := sum(x .* w);
+    Pcm := (0.2905 - 0.085 * wm) * R * Tcm / Vcm;
+  end pseudoCritical;
+
+  function lnPhiLKP "Lee-Kesler-Plocker log fugacity coefficients"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc] "m3/mol", w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real x[Nc], xfallback[Nc] "x of an absent phase is zero: the fallback keeps the (unused) result defined";
+    input Real T, P;
+    input Boolean liquid;
+    output Real lnphi[Nc];
+  protected
+    constant Real eta = 0.25;
+    Real xn[Nc], Tce[Nc], Vce[Nc], we[Nc], Tcm, Pcm, Vcm, wm, v[Nc, Nc], t[Nc, Nc];
+    Real z, lnphim, h, s, dw, zcm, W, nV, nW, nT, nP;
+  algorithm
+    xn := if sum(x) > 1e-12 then x / sum(x) else xfallback / sum(xfallback);
+    (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T);
+    (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, xn, eta);
+    (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+    zcm := 0.2905 - 0.085 * wm;
+    W := Tcm * Vcm ^ eta;
+//ln phi_i = d(n ln phi_m)/dn_i through Tcm, Pcm and wm at fixed T, P:
+//d ln phi_m/d Tcm = h/T, d ln phi_m/d Pcm = -(z - 1)/Pcm, d ln phi_m/d wm = dw
+    for i in 1:Nc loop
+      nV := 2 * sum(xn[l] * v[l, i] for l in 1:Nc) - 2 * Vcm;
+      nW := 2 * sum(xn[l] * v[l, i] ^ eta * t[l, i] for l in 1:Nc) - 2 * W;
+      nT := (nW - eta * Tcm * Vcm ^ (eta - 1) * nV) / Vcm ^ eta;
+      nP := Pcm * (-0.085 * (we[i] - wm) / zcm + nT / Tcm - nV / Vcm);
+      lnphi[i] := lnphim + h / T * nT - (z - 1) / Pcm * nP + dw * (we[i] - wm);
+    end for;
+  end lnPhiLKP;
+
+  function departureLKP "Lee-Kesler-Plocker enthalpy and entropy departures from the ideal gas at T, P (zero for an absent phase)"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc] "m3/mol", w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real x[Nc], T, P;
+    input Boolean liquid;
+    output Real H(unit = "kJ/kmol");
+    output Real S(unit = "kJ/(kmol.K)");
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real Tce[Nc], Vce[Nc], we[Nc], Tcm, Pcm, Vcm, wm, v[Nc, Nc], t[Nc, Nc], z, lnphim, h, s, dw;
+  algorithm
+    if sum(x) > 1e-12 then
+      (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T);
+      (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, x / sum(x), 0.25);
+      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+      H := R * Tcm * h;
+      S := R * s;
+    else
+      H := 0;
+      S := 0;
+    end if;
+  end departureLKP;
+
+  function departureLK "Lee-Kesler (1975) enthalpy and entropy departures (used by PR/LK; zero for an absent phase)"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc];
+    input Real x[Nc], T, P;
+    input Boolean liquid;
+    output Real H(unit = "kJ/kmol");
+    output Real S(unit = "kJ/(kmol.K)");
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real Vc[Nc], Tcm, Pcm, Vcm, wm, v[Nc, Nc], t[Nc, Nc], z, lnphim, h, s, dw;
+  algorithm
+    if sum(x) > 1e-12 then
+      Vc := {(0.2905 - 0.085 * w[i]) * R * Tc[i] / Pc[i] for i in 1:Nc};
+      (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tc, Vc, w, ones(Nc, Nc), x / sum(x), 1);
+      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+      H := R * Tcm * h;
+      S := R * s;
+    else
+      H := 0;
+      S := 0;
+    end if;
+  end departureLK;
+
+  function saturationLKP "Bubble (or dew) pressure of z at T with LKP, by successive substitution from Wilson K-values, avoiding the trivial solution"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], Vc[Nc], w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real z[Nc], T;
+    input Boolean bubble "true: bubble point (z is the liquid); false: dew point (z is the vapour)";
+    output Real Psat(unit = "Pa") "Bubble or dew pressure";
+    output Real K[Nc] "K-values at the result";
+    output Boolean converged;
+  protected
+    Real W[Nc] "Wilson: K = W/P", u[Nc] "Incipient phase", unew[Nc], S, Pn;
+    Integer restarts;
+  algorithm
+    for i in 1:Nc loop
+      W[i] := Pc[i] * exp(5.373 * (1 + w[i]) * (1 - Tc[i] / T));
+    end for;
+    if bubble then
+      Psat := sum(z .* W);
+      u := z .* W / Psat;
+    else
+      Psat := 1 / sum(z ./ W);
+      u := z ./ W * Psat;
+    end if;
+    K := W / Psat;
+    converged := false;
+    restarts := 0;
+    for it in 1:1000 loop
+      if bubble then
+        K := exp(lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, z, z, T, Psat, true) - lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, u, z, T, Psat, false));
+      else
+        K := exp(lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, u, z, T, Psat, true) - lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, z, z, T, Psat, false));
+      end if;
+      if max(abs(K .- 1)) < 1e-5 then
+//Trivial solution: restart lower for a bubble point, higher for a dew point
+        restarts := restarts + 1;
+        if restarts > 60 then
+          break;
+        end if;
+        Psat := if bubble then 0.8 * Psat else 1.25 * Psat;
+        u := if bubble then z .* W / sum(z .* W) else z ./ W / sum(z ./ W);
+      else
+        S := if bubble then sum(z .* K) else sum(z ./ K);
+        unew := if bubble then z .* K / S else z ./ K / S;
+        Pn := if bubble then Psat * S else Psat / S;
+        converged := abs(S - 1) < 1e-13 and max(abs(unew - u)) < 1e-13;
+        u := unew;
+        Psat := Pn;
+        if converged then
+          break;
+        end if;
+      end if;
+    end for;
+  end saturationLKP;
+
+  function flashKLKP "K-values of a two-phase PT flash with LKP by successive substitution, started from K interpolated between the dew and bubble points"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc], w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real z[Nc], T, P;
+    input Real Pb, Kb[Nc] "Bubble pressure and K-values there";
+    input Real Pd, Kd[Nc] "Dew pressure and K-values there";
+    output Real K[Nc];
+  protected
+    Real f, beta, lo, hi, g, x[Nc], y[Nc], Knew[Nc];
+  algorithm
+    if P >= Pb then
+      K := Kb;
+    elseif P <= Pd then
+      K := Kd;
+    else
+      f := log(P / Pd) / log(Pb / Pd);
+      K := exp((1 - f) * log(Kd) + f * log(Kb));
+      for it in 1:2000 loop
+        lo := 0;
+        hi := 1;
+        for k in 1:100 loop
+          beta := (lo + hi) / 2;
+          g := sum(z .* (K .- 1) ./ (1 .+ beta * (K .- 1)));
+          if g > 0 then
+            lo := beta;
+          else
+            hi := beta;
+          end if;
+        end for;
+        x := z ./ (1 .+ beta * (K .- 1));
+        y := K .* x;
+        Knew := exp(lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, x / sum(x), z, T, P, true) - lnPhiLKP(Nc, Tc, Vc, w, MW, H2, kij, y / sum(y), z, T, P, false));
+        if max(abs(Knew ./ K .- 1)) < 1e-14 then
+          K := Knew;
+          break;
+        end if;
+        K := Knew;
+      end for;
+    end if;
+  end flashKLKP;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Lee-Kesler corresponding-states functions. Each of the two fluids (simple fluid and n-octane reference) follows a modified Benedict-Webb-Rubin equation in reduced variables,</p><p>z = P<sub>r</sub>V<sub>r</sub>/T<sub>r</sub> = 1 + B/V<sub>r</sub> + C/V<sub>r</sub><sup>2</sup> + D/V<sub>r</sub><sup>5</sup> + c<sub>4</sub>/(T<sub>r</sub><sup>3</sup>V<sub>r</sub><sup>2</sup>) (&beta; + &gamma;/V<sub>r</sub><sup>2</sup>) exp(-&gamma;/V<sub>r</sub><sup>2</sup>),</p><p>and a fluid of acentric factor &omega; interpolates: X = X<sup>(0)</sup> + (&omega;/0.3978)(X<sup>(r)</sup> - X<sup>(0)</sup>) for z, ln &phi;, (H - H<sup>ig</sup>)/RT<sub>c</sub> and (S - S<sup>ig</sup>)/R. The liquid uses the smallest and the vapour the largest root in V<sub>r</sub>.</p><p>Mixtures use pseudo-critical constants v<sub>ij</sub> = (V<sub>c,i</sub><sup>1/3</sup> + V<sub>c,j</sub><sup>1/3</sup>)<sup>3</sup>/8, t<sub>ij</sub> = k<sub>ij</sub>(T<sub>c,i</sub>T<sub>c,j</sub>)<sup>1/2</sup>, V<sub>cm</sub> = &Sigma;&Sigma;x<sub>i</sub>x<sub>j</sub>v<sub>ij</sub>, T<sub>cm</sub> = &Sigma;&Sigma;x<sub>i</sub>x<sub>j</sub>v<sub>ij</sub><sup>&eta;</sup>t<sub>ij</sub>/V<sub>cm</sub><sup>&eta;</sup>, &omega;<sub>m</sub> = &Sigma;x<sub>i</sub>&omega;<sub>i</sub>, P<sub>cm</sub> = (0.2905 - 0.085&omega;<sub>m</sub>)RT<sub>cm</sub>/V<sub>cm</sub>:</p><ul><li>Lee-Kesler-Pl&ouml;cker: &eta; = 1/4, k<sub>ij</sub> from BIPLKP, V<sub>c</sub> from the database, and for hydrogen the effective constants T<sub>c</sub> = 43.6/(1 + 21.8/(MT)) K, V<sub>c</sub> = 51.5/(1 - 9.91/(MT)) cm<sup>3</sup>/mol, &omega; = 0 (Gunn, Chueh and Prausnitz, 1966);</li><li>Lee-Kesler (departures of PR/LK): &eta; = 1, k<sub>ij</sub> = 1, V<sub>c,i</sub> = (0.2905 - 0.085&omega;<sub>i</sub>)RT<sub>c,i</sub>/P<sub>c,i</sub>.</li></ul><p>The component fugacity coefficients are the exact composition derivatives ln &phi;<sub>i</sub> = &part;(n ln &phi;<sub>m</sub>)/&part;n<sub>i</sub> through T<sub>cm</sub>, P<sub>cm</sub> and &omega;<sub>m</sub>, using &part;ln &phi;/&part;T<sub>cm</sub> = (H - H<sup>ig</sup>)/(RTT<sub>cm</sub>) and &part;ln &phi;/&part;P<sub>cm</sub> = -(z - 1)/P<sub>cm</sub> (the same expression as DWSIM).</p><p>References: B. I. Lee, M. G. Kesler, AIChE J. 21 (1975) 510-527; U. Pl&ouml;cker, H. Knapp, J. Prausnitz, Ind. Eng. Chem. Process Des. Dev. 17 (1978) 324-332; R. D. Gunn, P. L. Chueh, J. M. Prausnitz, AIChE J. 12 (1966) 937-941.</p></body></html>"));
+end LeeKesler;

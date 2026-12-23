@@ -9,7 +9,8 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   //  (van der Waals mixing rules).
   //  The bubble- and dew-point quantities are computed with the same model, so
   //  the phase-region test of the stream agrees with its flash K-values.
-  //  Enthalpy and entropy of both phases are ideal gas + equation-of-state departure;
+  //  Enthalpy and entropy of both phases are ideal gas + equation-of-state departure
+  //  (or Lee-Kesler departure when LeeKeslerDepartures = true, for PR/LK);
   //  Hres_p and Sres_p carry the departure together with the terms that cancel the
   //  ideal-liquid part (heat of vaporisation, vapour pressure) of the stream's
   //  liquid component properties. Heat capacity is ideal (Cpres_p = 0).
@@ -23,6 +24,7 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   parameter Real Tc_c[Nc](each unit = "K") = C.Tc;
   parameter Real Pc_c[Nc](each unit = "Pa") = C.Pc;
   parameter Real w_c[Nc] = C.AF "Acentric factors";
+  parameter Boolean LeeKeslerDepartures = false "true: enthalpy and entropy departures from Lee-Kesler (PR/LK) instead of the equation of state";
   //====================================================================
   //Variables shared with the material stream
   Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
@@ -68,8 +70,13 @@ equation
 //Enthalpy and entropy: ideal gas + departure. The stream's liquid component properties are
 //ideal gas - heat of vaporisation (enthalpy) and ideal gas at Psat - heat of vaporisation / T
 //(entropy), so those terms are added back here.
-  (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[2, :], T, P, true);
-  (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[3, :], T, P, false);
+  if LeeKeslerDepartures then
+    (HdepL, SdepL) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, x_pc[2, :], T, P, true);
+    (HdepV, SdepV) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, x_pc[3, :], T, P, false);
+  else
+    (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[2, :], T, P, true);
+    (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[3, :], T, P, false);
+  end if;
   Hres_p[1] = 0;
   Sres_p[1] = 0;
   Hres_p[2] = HdepL + sum(x_pc[2, i] * HV(C[i].HOV, C[i].Tc, T) for i in 1:Nc);
@@ -78,5 +85,5 @@ equation
   Sres_p[3] = SdepV;
   Cpres_p[:] = zeros(3);
   annotation(
-    Documentation(info = "<html><head></head><body><p>Common part of the cubic equation-of-state property packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong\">SoaveRedlichKwong</a>. A package that extends it sets <code>eos</code> and the binary interaction parameters <code>kij_c</code>; the equations are in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.CubicEOS\">CubicEOS</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy and entropy of both phases are ideal gas plus the equation-of-state departure. The heat capacity is that of the ideal-gas and liquid correlations (no departure term).</p></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Common part of the cubic equation-of-state property packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong\">SoaveRedlichKwong</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>. A package that extends it sets <code>eos</code> and the binary interaction parameters <code>kij_c</code>, and <code>LeeKeslerDepartures = true</code> takes the enthalpy and entropy departures from Lee-Kesler (<a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>); the equations are in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.CubicEOS\">CubicEOS</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy and entropy of both phases are ideal gas plus the equation-of-state departure. The heat capacity is that of the ideal-gas and liquid correlations (no departure term).</p></body></html>"));
 end CubicEquationOfState;

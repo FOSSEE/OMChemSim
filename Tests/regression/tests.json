@@ -55,6 +55,14 @@
    "model": "Simulator.BinaryPhaseEnvelope.SRK.Txy"
   },
   {
+   "name": "BinaryPhaseEnvelope.LKP.Pxy",
+   "model": "Simulator.BinaryPhaseEnvelope.LKP.Pxy"
+  },
+  {
+   "name": "BinaryPhaseEnvelope.LKP.Txy",
+   "model": "Simulator.BinaryPhaseEnvelope.LKP.Txy"
+  },
+  {
    "name": "BinaryPhaseEnvelope.UNIFAC.Pxy",
    "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy"
   },
@@ -322,6 +330,14 @@
   {
    "name": "Examples.MaterialStream.SoaveRedlichKwong",
    "model": "Simulator.Examples.MaterialStream.SoaveRedlichKwong"
+  },
+  {
+   "name": "Examples.MaterialStream.PengRobinsonLeeKesler",
+   "model": "Simulator.Examples.MaterialStream.PengRobinsonLeeKesler"
+  },
+  {
+   "name": "Examples.MaterialStream.LeeKeslerPlocker",
+   "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker"
   },
   {
    "name": "Examples.MaterialStream.PengRobinson1978",
@@ -804,6 +820,97 @@
    "model": "PR78Checks.ValveExpansion",
    "files": [
     "Tests/regression/models/PR78Checks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Liquid",
+   "model": "LKPChecks.Liquid",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.TwoPhase",
+   "model": "LKPChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Vapour",
+   "model": "LKPChecks.Vapour",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.TwoPhaseHot",
+   "model": "LKPChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.Hydrogen",
+   "model": "LKPChecks.Hydrogen",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.PHInversion",
+   "model": "LKPChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "LKPChecks.ValveExpansion",
+   "model": "LKPChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/LKPChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.Liquid",
+   "model": "PRLKChecks.Liquid",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.TwoPhase",
+   "model": "PRLKChecks.TwoPhase",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.Vapour",
+   "model": "PRLKChecks.Vapour",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.TwoPhaseHot",
+   "model": "PRLKChecks.TwoPhaseHot",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.PHInversion",
+   "model": "PRLKChecks.PHInversion",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
+   ]
+  },
+  {
+   "name": "PRLKChecks.ValveExpansion",
+   "model": "PRLKChecks.ValveExpansion",
+   "files": [
+    "Tests/regression/models/PRLKChecks.mo"
    ]
   },
   {

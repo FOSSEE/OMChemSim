@@ -683,6 +683,125 @@
    ]
   },
   {
+   "name": "PFRBasisChecks.LiquidMolarConc",
+   "model": "PFRBasisChecks.LiquidMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassConc",
+   "model": "PFRBasisChecks.LiquidMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMoleFrac",
+   "model": "PFRBasisChecks.LiquidMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassFrac",
+   "model": "PFRBasisChecks.LiquidMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMolarConc2",
+   "model": "PFRBasisChecks.LiquidMolarConc2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassConc2",
+   "model": "PFRBasisChecks.LiquidMassConc2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMoleFrac2",
+   "model": "PFRBasisChecks.LiquidMoleFrac2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.LiquidMassFrac2",
+   "model": "PFRBasisChecks.LiquidMassFrac2",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMassConc",
+   "model": "PFRBasisChecks.MixtureMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMoleFrac",
+   "model": "PFRBasisChecks.MixtureMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.MixtureMassFrac",
+   "model": "PFRBasisChecks.MixtureMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMolarConc",
+   "model": "PFRBasisChecks.VapourMolarConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMassConc",
+   "model": "PFRBasisChecks.VapourMassConc",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMoleFrac",
+   "model": "PFRBasisChecks.VapourMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.VapourMassFrac",
+   "model": "PFRBasisChecks.VapourMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMoleFrac",
+   "model": "PFRBasisChecks.CrackingMoleFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
+   "name": "PFRBasisChecks.CrackingMassFrac",
+   "model": "PFRBasisChecks.CrackingMassFrac",
+   "files": [
+    "Tests/regression/models/PFRBasisChecks.mo"
+   ]
+  },
+  {
    "name": "EntropyChecks.TwoPhaseGibbs",
    "model": "EntropyChecks.TwoPhaseGibbs",
    "files": [

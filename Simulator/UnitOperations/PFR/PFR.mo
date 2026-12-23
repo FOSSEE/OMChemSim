@@ -53,7 +53,7 @@ public
         Real Hin(unit = "kJ/kmol",start=Htotg) "Inlet stream enthalpy";
         Real Sin(unit = "kJ/(kmol.K)") "Inlet stream entropy";
         Real xvapin(unit = "1", min = 0, max = 1, start = xvapg) "Inlet stream vapor phase mole fraction";
-        Real Cin_c[Nc] "Inlet Concentration";
+        Real Cin_c[Nc] "Inlet value of each component in the rate basis: mol/m3, kg/m3 or a fraction";
         Real Fin_c[Nc](each min = 0, each start = Fg) "Inlet Mole Flow";
         //Outlet Stream variables
         Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
@@ -69,12 +69,12 @@ public
         Real Fmin_p[3](each unit = "kg/s",start={Fg,Fliqg,Fvapg}) "Inlet stream mass flow rate";
         Real xm_pc[3, Nc](each unit = "1",start={xg,xg,xg}) "Component mass fraction in phase";
         Real MW_p[3](each unit = "kg/kmol")"Molecular weight of phase";
-        Real Fv_p[3](start={Fg,Fliqg,Fvapg});
+        Real Fv_p[3](each unit = "m3/s", start={Fg,Fliqg,Fvapg}) "Inlet volumetric flow of each phase";
         //Phase and Total Densities
         Real rholiq_c[Nc](each unit = "kg/m3") "Components density in liquid phase";
-        Real rholiq(unit = "kg/m3") "Liquid phase density";
+        Real rholiq(unit = "kmol/m3") "Liquid phase molar density";
         Real rhovap_c[Nc](each unit = "kg/m3") "Components density in vapor phase";
-        Real rhovap(unit = "kg/m3") "Vapor phase density";
+        Real rhovap(unit = "kmol/m3") "Vapour phase molar density";
         Real rho(unit = "kg/m3") "Mixture density";
         //Outlet
         Real Fout_c[Nc](each unit = "mol/s", each min = 0, each start = 100) "Outlet Mole Flow";      
@@ -244,49 +244,17 @@ for i in 1:Nc loop
     Fv_p[3] = Fmin_p[3] / (rhovap * MW_p[3]);
   end if;
 //=================================================================================
-//Inlet concentration
-  if ReactingPhase_used == Simulator.Types.ReactionPhase.Mixture then
-    if RateBasis_used == Simulator.Types.KineticBasis.MolarConcentration then
-      Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex];
-    else
-      Cin_c[:] = Fin_pc[1, :] / Fv_p[1] * MW_p[2] / rholiq;
-    end if;
-    Fin_c[:] = Fin_pc[1, :];
-//=========================================================================================
-//Liquid-Phase
-  elseif ReactingPhase_used == Simulator.Types.ReactionPhase.Liquid then
-//Molar Concentration
-    if RateBasis_used == Simulator.Types.KineticBasis.MolarConcentration then
-      Cin_c[:] = Fin_pc[2, :] / Fv_p[2];
-//Molar Fractions
-    elseif RateBasis_used == Simulator.Types.KineticBasis.MoleFraction then
-      Cin_c[:] = Fin_pc[2, :] / Fv_p[2] * MW_p[2] / rholiq;
-//Mass Concentration
-    elseif RateBasis_used == Simulator.Types.KineticBasis.MassConcentration then
-      Cin_c[:] = Fin_pc[2, :] / Fv_p[2] * 1000 / MW_p[2];
-//Mass Fractions
-    else
-      Cin_c[:] = Fin_pc[2, :] / Fv_p[2] * rholiq * 1000 / MW_p[2];
-    end if;
-    Fin_c[:] = Fin_pc[2, :];
+//Inlet value of each component in the rate basis, from the molar flows of the reacting phase
+  Fin_c[:] = Fin_pc[Phaseindex, :];
+//(the same definitions as Simulator.UnitOperations.PFR.RateBasisValues)
+  if RateBasis_used == Simulator.Types.KineticBasis.MolarConcentration then
+    Cin_c[:] = Fin_c[:] / Fv_p[Phaseindex];
+  elseif RateBasis_used == Simulator.Types.KineticBasis.MassConcentration then
+    Cin_c[:] = Fin_c[:] .* C[:].MW * 1e-3 / Fv_p[Phaseindex];
+  elseif RateBasis_used == Simulator.Types.KineticBasis.MoleFraction then
+    Cin_c[:] = Fin_c[:] / sum(Fin_c[:]);
   else
-//Vapour Phase
-//======================================================================================================
-    if RateBasis_used == Simulator.Types.KineticBasis.MolarConcentration then
-//Molar Concentration
-      Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex];
-//Molar Fractions
-    elseif RateBasis_used == Simulator.Types.KineticBasis.MoleFraction then
-      Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex] * Zv * 8.314 * Tin / Pin;
-//Mass Concentration
-    elseif RateBasis_used == Simulator.Types.KineticBasis.MassConcentration then
-      Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex] * 1000 / MW_p[3];
-    else
-//Mass Fractions
-      Cin_c[:] = Fin_pc[Phaseindex, :] / Fv_p[Phaseindex] * Zv * 8.314 * Tin / Pin * 1000 / MW_p[3];
-    end if;
-//=======================================================================================================
-    Fin_c[:] = Fin_pc[3, :];
+    Cin_c[:] = Fin_c[:] .* C[:].MW / sum(Fin_c[:] .* C[:].MW);
   end if;
 //================================================================================================
 //Material balance on the whole stream: only the reacting phase's base component sets the extent,
@@ -323,9 +291,8 @@ for i in 1:Nc loop
       end if;
     end for;
   end for;
-//Calculation of V with respect to Cin_cnversion of limiting reeactant
-//    V = PerformancePFR(n, Cin_c[Base_C], Fin_c[Base_C], k_r[1], X_r[Base_C]);
-  V = Simulator.UnitOperations.PFR.PerformancePFR(Nc, Base_C, DO_cr[:, 1], Cin_c, Coef_cr[:, 1], Fin_c[Base_C], k_r[1], X_r[Base_C]);
+//Volume from the design equation for the specified conversion of the base component
+  V = Simulator.UnitOperations.PFR.DesignVolume(Nc, Base_C, DO_cr[:, 1], Coef_cr[:, 1], Fin_c, Fv_p[Phaseindex], C[:].MW, RateBasis_used, k_r[1], X_r[Base_C]);
  
   tr = V / Fv_p[1];
 //============================================================================================================
@@ -404,5 +371,5 @@ for i in 1:Nc loop
   annotation(Icon(coordinateSystem(extent = {{-350, -100}, {350, 100}})),
       Diagram(coordinateSystem(extent = {{-350, -100}, {350, 100}})),
       __OpenModelica_Cin_cmmandLineOptions = "",
- Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">The&nbsp;<b>Plug Flow Reactor (PFR)</b>&nbsp;is used to calculate the mole fraction of components at outlet stream when the reaction kinetics is defined.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The plug flow reactor model have following connection ports:</span></div><div><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">heat added</span></li></ul></ol></div></div></div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">To simulate a plug flow reactor, following calculation parameters must be provided:</span><div><ol style=\"font-size: 12px;\"><li>Operating Mode (<b>OperatingMode</b>)</li><li>Rate Basis (<b>RateBasis</b>)</li><li>Reacting Phase (<b>ReactingPhase</b>)</li><li>Outlet Temperature&nbsp;(<b>Tdef</b>)&nbsp;(if OperatingMode is OutletTemperature)</li><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>Base_C</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Reaction Order (<b>DO_cr</b>)</li><li>Pre-exponential Factor (<b>Af_r</b>)</li><li>Activation Energy (<b>Ef_r</b>)</li><li>Pressure Drop (<b>Pdel</b>)</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">Among the above variables, the first one, the operating mode (<b>OperatingMode</b>), is of type <a href=\"modelica://Simulator.Types.ReactorMode\">Simulator.Types.ReactorMode</a> (a drop-down list in OMEdit; default Isothermal):</span></div><div style=\"orphans: 2; widows: 2;\"><ol style=\"font-size: 12px;\"><li><b>Isothermal</b>: If the reactor is operated isothermally</li><li><b>OutletTemperature</b>: If the reactor is operated at specified outlet temperature</li><li><b>Adiabatic</b>: If the reactor is operated adiabatically</li></ol><p>The older text option <b>Mode</b> (<i>\"Isothermal\"</i>, <i>\"Define Outlet Temperature\"</i> or <i>\"Adiabatic\"</i>) still works in version 2.x and overrides OperatingMode when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div style=\"font-size: 12px;\">Second one, the rate basis (<b>RateBasis</b>), is of type <a href=\"modelica://Simulator.Types.KineticBasis\">Simulator.Types.KineticBasis</a> (default MolarConcentration):</div><div><ol><li><b>MolarConcentration</b>: If the reaction rate is defined in terms of Molar Concentration</li><li><b>MassConcentration</b>:&nbsp;If the reaction rate is defined in terms of Mass Concentration</li><li><b>MoleFraction</b>:&nbsp;If the reaction rate is defined in terms of Molar Fractions</li><li><b>MassFraction</b>:&nbsp;If the reaction rate is defined in terms of Mass Fractions</li></ol><div>Third one, the reacting phase (<b>ReactingPhase</b>), is of type <a href=\"modelica://Simulator.Types.ReactionPhase\">Simulator.Types.ReactionPhase</a> (default Mixture):</div></div><div><ol><li><b>Mixture</b>: If the reaction is a mixed phase reaction</li><li><b>Liquid</b>: If the reaction is a liquid phase reaction</li><li><b>Vapour</b>: If the reaction is a vapour phase reaction</li></ol><p>The older text options <b>Basis</b> (<i>\"Molar Concentration\"</i>, <i>\"Mass Concentration\"</i>, <i>\"Molar Fractions\"</i> or <i>\"Mass Fractions\"</i>) and <b>Phase</b> (<i>\"Mixture\"</i>, <i>\"Liquid\"</i> or <i>\"Vapour\"</i>) still work in version 2.x and override RateBasis and ReactingPhase when set; any other text is rejected. They are on the <b>Deprecated</b> tab and will be removed in version 3.0.</p></div><div style=\"font-size: 12px;\"><br></div></div></div><div style=\"font-size: 12px;\">The other variables are of type&nbsp;<i>parameter Real.</i></div></div><div style=\"font-size: 12px;\"><div>During simulation, their values can specified directly under&nbsp;<b>Reactor Specifications and Reactions&nbsp;</b>by double clicking on the PFR model instance.</div><div><br></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Plug Flow Reactor Reactor, go to&nbsp;<a href=\"modelica://Simulator.Examples.PFR\">Plug Flow Reactor Example</a>.</div><div><br></div></body></html>"));
+ Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\">The&nbsp;<b>Plug Flow Reactor (PFR)</b>&nbsp;is used to calculate the mole fraction of components at outlet stream when the reaction kinetics is defined.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The plug flow reactor model have following connection ports:</span></div><div><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">heat added</span></li></ul></ol></div></div></div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\">To simulate a plug flow reactor, following calculation parameters must be provided:</span><div><ol style=\"font-size: 12px;\"><li>Operating Mode (<b>OperatingMode</b>)</li><li>Rate Basis (<b>RateBasis</b>)</li><li>Reacting Phase (<b>ReactingPhase</b>)</li><li>Outlet Temperature&nbsp;(<b>Tdef</b>)&nbsp;(if OperatingMode is OutletTemperature)</li><li>Number of Reactions (<b>Nr</b>)</li><li>Base Component (<b>Base_C</b>)</li><li>Stoichiometric Coefficient of Components in Reaction (<b>Coef_cr</b>)</li><li>Reaction Order (<b>DO_cr</b>)</li><li>Pre-exponential Factor (<b>Af_r</b>)</li><li>Activation Energy (<b>Ef_r</b>)</li><li>Pressure Drop (<b>Pdel</b>)</li></ol><div><div style=\"font-size: 12px; orphans: 2; widows: 2;\"><span style=\"orphans: auto; widows: auto;\">Among the above variables, the first one, the operating mode (<b>OperatingMode</b>), is of type <a href=\"modelica://Simulator.Types.ReactorMode\">Simulator.Types.ReactorMode</a> (a drop-down list in OMEdit; default Isothermal):</span></div><div style=\"orphans: 2; widows: 2;\"><ol style=\"font-size: 12px;\"><li><b>Isothermal</b>: If the reactor is operated isothermally</li><li><b>OutletTemperature</b>: If the reactor is operated at specified outlet temperature</li><li><b>Adiabatic</b>: If the reactor is operated adiabatically</li></ol><p>The older text option <b>Mode</b> (<i>\"Isothermal\"</i>, <i>\"Define Outlet Temperature\"</i> or <i>\"Adiabatic\"</i>) still works in version 2.x and overrides OperatingMode when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div style=\"font-size: 12px;\">Second one, the rate basis (<b>RateBasis</b>), is of type <a href=\"modelica://Simulator.Types.KineticBasis\">Simulator.Types.KineticBasis</a> (default MolarConcentration):</div><div><ol><li><b>MolarConcentration</b>: the rate is in terms of molar concentrations, C<sub>i</sub> = F<sub>i</sub>/Q in mol/m<sup>3</sup></li><li><b>MassConcentration</b>: in terms of mass concentrations, F<sub>i</sub> MW<sub>i</sub>/(1000 Q) in kg/m<sup>3</sup></li><li><b>MoleFraction</b>: in terms of mole fractions of the reacting phase</li><li><b>MassFraction</b>: in terms of mass (weight) fractions of the reacting phase</li></ol><p>F<sub>i</sub> and Q are the molar flows and the volumetric flow of the reacting phase (the whole stream for Mixture). In every basis the rate -r<sub>A</sub> of the base component is in mol/(m<sup>3</sup>.s), so the units of the rate constant follow from the basis: for example, for a first-order reaction k is in 1/s with molar concentrations, in mol/(kg.s) with mass concentrations and in mol/(m<sup>3</sup>.s) with fractions. The volume comes from the design equation V = F<sub>A0</sub> &int; dX/(-r<sub>A</sub>) (<a href=\"modelica://Simulator.UnitOperations.PFR.DesignVolume\">DesignVolume</a>), with the molar flows following the stoichiometry exactly. The volumetric flow is taken as constant (the inlet value), so the two concentration bases assume constant density; the fractions are exact even when the number of moles changes.</p><div>Third one, the reacting phase (<b>ReactingPhase</b>), is of type <a href=\"modelica://Simulator.Types.ReactionPhase\">Simulator.Types.ReactionPhase</a> (default Mixture):</div></div><div><ol><li><b>Mixture</b>: If the reaction is a mixed phase reaction</li><li><b>Liquid</b>: If the reaction is a liquid phase reaction</li><li><b>Vapour</b>: If the reaction is a vapour phase reaction</li></ol><p>The older text options <b>Basis</b> (<i>\"Molar Concentration\"</i>, <i>\"Mass Concentration\"</i>, <i>\"Molar Fractions\"</i> or <i>\"Mass Fractions\"</i>) and <b>Phase</b> (<i>\"Mixture\"</i>, <i>\"Liquid\"</i> or <i>\"Vapour\"</i>) still work in version 2.x and override RateBasis and ReactingPhase when set; any other text is rejected. They are on the <b>Deprecated</b> tab and will be removed in version 3.0.</p></div><div style=\"font-size: 12px;\"><br></div></div></div><div style=\"font-size: 12px;\">The other variables are of type&nbsp;<i>parameter Real.</i></div></div><div style=\"font-size: 12px;\"><div>During simulation, their values can specified directly under&nbsp;<b>Reactor Specifications and Reactions&nbsp;</b>by double clicking on the PFR model instance.</div><div><br></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Plug Flow Reactor Reactor, go to&nbsp;<a href=\"modelica://Simulator.Examples.PFR\">Plug Flow Reactor Example</a>.</div><div><br></div></body></html>"));
   end PFR;

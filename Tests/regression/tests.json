@@ -105,6 +105,29 @@
    "model": "Simulator.Examples.CompoundSeparator.CompSepSimulation"
   },
   {
+   "name": "CompoundSeparatorChecks.OldTextOptions",
+   "model": "CompoundSeparatorChecks.OldTextOptions",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.PartlyOldTextOption",
+   "model": "CompoundSeparatorChecks.PartlyOldTextOption",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.MisspeltTextOption",
+   "model": "CompoundSeparatorChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the compound separator's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.Compressor.CompressorSimulation",
    "model": "Simulator.Examples.Compressor.CompressorSimulation"
   },
@@ -166,6 +189,32 @@
    ]
   },
   {
+   "name": "EquilibriumConstantChecks.TemperatureFunction",
+   "model": "EquilibriumConstantChecks.TemperatureFunction",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumConstantChecks.OldTextOption",
+   "model": "EquilibriumConstantChecks.OldTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ]
+  },
+  {
+   "name": "EquilibriumConstantChecks.MisspeltTextOption",
+   "model": "EquilibriumConstantChecks.MisspeltTextOption",
+   "files": [
+    "Tests/regression/models/EquilibriumChecks.mo",
+    "Tests/regression/models/EquilibriumConstantChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the equilibrium reaction's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
    "name": "Examples.Expander.ExpanderSimulation",
    "model": "Simulator.Examples.Expander.ExpanderSimulation"
   },
@@ -187,6 +236,40 @@
    "files": [
     "Tests/regression/models/HeatExchangerChecks.mo"
    ]
+  },
+  {
+   "name": "HeatExchangerChecks.OldTextOptions",
+   "model": "HeatExchangerChecks.OldTextOptions",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltMode",
+   "model": "HeatExchangerChecks.MisspeltMode",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltCase",
+   "model": "HeatExchangerChecks.MisspeltCase",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltLayout",
+   "model": "HeatExchangerChecks.MisspeltLayout",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated text option: the heat exchanger's assertion must reject it (OpenModelica already does so while translating the model)"
   },
   {
    "name": "Examples.Heater.HeaterSimulation",

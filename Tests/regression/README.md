@@ -136,9 +136,16 @@ Any field in `defaults` can be overridden per test:
 
 ## Known failures
 
-None at present: every test is expected to `PASS`. The failures that the suite started with
-(the Absorption example, the Compressor and Expander examples and three sample flowsheets) have been
-fixed. When a new known failure is added, list it here with its reason.
+None at present. The failures that the suite started with (the Absorption example, the
+Compressor and Expander examples and three sample flowsheets) have been fixed. When a new
+known failure is added, list it here with its reason.
+
+Some tests are *meant* to fail and always show `XFAIL`: the `Misspelt...` tests (and a few
+others, such as `ReactorPhaseChecks.EquilibriumMixturePhase`) give a unit operation an option
+it must reject, and check that OpenModelica refuses to build the model. They prove that the
+asserts guarding the options are in place. Their `"reason"` in `tests.json` says what each
+one checks. CI runs with `--strict-xpass`, so if one of them ever builds (an assert was
+removed or weakened), the run fails.
 
 On GitHub Actions, each failing test is also written as an annotation, so the
 failures and their largest differences appear on the run page and in pull

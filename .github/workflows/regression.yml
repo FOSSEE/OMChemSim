@@ -32,6 +32,7 @@ jobs:
           export OPENMODELICALIBRARY="$CONDA_PREFIX/lib/omlibrary"
           python Tests/regression/regression.py \
             --jobs 4 \
+            --strict-xpass \
             --report regression-report.md \
             --junit regression-junit.xml
 

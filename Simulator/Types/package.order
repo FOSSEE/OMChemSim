@@ -5,3 +5,8 @@ ReactorMode
 ReactionPhase
 KineticBasis
 EquilibriumBasis
+EquilibriumConstantSpec
+SeparationSpec
+FlowArrangement
+TubeSideFluid
+TubeLayout

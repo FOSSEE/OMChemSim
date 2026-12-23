@@ -25,7 +25,7 @@ package CompoundSeparator "Example of Simulating a Compound Separator"
       Placement(visible = true, transformation(origin = {66, -20}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Streams.EnergyStream E1 annotation(
       Placement(visible = true, transformation(origin = {-40, -50}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    Simulator.UnitOperations.CompoundSeparator B1( C = C,Nc = Nc, SepFact_c = {"Molar_Flow", "Mass_Flow"}, SepStrm = 1) annotation(
+    Simulator.UnitOperations.CompoundSeparator B1( C = C,Nc = Nc, SepSpec_c = {Simulator.Types.SeparationSpec.MolarFlow, Simulator.Types.SeparationSpec.MassFlow}, SepStrm = 1) annotation(
       Placement(visible = true, transformation(origin = {-20, 8}, extent = {{-10, -20}, {10, 20}}, rotation = 0)));
   equation
   connect(S1.Out, B1.In) annotation(

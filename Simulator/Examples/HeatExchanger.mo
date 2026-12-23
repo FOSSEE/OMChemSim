@@ -17,7 +17,7 @@ package HeatExchanger "Example of Simulating Heat Exchanger"
     parameter data.Toluene tol;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {sty, tol};
-    Simulator.UnitOperations.HeatExchanger B1(Cmode = "Outlet Temparature", Qloss = 0, Mode = "CounterCurrent", Nc = Nc, C = C, Pdelc = 0, Pdelh = 0) annotation(
+    Simulator.UnitOperations.HeatExchanger B1(Cmode = "Outlet Temparature", Qloss = 0, FlowDirection = Simulator.Types.FlowArrangement.CounterCurrent, Nc = Nc, C = C, Pdelc = 0, Pdelh = 0) annotation(
       Placement(visible = true, transformation(origin = {-16, -2}, extent = {{-22, -22}, {22, 22}}, rotation = 0)));
     Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-86, 38}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -62,7 +62,7 @@ package HeatExchanger "Example of Simulating Heat Exchanger"
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {wat,oct,non,dec};
     
-    Simulator.UnitOperations.HeatExchanger B1( C = C,Cmode = "Design", Mode = "CounterCurrent", Nc = Nc, Pdelc = 0, Pdelh = 0, Qloss = 0) annotation(
+    Simulator.UnitOperations.HeatExchanger B1( C = C,Cmode = "Design", FlowDirection = Simulator.Types.FlowArrangement.CounterCurrent, Nc = Nc, Pdelc = 0, Pdelh = 0, Qloss = 0) annotation(
       Placement(visible = true, transformation(origin = {-16, -2}, extent = {{-22, -22}, {22, 22}}, rotation = 0)));
     Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-86, 38}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

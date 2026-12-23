@@ -25,8 +25,13 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
     Dialog(tab = "Heat Exchanger Specifications", group = "Calculation Parameters"));
   parameter Real Pdelc(unit = "Pa") = 0 "Cold fluid pressure drop" annotation(
     Dialog(tab = "Heat Exchanger Specifications", group = "Calculation Parameters"));
-  parameter String Mode "Flow Direction: ''CoCurrent'', ''CounterCurrent''" annotation(
+  parameter Simulator.Types.FlowArrangement FlowDirection = Simulator.Types.FlowArrangement.CounterCurrent "Flow arrangement: counter-current or co-current" annotation(
     Dialog(tab = "Heat Exchanger Specifications", group = "Calculation Parameters"));
+  parameter String Mode = "" "Deprecated, removed in version 3.0: use FlowDirection. If set, it overrides FlowDirection: ''CoCurrent'', ''CounterCurrent''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.FlowArrangement FlowDirection_used = if Mode == "CounterCurrent" then Simulator.Types.FlowArrangement.CounterCurrent elseif Mode == "CoCurrent" then Simulator.Types.FlowArrangement.CoCurrent else FlowDirection "FlowDirection, or the value given by the deprecated Mode" annotation(Evaluate = true);
+public
   parameter String Cmode "Calculation Mode: ''Hot Fluid Outlet Temperature'', ''Cold Fluid Outlet Temperature'', ''Outlet Temperature'', ''Outlet Temperature UA'', ''Heat Transfer Area'', ''Efficiency'', ''Design''" annotation(
     Dialog(tab = "Heat Exchanger Specifications", group = "Calculation Parameters"));
     
@@ -99,14 +104,24 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   Real Effc, Effh;
  //==============================================================================================================
   //==============================================================================================================
-  parameter String Case = "Cold in Tube" "Fluid in Tubes: ''Cold in Tube'', ''Hot in Tube''" annotation(
+  parameter Simulator.Types.TubeSideFluid TubeFluid = Simulator.Types.TubeSideFluid.Cold "Fluid in the tubes: cold or hot" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
+  parameter String Case = "" "Deprecated, removed in version 3.0: use TubeFluid. If set, it overrides TubeFluid: ''Cold in Tube'', ''Hot in Tube''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.TubeSideFluid TubeFluid_used = if Case == "Cold in Tube" then Simulator.Types.TubeSideFluid.Cold elseif Case == "Hot in Tube" then Simulator.Types.TubeSideFluid.Hot else TubeFluid "TubeFluid, or the value given by the deprecated Case" annotation(Evaluate = true);
+public
   //Case -Refers to the type of Fluid in the Tubes
   //Case-1 - Cold Fluid in Tubes
   //Case-2 - Hot  Fluid in Tubes
 
-  parameter String Layout = "Square" "Tube Layout: ''Square'', ''Triangle'', ''Rotated Triangle'', ''Rotated Square''" annotation(
+  parameter Simulator.Types.TubeLayout TubePattern = Simulator.Types.TubeLayout.Square "Tube layout: triangle, rotated triangle, square or rotated square" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Tube Specifications"));
+  parameter String Layout = "" "Deprecated, removed in version 3.0: use TubePattern. If set, it overrides TubePattern: ''Square'', ''Triangle'', ''Rotated Triangle'', ''Rotated Square''" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
+protected
+  final parameter Simulator.Types.TubeLayout TubePattern_used = if Layout == "Triangle" then Simulator.Types.TubeLayout.Triangle elseif Layout == "Rotated Triangle" then Simulator.Types.TubeLayout.RotatedTriangle elseif Layout == "Square" then Simulator.Types.TubeLayout.Square elseif Layout == "Rotated Square" then Simulator.Types.TubeLayout.RotatedSquare else TubePattern "TubePattern, or the value given by the deprecated Layout" annotation(Evaluate = true);
+public
   //Layout - Referes to the Tube Layout arrangment
   //Layout-1 - Triangle
   //Layout-2 - Rotated Triangle
@@ -279,6 +294,9 @@ model HeatExchanger "Model of a heat exchanger used for two streams heat exchang
   parameter Real m = 0.96;
  //===========================================================================================================
 equation
+  assert(Mode == "" or Mode == "CounterCurrent" or Mode == "CoCurrent", "Heat exchanger: Mode = \"" + Mode + "\" is not one of \"CounterCurrent\", \"CoCurrent\". Better: leave Mode empty and set FlowDirection = Simulator.Types.FlowArrangement.CounterCurrent or CoCurrent.");
+  assert(Case == "" or Case == "Cold in Tube" or Case == "Hot in Tube", "Heat exchanger: Case = \"" + Case + "\" is not one of \"Cold in Tube\", \"Hot in Tube\". Better: leave Case empty and set TubeFluid = Simulator.Types.TubeSideFluid.Cold or Hot.");
+  assert(Layout == "" or Layout == "Triangle" or Layout == "Rotated Triangle" or Layout == "Square" or Layout == "Rotated Square", "Heat exchanger: Layout = \"" + Layout + "\" is not one of \"Triangle\", \"Rotated Triangle\", \"Square\", \"Rotated Square\". Better: leave Layout empty and set TubePattern = Simulator.Types.TubeLayout.Triangle, RotatedTriangle, Square or RotatedSquare.");
 //Hot Stream Inlet
   In_Hot.P = Phin;
   In_Hot.T = Thin;
@@ -361,10 +379,10 @@ equation
   Qmax = min(Qmaxh, Qmaxc);
   Eff = (Qact - Qloss * 1000) / Qmax * 100;
 //Log Mean Temperature Difference
-  if(Mode=="CoCurrent") then
+  if FlowDirection_used == Simulator.Types.FlowArrangement.CoCurrent then
     Tdel1 =Thin-Tcin;
     Tdel2 =Thout-Tcout;  
-  elseif Mode=="CounterCurrent" then
+  else
     Tdel1 =Thin-Tcout;
     Tdel2 =Thout-Tcin;
   end if;
@@ -386,10 +404,10 @@ equation
   Rh = Ch / Cc;
   
 
-  if Mode=="CoCurrent" then
+  if FlowDirection_used == Simulator.Types.FlowArrangement.CoCurrent then
     Effc = (1- exp(-Ntuc * (1+Rc)))/(1+Rc);
     Effh =  (1- exp(-Ntuh * (1+Rh)))/(1+Rh);
-  elseif Mode=="CounterCurrent" then
+  else
     Effc = (1-exp((Rc-1)*Ntuc))/(1 -Rc*  exp((Rc-1)*Ntuc));
     Effh =  (1-exp((Rh-1) *Ntuh ))/(1 -Rh *  exp((Rh-1)*Ntuh));
   end if;
@@ -412,7 +430,7 @@ f5 = 1 / he;
     Ec = (lb + (L - lb) * (2 * (Baffle_Spacing * 1E-3) / (L - lb)) ^ 0.6) / L;
   end if;
 //==============================================================================================================
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     Gsh = Fmhin / Ssh;
     Rsh = Gsh * (Do * 1E-3) / mu_h;
     he = jh * k_h * (Prs ^ 0.34 / (Do * 1E-3)) * Ec;
@@ -423,7 +441,7 @@ f5 = 1 / he;
   end if;
 //==============================================================================================================
 //Shell-Side Pressure Drop
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     Pdels = 4 * fs * Gsf ^ 2 / (2 * rho_h) * Cx * (1 - Hdi) * (Dsi / Pt) * Nb * (1 + Y * (Pt / Dsi)) * Shells;
   else
     Pdels = 4 * fs * Gsf ^ 2 / (2 * rho_c) * Cx * (1 - Hdi) * (Dsi / Pt) * Nb * (1 + Y * (Pt / Dsi)) * Shells;
@@ -431,7 +449,7 @@ f5 = 1 / he;
 //==============================================================================================================
 //============================================================================================================
 //Computation of Friction Factor for Shell Side Flow
-  if Layout == "Triangle" or Layout == "Rotated Triangle" then
+  if TubePattern_used == Simulator.Types.TubeLayout.Triangle or TubePattern_used == Simulator.Types.TubeLayout.RotatedTriangle then
     if Res < 100 then
       jh = 0.497 * Rsh ^ 0.54;
     else
@@ -515,9 +533,9 @@ f5 = 1 / he;
   end if;
 //==============================================================================================================
 //Cx values with respect to Tube_Layout
-  if Layout == "Triangle" or Layout == "Rotated Triangle" then
+  if TubePattern_used == Simulator.Types.TubeLayout.Triangle or TubePattern_used == Simulator.Types.TubeLayout.RotatedTriangle then
     Cx = 1.154;
-  elseif Layout == "Square" then
+  elseif TubePattern_used == Simulator.Types.TubeLayout.Square then
     Cx = 1;
   else
     Cx = 1.414;
@@ -525,7 +543,7 @@ f5 = 1 / he;
 //============================================================================================================
 //=============================================================================================================
 //Calculation of Reynolds Number for Shell Side
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     Gsf = Fmhin / Ssf;
     Res = Gsf * (Do * 1E-3) / mu_h;
     Prs = mu_h * (Cphin / MW_h) / (k_h * 1E-3);
@@ -538,7 +556,7 @@ f5 = 1 / he;
 //=============================================================================================================
 //======================================================================================================
 //Shell-Side Calculations
-  if Layout == "Triangle" or Layout == "Rotated Triangle" then
+  if TubePattern_used == Simulator.Types.TubeLayout.Triangle or TubePattern_used == Simulator.Types.TubeLayout.RotatedTriangle then
     nsc = 1.1 * Nts ^ 0.5;
   else
     nsc = 1.19 * Nts ^ 0.5;
@@ -549,12 +567,12 @@ f5 = 1 / he;
 //Calculation of Shell Side Pressure Drop
   xx = Dsi / Baffle_Spacing;
   yy = Pt / Do;
-  if Layout == "Triangle" or Layout == "Rotated Triangle" then
+  if TubePattern_used == Simulator.Types.TubeLayout.Triangle or TubePattern_used == Simulator.Types.TubeLayout.RotatedTriangle then
     Nh = aa1 * xx ^ bb1 * yy ^ cc1;
     Y = aa2 * xx ^ bb2 * yy ^ cc2;
     Np = aa3 * xx ^ bb3 * yy ^ cc3;
     Cb = 0.97;
-  elseif Layout == "Square" then
+  elseif TubePattern_used == Simulator.Types.TubeLayout.Square then
     Nh = aa4 * xx ^ bb4 * yy ^ cc4;
     Y = aa5 * xx ^ bb5 * yy ^ cc5;
     Np = aa6 * xx ^ bb6 * yy ^ cc6;
@@ -573,7 +591,7 @@ f5 = 1 / he;
 
 //=============================================================================================================
 //Computation of Tube Side Pressure Dropf
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     Pdelt = f * L * (nt / (Di * 1E-3)) * (vt ^ 2 / 2) * rho_c;
     hi * Di * 1E-3 / k_c = f / 8 * Ret * (Prt / (1.07 + 12.7 * (f / 8) ^ 0.5 * (Prt ^ (2 / 3) - 1)));
   else
@@ -595,7 +613,7 @@ f5 = 1 / he;
   end if;
 //===========================================================================================================
   Area = 3.14 * (Di * 1E-3) ^ 2 / 4;
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     vt = Fmcin / (rho_c * Nt * Area);
     Ret = rho_c * vt * (Di * 1E-3) / mu_c;
     Prt = mu_c * (Cpcin / MW_c) / (k_c * 1E-3);
@@ -663,7 +681,7 @@ k_h = (k_hin + k_hout)/2;
   Nt = Nts / nt;
 //=======================================================================================================
 //Calculation of Corrected LMTD
-  if Case == "Cold in Tube" then
+  if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
     R = (Thin - Thout) / (Tcout - Tcin);
     P = (Tcout - Tcin) / (Thin - Tcin);
   else
@@ -671,7 +689,7 @@ k_h = (k_hin + k_hout)/2;
     Tcout = Tcin - R * (Thout - Thin);
   end if;
 //===================================================================================================
-  if Mode == "CounterCurrent" then
+  if FlowDirection_used == Simulator.Types.FlowArrangement.CounterCurrent then
     Tdel3 = Thin -Tcout;
     Tdel4 = Thout - Tcin;
   else
@@ -760,5 +778,5 @@ algorithm
   end for;   
 
 annotation(
-    Documentation(info = "<html><head></head><body><div><div style=\"font-size: 12px;\">The&nbsp;<b>Heat Exchanger</b>&nbsp;is used to simulate the simultaneous heating and cooling process of two material streams.</div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\"><br></span></div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The heat exchanger model have following four material stream connection ports:</span></div><div><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Outlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Outlet</span></font></li></ul></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Following calculation parameters must be provided to the heat exchanger:</div><div><ol style=\"font-size: 12px;\"><li>Heat Loss (<b>Qloss</b>)</li><li>Hot Fluid Pressure Drop (<b>Pdelh</b>)</li><li>Cold Fluid Pressure Drop&nbsp;(<b>Pdelc</b>)</li><li>Flow Direction&nbsp;(<b>Mode</b>)</li><li>Calculation Mode&nbsp;(<b>Cmode</b>)</li></ol><div style=\"font-size: 12px;\">The above variables have been declared of type&nbsp;<i>parameter Real&nbsp;</i>except the last two which are of type <i>parameter String</i>. They can have either of the string values as mentioned below:</div><div style=\"font-size: 12px;\"><div><br></div><div>Flow Direction (<b>Mode</b>) can have one of the below mentioned string values:</div><div><ol><li>CoCurrent</li><li>CounterCurrent</li></ol><div>Calculation Mode (<b>Cmode</b>) can have one of the below mentioned string values:</div></div><div><ol style=\"font-size: medium;\"><li>Hot Fluid Outlet Temperature</li><li>Cold Fluid Outlet Temperature</li><li>Outlet Temperature</li><li>Outlet Temperature UA</li><li>Heat Transfer Area</li><li>Efficiency</li><li>Design</li></ol></div></div><div style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;<b>Heat Exchanger Specifications</b>&nbsp;by double clicking on the heat exchanger model instance.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Depending on the string value of&nbsp;<b>Cmode</b> selected except <b>Design</b>,&nbsp;any two additional variables must be provided for the model to simulate successfully:</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is&nbsp;<b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Hot Fluid Outlet Temperature (<b>Thout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Transferred (<b>Qact</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature UA</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Heat Transfer Area</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient&nbsp;(<b>U</b>)</li><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li></ol><div><div style=\"font-size: 12px;\">When&nbsp;<b>Cmode</b>&nbsp;is&nbsp;<b>Efficiency</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Efficiency (<b>Eff</b>)</li></ol></div></div></div></div></div></div></div></div></div></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div>These variables are declared of type&nbsp;<i>Real.</i></div><div>During simulation, value of these variables need to be defined in the equation section depending on the <b>Cmode</b> selected.</div></div></div></div><div><br></div><div>When the Heat Exchanger is operated in <b>Design</b> mode, values for the following shell and tube side specifications needs to be entered:</div><div><br></div><b><u>Tube Side Specifications:</u></b><div><ol><li>Tube External Diameter (<b>Do</b>)</li><li>Tube Internal Diameter (<b>Di</b>)</li><li>Tube Length (<b>L</b>)</li><li>Tube Spacing (<b>Pt</b>)</li><li>Tube Passes per Shell (<b>n</b>)</li><li>Number of Tubes per Shell (<b>Nts</b>)</li><li>Tube Side Fouling Factor (<b>Tube_F</b>)</li><li>Tube Thermal Conductivity (<b>kt</b>)</li><li>Roughness (<b>Epsilon</b>)</li><li>Tube Layout (<b>Layout</b>)</li><li>Fluid in Tubes (<b>Case</b>)</li></ol><div><br></div></div><div><b><u>Shell Side Specifications:</u></b></div><div><ol><li>Shells in Series (<b>Shells</b>)</li><li>Shell Passes (<b>nt</b>)</li><li>Shell Internal Diameter (<b>Dsi</b>)</li><li>Baffle Cut (<b>Baffle_Cut</b>)</li><li>Baffle Spacing (<b>Baffle_Spaing</b>)</li><li>Shell Side Fouling Factor(<b>Shell_F</b>)</li></ol><div>All the above defined variables are of type <i>parameter Real </i>except the last two under tube side specifications which are of type <i>parameter String</i>. They can have either of the string values as mentioned below:</div></div><div><br></div><div>Tube Layout (<b>Layout</b>) can have one of the below mentioned string values:</div><div><ol><li>Triangle</li><li>Rotated Triangle</li><li>Square</li><li>Rotated Square</li></ol><div>Fluid in Tubes (<b>Case</b>) can have one of the below mentioned string values:</div></div><div><ol><li>Cold in Tube</li><li>Hot in Tube</li></ol><div><span style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;</span><b style=\"font-size: 12px;\">Shell and Tube Exchanger Properties</b><span style=\"font-size: 12px;\">&nbsp;by double clicking on the heat exchanger model instance. It is to be noted that <b>Shell and Tube Exchanger Properties</b> are to be specified only when <b>Cmode</b> is <b>Design</b>.</span></div></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Heat Exchanger, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.HeatExchanger\" style=\"font-size: 12px;\">Heat Exchanger Example</a><span style=\"font-size: 12px;\">.</span></div></body></html>"));
+    Documentation(info = "<html><head></head><body><div><div style=\"font-size: 12px;\">The&nbsp;<b>Heat Exchanger</b>&nbsp;is used to simulate the simultaneous heating and cooling process of two material streams.</div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\"><br></span></div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The heat exchanger model have following four material stream connection ports:</span></div><div><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Outlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Outlet</span></font></li></ul></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Following calculation parameters must be provided to the heat exchanger:</div><div><ol style=\"font-size: 12px;\"><li>Heat Loss (<b>Qloss</b>)</li><li>Hot Fluid Pressure Drop (<b>Pdelh</b>)</li><li>Cold Fluid Pressure Drop&nbsp;(<b>Pdelc</b>)</li><li>Flow Direction&nbsp;(<b>FlowDirection</b>)</li><li>Calculation Mode&nbsp;(<b>Cmode</b>)</li></ol><div style=\"font-size: 12px;\">The above variables have been declared of type&nbsp;<i>parameter Real&nbsp;</i>except the last two: <b>FlowDirection</b> is of type <a href=\"modelica://Simulator.Types.FlowArrangement\">Simulator.Types.FlowArrangement</a> (a drop-down list in OMEdit; default CounterCurrent) and <b>Cmode</b> is of type <i>parameter String</i>:</div><div style=\"font-size: 12px;\"><div><br></div><div>Flow Direction (<b>FlowDirection</b>):</div><div><ol><li><b>CounterCurrent</b>: the hot and cold fluids flow in opposite directions</li><li><b>CoCurrent</b>: the hot and cold fluids flow in the same direction</li></ol><p>The older text option <b>Mode</b> (<i>\"CoCurrent\"</i> or <i>\"CounterCurrent\"</i>) still works in version 2.x and overrides FlowDirection when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div>Calculation Mode (<b>Cmode</b>) can have one of the below mentioned string values:</div></div><div><ol style=\"font-size: medium;\"><li>Hot Fluid Outlet Temperature</li><li>Cold Fluid Outlet Temperature</li><li>Outlet Temperature</li><li>Outlet Temperature UA</li><li>Heat Transfer Area</li><li>Efficiency</li><li>Design</li></ol></div></div><div style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;<b>Heat Exchanger Specifications</b>&nbsp;by double clicking on the heat exchanger model instance.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Depending on the string value of&nbsp;<b>Cmode</b> selected except <b>Design</b>,&nbsp;any two additional variables must be provided for the model to simulate successfully:</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is&nbsp;<b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Hot Fluid Outlet Temperature (<b>Thout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Transferred (<b>Qact</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature UA</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Heat Transfer Area</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient&nbsp;(<b>U</b>)</li><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li></ol><div><div style=\"font-size: 12px;\">When&nbsp;<b>Cmode</b>&nbsp;is&nbsp;<b>Efficiency</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Efficiency (<b>Eff</b>)</li></ol></div></div></div></div></div></div></div></div></div></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div>These variables are declared of type&nbsp;<i>Real.</i></div><div>During simulation, value of these variables need to be defined in the equation section depending on the <b>Cmode</b> selected.</div></div></div></div><div><br></div><div>When the Heat Exchanger is operated in <b>Design</b> mode, values for the following shell and tube side specifications needs to be entered:</div><div><br></div><b><u>Tube Side Specifications:</u></b><div><ol><li>Tube External Diameter (<b>Do</b>)</li><li>Tube Internal Diameter (<b>Di</b>)</li><li>Tube Length (<b>L</b>)</li><li>Tube Spacing (<b>Pt</b>)</li><li>Tube Passes per Shell (<b>n</b>)</li><li>Number of Tubes per Shell (<b>Nts</b>)</li><li>Tube Side Fouling Factor (<b>Tube_F</b>)</li><li>Tube Thermal Conductivity (<b>kt</b>)</li><li>Roughness (<b>Epsilon</b>)</li><li>Tube Layout (<b>TubePattern</b>)</li><li>Fluid in Tubes (<b>TubeFluid</b>)</li></ol><div><br></div></div><div><b><u>Shell Side Specifications:</u></b></div><div><ol><li>Shells in Series (<b>Shells</b>)</li><li>Shell Passes (<b>nt</b>)</li><li>Shell Internal Diameter (<b>Dsi</b>)</li><li>Baffle Cut (<b>Baffle_Cut</b>)</li><li>Baffle Spacing (<b>Baffle_Spaing</b>)</li><li>Shell Side Fouling Factor(<b>Shell_F</b>)</li></ol><div>All the above defined variables are of type <i>parameter Real </i>except the last two under tube side specifications, which are enumerations (drop-down lists in OMEdit):</div></div><div><br></div><div>Tube Layout (<b>TubePattern</b>), of type <a href=\"modelica://Simulator.Types.TubeLayout\">Simulator.Types.TubeLayout</a> (default Square):</div><div><ol><li>Triangle</li><li>RotatedTriangle</li><li>Square</li><li>RotatedSquare</li></ol><div>Fluid in Tubes (<b>TubeFluid</b>), of type <a href=\"modelica://Simulator.Types.TubeSideFluid\">Simulator.Types.TubeSideFluid</a> (default Cold):</div></div><div><ol><li><b>Cold</b>: cold fluid in the tubes</li><li><b>Hot</b>: hot fluid in the tubes</li></ol><p>The older text options <b>Layout</b> (<i>\"Triangle\"</i>, <i>\"Rotated Triangle\"</i>, <i>\"Square\"</i> or <i>\"Rotated Square\"</i>) and <b>Case</b> (<i>\"Cold in Tube\"</i> or <i>\"Hot in Tube\"</i>) still work in version 2.x and override TubePattern and TubeFluid when set; any other text is rejected. They are on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div><span style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;</span><b style=\"font-size: 12px;\">Shell and Tube Exchanger Properties</b><span style=\"font-size: 12px;\">&nbsp;by double clicking on the heat exchanger model instance. It is to be noted that <b>Shell and Tube Exchanger Properties</b> are to be specified only when <b>Cmode</b> is <b>Design</b>.</span></div></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Heat Exchanger, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.HeatExchanger\" style=\"font-size: 12px;\">Heat Exchanger Example</a><span style=\"font-size: 12px;\">.</span></div></body></html>"));
     end HeatExchanger;

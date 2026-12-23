@@ -27,6 +27,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   Real T(unit = "K") "Temperature";
   Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
   Real Pdew(unit = "Pa", min = 0) "dew point pressure";
+  Boolean retrograde "Pbubl is an upper dew point: never with this package";
   Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
   Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
   Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
@@ -118,6 +119,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   end vapourFugacity;
 
 equation
+  retrograde = false;
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
   end for;

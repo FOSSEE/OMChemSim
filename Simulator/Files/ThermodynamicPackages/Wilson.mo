@@ -16,12 +16,14 @@ model Wilson "Wilson activity coefficient property package"
   Real T(unit = "K") "Temperature";
   Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
   Real Pdew(unit = "Pa", min = 0) "Dew point pressure";
+  Boolean retrograde "Pbubl is an upper dew point: never with this package";
   Real K_c[Nc], gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
   Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
   Real Cpres_p[3] "Residual heat capacity", Hres_p[3] "Residual enthalpy", Sres_p[3] "Residual entropy";
   //====================================================================
   Real xliqdew_c[Nc] "Liquid in equilibrium with the vapour x_pc[1, :] at its dew point";
 equation
+  retrograde = false;
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
     xliqdew_c[i] = x_pc[1, i] * Pdew / (gmadew_c[i] * Pvap_c[i]);

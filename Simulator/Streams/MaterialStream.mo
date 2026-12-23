@@ -47,12 +47,13 @@ equation
   end for;
   //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
   //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
-  if P >= Pbubl * (1 - 1e-7) then
+  //When Pbubl is an upper dew point (retrograde), the single phase at or above it is vapour.
+  if P >= Pbubl * (1 - 1e-7) and not retrograde then
 //below bubble point region
     xm_pc[3, :] = zeros(Nc);
     Fm_pc[1, :] = xm_pc[1, :] .* Fm_p[1];
     xm_pc[2, :] = xm_pc[1, :];
-  elseif P > Pdew * (1 + 1e-7) then
+  elseif P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) then
     for i in 1:Nc loop
       Fm_pc[:, i] = xm_pc[:, i] .* Fm_p[:];
     end for;
@@ -73,13 +74,13 @@ equation
   Fm_p[:] = F_p[:] .* MW_p[:];
 //Phase heat capacities, enthalpies and entropies: in PhaseProperties
 //Bubble and dew point pressures: in PhaseEquilibrium
-  if P >= Pbubl * (1 - 1e-7) then
+  if P >= Pbubl * (1 - 1e-7) and not retrograde then
 //below bubble point region
     x_pc[3, :] = zeros(Nc);
 //    sum(x_pc[2, :]) = 1;
     F_p[3] = 0;
     x_pc[2, :] = x_pc[1, :];
-  elseif P > Pdew * (1 + 1e-7) then
+  elseif P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) then
 //VLE region
     for i in 1:Nc loop
       x_pc[3, i] = K_c[i] * x_pc[2, i];

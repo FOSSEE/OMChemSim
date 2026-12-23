@@ -11,9 +11,11 @@ within Simulator.Files.ThermodynamicPackages;
     Real Pdew(unit = "Pa", min = 0) "dew point pressure";
     Simulator.Files.Models.gammaNRTL Gma(Nc = Nc, C = C, x_c = x_pc[2, :], T = T), GmaDew(Nc = Nc, C = C, x_c = xliqdew_c, T = T), GmaBubl(Nc = Nc, C = C, x_c = x_pc[1, :], T = T);
     Real xliqdew_c[Nc], rho_c[Nc];
+    Boolean retrograde "Pbubl is an upper dew point: never with this package";
     Real Cpres_p[3] "residual specific heat", Hres_p[3] "residual enthalpy", Sres_p[3] "residual Entropy", K_c[Nc], gma_c[Nc](each start = 1), gmabubl_c[Nc](each start = 1), gmadew_c[Nc](each start = 1);
     Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
   equation
+    retrograde = false;
     gma_c= Gma.gma_c;
     for i in 1:Nc loop
       xliqdew_c[i] = x_pc[1, i] * Pdew / (gmadew_c[i] * Pvap_c[i]);

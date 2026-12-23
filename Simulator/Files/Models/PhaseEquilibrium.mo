@@ -14,6 +14,7 @@ partial model PhaseEquilibrium "Variables shared with the thermodynamic package,
   Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
   Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
   Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
+  Boolean retrograde "true: the upper limit Pbubl of the two-phase region is a dew point, so the single phase at or above it is vapour (false for packages without a critical point)";
   //State at which the package is evaluated
   Real P(unit = "Pa", min = 0) "Pressure";
   Real T(unit = "K") "Temperature";

@@ -67,6 +67,7 @@ within Simulator.Files.ThermodynamicPackages;
     //Phase Envelope
     Real Pvap_c[Nc](each unit = "Pa") "Saturated Vapour Pressure at the input temperature";
     Real PCF_c[Nc] "Poynting correction factor";
+    Boolean retrograde "Pbubl is an upper dew point: never with this package";
     Real K_c[Nc](each start = 0.7) "Distribution Coefficient";
     //Residual Energy Parameters
     Real Cpres_p[3], Hres_p[3], Sres_p[3];
@@ -79,6 +80,7 @@ within Simulator.Files.ThermodynamicPackages;
     //===========================================================================================================
     //Equation Section
   equation
+    retrograde = false;
 //Fugacity coefficients set to 1 since the model type is Activity Coefficient
     for i in 1:Nc loop
        philiqbubl_c[i] = 1;

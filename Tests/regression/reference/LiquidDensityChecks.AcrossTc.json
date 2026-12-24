@@ -1,0 +1,21 @@
+{
+ "test": "LiquidDensityChecks.AcrossTc",
+ "model": "LiquidDensityChecks.AcrossTc",
+ "created": "2026-12-24T23:45:31",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {
+  "down": {
+   "end": 0.0394569632869
+  },
+  "rmin": {
+   "end": 3290.18324713
+  },
+  "up": {
+   "end": 0.0
+  }
+ }
+}

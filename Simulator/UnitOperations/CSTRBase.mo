@@ -60,7 +60,7 @@ public
   Real VFrac;
   Real C_c[Nc](each unit = "mol/m3") "Concentration of Component";
   Real rholiq_c[Nc](each unit = "mol/m3") "Liquid molar density of each component";
-  Real rholiq(unit = "mol/m3", start = Nc / sum({1 / Dens(C[i].LiqDen, C[i].Tc, min(Tguess, 0.99 * C[i].Tc), 101325) for i in 1:Nc}));
+  Real rholiq(unit = "mol/m3", start = Nc / sum({1 / LiquidDensity(C[i].LiqDen, C[i].Tc, Tguess) for i in 1:Nc}));
   Real Fvout_p[3](each unit = "m3/s") "Mixture Volumetric Flow rate";
   Real FO_cr[Nc, Nr](each unit = "mol/s") "Component flows before reaction r: the inlet flows plus the changes by reactions 1 to r - 1";
   Real F_cr[Nc, Nr](each unit = "mol/s") "Component flows after reaction r (after the last one: the outlet flows)";
@@ -113,9 +113,10 @@ equation
   //K-values, so that the temperature and conversion are solved without every phase composition as an unknown
   //(x_pc element by element: OpenModelica 1.27 can read the slice x_pc[1, :] from the wrong memory in an array of reactors)
   xvap = Simulator.Files.ThermodynamicFunctions.VapourFraction(Nc, {x_pc[1, i] for i in 1:Nc}, K_c, P, Pbubl, Pdew, retrograde);
+  //(an absent phase has zero composition; the margin of 1e-10 keeps rounding errors in xvap from showing one)
   for i in 1:Nc loop
-    x_pc[2, i] = if xvap < 1 then x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
-    x_pc[3, i] = if xvap > 0 then K_c[i] * x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
+    x_pc[2, i] = if xvap < 1 - 1e-10 then x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
+    x_pc[3, i] = if xvap > 1e-10 then K_c[i] * x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
   end for;
 //===============================================================================
 //Physical solution only
@@ -145,9 +146,8 @@ equation
 //===============================================================================
 //Calculation of Mixer Density and Volumetric Flowrate
   for i in 1:Nc loop
-    //Liquid density; above 0.99 Tc it is held at its value there, as in DensityRacket (PFR). Dens itself changes to the
-    //ideal gas density at Tc, which would let a little dissolved gas swell the liquid many times
-    rholiq_c[i] = Simulator.Files.ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, min(Tout, 0.99 * C[i].Tc), Pout);
+    //Liquid density, also for a dissolved gas above its critical temperature
+    rholiq_c[i] = Simulator.Files.ThermodynamicFunctions.LiquidDensity(C[i].LiqDen, C[i].Tc, Tout);
   end for;
 //Liquid density of the liquid phase, or of the whole mixture where there is no liquid (any finite value then)
 rholiq = if Fout_p[2] > 1e-12 * Fin then 1 / sum(xout_pc[2, :] ./ rholiq_c[:]) else 1 / sum(xout_pc[1, :] ./ rholiq_c[:]);

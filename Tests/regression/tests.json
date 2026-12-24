@@ -696,6 +696,20 @@
    "reason": "Water is limiting but the rate has order 0 in water, so every steady state has a negative water flow: the CSTR must stop with a message"
   },
   {
+   "name": "LiquidDensityChecks.AcrossTc",
+   "model": "LiquidDensityChecks.AcrossTc",
+   "files": [
+    "Tests/regression/models/LiquidDensityChecks.mo"
+   ]
+  },
+  {
+   "name": "LiquidDensityChecks.PumpDissolvedGas",
+   "model": "LiquidDensityChecks.PumpDissolvedGas",
+   "files": [
+    "Tests/regression/models/LiquidDensityChecks.mo"
+   ]
+  },
+  {
    "name": "ReactionInvariance.PFR",
    "model": "ReactionInvariance.PFR",
    "files": [

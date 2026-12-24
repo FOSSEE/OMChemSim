@@ -105,6 +105,10 @@
    "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex2"
   },
   {
+   "name": "Examples.CSTR.CSTRSimulation_Ex3",
+   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex3"
+  },
+  {
    "name": "Examples.CompositeMS.MatStreamSimulation",
    "model": "Simulator.Examples.CompositeMS.MatStreamSimulation"
   },
@@ -632,6 +636,57 @@
    ]
   },
   {
+   "name": "CSTRChecks.ReversibleExact",
+   "model": "CSTRChecks.ReversibleExact",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.ConsecutiveReversibleExact",
+   "model": "CSTRChecks.ConsecutiveReversibleExact",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.AgainstPFRCell",
+   "model": "CSTRChecks.AgainstPFRCell",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.BoilingTwoReactions",
+   "model": "CSTRChecks.BoilingTwoReactions",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.EquilibriumLimit",
+   "model": "CSTRChecks.EquilibriumLimit",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.LiquidDensityAboveTc",
+   "model": "CSTRChecks.LiquidDensityAboveTc",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ]
+  },
+  {
+   "name": "CSTRChecks.BaseComponentNotFed",
+   "model": "CSTRChecks.BaseComponentNotFed",
+   "files": [
+    "Tests/regression/models/CSTRChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The base component of the first reaction is not fed, so its conversion is not defined: the CSTR must stop with a message"
+  },
+  {
    "name": "CSTRChecks.NoPhysicalSteadyState",
    "model": "CSTRChecks.NoPhysicalSteadyState",
    "files": [
@@ -639,6 +694,20 @@
    ],
    "expect": "fail",
    "reason": "Water is limiting but the rate has order 0 in water, so every steady state has a negative water flow: the CSTR must stop with a message"
+  },
+  {
+   "name": "LiquidDensityChecks.AcrossTc",
+   "model": "LiquidDensityChecks.AcrossTc",
+   "files": [
+    "Tests/regression/models/LiquidDensityChecks.mo"
+   ]
+  },
+  {
+   "name": "LiquidDensityChecks.PumpDissolvedGas",
+   "model": "LiquidDensityChecks.PumpDissolvedGas",
+   "files": [
+    "Tests/regression/models/LiquidDensityChecks.mo"
+   ]
   },
   {
    "name": "ReactionInvariance.PFR",
@@ -1121,15 +1190,6 @@
    ],
    "expect": "fail",
    "reason": "The PFR's design equation has no reverse reactions, so a reverse Arrhenius constant must be rejected"
-  },
-  {
-   "name": "DiscretisedPFRChecks.CSTRReversible",
-   "model": "DiscretisedPFRChecks.CSTRReversible",
-   "files": [
-    "Tests/regression/models/DiscretisedPFRChecks.mo"
-   ],
-   "expect": "fail",
-   "reason": "The CSTR has no reverse reactions, so a reverse Arrhenius constant must be rejected"
   },
   {
    "name": "EntropyChecks.TwoPhaseGibbs",

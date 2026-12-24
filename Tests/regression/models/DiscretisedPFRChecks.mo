@@ -434,7 +434,4 @@ package DiscretisedPFRChecks "Discretised PFR against exact solutions of its cel
     extends PFRChecks.LiquidFirstOrder(B(RO_cr = {{0}, {0}, {1}}, Ab_r = {1e-6}));
   end PFRReversible;
 
-  model CSTRReversible "The CSTR has no reverse reactions: rejected"
-    extends Simulator.Examples.CSTR.CSTRSimulation_Ex2(B1(Ab_r = {0.1}));
-  end CSTRReversible;
 end DiscretisedPFRChecks;

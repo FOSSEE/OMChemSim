@@ -20,8 +20,8 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
   Real Tdel(unit = "K") "Temperature increase";
   Real Pdel(unit = "K") "Pressure increase";
   Real Q(unit = "W") "Power required";
-  Real rho_c[Nc](each unit = "kmol/m3", each min = 0) "Component molar density";
-  Real rho(unit = "kmol/m3", min = 0) "Density";
+  Real rho_c[Nc](each unit = "mol/m3", each min = 0) "Liquid molar density of each component";
+  Real rho(unit = "mol/m3", min = 0) "Molar density of the liquid";
   Real Pvap(unit = "Pa", min = 0, start = Pg) "Vapor pressure of mixture at Outlet temperature";
   Real NPSH(unit = "m") "Net Positive Suction Head";
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
@@ -62,7 +62,7 @@ equation
 //=============================================================================
 //Calculation of Density
   for i in 1:Nc loop
-    rho_c[i] = Simulator.Files.ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, Tin, Pin);
+    rho_c[i] = Simulator.Files.ThermodynamicFunctions.LiquidDensity(C[i].LiqDen, C[i].Tc, Tin);
   end for;
   rho = 1 / sum(xin_c ./ rho_c);
 //==============================================================================

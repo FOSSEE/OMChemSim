@@ -37,21 +37,24 @@ model LeeKeslerPlocker "Lee-Kesler-Plocker property package"
   Real HdepL(unit = "kJ/kmol"), HdepV(unit = "kJ/kmol") "Enthalpy departures from the ideal gas";
   Real SdepL(unit = "kJ/(kmol.K)"), SdepV(unit = "kJ/(kmol.K)") "Entropy departures from the ideal gas at T, P";
 equation
+//Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
+//In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
+//memory when the elements are not stored next to each other, and the result is silently wrong.
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
     gma_c[i] = 1;
   end for;
-  K_c = flashKLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, x_pc[1, :], T, P, Pbubl, Kbubl_c, Pdew, Kdew_c);
-  (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundaryLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, x_pc[1, :], T);
-  (Pdewc, Kdew_c, dewok) = saturationLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, x_pc[1, :], T, false);
+  K_c = flashKLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, P, Pbubl, Kbubl_c, Pdew, Kdew_c);
+  (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundaryLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T);
+  (Pdewc, Kdew_c, dewok) = saturationLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, false);
   for i in 1:Nc loop
     gmabubl_c[i] = if retrograde then Pbublc / Pvap_c[i] elseif bublok then Kbubl_c[i] * Pbublc / Pvap_c[i] elseif dewok then Pdewc / Pvap_c[i] else 1e12 / Pvap_c[i];
     philiqbubl_c[i] = 1;
     gmadew_c[i] = if dewok then Kdew_c[i] * Pdewc / Pvap_c[i] elseif bublok then Pbublc / Pvap_c[i] else 1e12 / Pvap_c[i];
     phivapdew_c[i] = 1;
   end for;
-  (HdepL, SdepL) = departureLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, x_pc[2, :], T, P, true);
-  (HdepV, SdepV) = departureLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, x_pc[3, :], T, P, false);
+  (HdepL, SdepL) = departureLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+  (HdepV, SdepV) = departureLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   Hres_p[1] = 0;
   Sres_p[1] = 0;
   Hres_p[2] = HdepL + sum(x_pc[2, i] * HV(C[i].HOV, C[i].Tc, T) for i in 1:Nc);

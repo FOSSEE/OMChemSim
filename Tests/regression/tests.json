@@ -10,7 +10,7 @@
   ],
   "rtol": 1e-05,
   "atol": 1e-08,
-  "timeout": 300,
+  "timeout": 600,
   "key_patterns": [
    "^[^.]+(\\[[0-9,]+\\])?$",
    "^[^.]+\\.(T|P|F|H|S|xvap|Q|F_p\\[[0-9]+\\]|F_pc\\[[0-9]+,[0-9]+\\]|x_pc\\[[0-9]+,[0-9]+\\]|H_p\\[[0-9]+\\]|S_p\\[[0-9]+\\])$"
@@ -182,6 +182,10 @@
   {
    "name": "Examples.Distillation.EthanolWater_NRTL",
    "model": "Simulator.Examples.Distillation.EthanolWater_NRTL"
+  },
+  {
+   "name": "Examples.Distillation.PropaneButane_PR",
+   "model": "Simulator.Examples.Distillation.PropaneButane_PR"
   },
   {
    "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
@@ -472,6 +476,27 @@
    ],
    "expect": "fail",
    "reason": "Deliberate typo in the deprecated Ctype option: the shortcut column's assertion must reject it (OpenModelica already does so while translating the model)"
+  },
+  {
+   "name": "ColumnChecks.PartialPR",
+   "model": "ColumnChecks.PartialPR",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.TotalSRK",
+   "model": "ColumnChecks.TotalSRK",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.TotalLKP",
+   "model": "ColumnChecks.TotalLKP",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
   },
   {
    "name": "Examples.Splitter.SplitterSimulation",

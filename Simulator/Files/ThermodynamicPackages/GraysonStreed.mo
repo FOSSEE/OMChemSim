@@ -119,21 +119,24 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   end vapourFugacity;
 
 equation
+//Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
+//In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
+//memory when the elements are not stored next to each other, and the result is silently wrong.
   retrograde = false;
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
   end for;
 //Flash at T and P
-  gma_c = activity(Nc, V_c, SP_c, x_pc[2, :], x_pc[1, :], T);
-  phivap_c = vapourFugacity(Nc, T_c, Pc_c, x_pc[3, :], x_pc[1, :], T, P);
+  gma_c = activity(Nc, V_c, SP_c, {x_pc[2, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+  phivap_c = vapourFugacity(Nc, T_c, Pc_c, {x_pc[3, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T, P);
   for i in 1:Nc loop
     nu_c[i] = liquidFugacity(T, P, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
     K_c[i] = nu_c[i] * gma_c[i] / phivap_c[i];
   end for;
 //Bubble point: the feed is the liquid; sum(K z) = 1 at Pbubl.
 //The stream computes Pbubl = sum(gmabubl_c z Psat / philiqbubl_c).
-  gmaliqbubl_c = activity(Nc, V_c, SP_c, x_pc[1, :], x_pc[1, :], T);
-  philiqbubl_c = vapourFugacity(Nc, T_c, Pc_c, yvapbubl_c, x_pc[1, :], T, Pbubl);
+  gmaliqbubl_c = activity(Nc, V_c, SP_c, {x_pc[1, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+  philiqbubl_c = vapourFugacity(Nc, T_c, Pc_c, yvapbubl_c, {x_pc[1, i] for i in 1:Nc}, T, Pbubl);
   for i in 1:Nc loop
     (nububl_c[i], fliqbubl_c[i]) = liquidFugacity(T, Pbubl, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
     yvapbubl_c[i] = nububl_c[i] * gmaliqbubl_c[i] / philiqbubl_c[i] * x_pc[1, i];
@@ -141,8 +144,8 @@ equation
   end for;
 //Dew point: the feed is the vapour; sum(z / K) = 1 at Pdew.
 //The stream computes Pdew = 1 / sum(z phivapdew_c / (gmadew_c Psat)).
-  phivapdew_c = vapourFugacity(Nc, T_c, Pc_c, x_pc[1, :], x_pc[1, :], T, Pdew);
-  gmaliqdew_c = activity(Nc, V_c, SP_c, xliqdew_c, x_pc[1, :], T);
+  phivapdew_c = vapourFugacity(Nc, T_c, Pc_c, {x_pc[1, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T, Pdew);
+  gmaliqdew_c = activity(Nc, V_c, SP_c, xliqdew_c, {x_pc[1, i] for i in 1:Nc}, T);
   for i in 1:Nc loop
     (nudew_c[i], fliqdew_c[i]) = liquidFugacity(T, Pdew, T_c[i], Pc_c[i], W_c[i], Kind_c[i]);
     xliqdew_c[i] = x_pc[1, i] * phivapdew_c[i] / (nudew_c[i] * gmaliqdew_c[i]);

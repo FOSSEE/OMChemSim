@@ -45,6 +45,9 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   Real SdepL(unit = "kJ/(kmol.K)"), SdepV(unit = "kJ/(kmol.K)") "Entropy departures from the ideal gas at T, P";
 
 equation
+//Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
+//In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
+//memory when the elements are not stored next to each other, and the result is silently wrong.
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
     gma_c[i] = 1;
@@ -52,14 +55,14 @@ equation
 //Flash at T and P: K-values from an internal flash of the feed, so the stream's Rachford-Rice
 //equation sees K-values that depend on z, T and P only (at the solution these are
 //phi_liq(x)/phi_vap(y) for the stream's own x and y)
-  K_c = flashK(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T, P, Pbubl, Kbubl_c, Pdew, Kdew_c);
+  K_c = flashK(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, P, Pbubl, Kbubl_c, Pdew, Kdew_c);
 //Bubble and dew points of the feed, solved inside a function so that the trivial solution
 //(incipient phase = feed, both on the same root of the cubic) cannot be reached.
 //The stream computes Pbubl = sum(gmabubl_c z Psat / philiqbubl_c) and
 //Pdew = 1 / sum(z phivapdew_c / (gmadew_c Psat)); with the K-values at the saturation point
 //these reproduce Pbublc and Pdewc.
-  (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundary(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T);
-  (Pdewc, Kdew_c, dewok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[1, :], T, false);
+  (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundary(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T);
+  (Pdewc, Kdew_c, dewok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, false);
 //Above the mixture critical temperature there is no bubble point; the two-phase region then ends at
 //an upper dew point, which upperBoundary returns instead (retrograde = true). Without a dew point
 //either (above the cricondentherm) the fluid is treated as vapour.
@@ -73,11 +76,11 @@ equation
 //ideal gas - heat of vaporisation (enthalpy) and ideal gas at Psat - heat of vaporisation / T
 //(entropy), so those terms are added back here.
   if LeeKeslerDepartures then
-    (HdepL, SdepL) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, x_pc[2, :], T, P, true);
-    (HdepV, SdepV) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, x_pc[3, :], T, P, false);
+    (HdepL, SdepL) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+    (HdepV, SdepV) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   else
-    (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[2, :], T, P, true);
-    (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, x_pc[3, :], T, P, false);
+    (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+    (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   end if;
   Hres_p[1] = 0;
   Sres_p[1] = 0;

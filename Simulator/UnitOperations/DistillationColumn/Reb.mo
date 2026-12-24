@@ -62,7 +62,11 @@ within Simulator.UnitOperations.DistillationColumn;
     Out_Vap.x_c[:] = xvapout_c[:];
     En.Q = Q;
 //Adjustment for thermodynamic packages
-    x_pc[1, :] = (Fout .* xout_c[:] + Fvapout .* xvapout_c[:]) ./ (Fout + Fvapout);
+//The package is evaluated at the bottoms, which is at its bubble point. The
+//K-values gmabubl Psat / (philiqbubl P) then respond correctly to T at any temperature. K_c of the
+//equation-of-state packages comes from a flash and is fixed at the bubble- or dew-point values
+//outside the two-phase range, which misleads the solver when its temperature is some degrees off.
+    x_pc[1, :] = xout_c[:];
      x_pc[2, :] = xout_c[:];
 //This equation is temporarily valid since this is only "partial" reboiler. Rewrite equation when "total" reboiler functionality is added
     x_pc[3, :] = xvapout_c[:];
@@ -73,7 +77,7 @@ within Simulator.UnitOperations.DistillationColumn;
       Fin .* xin_c[i] + Fliqin .* xliqin_c[i] = Fout .* xout_c[i] + Fvapout .* xvapout_c[i];
     end for;
 //equillibrium
-    xvapout_c[:] = K_c[:] .* xout_c[:];
+    xvapout_c[:] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* xout_c[:];
 //summation equation
 //    sum(xvapout_c[:]) = 1;
     sum(xout_c[:]) = 1;

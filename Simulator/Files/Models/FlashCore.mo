@@ -22,7 +22,8 @@ within Simulator.Files.Models;
         x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
       end for;
       //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
-      xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, x_pc[1, :], K_c);
+      //(x_pc element by element: OpenModelica 1.27 can read the slice x_pc[1, :] from the wrong memory in an array of flashes, such as the PFR's cells)
+      xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, {x_pc[1, i] for i in 1:Nc}, K_c);
     else
 //above dew point region
       x_pc[2, :] = zeros(Nc);

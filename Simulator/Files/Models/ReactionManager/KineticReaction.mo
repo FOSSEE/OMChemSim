@@ -30,6 +30,7 @@ equation
 //=============================================================================================
   for i in 1:Nr loop
     Hr_r[i] = sum(Hf_c[:] .* Coef_cr[:, i]) / abs(Coef_cr[BC_r[i], i]);
+    assert(Ab_r[i] <= 0 or sum(abs(RO_cr[:, i])) > 0, "Reaction " + String(i) + " has a reverse Arrhenius constant (Ab_r) but no reverse orders (RO_cr are all 0), so its reverse rate does not depend on the composition.", AssertionLevel.warning);
   end for;
 
 annotation(

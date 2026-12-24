@@ -293,6 +293,13 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.HotInTubes",
+   "model": "HeatExchangerChecks.HotInTubes",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltMode",
    "model": "HeatExchangerChecks.MisspeltMode",
    "files": [
@@ -707,6 +714,13 @@
    "model": "LiquidDensityChecks.PumpDissolvedGas",
    "files": [
     "Tests/regression/models/LiquidDensityChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.Water",
+   "model": "PumpChecks.Water",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
    ]
   },
   {

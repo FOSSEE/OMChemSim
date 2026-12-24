@@ -405,7 +405,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     input Real z[Nc], T;
     output Real Psat(unit = "Pa") "Bubble pressure or upper dew pressure";
     output Real K[Nc] "K-values there";
-    output Boolean found;
+    output Boolean found "false: no upper limit; Psat is then the dew pressure, or 1e12 Pa without one";
     output Boolean retrograde "true: Psat is an upper dew point (z is the vapour)";
   protected
     Real lz[Nc], P, Pd, Kd[Nc], lo, hi, flo, fhi, f, step, tol, d[Nc], dL[Nc], dV[Nc];
@@ -497,6 +497,11 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
         else
           retrograde := false;
         end if;
+      end if;
+      if not found then
+//No upper limit: the dew pressure, or without one (fluid taken as vapour) a very high pressure
+        Psat := if dewok then Pd else 1e12;
+        K := fill(1, Nc);
       end if;
     end if;
   end upperBoundaryLKP;

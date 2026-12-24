@@ -65,9 +65,11 @@ equation
   (Pdewc, Kdew_c, dewok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, false);
 //Above the mixture critical temperature there is no bubble point; the two-phase region then ends at
 //an upper dew point, which upperBoundary returns instead (retrograde = true). Without a dew point
-//either (above the cricondentherm) the fluid is treated as vapour.
+//either (above the cricondentherm) the fluid is treated as vapour, and Pbublc is then 1e12.
+//gmabubl_c must not refer to the dew point: a column stage only needs the bubble point, and would
+//otherwise solve the dew point too at every step.
   for i in 1:Nc loop
-    gmabubl_c[i] = if retrograde then Pbublc / Pvap_c[i] elseif bublok then Kbubl_c[i] * Pbublc / Pvap_c[i] elseif dewok then Pdewc / Pvap_c[i] else 1e12 / Pvap_c[i];
+    gmabubl_c[i] = if bublok and not retrograde then Kbubl_c[i] * Pbublc / Pvap_c[i] else Pbublc / Pvap_c[i];
     philiqbubl_c[i] = 1;
     gmadew_c[i] = if dewok then Kdew_c[i] * Pdewc / Pvap_c[i] elseif bublok then Pbublc / Pvap_c[i] else 1e12 / Pvap_c[i];
     phivapdew_c[i] = 1;

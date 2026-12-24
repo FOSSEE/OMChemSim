@@ -108,14 +108,15 @@ equation
   F_p[1] = F_p[2] + F_p[3];
   //Phase split with the regions of Flash and MaterialStream (retrograde vapour included), explicit in the
   //K-values, so that the temperature and conversion are solved without every phase composition as an unknown
-  xvap = Simulator.Files.ThermodynamicFunctions.VapourFraction(Nc, x_pc[1, :], K_c, P, Pbubl, Pdew, retrograde);
+  //(x_pc element by element: OpenModelica 1.27 can read the slice x_pc[1, :] from the wrong memory in an array of reactors)
+  xvap = Simulator.Files.ThermodynamicFunctions.VapourFraction(Nc, {x_pc[1, i] for i in 1:Nc}, K_c, P, Pbubl, Pdew, retrograde);
   for i in 1:Nc loop
     x_pc[2, i] = if xvap < 1 then x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
     x_pc[3, i] = if xvap > 0 then K_c[i] * x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
   end for;
 //===============================================================================
 //Physical solution only
-  assert(Fin <= 0 or min(Fout_pc[1, :]) >= -1e-6 * Fin, "CSTR: a component's outlet flow is negative, which is not a physical solution. Either the solver found a spurious root (set Tguess and Xguess closer to the expected answer), or the rate law lets a reactant run out (an order of 0 in a reactant that is limiting) and no physical steady state exists.");
+  assert(Fin <= 0 or min({Fout_pc[1, i] for i in 1:Nc}) >= -1e-6 * Fin, "CSTR: a component's outlet flow is negative, which is not a physical solution. Either the solver found a spurious root (set Tguess and Xguess closer to the expected answer), or the rate law lets a reactant run out (an order of 0 in a reactant that is limiting) and no physical steady state exists.");
 //===============================================================================
 //Mole Balance
   FO_cr[:, 1] = xin_pc[1, :] * Fin;

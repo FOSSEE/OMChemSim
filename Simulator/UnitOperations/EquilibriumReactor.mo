@@ -109,7 +109,7 @@ end for;
   end for;
 
 for i in 1:Nr loop
-BC_r[i] = Simulator.Files.Models.ReactionManager.BaseCalc(Nc,Fin_c,SC_rc[i,:]);
+BC_r[i] = Simulator.Files.Models.ReactionManager.BaseCalc(Nc, Fin_c, {SC_rc[i, j] for j in 1:Nc});
 end for;
 
 

@@ -190,7 +190,8 @@ equation
 //Minimum Reflux, Underwoods method
 //theta is the root of sum(alpha*z/(alpha - theta)) = 1 - q = feed vapour fraction lying between alpha(HKey)
 //and the next larger relative volatility (alpha(LKey) when the keys are adjacent)
-  theta = UnderwoodRoot(Nc, alpha_c, x_pc[1, :], xvap_p[1], HKey);
+//(x_pc element by element: OpenModelica 1.27 can read the slice x_pc[1, :] from the wrong memory in an array of columns)
+  theta = UnderwoodRoot(Nc, alpha_c, {x_pc[1, i] for i in 1:Nc}, xvap_p[1], HKey);
   RRmin + 1 = sum(alpha_c[:] .* x_pc[3, :] ./ (alpha_c[:] .- theta));
 //==============================================================================
 //Actual number of trays,Gillilands method

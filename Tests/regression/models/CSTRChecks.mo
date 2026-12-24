@@ -95,6 +95,44 @@ package CSTRChecks "Checks for the CSTR model"
     assert(B1.X > 0.4 and B1.X < 0.45 and B1.xvap > 0.2, "Expected the low, two-phase steady state: X = " + String(B1.X));
   end LowSteadyState;
 
+  model TrainInArray "Three adiabatic CSTRs in series, declared as an array, against the same three as single reactors: OpenModelica 1.27 can read array slices passed to functions wrongly in arrays of components"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Ethyleneoxide e;
+    parameter data.Water w;
+    parameter data.Ethyleneglycol eg;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {e, w, eg};
+    Simulator.Examples.CSTR.MS S[4](each C = C, each Nc = Nc);
+    Simulator.UnitOperations.CSTR R[3](each C = C, each Nc = Nc, each Pdel = 0, each Tdef = 350, each V = 1, each OperatingMode = Simulator.Types.ReactorMode.Adiabatic);
+    Simulator.Examples.CSTR.MS T1(C = C, Nc = Nc), T2(C = C, Nc = Nc), T3(C = C, Nc = Nc), T4(C = C, Nc = Nc);
+    Simulator.UnitOperations.CSTR B1(C = C, Nc = Nc, Pdel = 0, Tdef = 350, V = 1, OperatingMode = Simulator.Types.ReactorMode.Adiabatic);
+    Simulator.UnitOperations.CSTR B2(C = C, Nc = Nc, Pdel = 0, Tdef = 350, V = 1, OperatingMode = Simulator.Types.ReactorMode.Adiabatic);
+    Simulator.UnitOperations.CSTR B3(C = C, Nc = Nc, Pdel = 0, Tdef = 350, V = 1, OperatingMode = Simulator.Types.ReactorMode.Adiabatic);
+  equation
+    for k in 1:3 loop
+      connect(S[k].Out, R[k].In);
+      connect(R[k].Out, S[k + 1].In);
+    end for;
+    connect(T1.Out, B1.In);
+    connect(B1.Out, T2.In);
+    connect(T2.Out, B2.In);
+    connect(B2.Out, T3.In);
+    connect(T3.Out, B3.In);
+    connect(B3.Out, T4.In);
+    S[1].T = 320;
+    S[1].P = 101325;
+    S[1].F_p[1] = 100;
+    S[1].x_pc[1, :] = {0.4, 0.6, 0};
+    T1.T = 320;
+    T1.P = 101325;
+    T1.F_p[1] = 100;
+    T1.x_pc[1, :] = {0.4, 0.6, 0};
+    assert(max(abs({R[1].X - B1.X, R[2].X - B2.X, R[3].X - B3.X})) < 1e-8, "Conversions differ between the array and the single reactors");
+    assert(max(abs({R[1].Tout - B1.Tout, R[2].Tout - B2.Tout, R[3].Tout - B3.Tout})) < 1e-5, "Outlet temperatures differ between the array and the single reactors");
+    assert(max(abs({R[1].xvap - B1.xvap, R[2].xvap - B2.xvap, R[3].xvap - B3.xvap})) < 1e-8, "Vapour fractions differ between the array and the single reactors");
+  end TrainInArray;
+
   model NoPhysicalSteadyState "Large adiabatic CSTR with water limiting but a rate of order 0 in water: no steady state with non-negative flows, so the reactor must stop with a message"
     extends Modelica.Icons.Example;
     extends EOBase(zEO = 0.7, redeclare Simulator.UnitOperations.CSTR B1(OperatingMode = Simulator.Types.ReactorMode.Adiabatic, V = 10));

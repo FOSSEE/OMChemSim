@@ -23,14 +23,17 @@ model Wilson "Wilson activity coefficient property package"
   //====================================================================
   Real xliqdew_c[Nc] "Liquid in equilibrium with the vapour x_pc[1, :] at its dew point";
 equation
+//Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
+//In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
+//memory when the elements are not stored next to each other, and the result is silently wrong.
   retrograde = false;
   for i in 1:Nc loop
     Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
     xliqdew_c[i] = x_pc[1, i] * Pdew / (gmadew_c[i] * Pvap_c[i]);
   end for;
-  gma_c = gammaWilson(Nc, A_cc, V_c, x_pc[2, :], x_pc[1, :], T);
-  gmabubl_c = gammaWilson(Nc, A_cc, V_c, x_pc[1, :], x_pc[1, :], T);
-  gmadew_c = gammaWilson(Nc, A_cc, V_c, xliqdew_c, x_pc[1, :], T);
+  gma_c = gammaWilson(Nc, A_cc, V_c, {x_pc[2, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+  gmabubl_c = gammaWilson(Nc, A_cc, V_c, {x_pc[1, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+  gmadew_c = gammaWilson(Nc, A_cc, V_c, xliqdew_c, {x_pc[1, i] for i in 1:Nc}, T);
   philiqbubl_c = ones(Nc);
   phivapdew_c = ones(Nc);
   K_c = gma_c .* Pvap_c / P;

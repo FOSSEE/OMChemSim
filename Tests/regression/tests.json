@@ -188,6 +188,10 @@
    "model": "Simulator.Examples.Distillation.PropaneButane_PR"
   },
   {
+   "name": "Examples.Distillation.LightHydrocarbons_PR",
+   "model": "Simulator.Examples.Distillation.LightHydrocarbons_PR"
+  },
+  {
    "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
    "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1"
   },
@@ -494,6 +498,34 @@
   {
    "name": "ColumnChecks.TotalLKP",
    "model": "ColumnChecks.TotalLKP",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.FourComponentsRaoult",
+   "model": "ColumnChecks.FourComponentsRaoult",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.FourComponentsTwoFeedsSRK",
+   "model": "ColumnChecks.FourComponentsTwoFeedsSRK",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.FourComponentsLKP",
+   "model": "ColumnChecks.FourComponentsLKP",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.NoStartProfile",
+   "model": "ColumnChecks.NoStartProfile",
    "files": [
     "Tests/regression/models/ColumnChecks.mo"
    ]

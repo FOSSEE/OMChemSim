@@ -5,18 +5,20 @@ within Simulator.UnitOperations.DistillationColumn;
     parameter ChemsepDatabase.GeneralProperties C[Nc];
     parameter Integer Nc "Number of components";
     parameter Boolean Bin = true;
+    parameter Boolean UseStartProfile = false "true: start from StartProfile, false: from the guesses of InitialGuess" annotation(Evaluate = true);
+    parameter Real StartProfile[3, 3 + 2 * Nc] = zeros(3, 3 + 2 * Nc) "Start values of the stage above, this stage and the stage below: rows of Simulator.GuessModels.ColumnProfile";
     //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
-    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(start = {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
+    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = if UseStartProfile then StartProfile[2, 1] else Tg), x_pc(start = if UseStartProfile then {StartProfile[2, 4:3 + Nc], StartProfile[2, 4:3 + Nc], StartProfile[2, 4 + Nc:3 + 2 * Nc]} else {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
     Real Fin(unit = "mol/s", min = 0, start = Fg) "Feed molar flow";
     Real xin_c[Nc](each unit = "1", each min = 0, each max = 1,start=xg) "Feed components mole fraction"; 
     Real Hin(unit = "kJ/kmol",start=Htotg) "Feed molar enthalpy"; 
     
     Real Fout(unit = "mol/s", min = 0, start = Fg) "Sidedraw molar flow";
-    Real Fvap_s[2](each unit = "mol/s", each min = 0,start={Fg,Fg}) "Vapor molar flow";
-    Real Fliq_s[2](each unit = "mol/s", each min = 0,start={Fg,Fg}) "Liquid molar flow";  
+    Real Fvap_s[2](each unit = "mol/s", each min = 0, start = if UseStartProfile then {StartProfile[3, 3], StartProfile[2, 3]} else {Fg, Fg}) "Vapor molar flow";
+    Real Fliq_s[2](each unit = "mol/s", each min = 0, start = if UseStartProfile then {StartProfile[1, 2], StartProfile[2, 2]} else {Fg, Fg}) "Liquid molar flow";  
     Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Components mole fraction at sidedraw";
-    Real xvap_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start={yg,yg}) "Components vapor mole fraction";
-    Real xliq_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start={xg,xg}) "Components liquid mole fraction";
+    Real xvap_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start = if UseStartProfile then {StartProfile[3, 4 + Nc:3 + 2 * Nc], StartProfile[2, 4 + Nc:3 + 2 * Nc]} else {yg, yg}) "Components vapor mole fraction";
+    Real xliq_sc[2, Nc](each unit = "1", each min = 0, each max = 1, start = if UseStartProfile then {StartProfile[1, 4:3 + Nc], StartProfile[2, 4:3 + Nc]} else {xg, xg}) "Components liquid mole fraction";
  
     Real Hvap_s[2](each unit = "kJ/kmol",each start=Hvapg) "Vapor molar enthalpy";
     Real Hliq_s[2](each unit = "kJ/kmol",each start=Hliqg) "Liquid molar enthalpy";

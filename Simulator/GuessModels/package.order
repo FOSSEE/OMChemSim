@@ -1,3 +1,7 @@
 InitialGuess
 GuessInput
 HalfVapourTemperature
+ColumnProfile
+WilsonBubbleTemperature
+KeepStart
+KeepStartDerivative

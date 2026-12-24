@@ -5,18 +5,20 @@ within Simulator.UnitOperations.DistillationColumn;
     parameter ChemsepDatabase.GeneralProperties C[Nc];
     parameter Integer Nc "Number of components";
     parameter Boolean Bin = false;
+    parameter Boolean UseStartProfile = false "true: start from StartProfile, false: from the guesses of InitialGuess" annotation(Evaluate = true);
+    parameter Real StartProfile[3, 3 + 2 * Nc] = zeros(3, 3 + 2 * Nc) "Start values of the stage above, this stage and the stage below: rows of Simulator.GuessModels.ColumnProfile";
     //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
-    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(start = {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
+    extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = if UseStartProfile then StartProfile[2, 1] else Tg), x_pc(start = if UseStartProfile then {StartProfile[2, 4:3 + Nc], StartProfile[2, 4:3 + Nc], StartProfile[2, 4 + Nc:3 + 2 * Nc]} else {xguess, xguess, xguess}), Pdew(start = Pmax), Pbubl(start = Pmin));
     Real Fin(unit = "mol/s", min = 0, start =Fg) "Feed molar flow rate";
     Real xin_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Feed components mole fraction"; 
-    Real xvapin_c[Nc](each unit = "1", each min = 0, each max = 1, each start=xvapg) "Inlet components vapor molar fraction"; 
+    Real xvapin_c[Nc](each unit = "1", each min = 0, each max = 1, start = if UseStartProfile then StartProfile[3, 4 + Nc:3 + 2 * Nc] else fill(xvapg, Nc)) "Inlet components vapor molar fraction"; 
     Real Hin(unit = "kJ/kmol",start=Htotg) "Feed inlet molar enthalpy";
    
-    Real Fout(unit = "mol/s", min = 0, start = Fg) "Side draw molar flow";
-    Real Fvapin(unit = "mol/s", min = 0, start = Fg) "Inlet vapor molar flow";
-    Real Fliqout(unit = "mol/s", min = 0, start = Fg) "Outlet liquid molar flow";
-    Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Side draw components mole fraction";
-    Real xliqout_c[Nc](each unit = "1", each min = 0, each max = 1, each start=xliqg) "Outlet components liquid mole fraction";
+    Real Fout(unit = "mol/s", min = 0, start = if UseStartProfile then StartProfile[3, 3] - StartProfile[2, 2] else Fg) "Side draw molar flow";
+    Real Fvapin(unit = "mol/s", min = 0, start = if UseStartProfile then StartProfile[3, 3] else Fg) "Inlet vapor molar flow";
+    Real Fliqout(unit = "mol/s", min = 0, start = if UseStartProfile then StartProfile[2, 2] else Fg) "Outlet liquid molar flow";
+    Real xout_c[Nc](each unit = "1", each min = 0, each max = 1, start = if UseStartProfile then StartProfile[2, 4 + Nc:3 + 2 * Nc] else xg) "Side draw components mole fraction";
+    Real xliqout_c[Nc](each unit = "1", each min = 0, each max = 1, start = if UseStartProfile then StartProfile[2, 4:3 + Nc] else fill(xliqg, Nc)) "Outlet components liquid mole fraction";
     
     Real Hvapin(unit = "kJ/kmol",start=Hvapg) "Inlet vapor molar enthalpy";
     Real Hliqout(unit = "kJ/kmol",start=Hliqg) "Outlet liquid molar enthalpy";
@@ -60,9 +62,12 @@ within Simulator.UnitOperations.DistillationColumn;
     Fin = Feed.F;
     
     Out.P = P;
-    Out.T = T;
-    Out.x_pc[1, :] = xout_c[:];
-    Out.F = Fout;
+//KeepStart: with a plain Out.T = T the start values of the product stream would replace those of the column
+    Out.T = Simulator.GuessModels.KeepStart(T);
+    for i in 1:Nc loop
+      Out.x_pc[1, i] = Simulator.GuessModels.KeepStart(xout_c[i]);
+    end for;
+    Out.F = Simulator.GuessModels.KeepStart(Fout);
     Out.H = Hout;
     Out_Liq.F = Fliqout;
     Out_Liq.H = Hliqout;

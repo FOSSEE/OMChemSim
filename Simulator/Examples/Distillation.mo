@@ -497,6 +497,52 @@ package Distillation "Example of Simulating a Distillation Column"
     B1.RR = 2;
     S3.F_p[1] = 50;
     annotation(
-      Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Propane/n-butane separation at 15 bar with the Peng-Robinson equation of state</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Propane, n-Butane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.5, 0.5</div><div><b>Pressure:</b>&nbsp;1500000 Pa</div><div><b>Temperature:</b>&nbsp;320 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;10 stages, feed on stage 5, total condenser, reflux ratio 2, bottoms 50 mol/s</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Starting values:</b>&nbsp;the pressure guess Pg of the column and of the streams is set to the column pressure. From the default (101325 Pa) the solver starts about 80 K too cold; the column then solves much more slowly or, with other numbers of stages, not at all.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The distillate is about 90% propane at 320.8 K and the bottoms about 10% propane at 364.7 K.</div></body></html>"));
+      Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Propane/n-butane separation at 15 bar with the Peng-Robinson equation of state</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Propane, n-Butane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.5, 0.5</div><div><b>Pressure:</b>&nbsp;1500000 Pa</div><div><b>Temperature:</b>&nbsp;320 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;10 stages, feed on stage 5, total condenser, reflux ratio 2, bottoms 50 mol/s</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Starting values:</b>&nbsp;the pressure guess Pg of the column is set to the column pressure (here also that of the streams, which is not necessary). From the default (101325 Pa) the solver starts about 80 K too cold; the column then solves much more slowly or not at all.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The distillate is about 90% propane at 320.8 K and the bottoms about 10% propane at 364.7 K.</div></body></html>"));
   end PropaneButane_PR;
+
+  model LightHydrocarbons_PR "Four light hydrocarbons in a 15-stage column at 16 bar with the Peng-Robinson equation of state"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter data.Nbutane but;
+    parameter data.Npentane pent;
+    parameter Integer Nc = 4;
+    parameter data.GeneralProperties C[Nc] = {eth, prop, but, pent};
+    parameter Real zfeed[Nc] = {0.1, 0.3, 0.4, 0.2} "Feed composition, also used as the composition guess";
+    parameter Real Pcol(unit = "Pa") = 1600000 "Column pressure, also used as the pressure guess";
+    Simulator.Examples.Distillation.MSPR S1(Nc = Nc, C = C, Pg = Pcol) annotation(
+      Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Distillation.MSPR S2(Nc = Nc, C = C, Pg = Pcol) annotation(
+      Placement(visible = true, transformation(origin = {56, 30}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Distillation.MSPR S3(Nc = Nc, C = C, Pg = Pcol) annotation(
+      Placement(visible = true, transformation(origin = {68, -30}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Nt = 15, Ni = 1, InT_s = {8}, CondType = Simulator.Types.CondenserType.Total, Pg = Pcol, Fg = 100, zguess = zfeed, DFguess = 0.4) annotation(
+      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E1 annotation(
+      Placement(visible = true, transformation(origin = {60, 60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E2 annotation(
+      Placement(visible = true, transformation(origin = {60, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  equation
+    connect(B1.Cduty, E1.In) annotation(
+      Line(points = {{-1, 60}, {50, 60}}));
+    connect(B1.Dist, S2.In) annotation(
+      Line(points = {{-1, 30}, {46, 30}}));
+    connect(B1.Rduty, E2.In) annotation(
+      Line(points = {{-1, -60}, {50, -60}}));
+    connect(B1.Bot, S3.In) annotation(
+      Line(points = {{-1, -30}, {58, -30}}));
+    connect(S1.Out, B1.In_s[1]) annotation(
+      Line(points = {{-66, 2}, {-60, 2}, {-60, 0}, {-51, 0}}));
+    S1.P = Pcol;
+    S1.T = 330;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = zfeed;
+    B1.condenser.P = Pcol;
+    B1.reboiler.P = Pcol;
+    B1.RR = 2;
+    S3.F_p[1] = 60;
+    annotation(
+      Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Separation of ethane and propane from n-butane and n-pentane at 16 bar with the Peng-Robinson equation of state</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Ethane, Propane, n-Butane, n-Pentane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.1, 0.3, 0.4, 0.2</div><div><b>Pressure:</b>&nbsp;1600000 Pa</div><div><b>Temperature:</b>&nbsp;330 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;15 stages, feed on stage 8, total condenser, reflux ratio 2, bottoms 60 mol/s</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Starting values:</b>&nbsp;the column calculates an approximate profile of all stages and starts from it. The guesses for it are the column pressure (Pg), the feed flow (Fg) and composition (zguess) and the distillate-to-feed ratio (DFguess); the reflux ratio guess RRguess is left at its default, 2.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The distillate contains 25% ethane, 70.4% propane and 4.6% n-butane at 299.2 K; the bottoms contain 3.1% propane, 63.6% n-butane and 33.3% n-pentane at 384.6 K.</div></body></html>"));
+  end LightHydrocarbons_PR;
 end Distillation;

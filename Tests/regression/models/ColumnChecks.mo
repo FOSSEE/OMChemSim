@@ -84,4 +84,93 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
     B1.RR = 2;
     S3.F_p[1] = 50;
   end TotalLKP;
+
+  model MSR extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end MSR;
+  model CondR extends Simulator.UnitOperations.DistillationColumn.Cond; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end CondR;
+  model TrayR extends Simulator.UnitOperations.DistillationColumn.DistTray; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end TrayR;
+  model RebR extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end RebR;
+  model ColumnR
+    extends Simulator.UnitOperations.DistillationColumn.DistCol(redeclare CondR condenser(Nc = Nc, C = C), redeclare RebR reboiler(Nc = Nc, C = C), redeclare TrayR tray[Nt - 2](each Nc = Nc, each C = C));
+  end ColumnR;
+
+  partial model Multicomponent "Ethane, propane, n-butane and n-pentane at 16 bar, reflux ratio 2; only the pressure guess is set, and only on the column"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter Integer Nc = 4;
+    parameter data.Ethane eth;
+    parameter data.Propane prop;
+    parameter data.Nbutane but;
+    parameter data.Npentane pent;
+    parameter data.GeneralProperties C[Nc] = {eth, prop, but, pent};
+    parameter Real Pcol(unit = "Pa") = 1600000;
+    Simulator.Streams.EnergyStream E1, E2;
+  end Multicomponent;
+
+  model FourComponentsRaoult "Raoult, total condenser, 30 stages"
+    extends Multicomponent;
+    MSR S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
+    ColumnR B1(Nc = Nc, C = C, Ni = 1, Nt = 30, InT_s = {15}, Pg = Pcol);
+  equation
+    connect(S1.Out, B1.In_s[1]);
+    connect(B1.Dist, S2.In);
+    connect(B1.Bot, S3.In);
+    connect(B1.Cduty, E1.In);
+    connect(B1.Rduty, E2.In);
+    S1.P = Pcol;
+    S1.T = 330;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.1, 0.3, 0.4, 0.2};
+    B1.condenser.P = Pcol;
+    B1.reboiler.P = Pcol;
+    B1.RR = 2;
+    S3.F_p[1] = 60;
+  end FourComponentsRaoult;
+
+  model FourComponentsTwoFeedsSRK "SRK, partial condenser, 12 stages, two feeds"
+    extends Multicomponent;
+    MSSRK S1(Nc = Nc, C = C), S4(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
+    ColumnSRK B1(Nc = Nc, C = C, Ni = 2, Nt = 12, InT_s = {5, 8}, CondType = Simulator.Types.CondenserType.Partial, Pg = Pcol);
+  equation
+    connect(S1.Out, B1.In_s[1]);
+    connect(S4.Out, B1.In_s[2]);
+    connect(B1.Dist, S2.In);
+    connect(B1.Bot, S3.In);
+    connect(B1.Cduty, E1.In);
+    connect(B1.Rduty, E2.In);
+    S1.P = Pcol;
+    S1.T = 330;
+    S1.F_p[1] = 60;
+    S1.x_pc[1, :] = {0.15, 0.45, 0.3, 0.1};
+    S4.P = Pcol;
+    S4.T = 360;
+    S4.F_p[1] = 40;
+    S4.x_pc[1, :] = {0.02, 0.08, 0.5, 0.4};
+    B1.condenser.P = Pcol;
+    B1.reboiler.P = Pcol;
+    B1.RR = 2;
+    S3.F_p[1] = 60;
+  end FourComponentsTwoFeedsSRK;
+
+  model FourComponentsLKP "Lee-Kesler-Plocker, total condenser, 6 stages"
+    extends Multicomponent;
+    MSLKP S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
+    ColumnLKP B1(Nc = Nc, C = C, Ni = 1, Nt = 6, InT_s = {3}, Pg = Pcol);
+  equation
+    connect(S1.Out, B1.In_s[1]);
+    connect(B1.Dist, S2.In);
+    connect(B1.Bot, S3.In);
+    connect(B1.Cduty, E1.In);
+    connect(B1.Rduty, E2.In);
+    S1.P = Pcol;
+    S1.T = 330;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.1, 0.3, 0.4, 0.2};
+    B1.condenser.P = Pcol;
+    B1.reboiler.P = Pcol;
+    B1.RR = 2;
+    S3.F_p[1] = 60;
+  end FourComponentsLKP;
+
+  model NoStartProfile "The two-component column started from the same estimate on all stages (UseStartProfile = false)"
+    extends PartialPR(B1(UseStartProfile = false));
+  end NoStartProfile;
 end ColumnChecks;

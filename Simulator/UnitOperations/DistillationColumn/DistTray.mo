@@ -74,7 +74,11 @@ within Simulator.UnitOperations.DistillationColumn;
     Out_Vap.x_c[:] = xvap_sc[2, :];
     En.Q = Q;
 //Adjustment for thermodynamic packages
-    x_pc[1, :] = (Fout .* xout_c[:] + Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :]) / (Fliq_s[2] + Fvap_s[2] + Fout);
+//The package is evaluated at the liquid leaving the stage, which is at its bubble point. The
+//K-values gmabubl Psat / (philiqbubl P) then respond correctly to T at any temperature. K_c of the
+//equation-of-state packages comes from a flash and is fixed at the bubble- or dew-point values
+//outside the two-phase range, which misleads the solver when its temperature is some degrees off.
+    x_pc[1, :] = xliq_sc[2, :];
    x_pc[2, :] = xliq_sc[2,:];
    x_pc[3, :] = xvap_sc[2,:];
 //Bubble and dew point pressures: in PhaseEquilibrium
@@ -82,7 +86,7 @@ within Simulator.UnitOperations.DistillationColumn;
 //Fin + Fvap_s[1] + Fliq_s[1] = Fout + Fvap_s[2] + Fliq_s[2];
     Fin .* xin_c[:] + Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :] = Fout .* xout_c[:] + Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :];
 //equillibrium
-    xvap_sc[2, :] = K_c[:] .* xliq_sc[2, :];
+    xvap_sc[2, :] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* xliq_sc[2, :];
 //raschford rice
 //    xliq_sc[2,:] = ((Fin .* xin_c[:] + Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :])./(Fin + Fvap_s[1] + Fliq_s[1])) ./(1 .+ (Fvap_s[2]/ (Fvap_s[2] + Fliq_s[2])) * (K[:] .- 1));
 //  for i in 1:Nc loop

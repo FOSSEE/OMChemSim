@@ -72,9 +72,13 @@ within Simulator.UnitOperations.DistillationColumn;
     In_Vap.x_c[:] = xvapin_c[:];
     En.Q = Q;
 //Adjustment for thermodynamic packages
-    x_pc[1, :] = (Fout .* xout_c[:] + Fliqout .* xliqout_c[:]) ./ (Fout + Fliqout);
+//The package is evaluated at the reflux, which is at its bubble point. The
+//K-values gmabubl Psat / (philiqbubl P) then respond correctly to T at any temperature. K_c of the
+//equation-of-state packages comes from a flash and is fixed at the bubble- or dew-point values
+//outside the two-phase range, which misleads the solver when its temperature is some degrees off.
+    x_pc[1, :] = xliqout_c[:];
      x_pc[2, :] = xliqout_c[:];
-     x_pc[3, :] = K_c[:] .* x_pc[2, :];
+     x_pc[3, :] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* x_pc[2, :];
 //Bubble and dew point pressures: in PhaseEquilibrium
 //molar balance
 //Fin + Fvapin = Fout + Fliqout;
@@ -82,7 +86,7 @@ within Simulator.UnitOperations.DistillationColumn;
 //equillibrium
     assert(Ctype == "" or Ctype == "Total" or Ctype == "Partial", "Condenser: Ctype = \"" + Ctype + "\" is not one of \"Total\", \"Partial\". Better: leave Ctype empty and set CondType = Simulator.Types.CondenserType.Total or Partial.");
     if CondType_used == Simulator.Types.CondenserType.Partial then
-      xout_c[:] = K_c[:] .* xliqout_c[:];
+      xout_c[:] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* xliqout_c[:];
     else
       xout_c[:] = xliqout_c[:];
     end if;

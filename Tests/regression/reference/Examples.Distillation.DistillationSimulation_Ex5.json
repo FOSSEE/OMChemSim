@@ -1,7 +1,7 @@
 {
  "test": "Examples.Distillation.DistillationSimulation_Ex5",
  "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex5",
- "created": "2026-12-22T15:49:21",
+ "created": "2026-12-24T01:31:32",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -374,6 +374,9 @@
   "B1.condenser.phivapdew_c[2]": {
    "end": 1.0
   },
+  "B1.condenser.retrograde": {
+   "end": 0.0
+  },
   "B1.condenser.x_pc[1,1]": {
    "end": 0.636330373044
   },
@@ -573,10 +576,10 @@
    "end": 101325.0
   },
   "B1.reboiler.Pbubl": {
-   "end": 112571.263863
+   "end": 101325.0
   },
   "B1.reboiler.Pdew": {
-   "end": 100732.417735
+   "end": 95123.5283806
   },
   "B1.reboiler.Pvap_c[1]": {
    "end": 213174.910343
@@ -629,11 +632,14 @@
   "B1.reboiler.phivapdew_c[2]": {
    "end": 1.0
   },
+  "B1.reboiler.retrograde": {
+   "end": 0.0
+  },
   "B1.reboiler.x_pc[1,1]": {
-   "end": 0.182405949879
+   "end": 0.0910088808675
   },
   "B1.reboiler.x_pc[1,2]": {
-   "end": 0.817594050121
+   "end": 0.908991119133
   },
   "B1.reboiler.x_pc[2,1]": {
    "end": 0.0910088808675
@@ -870,10 +876,10 @@
    "end": 101325.0
   },
   "B1.tray[1].Pbubl": {
-   "end": 113786.683911
+   "end": 101325.0
   },
   "B1.tray[1].Pdew": {
-   "end": 93445.7561849
+   "end": 83514.0385328
   },
   "B1.tray[1].Pvap_c[1]": {
    "end": 155674.125957
@@ -926,11 +932,14 @@
   "B1.tray[1].phivapdew_c[2]": {
    "end": 1.0
   },
+  "B1.tray[1].retrograde": {
+   "end": 0.0
+  },
   "B1.tray[1].x_pc[1,1]": {
-   "end": 0.548497748613
+   "end": 0.41417399746
   },
   "B1.tray[1].x_pc[1,2]": {
-   "end": 0.451502251387
+   "end": 0.58582600254
   },
   "B1.tray[1].x_pc[2,1]": {
    "end": 0.41417399746
@@ -1179,10 +1188,10 @@
    "end": 101325.0
   },
   "B1.tray[2].Pbubl": {
-   "end": 112262.045786
+   "end": 101325.0
   },
   "B1.tray[2].Pdew": {
-   "end": 93517.1434785
+   "end": 86525.8077301
   },
   "B1.tray[2].Pvap_c[1]": {
    "end": 175488.541239
@@ -1235,11 +1244,14 @@
   "B1.tray[2].phivapdew_c[2]": {
    "end": 1.0
   },
+  "B1.tray[2].retrograde": {
+   "end": 0.0
+  },
   "B1.tray[2].x_pc[1,1]": {
-   "end": 0.388268051949
+   "end": 0.282449434663
   },
   "B1.tray[2].x_pc[1,2]": {
-   "end": 0.611731948051
+   "end": 0.717550565337
   },
   "B1.tray[2].x_pc[2,1]": {
    "end": 0.282449434663
@@ -1488,10 +1500,10 @@
    "end": 101325.0
   },
   "B1.tray[3].Pbubl": {
-   "end": 109972.181991
+   "end": 101325.0
   },
   "B1.tray[3].Pdew": {
-   "end": 95090.1680154
+   "end": 90338.3623941
   },
   "B1.tray[3].Pvap_c[1]": {
    "end": 193636.866928
@@ -1544,11 +1556,14 @@
   "B1.tray[3].phivapdew_c[2]": {
    "end": 1.0
   },
+  "B1.tray[3].retrograde": {
+   "end": 0.0
+  },
   "B1.tray[3].x_pc[1,1]": {
-   "end": 0.258992902145
+   "end": 0.182405949879
   },
   "B1.tray[3].x_pc[1,2]": {
-   "end": 0.741007097855
+   "end": 0.817594050121
   },
   "B1.tray[3].x_pc[2,1]": {
    "end": 0.182405949879
@@ -1913,6 +1928,9 @@
   "S1.phivapdew_c[2]": {
    "end": 1.0
   },
+  "S1.retrograde": {
+   "end": 0.0
+  },
   "S1.x_pc[1,1]": {
    "end": 0.5
   },
@@ -2257,6 +2275,9 @@
   },
   "S2.phivapdew_c[2]": {
    "end": 1.0
+  },
+  "S2.retrograde": {
+   "end": 0.0
   },
   "S2.x_pc[1,1]": {
    "end": 0.5
@@ -2603,6 +2624,9 @@
   "S3.phivapdew_c[2]": {
    "end": 1.0
   },
+  "S3.retrograde": {
+   "end": 0.0
+  },
   "S3.x_pc[1,1]": {
    "end": 0.636330373044
   },
@@ -2947,6 +2971,9 @@
   },
   "S4.phivapdew_c[2]": {
    "end": 1.0
+  },
+  "S4.retrograde": {
+   "end": 0.0
   },
   "S4.x_pc[1,1]": {
    "end": 0.0910088808675

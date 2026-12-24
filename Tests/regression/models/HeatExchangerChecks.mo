@@ -10,6 +10,16 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     assert(abs(B1.Cx - 1.154) < 1e-12, "Layout = \"Triangle\" did not select the triangular layout: Cx = " + String(B1.Cx));
   end OldTextOptions;
 
+  model HotInTubes "Shell and tube example with the hot fluid in the tubes: the tube-side pressure drop must be friction factor x length / diameter x passes x dynamic pressure, with the velocity from the stream's flow (before the fix the dynamic pressure divided instead: 0.09 Pa)"
+    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubeFluid = Simulator.Types.TubeSideFluid.Hot));
+    Real Fm(unit = "kg/s") = S1.F_p[1] * sum(S1.x_pc[1, :] .* C.MW) * 1e-3 "Hot stream";
+    Real v(unit = "m/s") = Fm / B1.rho_h / (B1.Nts / B1.nt * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
+    Real dP(unit = "Pa") = B1.f * B1.L / (B1.Di * 1e-3) * B1.nt * B1.rho_h * v ^ 2 / 2;
+  equation
+    assert(abs(B1.Pdelt / dP - 1) < 5e-3, "Tube-side pressure drop " + String(B1.Pdelt) + " Pa, by hand " + String(dP));
+    assert(dP > 1e3 and dP < 1e5, "Hand calculation out of the expected range");
+  end HotInTubes;
+
   model MisspeltMode "Heat exchanger with Mode = \"Counter Current\": was silently co-current (or short of equations) before; must now be rejected"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));
   end MisspeltMode;

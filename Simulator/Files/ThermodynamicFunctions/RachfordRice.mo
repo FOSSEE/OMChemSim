@@ -34,7 +34,10 @@ algorithm
       end if;
       g := 0;
       for i in 1:Nc loop
-        g := g + z[i] * (K[i] - 1) / (1 + beta * (K[i] - 1));
+        //Only components present, as for Kmin and Kmax: an absent one's asymptote may lie in (lo, hi)
+        if z[i] > 0 then
+          g := g + z[i] * (K[i] - 1) / (1 + beta * (K[i] - 1));
+        end if;
       end for;
       if g > 0 then
         lo := beta;

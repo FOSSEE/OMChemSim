@@ -36,12 +36,16 @@ public
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter Real V(unit = "m3") "Reactor Volume" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter Real Tguess(unit = "K") = 298.15 "Guess for the outlet temperature (adiabatic or heat-duty operation)" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Initial Guesses"));
+  parameter Real Xguess(unit = "1") = 0.9 "Guess for the conversion of the base component (where there are several steady states, it steers which one the solver finds)" annotation(
+    Dialog(tab = "Reactor Specifications", group = "Initial Guesses"));
   //===============================================================================
   //Model Variables
   Real Pin(unit = "Pa") "Inlet Pressure";
   Real Tin(unit = "K") "Inlet Temperature";
   Real Pout(unit = "Pa") "Outlet Pressure";
-  Real Tout(unit = "K", min = 0, start = 298.15) "Outlet Temperature";
+  Real Tout(unit = "K", min = 0, start = Tguess) "Outlet Temperature";
   Real Hin(unit = "kJ/kmol") "Mixture Mol Enthalpy in the inlet";
   Real Hout(unit = "kJ/kmol") "Mixture Mol Enthalpy in the outlet";
   Real Fin(unit = "mol/s") "Inlet total mole flow";
@@ -54,17 +58,18 @@ public
   Real VFrac;
   Real C_c[Nc](each unit = "mol/m3") "Concentration of Component";
   Real rholiq_c[Nc](each unit = "mol/m3");
-  Real rholiq(unit = "mol/m3");
+  Real rholiq(unit = "mol/m3", start = Nc / sum({1 / Dens(C[i].LiqDen, C[i].Tc, Tguess, 101325) for i in 1:Nc}));
   Real Fvout_p[3](each unit = "m3/s") "Mixture Volumetric Flow rate";
   Real FO_cr[Nc, Nr](each unit = "mol/s") "Inlet Flow";
   Real F_cr[Nc, Nr](each unit = "mol/s") "Outlet Flow";
-  Real X(unit = "1") "Conversion of Base componet";
+  //The conversion is the preferred iteration variable, so that Xguess steers which steady state is found where there are several
+  Real X(unit = "1", start = Xguess) "Conversion of Base componet" annotation(
+    __OpenModelica_tearingSelect = TearingSelect.prefer);
   Real k_r[Nr] "Rate constant";
   Real r_r[Nr](each unit = "mol/(m3.s)") "Rate of Reaction";
-  Real VRxn(unit = "m3") "Volume of Reaction Mixture";
-  Real xvap(unit = "1") "Vapor Phase Mole Fraction";
-  //Thermodynamic package variables, T, P, x_pc (= outlet conditions) and the bubble and dew points of the outlet
-  extends Simulator.Files.Models.PhaseEquilibrium;
+  Real VRxn(unit = "m3", start = V) "Volume of Reaction Mixture";
+  //Outlet state (T, P, F_p, x_pc, xvap, phase enthalpies), split into phases below
+  extends Simulator.Files.Models.PhaseProperties(T(start = Tguess), x_pc(each start = 1 / Nc));
   //===============================================================================
   //Instatiation of Connectors
   Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
@@ -80,6 +85,7 @@ equation
   assert(Mode == "" or Mode == "Isothermal" or Mode == "Define_Out_Temperature" or Mode == "Adiabatic", "CSTR: Mode = \"" + Mode + "\" is not one of \"Isothermal\", \"Define_Out_Temperature\", \"Adiabatic\". Better: leave Mode empty and set OperatingMode = Simulator.Types.ReactorMode.Isothermal, OutletTemperature or Adiabatic.");
   assert(Phase == 0 or Phase == 1 or Phase == 2 or Phase == 3, "CSTR: Phase = " + String(Phase) + " is not one of 1 (mixture), 2 (liquid), 3 (vapour). Better: leave Phase at 0 and set ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Liquid or Vapour.");
   assert(sum(abs(Ab_r)) <= 0, "CSTR: only irreversible reactions are supported (Ab_r = 0).");
+  assert(Nr == 1, "CSTR: only one reaction is supported (Nr = 1).");
 //===============================================================================
 //Connector-Equations
   In.P = Pin;
@@ -98,56 +104,39 @@ equation
   T = Tout;
   P = Pout;
   x_pc = xout_pc;
-//Bubble and dew point pressures of the outlet: in PhaseEquilibrium
+  Fout_p = F_p;
+  F_p[1] = F_p[2] + F_p[3];
+  //Phase split with the regions of Flash and MaterialStream (retrograde vapour included), explicit in the
+  //K-values, so that the temperature and conversion are solved without every phase composition as an unknown
+  xvap = Simulator.Files.ThermodynamicFunctions.VapourFraction(Nc, x_pc[1, :], K_c, P, Pbubl, Pdew, retrograde);
+  for i in 1:Nc loop
+    x_pc[2, i] = if xvap < 1 then x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
+    x_pc[3, i] = if xvap > 0 then K_c[i] * x_pc[1, i] / (1 + xvap * (K_c[i] - 1)) else 0;
+  end for;
 //===============================================================================
-//Below bubble point region
-  if Pout >= Pbubl then
-    xout_pc[3, :] = zeros(Nc);
-    Fout_p[3] = 0;
-    xout_pc[2, :] = xout_pc[1, :];
-//===============================================================================
-//Above dew point region
-  elseif Pout <= Pdew then
-    xout_pc[2, :] = zeros(Nc);
-    Fout_p[2] = 0;
-    xout_pc[3, :] = xout_pc[1, :];
-  else
-//===============================================================================
-//VLE region
-    if ReactingPhase_used == Simulator.Types.ReactionPhase.Mixture or ReactingPhase_used == Simulator.Types.ReactionPhase.Vapour then
-      for i in 1:Nc loop
-        xout_pc[3, i] = K_c[i] * xout_pc[2, i];
-        xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
-      end for;
-    else
-      for i in 1:Nc loop
-        xout_pc[2, i] = xout_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
-        xout_pc[1, i] * Fout_p[1] = xout_pc[2, i] * Fout_p[2] + xout_pc[3, i] * Fout_p[3];
-      end for;
-    end if;
-    sum(xout_pc[2, :]) - sum(xout_pc[3, :]) = 0;
-  end if;
+//Physical solution only
+  assert(Fin <= 0 or min(Fout_pc[1, :]) >= -1e-6 * Fin, "CSTR: a component's outlet flow is negative, which is not a physical solution. Either the solver found a spurious root (set Tguess and Xguess closer to the expected answer), or the rate law lets a reactant run out (an order of 0 in a reactant that is limiting) and no physical steady state exists.");
 //===============================================================================
 //Mole Balance
   FO_cr[:, 1] = xin_pc[1, :] * Fin;
   for i in 1:Nc loop
-    F_cr[i, 1] = FO_cr[i, 1] + Coef_cr[i, 1] * r_r[1] * VRxn / abs(Coef_cr[BC_r[Nr],1]);
+    F_cr[i, 1] = FO_cr[i, 1] + Coef_cr[i, 1] * FO_cr[BC_r[1], 1] * X / abs(Coef_cr[BC_r[1], 1]);
   end for;
-  VRxn = (FO_cr[BC_r[1], 1] * X) / r_r[1] ;
+  //Consumption of the base component = rate x reacting volume (no division by the rate, which may be 0)
+  FO_cr[BC_r[1], 1] * X = r_r[1] * VRxn;
   sum(F_cr[:, 1]) = Fout_p[1];
   for i in 1:Nc loop
     xout_pc[1, i] = F_cr[i, Nr] / Fout_p[1];
     Fout_pc[:, i] = Fout_p[:] .* xout_pc[:, i];
   end for;
-  Fout_p[1] = Fout_p[2] + Fout_p[3];
-  xvap = Fout_p[3] / Fout_p[1];
   k_r[:] = Simulator.Files.Models.ReactionManager.Arhenious(Nr, Af_r[:], Ef_r[:], Tout);
 //===============================================================================
 //Calculation of Mixer Density and Volumetric Flowrate
   for i in 1:Nc loop
     rholiq_c[i] = Simulator.Files.ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, Tout, Pout);
   end for;
-rholiq = 1 / sum(xout_pc[2, :] ./ rholiq_c[:]);
+//Liquid density of the liquid phase, or of the whole mixture where there is no liquid (any finite value then)
+rholiq = if Fout_p[2] > 1e-12 * Fin then 1 / sum(xout_pc[2, :] ./ rholiq_c[:]) else 1 / sum(xout_pc[1, :] ./ rholiq_c[:]);
 Fvout_p[1] = Fvout_p[2] + Fvout_p[3];
 Fvout_p[2] = Fout_p[2] / rholiq;
 Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
@@ -156,11 +145,13 @@ Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
   if ReactingPhase_used == Simulator.Types.ReactionPhase.Mixture then
     VRxn = V;
     VFrac = 0;
-    C_c[:] = Fout_pc[1, :] ./ Fvout_p[1];
+    //Fout_pc[1, :] / Fvout_p[1], written with phase fractions so that it stays finite during the iterations
+    C_c[:] = xout_pc[1, :] ./ ((1 - xvap) / rholiq + xvap * 8.314 * Tout / Pout);
   elseif ReactingPhase_used == Simulator.Types.ReactionPhase.Liquid then
     VRxn = V * VFrac;
     VFrac = Fvout_p[2] / Fvout_p[1];
-    C_c[:] = Fout_pc[2, :] ./ Fvout_p[2];
+    //Fout_pc[2, :] / Fvout_p[2], written so that it is 0, not 0/0, when there is no liquid
+    C_c[:] = xout_pc[2, :] .* rholiq;
   else
     VRxn = V * VFrac;
     VFrac = Fvout_p[3] / Fvout_p[1];
@@ -174,29 +165,30 @@ Fvout_p[3] = (Fout_p[3] * 8.314 * Tout) / Pout;
   Pout = Pin - Pdel;
 //===============================================================================
 //Energy Balance
+//With the outlet enthalpy from the reactor's own flash (H_p[1]), so the downstream stream is solved afterwards, not together with the reactor
 //===============================================================================
 //Isothermal Operation
   if OperatingMode_used == Simulator.Types.ReactorMode.Isothermal then
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
-    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+    Fin * Hin - Fout_p[1] * H_p[1] + Q - Hr = 0;
     Tin = Tout;
 //===============================================================================
 //Outlet Temperature Defined
   elseif OperatingMode_used == Simulator.Types.ReactorMode.OutletTemperature then
     Tout = Tdef;
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
-    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+    Fin * Hin - Fout_p[1] * H_p[1] + Q - Hr = 0;
 //===============================================================================
 //Heat duty specified (an equation for Q, or through the energy stream)
   elseif OperatingMode_used == Simulator.Types.ReactorMode.HeatDuty then
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
-    Fin * Hin - Fout_p[1] * Hout + Q - Hr = 0;
+    Fin * Hin - Fout_p[1] * H_p[1] + Q - Hr = 0;
 //===============================================================================
 //Adiabatic Operation
   else
     Q = 0;
     Hr = Hr_r[1] * FO_cr[BC_r[Nr], Nr] .* X;
-    Fin * Hin + Q = Fout_p[1] * Hout + Hr;
+    Fin * Hin + Q = Fout_p[1] * H_p[1] + Hr;
   end if;
 //===============================================================================
   annotation(

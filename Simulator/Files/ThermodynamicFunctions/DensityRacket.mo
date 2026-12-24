@@ -39,7 +39,13 @@ algorithm
       e_c[i] := exp(f + g * AF_c[i] + h * AF_c[i] * AF_c[i]);
       c_c[i] := j + k * AF_c[i];
       Beta_c[i] := Pc_c[i] * ((-1) + a * (1 - Tr_c[i]) ^ (1 / 3) + b * (1 - Tr_c[i]) ^ (2 / 3) + d * (1 - Tr_c[i]) + e_c[i] * (1 - Tr_c[i]) ^ (4 / 3));
-      Tcor_c[i] := temp[i] * (1 - c_c[i] * log((Beta_c[i] + P) / (Beta_c[i] + Psat[i])));
+//  the compressed-liquid correction holds for a liquid near saturation; far below the vapour pressure
+//  (no liquid can exist there) its argument can turn negative: then use the saturated density
+      if (Beta_c[i] + P) / (Beta_c[i] + Psat[i]) > 0 then
+        Tcor_c[i] := temp[i] * (1 - c_c[i] * log((Beta_c[i] + P) / (Beta_c[i] + Psat[i])));
+      else
+        Tcor_c[i] := temp[i];
+      end if;
       rho_c[i] := 0.001 * MW_c[i] / (Tcor_c[i] * 0.000001);
     else
       rho_c[i] := 0.001 * MW_c[i] / (temp[i] * 0.000001);

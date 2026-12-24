@@ -48,7 +48,7 @@ equation
   (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundaryLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T);
   (Pdewc, Kdew_c, dewok) = saturationLKP(Nc, Tc_c, Pc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, false);
   for i in 1:Nc loop
-    gmabubl_c[i] = if retrograde then Pbublc / Pvap_c[i] elseif bublok then Kbubl_c[i] * Pbublc / Pvap_c[i] elseif dewok then Pdewc / Pvap_c[i] else 1e12 / Pvap_c[i];
+    gmabubl_c[i] = if bublok and not retrograde then Kbubl_c[i] * Pbublc / Pvap_c[i] else Pbublc / Pvap_c[i];
     philiqbubl_c[i] = 1;
     gmadew_c[i] = if dewok then Kdew_c[i] * Pdewc / Pvap_c[i] elseif bublok then Pbublc / Pvap_c[i] else 1e12 / Pvap_c[i];
     phivapdew_c[i] = 1;

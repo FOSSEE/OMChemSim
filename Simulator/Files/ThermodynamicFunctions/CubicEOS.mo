@@ -68,7 +68,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     output Real Z;
   protected
     Real u, w, sigma, epsilon, d, Oa, Ob;
-    Real r[3, 2], c2, c1, c0, df, dZ;
+    Real r[3], c2, c1, c0, df, dZ, p, q, dis, t;
     Boolean found;
   algorithm
     (u, w, sigma, epsilon, d, Oa, Ob) := constants(eos);
@@ -97,16 +97,37 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
       end for;
     end if;
     if not found then
-      r := Modelica.Math.Polynomials.roots({1, c2, c1, c0});
+//Closed-form roots (Cardano; three real roots with the cosine formula), refined below with Newton steps
+      p := c1 - c2 ^ 2 / 3;
+      q := c2 * (2 * c2 ^ 2 / 27 - c1 / 3) + c0;
+      dis := (q / 2) ^ 2 + (p / 3) ^ 3;
+      if dis > 0 then
+        t := (abs(q) / 2 + sqrt(dis)) ^ (1 / 3);
+        r := fill((if q > 0 then -1 else 1) * (t - p / (3 * t)) - c2 / 3, 3);
+      else
+        t := acos(max(-1, min(1, if p < 0 then 3 * q / (2 * p) * sqrt(-3 / p) else 0))) / 3;
+        r := {2 * sqrt(max(-p / 3, 0)) * cos(t - 2 * Modelica.Constants.pi * k / 3) - c2 / 3 for k in 0:2};
+      end if;
       Z := 0;
       for k in 1:3 loop
-        if abs(r[k, 2]) <= 1e-9 * max(1, abs(r[k, 1])) and r[k, 1] > B then
-          if not found or (liquid and r[k, 1] < Z) or (not liquid and r[k, 1] > Z) then
-            Z := r[k, 1];
-            found := true;
-          end if;
+        if r[k] > B and (not found or (liquid and r[k] < Z) or (not liquid and r[k] > Z)) then
+          Z := r[k];
+          found := true;
         end if;
       end for;
+      if found then
+        for k in 1:4 loop
+          df := (3 * Z + 2 * c2) * Z + c1;
+          dZ := if abs(df) > 1e-12 then -(((Z + c2) * Z + c1) * Z + c0) / df else 0;
+          if abs(dZ) > 1e-4 * Z or not Z + dZ > B then
+            break; // next to a double root: keep the closed-form value
+          end if;
+          Z := Z + dZ;
+          if abs(dZ) <= 1e-15 * Z then
+            break;
+          end if;
+        end for;
+      end if;
       if not found then
         Z := if liquid then 1.1 * B else 1 + B; // no physical root (only during solver iterations)
       end if;
@@ -126,15 +147,15 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
   protected
     constant Real R = Modelica.Constants.R;
     Real u, wc, sigma, epsilon, d, Oa, Ob;
-    Real mi, s, a[Nc], da[Nc], q;
+    Real mi, s, sa[Nc] "sqrt(a)", da[Nc] "(da/dT) / a", q;
   algorithm
     (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
     for i in 1:Nc loop
       mi := m(eos, w[i]);
       q := Oa * R ^ 2 * Tc[i] ^ 2 / Pc[i];
       s := 1 + mi * (1 - sqrt(T / Tc[i]));
-      a[i] := q * s ^ 2;
-      da[i] := -q * mi * s / sqrt(T * Tc[i]);
+      sa[i] := sqrt(q) * abs(s);
+      da[i] := -mi / (s * sqrt(T * Tc[i]));
       b[i] := Ob * R * Tc[i] / Pc[i];
     end for;
     am := 0;
@@ -142,10 +163,11 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     for i in 1:Nc loop
       ax[i] := 0;
       for j in 1:Nc loop
-        ax[i] := ax[i] + x[j] * (1 - kij[i, j]) * sqrt(a[i] * a[j]);
-        dam := dam + x[i] * x[j] * (1 - kij[i, j]) * (da[i] * a[j] + a[i] * da[j]) / (2 * sqrt(a[i] * a[j]));
+        ax[i] := ax[i] + x[j] * (1 - kij[i, j]) * sa[j];
       end for;
+      ax[i] := ax[i] * sa[i];
       am := am + x[i] * ax[i];
+      dam := dam + x[i] * ax[i] * da[i]; // kij is symmetric
     end for;
     bm := sum(x .* b);
   end mixture;
@@ -217,45 +239,82 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     output Boolean converged;
   protected
     Real W[Nc] "Wilson: K = W/P", u[Nc] "Incipient phase", unew[Nc], S, Pn;
-    Integer restarts;
+    Real l[Nc + 1] "ln of the incipient phase and of Psat", l1[Nc + 1], dl[Nc + 1], dl0[Nc + 1], lam;
+    Boolean near, extrapolated;
+    Integer restarts, n "Steps since the last extrapolation or restart";
   algorithm
     for i in 1:Nc loop
       W[i] := Pc[i] * exp(5.373 * (1 + w[i]) * (1 - Tc[i] / T));
     end for;
-    if bubble then
-      Psat := sum(z .* W);
-      u := z .* W / Psat;
-    else
-      Psat := 1 / sum(z ./ W);
-      u := z ./ W * Psat;
-    end if;
-    K := W / Psat;
-    converged := false;
-    restarts := 0;
-    for it in 1:1000 loop
+//Accelerated; if that finds nothing, once more without extrapolation, which can step over a
+//saturation point close to the highest temperature of the two-phase region
+    for accelerate in {true, false} loop
       if bubble then
-        K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, false));
+        Psat := sum(z .* W);
+        u := z .* W / Psat;
       else
-        K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, false));
+        Psat := 1 / sum(z ./ W);
+        u := z ./ W * Psat;
       end if;
-      if max(abs(K .- 1)) < 1e-5 then
+      K := W / Psat;
+      converged := false;
+      extrapolated := false;
+      restarts := 0;
+      n := 0;
+      dl := zeros(Nc + 1);
+      dl0 := dl;
+      for it in 1:1000 loop
+        if bubble then
+          K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, false));
+        else
+          K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, false));
+        end if;
+        if max(abs(K .- 1)) < 1e-5 then
 //Trivial solution (both phases on the same root): restart lower for a bubble point, higher for a dew point
-        restarts := restarts + 1;
-        if restarts > 60 then
-          break; // no saturation point at this temperature
+          restarts := restarts + 1;
+          if restarts > 60 then
+            break; // no saturation point at this temperature
+          end if;
+          Psat := if bubble then 0.8 * Psat else 1.25 * Psat;
+          u := if bubble then z .* W / sum(z .* W) else z ./ W / sum(z ./ W);
+          n := 0;
+        else
+          S := if bubble then sum(z .* K) else sum(z ./ K);
+          unew := if bubble then z .* K / S else z ./ K / S;
+          Pn := if bubble then Psat * S else Psat / S;
+          converged := abs(S - 1) < 1e-13 and max(abs(unew - u)) < 1e-13;
+//Successive substitution, extrapolated along the dominant eigenvector once it converges steadily
+//(not towards the trivial solution, where all K-values approach 1)
+          near := abs(S - 1) < 0.1 and max(abs(K .- 1)) > 0.05;
+          if near then
+            l := cat(1, log({max(u[i], 1e-250) for i in 1:Nc}), {log(Psat)});
+            l1 := cat(1, log({max(unew[i], 1e-250) for i in 1:Nc}), {log(Pn)});
+            dl := l1 - l;
+          end if;
+          n := if near then n + 1 else 0;
+          u := unew;
+          Psat := Pn;
+          if converged then
+            break;
+          end if;
+          if accelerate and n >= 4 and max(abs(dl)) < 0.1 and max(abs(dl)) > 1e-12 then
+            lam := sum(dl .* dl0) / max(sum(dl0 .* dl0), 1e-300);
+            if lam > 0.05 and lam < 0.98 and sum((dl - lam * dl0) .^ 2) < 0.01 * sum(dl .^ 2) then
+              l := l1 + dl * lam / (1 - lam);
+              if max(abs(l - l1)) < 0.2 then
+                u := {if z[i] > 0 then exp(l[i]) else 0 for i in 1:Nc};
+                u := u / sum(u);
+                Psat := exp(l[Nc + 1]);
+                n := 0;
+                extrapolated := true;
+              end if;
+            end if;
+          end if;
+          dl0 := dl;
         end if;
-        Psat := if bubble then 0.8 * Psat else 1.25 * Psat;
-        u := if bubble then z .* W / sum(z .* W) else z ./ W / sum(z ./ W);
-      else
-        S := if bubble then sum(z .* K) else sum(z ./ K);
-        unew := if bubble then z .* K / S else z ./ K / S;
-        Pn := if bubble then Psat * S else Psat / S;
-        converged := abs(S - 1) < 1e-13 and max(abs(unew - u)) < 1e-13;
-        u := unew;
-        Psat := Pn;
-        if converged then
-          break;
-        end if;
+      end for;
+      if converged or not extrapolated then
+        break;
       end if;
     end for;
   end saturation;
@@ -318,7 +377,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     input Real z[Nc], T;
     output Real Psat(unit = "Pa") "Bubble pressure or upper dew pressure";
     output Real K[Nc] "K-values there";
-    output Boolean found;
+    output Boolean found "false: no upper limit; Psat is then the dew pressure, or 1e12 Pa without one";
     output Boolean retrograde "true: Psat is an upper dew point (z is the vapour)";
   protected
     Real lz[Nc], P, Pd, Kd[Nc], lo, hi, flo, fhi, f, step, tol, d[Nc], dL[Nc], dV[Nc];
@@ -410,6 +469,11 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         else
           retrograde := false;
         end if;
+      end if;
+      if not found then
+//No upper limit: the dew pressure, or without one (fluid taken as vapour) a very high pressure
+        Psat := if dewok then Pd else 1e12;
+        K := fill(1, Nc);
       end if;
     end if;
   end upperBoundary;

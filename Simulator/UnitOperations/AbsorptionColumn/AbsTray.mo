@@ -4,6 +4,13 @@ model AbsTray "Model of a tray used in absorption column"
     import Simulator.Files.*;
     parameter Integer Nc;
     parameter ChemsepDatabase.GeneralProperties C[Nc];
+//The solver iterates on the deviations of the tray from an approximate profile, which AbsCol calculates from its feeds.
+//They start at "no deviation", so the guesses on the tab Initialization hardly matter.
+    input Real Prof[3 + 2 * Nc] "Approximate state of the tray: row of Simulator.GuessModels.AbsorberProfile";
+    Real dT(start = 0) "Temperature: relative deviation from the profile" annotation(__OpenModelica_tearingSelect = TearingSelect.always);
+    Real rL(start = 1) "Liquid flow: ratio to the profile" annotation(__OpenModelica_tearingSelect = TearingSelect.always);
+    Real rV(start = 1) "Vapour flow: ratio to the profile" annotation(__OpenModelica_tearingSelect = TearingSelect.always);
+    Real dx[Nc](each start = 0) "Liquid composition: deviation from the profile" annotation(__OpenModelica_tearingSelect = TearingSelect.always);
     //Thermodynamic package variables, T, P, x_pc and the bubble and dew points
     extends Simulator.Files.Models.PhaseEquilibrium(P(start = Pg), T(min = 0, start = Tg), x_pc(start = {xguess, xg, yg}), Pdew(start = Pmax), Pbubl(start = Pmin));
     Real Fvap_s[2](each min = 0, start={Fg,Fg});
@@ -23,6 +30,14 @@ model AbsTray "Model of a tray used in absorption column"
   
     extends GuessModels.InitialGuess(HalfVapourGuess = true);
   equation
+//Deviations from the profile. With KeepStart, and with the deviations written out in the balances below, they stay the
+//unknowns of the solver; otherwise OpenModelica replaces them by T and xliq_sc, which start from the guesses
+    T = Simulator.GuessModels.KeepStart(Prof[1] * (1 + dT));
+    Fliq_s[2] = Prof[2] * rL;
+    Fvap_s[2] = Prof[3] * rV;
+    for i in 1:Nc loop
+      xliq_sc[2, i] = Simulator.GuessModels.KeepStart(Prof[3 + i] + dx[i]);
+    end for;
 //connector equation
     In_Liq.F = Fliq_s[1];
     In_Liq.H = Hliq_s[1];
@@ -46,7 +61,9 @@ model AbsTray "Model of a tray used in absorption column"
     x_pc[3, :] = xvap_sc[2,:];
 //Bubble and dew point pressures: in PhaseEquilibrium
 //molar balance
-    Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :] = Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :];
+    for i in 1:Nc loop
+      Fvap_s[1] * xvap_sc[1, i] + Fliq_s[1] * xliq_sc[1, i] = Prof[3] * rV * xvap_sc[2, i] + Prof[2] * rL * Prof[3 + i] + Prof[2] * rL * dx[i];
+    end for;
 //equillibrium
     xvap_sc[2, :] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* xliq_sc[2, :];
 //Without a bubble point (retrograde) all K-values are Pbubl / P, and at P = Pbubl the equations
@@ -64,8 +81,8 @@ model AbsTray "Model of a tray used in absorption column"
     Fvap_s[1] * Hvap_s[1] + Fliq_s[1] * Hliq_s[1] = Fvap_s[2] * Hvap_s[2] + Fliq_s[2] * Hliq_s[2];
 //enthalpy calculation
     for i in 1:Nc loop
-      Hliqout_c[i] = ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
-      Hvapout_c[i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
+      Hliqout_c[i] = ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Prof[1] + Prof[1] * dT);
+      Hvapout_c[i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Prof[1] + Prof[1] * dT);
     end for;
     Hliq_s[2] = sum(xliq_sc[2, :] .* Hliqout_c[:]) + Hres_p[2];
     Hvap_s[2] = sum(xvap_sc[2, :] .* Hvapout_c[:]) + Hres_p[3];

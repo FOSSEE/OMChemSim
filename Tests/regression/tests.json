@@ -83,6 +83,10 @@
    "model": "Simulator.Examples.Absorption.AbsorptionSimulation"
   },
   {
+   "name": "Examples.Absorption.PropaneAbsorption_PR",
+   "model": "Simulator.Examples.Absorption.PropaneAbsorption_PR"
+  },
+  {
    "name": "AbsorptionChecks.AgainstMESH",
    "model": "AbsorptionChecks.AgainstMESH",
    "files": [
@@ -92,6 +96,27 @@
   {
    "name": "AbsorptionChecks.PressureProfile",
    "model": "AbsorptionChecks.PressureProfile",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
+   "name": "AbsorptionChecks.AgainstMESH_PR",
+   "model": "AbsorptionChecks.AgainstMESH_PR",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
+   "name": "AbsorptionChecks.DefaultGuessesPR",
+   "model": "AbsorptionChecks.DefaultGuessesPR",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
+   "name": "AbsorptionChecks.HighPressurePR",
+   "model": "AbsorptionChecks.HighPressurePR",
    "files": [
     "Tests/regression/models/AbsorptionChecks.mo"
    ]

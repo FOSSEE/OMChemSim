@@ -505,6 +505,10 @@
    "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation"
   },
   {
+   "name": "Examples.ShortcutColumn.MethanolWater_Wilson",
+   "model": "Simulator.Examples.ShortcutColumn.MethanolWater_Wilson"
+  },
+  {
    "name": "ShortcutChecks.Partial",
    "model": "ShortcutChecks.Partial",
    "files": [
@@ -531,6 +535,45 @@
    "files": [
     "Tests/regression/models/ShortcutChecks.mo"
    ]
+  },
+  {
+   "name": "ShortcutChecks.WilsonTotal",
+   "model": "ShortcutChecks.WilsonTotal",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.WilsonPartial",
+   "model": "ShortcutChecks.WilsonPartial",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.PartialPR",
+   "model": "ShortcutChecks.PartialPR",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ]
+  },
+  {
+   "name": "ShortcutChecks.MissingState",
+   "model": "ShortcutChecks.MissingState",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The column extends Wilson but its State model is still Raoult's law: the column's check must reject it"
+  },
+  {
+   "name": "ShortcutChecks.FeedWithoutKValues",
+   "model": "ShortcutChecks.FeedWithoutKValues",
+   "files": [
+    "Tests/regression/models/ShortcutChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The feed is above the highest temperature of the two-phase region, so the volatilities are 1: the column's check must reject it"
   },
   {
    "name": "CondenserChecks.DistColumnOldTextOption",

@@ -115,6 +115,20 @@
    ]
   },
   {
+   "name": "AbsorptionChecks.BadGuessesPR",
+   "model": "AbsorptionChecks.BadGuessesPR",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
+   "name": "AbsorptionChecks.BadGuesses",
+   "model": "AbsorptionChecks.BadGuesses",
+   "files": [
+    "Tests/regression/models/AbsorptionChecks.mo"
+   ]
+  },
+  {
    "name": "AbsorptionChecks.HighPressurePR",
    "model": "AbsorptionChecks.HighPressurePR",
    "files": [

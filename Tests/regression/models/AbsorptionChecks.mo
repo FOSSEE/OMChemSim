@@ -52,6 +52,14 @@ package AbsorptionChecks "Absorption column checks"
     extends Simulator.Examples.Absorption.PropaneAbsorption_PR(B1(Pg = 101325, Tguess = 0));
   end DefaultGuessesPR;
 
+  model BadGuessesPR "As AgainstMESH_PR with guesses far off (pressure 20 times and flow 50 times too low): the result must not depend on them"
+    extends AgainstMESH_PR(B1(Pg = 101325, Tguess = 330, Fg = 1));
+  end BadGuessesPR;
+
+  model BadGuesses "As AgainstMESH with guesses far off"
+    extends AgainstMESH(B1(Pg = 150000, Tguess = 300, Fg = 100));
+  end BadGuesses;
+
   model HighPressurePR "Absorption with 15 trays at 60 bar, against an independent MESH solution"
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;

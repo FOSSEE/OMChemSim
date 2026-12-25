@@ -567,6 +567,38 @@
    ]
   },
   {
+   "name": "ColumnChecks.HotFeedFeasible",
+   "model": "ColumnChecks.HotFeedFeasible",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.HotFeedImpossible",
+   "model": "ColumnChecks.HotFeedImpossible",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "The specifications have only a solution with negative flows: the column's check must reject it"
+  },
+  {
+   "name": "ColumnChecks.ReboilerAlone",
+   "model": "ColumnChecks.ReboilerAlone",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnChecks.ReboilerFalseSolution",
+   "model": "ColumnChecks.ReboilerFalseSolution",
+   "files": [
+    "Tests/regression/models/ColumnChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Starts on the upper dew-point branch, where the equations accept vapour = liquid: the reboiler's check must reject it"
+  },
+  {
    "name": "Examples.Splitter.SplitterSimulation",
    "model": "Simulator.Examples.Splitter.SplitterSimulation"
   },

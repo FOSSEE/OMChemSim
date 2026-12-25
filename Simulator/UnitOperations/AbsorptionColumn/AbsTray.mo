@@ -49,6 +49,9 @@ model AbsTray "Model of a tray used in absorption column"
     Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :] = Fvap_s[2] .* xvap_sc[2, :] + Fliq_s[2] .* xliq_sc[2, :];
 //equillibrium
     xvap_sc[2, :] = gmabubl_c[:] .* Pvap_c[:] ./ philiqbubl_c[:] / P .* xliq_sc[2, :];
+//Without a bubble point (retrograde) all K-values are Pbubl / P, and at P = Pbubl the equations
+//accept vapour = liquid, which is not a solution
+    assert(not retrograde, "Absorption tray: at " + String(T) + " K and " + String(P / 1e5) + " bar the liquid has no bubble point, and vapour and liquid came out identical. This is a false solution: give better start values (tab Initialization of the column), or lower the pressure if it is above the critical pressure of the mixture.");
 //raschford rice
 //  xliq_sc[2, :] = ((Fvap_s[1] .* xvap_sc[1, :] + Fliq_s[1] .* xliq_sc[1, :])/(Fvap_s[1] + Fliq_s[1]))./(1 .+ (Fvap_s[1]/(Fliq_s[1] + Fvap_s[1])) .* (K[:] .- 1));
 //  for i in 1:Nc loop

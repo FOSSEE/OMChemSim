@@ -52,6 +52,10 @@ model AbsCol "Model of an absorption column representing fractionating towers wh
     tray[Nt].P = In_Bot.P;
     tray[1].P = Out_Top.P;
     tray[Nt].P = Out_Bot.P;
+//Checks of the solution
+    for i in 1:Nt loop
+      assert(min({tray[i].Fvap_s[2], tray[i].Fliq_s[2]}) >= -1e-6 * (In_Top.F + In_Bot.F) and min({min(tray[i].xvap_sc[2, k], tray[i].xliq_sc[2, k]) for k in 1:Nc}) >= -1e-6, "Absorption column, tray " + String(i) + ": a flow or a mole fraction is negative, which is not a physical solution. Give better start values (tab Initialization: Pg and Tguess).");
+    end for;
     annotation(
       Icon(coordinateSystem(extent = {{-250, -450}, {250, 450}})),
       Diagram(coordinateSystem(extent = {{-250, -450}, {250, 450}})),

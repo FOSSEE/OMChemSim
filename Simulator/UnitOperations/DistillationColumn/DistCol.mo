@@ -36,6 +36,7 @@ within Simulator.UnitOperations.DistillationColumn;
   protected
     final parameter Real Prof[Nt, 3 + 2 * Nc] = Simulator.GuessModels.ColumnProfile(Nt, Nc, Ni, InT_s, C[:].Tc, C[:].Pc, C[:].AF, Pg, Fg, zguess, RRguess, DFguess, CondType_used == Simulator.Types.CondenserType.Partial) "Start values of every stage";
     final parameter Simulator.Types.CondenserType CondType_used = if Ctype == "Total" then Simulator.Types.CondenserType.Total elseif Ctype == "Partial" then Simulator.Types.CondenserType.Partial else CondType "CondType, or the value given by the deprecated Ctype" annotation(Evaluate = true);
+    Real Ftot(unit = "mol/s") = sum({In_s[i].F for i in 1:Ni}) "Total feed flow";
   public
 
     Real RR(min = 0);
@@ -95,6 +96,12 @@ within Simulator.UnitOperations.DistillationColumn;
       tray[i - 1].Q = 0;
     end for;
     RR = condenser.Fliqout / condenser.Out.F;
+//Checks of the solution
+    assert(min({condenser.Fout, condenser.Fliqout}) >= -1e-6 * Ftot and min({min(condenser.xout_c[i], condenser.xliqout_c[i]) for i in 1:Nc}) >= -1e-6, "Distillation column, condenser: a flow or a mole fraction is negative, which is not a physical solution. Either the specifications cannot be met (for example a reflux ratio too low for a superheated feed), or the solver found a spurious solution: give better start values (tab Initialization: Pg, zguess, RRguess, DFguess).");
+    assert(min({reboiler.Fout, reboiler.Fvapout}) >= -1e-6 * Ftot and min({min(reboiler.xout_c[i], reboiler.xvapout_c[i]) for i in 1:Nc}) >= -1e-6, "Distillation column, reboiler: a flow or a mole fraction is negative, which is not a physical solution. Either the specifications cannot be met (for example a reflux ratio too low for a superheated feed), or the solver found a spurious solution: give better start values (tab Initialization: Pg, zguess, RRguess, DFguess).");
+    for i in 1:Nt - 2 loop
+      assert(min({tray[i].Fvap_s[2], tray[i].Fliq_s[2]}) >= -1e-6 * Ftot and min({min(tray[i].xvap_sc[2, k], tray[i].xliq_sc[2, k]) for k in 1:Nc}) >= -1e-6, "Distillation column, stage " + String(i + 1) + ": a flow or a mole fraction is negative, which is not a physical solution. Either the specifications cannot be met (for example a reflux ratio too low for a superheated feed), or the solver found a spurious solution: give better start values (tab Initialization: Pg, zguess, RRguess, DFguess).");
+    end for;
   annotation(
       Icon(coordinateSystem(extent = {{-250, -600}, {250, 600}})),
       Diagram(coordinateSystem(extent = {{-250, -600}, {250, 600}})),

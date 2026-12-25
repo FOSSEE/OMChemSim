@@ -173,4 +173,60 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
   model NoStartProfile "The two-component column started from the same estimate on all stages (UseStartProfile = false)"
     extends PartialPR(B1(UseStartProfile = false));
   end NoStartProfile;
+
+  partial model HotFeed "Four components, feed superheated to 400 K, Raoult, 15 stages"
+    extends Multicomponent;
+    parameter Real RRspec;
+    MSR S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
+    ColumnR B1(Nc = Nc, C = C, Ni = 1, Nt = 15, InT_s = {8}, Pg = Pcol);
+  equation
+    connect(S1.Out, B1.In_s[1]);
+    connect(B1.Dist, S2.In);
+    connect(B1.Bot, S3.In);
+    connect(B1.Cduty, E1.In);
+    connect(B1.Rduty, E2.In);
+    S1.P = Pcol;
+    S1.T = 400;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.1, 0.3, 0.4, 0.2};
+    B1.condenser.P = Pcol;
+    B1.reboiler.P = Pcol;
+    B1.RR = RRspec;
+    S3.F_p[1] = 60;
+  end HotFeed;
+
+  model HotFeedFeasible "Reflux ratio 4: solves"
+    extends HotFeed(RRspec = 4);
+  end HotFeedFeasible;
+
+  model HotFeedImpossible "Reflux ratio 2: the feed brings more vapour than the column can take overhead; must be rejected"
+    extends HotFeed(RRspec = 2);
+  end HotFeedImpossible;
+
+  model RebPR extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.PengRobinson; end RebPR;
+
+  model ReboilerAlone "Methane/n-butane at 120 bar, 30% vaporised, against the equilibrium calculated in Python"
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter Integer Nc = 2;
+    parameter data.Methane meth;
+    parameter data.Nbutane but;
+    parameter data.GeneralProperties C[Nc] = {meth, but};
+    parameter Real Tstart(unit = "K") = 280;
+    Real err[3];
+    RebPR R(Nc = Nc, C = C, Bin = false, Pg = 12000000, Tguess = Tstart, zguess = {0.7, 0.3});
+    Simulator.Examples.Distillation.MSPR S3(Nc = Nc, C = C) "Bottoms";
+  equation
+    connect(R.Out, S3.In);
+    R.P = 12000000;
+    R.In_Liq.F = 100;
+    R.In_Liq.H = -10000;
+    R.In_Liq.x_c = {0.7, 0.3};
+    S3.F_p[1] = 70;
+    err = {abs(R.T - 285.724713047) / 300, abs(R.xout_c[1] - 0.617572447479), abs(R.xvapout_c[1] - 0.892330955881)};
+    assert(max(err) < 1e-6, "Reboiler differs from the Python equilibrium: " + String(max(err)));
+  end ReboilerAlone;
+
+  model ReboilerFalseSolution "The same from a start temperature on the upper dew-point branch: ends at vapour = liquid, which must be rejected"
+    extends ReboilerAlone(Tstart = 349);
+  end ReboilerFalseSolution;
 end ColumnChecks;

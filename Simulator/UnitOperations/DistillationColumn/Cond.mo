@@ -95,6 +95,9 @@ within Simulator.UnitOperations.DistillationColumn;
     else
       xout_c[:] = xliqout_c[:];
     end if;
+//Without a bubble point (retrograde) all K-values are Pbubl / P, and at P = Pbubl the equations
+//accept vapour = liquid, which is not a solution
+    assert(not retrograde, "Condenser: at " + String(T) + " K and " + String(P / 1e5) + " bar the liquid has no bubble point, and vapour and liquid came out identical. This is a false solution: give better start values (tab Initialization of the column), or lower the pressure if it is above the critical pressure of the mixture.");
 //summation equation
 //  sum(xliqout_c[:]) = 1;
     sum(xout_c[:]) = 1;

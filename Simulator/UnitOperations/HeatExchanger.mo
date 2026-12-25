@@ -43,7 +43,7 @@ public
   Real Fhin(unit = "mol/s", start=Fg) "Hot inlet stream molar flow rate";
   Real Hhin(unit = "kJ/kmol", start=Htotg) "Hot inlet stream molar enthalpy";
   Real Shin(unit = "kJ/(kmol.K)") "Hot inlet stream molar entropy";
-  Real xhin_pc[2, Nc](each unit = "1", start={xg,xg}) "Hot intlet stream component mole fraction";
+  Real xhin_pc[3, Nc](each unit = "1", start={xg,xg,xg}) "Hot intlet stream component mole fraction (mixture, liquid, vapour)";
   Real xvaphin(unit = "1", start=xvapg) "Hot inlet stream vapor phase mole fraction";
   //Hot Stream Outlet
   Real Phout(unit = "Pa", start=Pg) "Hot outlet stream pressure";
@@ -51,7 +51,7 @@ public
   Real Fhout(unit = "mol/s", start=Fg) "Hot outlet stream molar flow rate";
   Real Hhout(unit = "kJ/kmol", start=Htotg) "Hot outlet stream molar enthalpy";
   Real Shout(unit = "kJ/(kmol.K)") "Hot outlet stream molar entropy";
-  Real xhout_pc[2, Nc](each unit = "1", start={xg,xg}) "Hot outlet stream component mole fraction";
+  Real xhout_pc[3, Nc](each unit = "1", start={xg,xg,xg}) "Hot outlet stream component mole fraction (mixture, liquid, vapour)";
   Real xvaphout(unit = "1") "Hot outlet stream vapor phase mole fraction";
   //Cold Stream Inlet
   Real Pcin(unit = "Pa", start=Pg) "Cold inlet stream pressure";
@@ -59,7 +59,7 @@ public
   Real Fcin[1](unit = {"mol/s"}, start={Fg}) "Cold inlet stream molar flow rate";
   Real Hcin(unit = "kJ/kmol", start=Htotg) "Cold inlet stream molar enthalpy";
   Real Scin(unit = "kJ/(kmol.K)") "Cold inlet stream molar entropy";
-  Real xcin_pc[2, Nc](each unit = "1") "Cold inlet stream component mole fraction";
+  Real xcin_pc[3, Nc](each unit = "1") "Cold inlet stream component mole fraction (mixture, liquid, vapour)";
   Real xvapcin(unit = "1", start=xvapg) "Cold inlet stream vapor phase mole fraction";
   //Cold Stream Outlet
   Real Pcout(unit = "Pa", start=Pg) "Cold outlet stream pressure";
@@ -68,7 +68,7 @@ public
   Real Fcout[1](unit = {"mol/s"}, start={Fg}) "Cold outlet stream molar flow rate";
   Real Hcout(unit = "kJ/kmol", start=Htotg) "Cold outlet stream molar enthalpy";
   Real Scout(unit = "kJ/(kmol.K)") "Cold outlet stream molar entropy";
-  Real xcout_pc[2, Nc](each unit = "1", start={xg,xg}) "Cold outlet stream component mole fraction";
+  Real xcout_pc[3, Nc](each unit = "1", start={xg,xg,xg}) "Cold outlet stream component mole fraction (mixture, liquid, vapour)";
   Real xvapcout(unit = "1", start=xvapg) "Cold outlet stream vapor phase mole fraction";
   
   Real Qact(start = 2000) "Actual Heat Load";
@@ -85,6 +85,7 @@ public
   //LMTD
   Real Tdel1(start = Tg), Tdel2(start = Tg);
   Real LMTDf "Final Log Mean Temperature Difference";
+  Real F(unit = "1") "Design mode: correction factor of the log mean temperature difference for the shell and tube passes (1 in the other modes)";
   Real LMTD"LMTD estimated by other modes";
   //Global Heat Transfer Coefficient
   Real U(start=Fg),Uf(start=Fg);
@@ -137,14 +138,12 @@ public
   //Design Rating Parameters and Variables
   Real f1,f2,f3,f4,f5;
   
-  Real Fx,Fy,Fl;
   
   //Parameters used to compute LMTD correction factor
   Real R(start=6);
   Real P(start=5);
-  Real S(start=6);
-  Real W(start=5);
-  Real LMTDr(start=20) "Log Mean Temperature Difference";
+  Real Thm(unit = "K") "Mean temperature of the hot fluid, for its properties", Tcm(unit = "K") "Mean temperature of the cold fluid, for its properties";
+  Real LMTDr(start=20) "Log mean temperature difference, for counter-current flow if there are several tube passes";
   Real Tdel3(start=20);
   Real Tdel4(start=30);
   Real LMTDc(start=30) "Corrected Log Mean Temperature Difference";
@@ -174,7 +173,7 @@ public
   //Shell Side Specifications
   parameter Real Shells(unit = "1") = 1 "Shells in Series" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
-  parameter Real nt(unit = "1") = 2 "Shell Passes" annotation(
+  parameter Real nt(unit = "1") = 1 "Shell Passes per Shell" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
   parameter Real Dsi(unit = "mm") = 736.5996 "Shell Internal Diameter" annotation(
     Dialog(tab = "Shell and Tube Exchanger Properties", group = "Shell Specifications"));
@@ -290,13 +289,18 @@ public
   parameter Real aa9 = 0.3686963113096;
   parameter Real bb9 = 0.3839785947581;
   parameter Real cc9 = -3.627346599678;
-  parameter Real F =0.9828;
   parameter Real m = 0.96;
  //===========================================================================================================
 equation
   assert(Mode == "" or Mode == "CounterCurrent" or Mode == "CoCurrent", "Heat exchanger: Mode = \"" + Mode + "\" is not one of \"CounterCurrent\", \"CoCurrent\". Better: leave Mode empty and set FlowDirection = Simulator.Types.FlowArrangement.CounterCurrent or CoCurrent.");
   assert(Case == "" or Case == "Cold in Tube" or Case == "Hot in Tube", "Heat exchanger: Case = \"" + Case + "\" is not one of \"Cold in Tube\", \"Hot in Tube\". Better: leave Case empty and set TubeFluid = Simulator.Types.TubeSideFluid.Cold or Hot.");
   assert(Layout == "" or Layout == "Triangle" or Layout == "Rotated Triangle" or Layout == "Square" or Layout == "Rotated Square", "Heat exchanger: Layout = \"" + Layout + "\" is not one of \"Triangle\", \"Rotated Triangle\", \"Square\", \"Rotated Square\". Better: leave Layout empty and set TubePattern = Simulator.Types.TubeLayout.Triangle, RotatedTriangle, Square or RotatedSquare.");
+  assert(Cmode <> "Design" or max(xvaphin, xvaphout) < 1e-6 or min(xvaphin, xvaphout) > 1 - 1e-6, "Heat exchanger: the hot stream is two-phase or condenses. The Design correlations hold for a liquid or a gas only, so the heat transfer coefficient and the pressure drop on its side are rough estimates.", AssertionLevel.warning);
+  assert(Cmode <> "Design" or max(xvapcin, xvapcout) < 1e-6 or min(xvapcin, xvapcout) > 1 - 1e-6, "Heat exchanger: the cold stream is two-phase or boils. The Design correlations hold for a liquid or a gas only, so the heat transfer coefficient and the pressure drop on its side are rough estimates.", AssertionLevel.warning);
+  assert(Cmode <> "Design" or F > 0.75, "Heat exchanger: the correction factor F of the mean temperature difference is " + String(F) + ". Below about 0.75 the passes are used badly and the result is very sensitive to the conditions. Use more shells in series (Shells) or one tube pass (n = 1).", AssertionLevel.warning);
+//The gas density is taken at the inlet pressure
+  assert(Cmode <> "Design" or xvaphin < 0.5 or (if TubeFluid_used == Simulator.Types.TubeSideFluid.Hot then Pdelt else Pdels) < 0.2 * Phin, "Heat exchanger: the calculated pressure drop of the hot gas is more than 20 % of its inlet pressure, so its density and the pressure drop are not reliable. A larger flow area is needed.", AssertionLevel.warning);
+  assert(Cmode <> "Design" or xvapcin < 0.5 or (if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then Pdelt else Pdels) < 0.2 * Pcin, "Heat exchanger: the calculated pressure drop of the cold gas is more than 20 % of its inlet pressure, so its density and the pressure drop are not reliable. A larger flow area is needed.", AssertionLevel.warning);
 //Hot Stream Inlet
   In_Hot.P = Phin;
   In_Hot.T = Thin;
@@ -305,6 +309,7 @@ equation
   In_Hot.S = Shin;
   In_Hot.x_pc[1, :] = xhin_pc[1, :];
   In_Hot.x_pc[2, :] = xhin_pc[2, :];
+  In_Hot.x_pc[3, :] = xhin_pc[3, :];
   In_Hot.xvap = xvaphin;
 //Hot Stream Outlet
   Out_Hot.P = Phout;
@@ -314,6 +319,7 @@ equation
   Out_Hot.S = Shout;
   Out_Hot.x_pc[1, :] = xhout_pc[1, :];
   Out_Hot.x_pc[2, :] = xhout_pc[2, :];
+  Out_Hot.x_pc[3, :] = xhout_pc[3, :];
   Out_Hot.xvap = xvaphout;
 //Cold Stream In
   In_Cold.P = Pcin;
@@ -323,6 +329,7 @@ equation
   In_Cold.S = Scin;
   In_Cold.x_pc[1, :] = xcin_pc[1, :];
   In_Cold.x_pc[2, :] = xcin_pc[2, :];
+  In_Cold.x_pc[3, :] = xcin_pc[3, :];
   In_Cold.xvap = xvapcin;
 //Cold Stream Out
   Out_Cold.P = Pcout;
@@ -332,6 +339,7 @@ equation
   Out_Cold.S = Scout;
   Out_Cold.x_pc[1, :] = xcout_pc[1, :];
   Out_Cold.x_pc[2, :] = xcout_pc[2, :];
+  Out_Cold.x_pc[3, :] = xcout_pc[3, :];
   Out_Cold.xvap = xvapcout;
 equation
   Fhin = Fhout;
@@ -356,7 +364,8 @@ equation
     Hhin_pc[2, i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Tcin);
   end for;
   for i in 1:2 loop
-    Hhin_p[i] = sum(xhin_pc[i, :] .* Hhin_pc[i, :]);
+    //Rows 2 and 3 of the composition: liquid and vapour
+    Hhin_p[i] = sum(xhin_pc[i + 1, :] .* Hhin_pc[i, :]);
 /*+ inResMolEnth[2, i]*/
   end for;
   Hhin_p[3] = (1 - xvaphin) * Hhin_p[1] + xvaphin * Hhin_p[2];
@@ -369,7 +378,7 @@ equation
     Hcin_pc[2, i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, Thin);
   end for;
   for i in 1:2 loop
-    Hcin_p[i] = sum(xcin_pc[i, :] .* Hcin_pc[i, :]);
+    Hcin_p[i] = sum(xcin_pc[i + 1, :] .* Hcin_pc[i, :]);
 /*+ inResMolEnth[1, i]*/
   end for;
   Hcin_p[3] = (1 - xvapcin) * Hcin_p[1] + xvapcin * Hcin_p[2];
@@ -390,7 +399,7 @@ equation
   if Tdel1 <= 0 or Tdel2 <= 0 then
     LMTD = 1;
   else
-    LMTD = (Tdel1 - Tdel2) / log(Tdel1 / Tdel2);
+    LMTD = Simulator.Files.OtherFunctions.LogMean(Tdel1, Tdel2);
   end if;
 
 //NTU-Method
@@ -592,10 +601,10 @@ f5 = 1 / he;
 //=============================================================================================================
 //Computation of Tube Side Pressure Dropf
   if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
-    Pdelt = f * L * (nt / (Di * 1E-3)) * (vt ^ 2 / 2) * rho_c;
+    Pdelt = f * L * (n / (Di * 1E-3)) * (vt ^ 2 / 2) * rho_c * Shells;
     hi * Di * 1E-3 / k_c = f / 8 * Ret * (Prt / (1.07 + 12.7 * (f / 8) ^ 0.5 * (Prt ^ (2 / 3) - 1)));
   else
-    Pdelt = f * L * (nt / (Di * 1E-3)) * (vt ^ 2 / 2) * rho_h;
+    Pdelt = f * L * (n / (Di * 1E-3)) * (vt ^ 2 / 2) * rho_h * Shells;
     hi * (Di * 1E-3) / k_h = f / 8 * Ret * Prt / (1.07 + 12.7 * (f / 8) ^ 0.5 * (Prt ^ (2 / 3) - 1));
   end if;
 //===========================================================================================================
@@ -623,13 +632,18 @@ f5 = 1 / he;
     Prt = mu_h * (Cphin / MW_h) / (k_h * 1E-3);
   end if;
 //===========================================================================================================
- //Calculation of Thermo-Physical Properties
+//Mean temperatures for the properties. The outlet temperatures lie between those of the inlets; the bounds, 20 K outside
+//them, only act while the solver is still searching
+  Thm = (Thin + max(Tcin - 20, min(Thin + 20, Thout))) / 2;
+  Tcm = (Tcin + max(Tcin - 20, min(Thin + 20, Tcout))) / 2;
+ //Calculation of Thermo-Physical Properties, each for the phase that its stream is in at the inlet. (The outlet phase is not used here: it would
+ //tie the outlet streams' flash to the exchanger's equations, which then rarely converge)
 //===========================================================================================================
   for i in 1:Nc loop
-    rho1[i] = ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, (Tcin + Tcout) / 2, Pcin);
-    rho2[i] = ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, (Thin + Thout) / 2, Phin);
-    rho3[i] = ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, (Tcin + Tcout) / 2, Pcout);
-    rho4[i] = ThermodynamicFunctions.Dens(C[i].LiqDen, C[i].Tc, (Thin + Thout) / 2, Phout);
+    rho1[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Tcm, Pcin, xvapcin);
+    rho2[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Thm, Phin, xvaphin);
+    rho3[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Tcm, Pcout, xvapcin);
+    rho4[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Thm, Phout, xvaphin);
   end for;
   rho_cin = sum(xcin_pc[1, :] .* rho1[:]) * 1E-3 * MWcin;
   rho_hin = sum(xhin_pc[1, :] .* rho2[:]) * 1E-3 * MWhin;
@@ -643,10 +657,10 @@ rho_c = (rho_cin + rho_cout)/2;
 rho_h = (rho_hin + rho_hout)/2;
 //=======================================================================================================
   for i in 1:Nc loop
-    mu1[i] = Simulator.Files.TransportProperties.LiqVis(C[i].LiqVis, (Tcin + Tcout) / 2);
-    mu2[i] = Simulator.Files.TransportProperties.LiqVis(C[i].LiqVis, (Thin + Thout) / 2);
-    mu3[i] = Simulator.Files.TransportProperties.LiqVis(C[i].LiqVis, (Tcin + Tcout) / 2);
-    mu4[i] = Simulator.Files.TransportProperties.LiqVis(C[i].LiqVis, (Thin + Thout) / 2);
+    mu1[i] = Simulator.Files.TransportProperties.PhaseViscosity(C[i].LiqVis, C[i].VapVis, C[i].Tc, Tcm, xvapcin);
+    mu2[i] = Simulator.Files.TransportProperties.PhaseViscosity(C[i].LiqVis, C[i].VapVis, C[i].Tc, Thm, xvaphin);
+    mu3[i] = Simulator.Files.TransportProperties.PhaseViscosity(C[i].LiqVis, C[i].VapVis, C[i].Tc, Tcm, xvapcin);
+    mu4[i] = Simulator.Files.TransportProperties.PhaseViscosity(C[i].LiqVis, C[i].VapVis, C[i].Tc, Thm, xvaphin);
   end for;
   mu_cin = sum(xcin_pc[1, :] .* mu1[:]);
   mu_hin = sum(xhin_pc[1, :] .* mu2[:]);
@@ -660,10 +674,10 @@ mu_c = (mu_cin + mu_cout)/2;
 mu_h = (mu_hin + mu_hout)/2;
 //==========================================================================================================
   for i in 1:Nc loop
-    k1[i] = Simulator.Files.TransportProperties.LiqK(C[i].LiqK, (Tcin + Tcout) / 2);
-    k2[i] = Simulator.Files.TransportProperties.LiqK(C[i].LiqK, (Thin + Thout) / 2);
-    k3[i] = Simulator.Files.TransportProperties.LiqK(C[i].LiqK, (Tcin + Tcout) / 2);
-    k4[i] = Simulator.Files.TransportProperties.LiqK(C[i].LiqK, (Thin + Thout) / 2);
+    k1[i] = Simulator.Files.TransportProperties.PhaseConductivity(C[i].LiqK, C[i].VapK, C[i].Tc, Tcm, xvapcin);
+    k2[i] = Simulator.Files.TransportProperties.PhaseConductivity(C[i].LiqK, C[i].VapK, C[i].Tc, Thm, xvaphin);
+    k3[i] = Simulator.Files.TransportProperties.PhaseConductivity(C[i].LiqK, C[i].VapK, C[i].Tc, Tcm, xvapcin);
+    k4[i] = Simulator.Files.TransportProperties.PhaseConductivity(C[i].LiqK, C[i].VapK, C[i].Tc, Thm, xvaphin);
   end for;
   k_cin = sum(xcin_pc[1, :] .* k1[:]);
   k_hin = sum(xhin_pc[1, :] .* k2[:]);
@@ -678,7 +692,7 @@ k_h = (k_hin + k_hout)/2;
 //=========================================================================================================
   Atc = Af / Shells;
 //=======================================================================================================
-  Nt = Nts / nt;
+  Nt = Nts / n;
 //=======================================================================================================
 //Calculation of Corrected LMTD
   if TubeFluid_used == Simulator.Types.TubeSideFluid.Cold then
@@ -689,7 +703,7 @@ k_h = (k_hin + k_hout)/2;
     Tcout = Tcin - R * (Thout - Thin);
   end if;
 //===================================================================================================
-  if FlowDirection_used == Simulator.Types.FlowArrangement.CounterCurrent then
+  if FlowDirection_used == Simulator.Types.FlowArrangement.CounterCurrent or n > 1.5 then
     Tdel3 = Thin -Tcout;
     Tdel4 = Thout - Tcin;
   else
@@ -697,35 +711,22 @@ k_h = (k_hin + k_hout)/2;
     Tdel4 = Thout - Tcout;
   end if;
 //==================================================================================================
-if Tdel3 <= 0 or Tdel4 <= 0 then
-    LMTDr = 1;
+//Where a trial step of the solver makes the temperatures cross, the difference is held at 1e-6 K instead of setting
+//LMTDr to a constant: LMTDr then still tells the solver which way to go
+  LMTDr = Simulator.Files.OtherFunctions.LogMean(max(Tdel3, 1e-6), max(Tdel4, 1e-6));  
+//Mean temperature difference for the passes and its ratio to the log mean one, which is the usual correction factor F
+  if Cmode == "Design" then
+    //Heat capacity flows from the change of enthalpy, kept between 0.2 and 20 times their inlet values: while the
+    //solver is still searching for the outlet temperatures they can be negative or very large
+    LMTDc = Simulator.Files.OtherFunctions.ShellTubeMeanDT(Thin - Tcin, Uf * Af, max(0.2, min(20, Ch / (Fhin * Cph_p[1]))) * Fhin * Cph_p[1], max(0.2, min(20, Cc / (Fcin[1] * Cpc_p[1]))) * Fcin[1] * Cpc_p[1], Shells * nt, n, FlowDirection_used == Simulator.Types.FlowArrangement.CounterCurrent);
   else
-    LMTDr = (Tdel3 - Tdel4) / log(Tdel3 / Tdel4);
-  end if;  
-  S = (R ^ 2 + 1) ^ 0.5 / (R - 1);
-//Parameters to evaluate the LMTD correction Factor
-  if R == 1 then
-    W = (n -( n * P)) / (n - (n * P + P));
-    Fx = (W / (1 - W) + 1 / 2 ^ 0.5);
-    Fy = (W / (1 - W) - 1 / 2 ^ 0.5);
-    Fl = 1.414 * ((1 - W) / W);
-//    F = 2 ^ 0.5 * ((1 - W) / W) / log((W / (1 - W) + 1 / 2 ^ 0.5) / (W / (1 - W) - 1 / 2 ^ 0.5));
-  else
-    W = ((1 - P * R) / (1 - P)) ^ (1 / n);
-    Fx = (1 + W - S + S * W);
-    Fy = (1 + W + S - S * W);
-    Fl = S * log(W);
-//    F = Fl*Fz;
-//    F = S * log(W) / log((1 + W - S + S * W) / (1 + W + S - S * W));
+    LMTDc = LMTDr;
   end if;
-//  W = 0.64;
-
-//Corrected LMTD
-LMTDc = LMTDr * F;
+  F = LMTDc / LMTDr;
 
 //=================================================================================================
 if(Cmode  == "Design") then 
-Af = Nts * 3.14 * (Do * 1E-3) * (L - 2 * Do * 1E-3);
+Af = Shells * Nts * 3.14 * (Do * 1E-3) * (L - 2 * Do * 1E-3);
 Uf =1/(f1+f2+f3+f4+f5);
 LMTDf = LMTDc;
 U =0;
@@ -738,12 +739,12 @@ end if;
 //=====================================================================================================
 //Specific Heat Routine for Hot-Inlet
 for i in 1:Nc loop
-Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, Thin);
+Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Thin, 0.99 * C[i].Tc));
 Cph_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Thin);
 end for;
 //==================================================================================================
  for i in 2:3 loop
-    Cph_p[i] = sum(xhin_pc[i-1, :] .* Cph_pc[i, :]);
+    Cph_p[i] = sum(xhin_pc[i, :] .* Cph_pc[i, :]);
   end for;
  Cph_p[1] = (1-xvaphin) * Cph_p[2] + xvaphin * Cph_p[3];  
  Cph_pc[1, :] = xhin_pc[1, :] .* Cph_p[1];
@@ -751,12 +752,12 @@ end for;
  
 //Specific Heat Routine for Cold-Inlet
 for i in 1:Nc loop
-Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, Tcin);
+Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Tcin, 0.99 * C[i].Tc));
 Cpc_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Tcin);
 end for;
 
  for i in 2:3 loop
-    Cpc_p[i] = sum(xcin_pc[i-1, :] .* Cpc_pc[i, :]);
+    Cpc_p[i] = sum(xcin_pc[i, :] .* Cpc_pc[i, :]);
   end for;
  Cpc_p[1] = (1-xvapcin) * Cpc_p[2] + xvapcin * Cpc_p[3]; 
  Cpc_pc[1, :] = xcin_pc[1, :] .* Cpc_p[1];  
@@ -778,5 +779,5 @@ algorithm
   end for;   
 
 annotation(
-    Documentation(info = "<html><head></head><body><div><div style=\"font-size: 12px;\">The&nbsp;<b>Heat Exchanger</b>&nbsp;is used to simulate the simultaneous heating and cooling process of two material streams.</div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\"><br></span></div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The heat exchanger model have following four material stream connection ports:</span></div><div><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Outlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Outlet</span></font></li></ul></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Following calculation parameters must be provided to the heat exchanger:</div><div><ol style=\"font-size: 12px;\"><li>Heat Loss (<b>Qloss</b>)</li><li>Hot Fluid Pressure Drop (<b>Pdelh</b>)</li><li>Cold Fluid Pressure Drop&nbsp;(<b>Pdelc</b>)</li><li>Flow Direction&nbsp;(<b>FlowDirection</b>)</li><li>Calculation Mode&nbsp;(<b>Cmode</b>)</li></ol><div style=\"font-size: 12px;\">The above variables have been declared of type&nbsp;<i>parameter Real&nbsp;</i>except the last two: <b>FlowDirection</b> is of type <a href=\"modelica://Simulator.Types.FlowArrangement\">Simulator.Types.FlowArrangement</a> (a drop-down list in OMEdit; default CounterCurrent) and <b>Cmode</b> is of type <i>parameter String</i>:</div><div style=\"font-size: 12px;\"><div><br></div><div>Flow Direction (<b>FlowDirection</b>):</div><div><ol><li><b>CounterCurrent</b>: the hot and cold fluids flow in opposite directions</li><li><b>CoCurrent</b>: the hot and cold fluids flow in the same direction</li></ol><p>The older text option <b>Mode</b> (<i>\"CoCurrent\"</i> or <i>\"CounterCurrent\"</i>) still works in version 2.x and overrides FlowDirection when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div>Calculation Mode (<b>Cmode</b>) can have one of the below mentioned string values:</div></div><div><ol style=\"font-size: medium;\"><li>Hot Fluid Outlet Temperature</li><li>Cold Fluid Outlet Temperature</li><li>Outlet Temperature</li><li>Outlet Temperature UA</li><li>Heat Transfer Area</li><li>Efficiency</li><li>Design</li></ol></div></div><div style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;<b>Heat Exchanger Specifications</b>&nbsp;by double clicking on the heat exchanger model instance.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Depending on the string value of&nbsp;<b>Cmode</b> selected except <b>Design</b>,&nbsp;any two additional variables must be provided for the model to simulate successfully:</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is&nbsp;<b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Hot Fluid Outlet Temperature (<b>Thout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Transferred (<b>Qact</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature UA</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Heat Transfer Area</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient&nbsp;(<b>U</b>)</li><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li></ol><div><div style=\"font-size: 12px;\">When&nbsp;<b>Cmode</b>&nbsp;is&nbsp;<b>Efficiency</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Efficiency (<b>Eff</b>)</li></ol></div></div></div></div></div></div></div></div></div></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div>These variables are declared of type&nbsp;<i>Real.</i></div><div>During simulation, value of these variables need to be defined in the equation section depending on the <b>Cmode</b> selected.</div></div></div></div><div><br></div><div>When the Heat Exchanger is operated in <b>Design</b> mode, values for the following shell and tube side specifications needs to be entered:</div><div><br></div><b><u>Tube Side Specifications:</u></b><div><ol><li>Tube External Diameter (<b>Do</b>)</li><li>Tube Internal Diameter (<b>Di</b>)</li><li>Tube Length (<b>L</b>)</li><li>Tube Spacing (<b>Pt</b>)</li><li>Tube Passes per Shell (<b>n</b>)</li><li>Number of Tubes per Shell (<b>Nts</b>)</li><li>Tube Side Fouling Factor (<b>Tube_F</b>)</li><li>Tube Thermal Conductivity (<b>kt</b>)</li><li>Roughness (<b>Epsilon</b>)</li><li>Tube Layout (<b>TubePattern</b>)</li><li>Fluid in Tubes (<b>TubeFluid</b>)</li></ol><div><br></div></div><div><b><u>Shell Side Specifications:</u></b></div><div><ol><li>Shells in Series (<b>Shells</b>)</li><li>Shell Passes (<b>nt</b>)</li><li>Shell Internal Diameter (<b>Dsi</b>)</li><li>Baffle Cut (<b>Baffle_Cut</b>)</li><li>Baffle Spacing (<b>Baffle_Spaing</b>)</li><li>Shell Side Fouling Factor(<b>Shell_F</b>)</li></ol><div>All the above defined variables are of type <i>parameter Real </i>except the last two under tube side specifications, which are enumerations (drop-down lists in OMEdit):</div></div><div><br></div><div>Tube Layout (<b>TubePattern</b>), of type <a href=\"modelica://Simulator.Types.TubeLayout\">Simulator.Types.TubeLayout</a> (default Square):</div><div><ol><li>Triangle</li><li>RotatedTriangle</li><li>Square</li><li>RotatedSquare</li></ol><div>Fluid in Tubes (<b>TubeFluid</b>), of type <a href=\"modelica://Simulator.Types.TubeSideFluid\">Simulator.Types.TubeSideFluid</a> (default Cold):</div></div><div><ol><li><b>Cold</b>: cold fluid in the tubes</li><li><b>Hot</b>: hot fluid in the tubes</li></ol><p>The older text options <b>Layout</b> (<i>\"Triangle\"</i>, <i>\"Rotated Triangle\"</i>, <i>\"Square\"</i> or <i>\"Rotated Square\"</i>) and <b>Case</b> (<i>\"Cold in Tube\"</i> or <i>\"Hot in Tube\"</i>) still work in version 2.x and override TubePattern and TubeFluid when set; any other text is rejected. They are on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div><span style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;</span><b style=\"font-size: 12px;\">Shell and Tube Exchanger Properties</b><span style=\"font-size: 12px;\">&nbsp;by double clicking on the heat exchanger model instance. It is to be noted that <b>Shell and Tube Exchanger Properties</b> are to be specified only when <b>Cmode</b> is <b>Design</b>.</span></div></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Heat Exchanger, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.HeatExchanger\" style=\"font-size: 12px;\">Heat Exchanger Example</a><span style=\"font-size: 12px;\">.</span></div></body></html>"));
+    Documentation(info = "<html><head></head><body><div><div style=\"font-size: 12px;\">The&nbsp;<b>Heat Exchanger</b>&nbsp;is used to simulate the simultaneous heating and cooling process of two material streams.</div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\"><br></span></div><div style=\"font-size: 12px;\"><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The heat exchanger model have following four material stream connection ports:</span></div><div><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Hot Outlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Inlet</span></font></li><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Cold Outlet</span></font></li></ul></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Following calculation parameters must be provided to the heat exchanger:</div><div><ol style=\"font-size: 12px;\"><li>Heat Loss (<b>Qloss</b>)</li><li>Hot Fluid Pressure Drop (<b>Pdelh</b>)</li><li>Cold Fluid Pressure Drop&nbsp;(<b>Pdelc</b>)</li><li>Flow Direction&nbsp;(<b>FlowDirection</b>)</li><li>Calculation Mode&nbsp;(<b>Cmode</b>)</li></ol><div style=\"font-size: 12px;\">The above variables have been declared of type&nbsp;<i>parameter Real&nbsp;</i>except the last two: <b>FlowDirection</b> is of type <a href=\"modelica://Simulator.Types.FlowArrangement\">Simulator.Types.FlowArrangement</a> (a drop-down list in OMEdit; default CounterCurrent) and <b>Cmode</b> is of type <i>parameter String</i>:</div><div style=\"font-size: 12px;\"><div><br></div><div>Flow Direction (<b>FlowDirection</b>):</div><div><ol><li><b>CounterCurrent</b>: the hot and cold fluids flow in opposite directions</li><li><b>CoCurrent</b>: the hot and cold fluids flow in the same direction</li></ol><p>The older text option <b>Mode</b> (<i>\"CoCurrent\"</i> or <i>\"CounterCurrent\"</i>) still works in version 2.x and overrides FlowDirection when set; any other text is rejected. It is on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div>Calculation Mode (<b>Cmode</b>) can have one of the below mentioned string values:</div></div><div><ol style=\"font-size: medium;\"><li>Hot Fluid Outlet Temperature</li><li>Cold Fluid Outlet Temperature</li><li>Outlet Temperature</li><li>Outlet Temperature UA</li><li>Heat Transfer Area</li><li>Efficiency</li><li>Design</li></ol></div></div><div style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;<b>Heat Exchanger Specifications</b>&nbsp;by double clicking on the heat exchanger model instance.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Depending on the string value of&nbsp;<b>Cmode</b> selected except <b>Design</b>,&nbsp;any two additional variables must be provided for the model to simulate successfully:</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is&nbsp;<b>Hot Fluid Outlet Temperature</b>:</div><div><ol><li>Hot Fluid Outlet Temperature (<b>Thout</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Transferred (<b>Qact</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Outlet Temperature UA</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Heat Exchange Area (<b>A</b>)</li></ol><div><div style=\"font-size: 12px;\">When <b>Cmode</b> is <b>Heat Transfer Area</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient&nbsp;(<b>U</b>)</li><li>Cold Fluid Outlet Temperature (<b>Tcout</b>)</li></ol><div><div style=\"font-size: 12px;\">When&nbsp;<b>Cmode</b>&nbsp;is&nbsp;<b>Efficiency</b>:</div><div><ol><li>Overall Heat Transfer Coeffiicient (<b>U</b>)</li><li>Efficiency (<b>Eff</b>)</li></ol></div></div></div></div></div></div></div></div></div></div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div>These variables are declared of type&nbsp;<i>Real.</i></div><div>During simulation, value of these variables need to be defined in the equation section depending on the <b>Cmode</b> selected.</div></div></div></div><div><br></div><div>When the Heat Exchanger is operated in <b>Design</b> mode, values for the following shell and tube side specifications needs to be entered:</div><div><br></div><b><u>Tube Side Specifications:</u></b><div><ol><li>Tube External Diameter (<b>Do</b>)</li><li>Tube Internal Diameter (<b>Di</b>)</li><li>Tube Length (<b>L</b>)</li><li>Tube Spacing (<b>Pt</b>)</li><li>Tube Passes per Shell (<b>n</b>)</li><li>Number of Tubes per Shell (<b>Nts</b>)</li><li>Tube Side Fouling Factor (<b>Tube_F</b>)</li><li>Tube Thermal Conductivity (<b>kt</b>)</li><li>Roughness (<b>Epsilon</b>)</li><li>Tube Layout (<b>TubePattern</b>)</li><li>Fluid in Tubes (<b>TubeFluid</b>)</li></ol><div><br></div></div><div><b><u>Shell Side Specifications:</u></b></div><div><ol><li>Shells in Series (<b>Shells</b>)</li><li>Shell Passes per Shell (<b>nt</b>)</li><li>Shell Internal Diameter (<b>Dsi</b>)</li><li>Baffle Cut (<b>Baffle_Cut</b>)</li><li>Baffle Spacing (<b>Baffle_Spaing</b>)</li><li>Shell Side Fouling Factor(<b>Shell_F</b>)</li></ol><div>All the above defined variables are of type <i>parameter Real </i>except the last two under tube side specifications, which are enumerations (drop-down lists in OMEdit):</div></div><div><br></div><div>Tube Layout (<b>TubePattern</b>), of type <a href=\"modelica://Simulator.Types.TubeLayout\">Simulator.Types.TubeLayout</a> (default Square):</div><div><ol><li>Triangle</li><li>RotatedTriangle</li><li>Square</li><li>RotatedSquare</li></ol><div>Fluid in Tubes (<b>TubeFluid</b>), of type <a href=\"modelica://Simulator.Types.TubeSideFluid\">Simulator.Types.TubeSideFluid</a> (default Cold):</div></div><div><ol><li><b>Cold</b>: cold fluid in the tubes</li><li><b>Hot</b>: hot fluid in the tubes</li></ol><p>The older text options <b>Layout</b> (<i>\"Triangle\"</i>, <i>\"Rotated Triangle\"</i>, <i>\"Square\"</i> or <i>\"Rotated Square\"</i>) and <b>Case</b> (<i>\"Cold in Tube\"</i> or <i>\"Hot in Tube\"</i>) still work in version 2.x and override TubePattern and TubeFluid when set; any other text is rejected. They are on the <b>Deprecated</b> tab and will be removed in version 3.0.</p><div><span style=\"font-size: 12px;\">During simulation, all these values can specified directly under&nbsp;</span><b style=\"font-size: 12px;\">Shell and Tube Exchanger Properties</b><span style=\"font-size: 12px;\">&nbsp;by double clicking on the heat exchanger model instance. It is to be noted that <b>Shell and Tube Exchanger Properties</b> are to be specified only when <b>Cmode</b> is <b>Design</b>.</span></div></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><br></span></div><div style=\"font-size: 12px;\"><b>Passes.</b> In Design mode the mean temperature difference follows from the shell and tube passes: <b>Shells</b> x <b>nt</b> shell passes in series, overall counter-current, each with <b>n</b> tube passes (default: one shell pass and two tube passes). <b>F</b> is the resulting correction factor of the logarithmic mean temperature difference; the exchanger gives a warning if it is below 0.75. With one tube pass (n = 1) the flow is purely counter-current or co-current, as FlowDirection says; with more tube passes FlowDirection makes no difference. The heat transfer area is that of all shells. The shell-side heat transfer coefficient and pressure drop are those of a shell with one pass, whatever nt.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Liquids and gases.</b> In Design mode, viscosity, thermal conductivity and density are those of the phase in which each stream enters: the ChemSep liquid or low-pressure vapour correlations, and the ideal gas density for a gas (at the inlet pressure). The correlations for the heat transfer coefficients and pressure drops hold for a single phase. If a stream is two-phase, condenses or boils, or if a gas loses more than 20 % of its inlet pressure, the exchanger gives a warning and the Design results are rough estimates. With U and A given (the other modes), a stream may condense or boil. Design mode may fail to converge for an exchanger so oversized that a gas leaves within 1 or 2 K of the other stream; reduce the number of tubes then. The calculated pressure drops <b>Pdelt</b> and <b>Pdels</b> are results only: the outlet pressures follow from the specified <b>Pdelh</b> and <b>Pdelc</b>.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The maximum heat <b>Qmax</b> and the efficiency <b>Eff</b> do not include a change of phase, so Eff can exceed 100 % for a condensing or boiling stream.</div><div style=\"font-size: 12px;\"><br></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Heat Exchanger, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.HeatExchanger\" style=\"font-size: 12px;\">Heat Exchanger Example</a><span style=\"font-size: 12px;\">.</span></div></body></html>"));
     end HeatExchanger;

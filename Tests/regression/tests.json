@@ -325,6 +325,55 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.MeanDT",
+   "model": "HeatExchangerChecks.MeanDT",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.TwoShells",
+   "model": "HeatExchangerChecks.TwoShells",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.OneTubePassCoCurrent",
+   "model": "HeatExchangerChecks.OneTubePassCoCurrent",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.GasInShell",
+   "model": "HeatExchangerChecks.GasInShell",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.GasInTubes",
+   "model": "HeatExchangerChecks.GasInTubes",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.GasUA",
+   "model": "HeatExchangerChecks.GasUA",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.PartialCondenser",
+   "model": "HeatExchangerChecks.PartialCondenser",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltMode",
    "model": "HeatExchangerChecks.MisspeltMode",
    "files": [

@@ -1,0 +1,11 @@
+{
+ "test": "HeatExchangerChecks.MeanDT",
+ "model": "HeatExchangerChecks.MeanDT",
+ "created": "2026-12-25T15:46:07",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {}
+}

@@ -13,12 +13,158 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   model HotInTubes "Shell and tube example with the hot fluid in the tubes: the tube-side pressure drop must be friction factor x length / diameter x passes x dynamic pressure, with the velocity from the stream's flow (before the fix the dynamic pressure divided instead: 0.09 Pa)"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubeFluid = Simulator.Types.TubeSideFluid.Hot));
     Real Fm(unit = "kg/s") = S1.F_p[1] * sum(S1.x_pc[1, :] .* C.MW) * 1e-3 "Hot stream";
-    Real v(unit = "m/s") = Fm / B1.rho_h / (B1.Nts / B1.nt * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
-    Real dP(unit = "Pa") = B1.f * B1.L / (B1.Di * 1e-3) * B1.nt * B1.rho_h * v ^ 2 / 2;
+    Real v(unit = "m/s") = Fm / B1.rho_h / (B1.Nts / B1.n * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
+    Real dP(unit = "Pa") = B1.f * B1.L / (B1.Di * 1e-3) * B1.n * B1.rho_h * v ^ 2 / 2;
   equation
     assert(abs(B1.Pdelt / dP - 1) < 5e-3, "Tube-side pressure drop " + String(B1.Pdelt) + " Pa, by hand " + String(dP));
     assert(dP > 1e3 and dP < 1e5, "Hand calculation out of the expected range");
   end HotInTubes;
+
+  function BookF "Correction factor F from the outlet temperatures, for N shell passes with 2, 4, ... tube passes each (textbook formula of Bowman, Mueller and Nagle)"
+    input Real Thi, Tho, Tci, Tco, N;
+    output Real F;
+  protected
+    Real R = (Thi - Tho) / (Tco - Tci), P = (Tco - Tci) / (Thi - Tci);
+    Real S = sqrt(R ^ 2 + 1) / (R - 1), W = ((1 - P * R) / (1 - P)) ^ (1 / N);
+  algorithm
+    F := S * log(W) / log((1 + W - S + S * W) / (1 + W + S - S * W));
+  end BookF;
+
+  model MeanDT "ShellTubeMeanDT against a numerical integration of the exchanger's differential equations (one shell pass, two tube passes), the textbook factor F (several shells) and the limits of one tube pass"
+    extends Modelica.Icons.Example;
+    import Simulator.Files.OtherFunctions.ShellTubeMeanDT;
+    //Cold fluid: heat capacity flow 1, UA = NTU, inlet difference 1: NTU x mean difference = relative temperature rise P
+    final parameter Real NTU[4] = {0.5, 1, 2, 3}, R[4] = {0.5, 1, 0.3, 0.6};
+    final parameter Real Pnum[4] = {0.35691162, 0.46267099, 0.75774717, 0.70449268} "By numerical integration";
+    final parameter Real P[4] = {NTU[i] * ShellTubeMeanDT(1, NTU[i], 1 / R[i], 1, 1, 2, true) for i in 1:4};
+    final parameter Real P3 = 4 * ShellTubeMeanDT(1, 4, 1 / 0.9, 1, 3, 2, true) "Three shells, R = 0.9";
+    final parameter Real F3 = P3 / 4 / (((1 - P3) - (1 - 0.9 * P3)) / log((1 - P3) / (1 - 0.9 * P3)));
+  equation
+    assert(max(abs(P - Pnum)) < 1e-7, "Differs from the numerical integration");
+    assert(abs(F3 / BookF(1, 1 - 0.9 * P3, 0, P3, 3) - 1) < 1e-9, "Three shells: F = " + String(F3));
+    assert(abs(2 * ShellTubeMeanDT(1, 2, 2, 1, 1, 1, true) - (1 - exp(-1)) / (1 - 0.5 * exp(-1))) < 1e-12, "One tube pass, counter-current");
+    assert(abs(2 * ShellTubeMeanDT(1, 2, 2, 1, 1, 1, false) - (1 - exp(-3)) / 1.5) < 1e-12, "One tube pass, co-current");
+    assert(abs(2 * ShellTubeMeanDT(1, 2, 1, 1, 1, 1, true) - 2 / 3) < 1e-9, "One tube pass, equal heat capacity flows");
+    assert(abs(ShellTubeMeanDT(1, 2, 1 + 1e-9, 1, 2, 2, true) / ShellTubeMeanDT(1, 2, 1 + 1e-3, 1, 2, 2, true) - 1) < 1e-3, "Jump near equal heat capacity flows");
+    assert(abs(ShellTubeMeanDT(1, 2, 3, 1, 1, 2, true) - ShellTubeMeanDT(1, 2, 3, 1, 1, 2, false)) < 1e-15, "With two tube passes the flow direction must not matter");
+  end MeanDT;
+
+  partial model Rated "Shell and tube example: heat and correction factor recalculated from the streams"
+    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation;
+    parameter Boolean co = false "Co-current, one tube pass";
+    Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1] "Heat given off by the hot stream";
+    Real LMTD = if co then ((S1.T - S2.T) - (S3.T - S4.T)) / log((S1.T - S2.T) / (S3.T - S4.T)) else ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
+    Real Area = B1.Shells * B1.Nts * Modelica.Constants.pi * B1.Do * 1e-3 * (B1.L - 2 * B1.Do * 1e-3) "Tube area of all shells";
+  equation
+    assert(abs(Qh / (B1.Uf * Area * LMTD * B1.F) - 1) < 1e-3, "The heat does not follow from U, the area, LMTD and F");
+  end Rated;
+
+  model TwoShells "Shell and tube example with two shells in series: twice the area, and F for two shell passes"
+    extends Rated(B1(Shells = 2));
+  equation
+    assert(abs(B1.F / BookF(S1.T, S3.T, S2.T, S4.T, 2) - 1) < 1e-3, "F = " + String(B1.F) + ", textbook " + String(BookF(S1.T, S3.T, S2.T, S4.T, 2)));
+  end TwoShells;
+
+  model OneTubePassCoCurrent "Shell and tube example with one tube pass and co-current flow: no correction factor"
+    extends Rated(co = true, B1(n = 1, FlowDirection = Simulator.Types.FlowArrangement.CoCurrent));
+  equation
+    assert(abs(B1.F - 1) < 1e-3, "F = " + String(B1.F));
+  end OneTubePassCoCurrent;
+
+  partial model GasCooler "Nitrogen with 20 mol% carbon dioxide at 420 K and 20 bar cooled by water at 300 K"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Nitrogen n2;
+    parameter data.Carbondioxide co2;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {n2, co2, wat};
+    parameter Real Fg = 300, Fw = 1000, Tg = 420, Tw = 300, Pg = 20e5, Pw = 5e5;
+    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    replaceable Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
+    Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1] "Heat given off by the gas", Qc = S4.F_p[1] * S4.H_p[1] - S2.F_p[1] * S2.H_p[1] "Heat taken up by the water";
+    Real Tm = (S1.T + S3.T) / 2 "Mean gas temperature";
+    Real LMTD = ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+    S1.T = Tg;
+    S1.P = Pg;
+    S1.F_p[1] = Fg;
+    S1.x_pc[1, :] = {0.8, 0.2, 0};
+    S2.T = Tw;
+    S2.P = Pw;
+    S2.F_p[1] = Fw;
+    S2.x_pc[1, :] = {0, 0, 1};
+    assert(abs(Qh / Qc - 1) < 1e-6 and Qh > 0, "Heat given off " + String(Qh) + " W, taken up " + String(Qc) + " W");
+    //Handbook values at 360 K and low pressure: nitrogen 2.04e-5 Pa.s and 0.0299 W/(m K), carbon dioxide 1.78e-5 and 0.0216;
+    //they rise with about T^0.7 and T^0.9
+    assert(abs(B1.mu_h / (1.99e-5 * (Tm / 360) ^ 0.7) - 1) < 0.05, "Gas viscosity " + String(B1.mu_h) + " Pa.s");
+    assert(abs(B1.k_h / (0.0282 * (Tm / 360) ^ 0.9) - 1) < 0.05, "Gas thermal conductivity " + String(B1.k_h) + " W/(m K)");
+    assert(abs(B1.rho_h / (Pg / (8.314 * Tm) * (0.8 * 28.0134 + 0.2 * 44.0095) * 1e-3) - 1) < 1e-3, "Gas density " + String(B1.rho_h) + " kg/m3");
+    assert(abs(B1.Cphin / 31.8 - 1) < 0.02, "Gas heat capacity " + String(B1.Cphin) + " J/(mol K)");
+  end GasCooler;
+
+  model GasInShell "Design mode with a gas on the shell side: before, the vapour heat capacity was multiplied by the liquid composition (zero), so the gas passed through without giving off any heat"
+    extends GasCooler(Fg = 600, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Design"));
+  equation
+    assert(abs(Qh / (B1.Uf * B1.Af * LMTD * BookF(S1.T, S3.T, S2.T, S4.T, 1)) - 1) < 1e-3, "The heat does not follow from U, A, the temperatures and the factor F for one shell pass and two tube passes");
+    assert(B1.he > 50 and B1.he < 0.2 * B1.hi, "The gas side should control the heat transfer: he = " + String(B1.he) + ", hi = " + String(B1.hi));
+  end GasInShell;
+
+  model GasInTubes "Design mode with the gas in the tubes: velocity and pressure drop from the ideal gas volume flow"
+    extends GasCooler(Fg = 800, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Design", TubeFluid = Simulator.Types.TubeSideFluid.Hot));
+    Real v(unit = "m/s") = Fg * 8.314 * Tm / Pg / (B1.Nts / B1.n * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
+  equation
+    assert(abs(B1.vt / v - 1) < 2e-3, "Velocity " + String(B1.vt) + " m/s, by hand " + String(v));
+    assert(abs(B1.Pdelt / (B1.f * B1.L / (B1.Di * 1e-3) * B1.n * B1.rho_h * v ^ 2 / 2) - 1) < 5e-3, "Pressure drop " + String(B1.Pdelt) + " Pa");
+  end GasInTubes;
+
+  model GasUA "U and A given: effectiveness of a counter-current exchanger, eps = (1 - exp(-NTU (1 - r)))/(1 - r exp(-NTU (1 - r))), from the heat capacity flows of the streams. This mode failed for any gas before (division by zero in the unused rating equations)"
+    extends GasCooler(Fg = 100, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Outlet Temperature UA"));
+    Real Ch = Qh / (S1.T - S3.T), Cc = Qc / (S4.T - S2.T), r = Ch / Cc, NTU = 60 * 50 / Ch;
+    Real eps = (1 - exp(-NTU * (1 - r))) / (1 - r * exp(-NTU * (1 - r))) "The gas has the smaller heat capacity flow";
+  equation
+    B1.U = 60;
+    B1.A = 50;
+    assert(abs((S1.T - S3.T) / (S1.T - S2.T) - eps) < 1e-6, "Effectiveness " + String((S1.T - S3.T) / (S1.T - S2.T)) + ", by hand " + String(eps));
+    //Equal end temperature differences (balanced exchanger): the usual formula is 0/0 there
+    assert(abs(Simulator.Files.OtherFunctions.LogMean(10, 10) - 10) < 1e-12 and abs(Simulator.Files.OtherFunctions.LogMean(10, 10.021) / ((10 - 10.021) / log(10 / 10.021)) - 1) < 1e-10 and abs(Simulator.Files.OtherFunctions.LogMean(40, 10) - 30 / log(4)) < 1e-12, "Logarithmic mean");
+    assert(abs(B1.Eff / (100 * Qh / (Ch * (S1.T - S2.T))) - 1) < 0.01, "Reported efficiency " + String(B1.Eff) + " %");
+  end GasUA;
+
+  model PartialCondenser "n-Hexane/n-decane vapour partly condensed by water with U and A given: the energy balance of the streams closes and the heat follows from U, A and the end temperatures"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Nhexane c6;
+    parameter data.Ndecane c10;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {c6, c10, wat};
+    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Outlet Temperature UA");
+    Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1], Qc = S4.F_p[1] * S4.H_p[1] - S2.F_p[1] * S2.H_p[1];
+    Real LMTD = ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+    S1.T = 440;
+    S1.P = 1.5e5;
+    S1.F_p[1] = 50;
+    S1.x_pc[1, :] = {0.7, 0.3, 0};
+    S2.T = 300;
+    S2.P = 5e5;
+    S2.F_p[1] = 1500;
+    S2.x_pc[1, :] = {0, 0, 1};
+    B1.U = 500;
+    B1.A = 30;
+    assert(S1.xvap > 1 - 1e-6 and S3.xvap > 0.3 and S3.xvap < 0.7, "The vapour should condense partly: vapour fraction " + String(S3.xvap));
+    assert(abs(Qh / Qc - 1) < 1e-6 and abs(Qh / (500 * 30 * LMTD) - 1) < 1e-6, "Heat balance not closed");
+  end PartialCondenser;
 
   model MisspeltMode "Heat exchanger with Mode = \"Counter Current\": was silently co-current (or short of equations) before; must now be rejected"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));

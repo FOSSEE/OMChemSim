@@ -2,3 +2,6 @@ LiqVis
 LiqK
 VapK
 VapVisc
+PhaseViscosity
+PhaseConductivity
+PhaseDensity

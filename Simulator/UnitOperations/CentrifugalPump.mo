@@ -10,6 +10,9 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
     Dialog(tab = "Pump Specifications", group = "Component Parameters"));
   parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Pump Specifications", group = "Calculation Parameters"));
+  replaceable model State = Simulator.Files.Models.MixtureStateRaoult constrainedby Simulator.Files.Models.MixtureState "Liquid at the suction, with the thermodynamic package of the streams (default: Raoult's law); gives the bubble point for the NPSH" annotation(
+    choicesAllMatching = true,
+    Dialog(tab = "Pump Specifications", group = "Thermodynamics"));
   //===========================================================================
   //Model Variables
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure";
@@ -22,7 +25,7 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
   Real Q(unit = "W") "Power required (shaft power)";
   Real rho_c[Nc](each unit = "mol/m3", each min = 0) "Liquid molar density of each component";
   Real rho(unit = "mol/m3", min = 0) "Molar density of the liquid";
-  Real Pvap(unit = "Pa", min = 0, start = Pg) "Vapor pressure of the mixture at the inlet temperature (ideal)";
+  Real Pvap(unit = "Pa", min = 0, start = Pg) "Bubble point pressure of the liquid at the inlet temperature; 0 if it has none";
   Real NPSH(unit = "m") "Net Positive Suction Head available, without the velocity head";
   Real Pout(unit = "Pa", min = 0, start = Pg) "Outlet stream pressure";
   Real Tout(unit = "K", min = 0, start = Tg) "Outlet stream temperature";
@@ -39,6 +42,7 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
     Placement(visible = true, transformation(origin = {2, -100}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {0, -70}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
 
   extends GuessModels.InitialGuess;
+  State suction(Nc = Nc, C = C, P(start = Pg), T(start = Tg), Pbubl(start = Pmin), Pdew(start = Pmax), x_pc(start = {xguess, xg, yg})) "Liquid at the suction";
 equation
 //============================================================================
 //Connector equation
@@ -73,9 +77,19 @@ equation
   //Head of liquid: pressure above the vapour pressure at the suction over the mass density and gravity
   NPSH = (Pin - Pvap) / (rho * sum(xin_c .* C[:].MW) * 1e-3 * Modelica.Constants.g_n);
 //===============================================================================
-//Vapor pressure of the mixture at the inlet (suction) temperature
-  Pvap = sum(xin_c .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, Tin));
+//Bubble point of the liquid at the inlet (suction) temperature, from the thermodynamic package of State
+  suction.T = Tin;
+  suction.P = Pin;
+  for i in 1:Nc loop
+    suction.x_pc[:, i] = fill(xin_c[i], 3);
+  end for;
+//Without a bubble point (the packages then return 1e12 Pa) the fluid cannot boil
+  Pvap = if noEvent(suction.Pbubl < 1e11) then suction.Pbubl else 0;
   annotation(
-    Documentation(info = "<html><head></head><body><!--StartFragment--><div>The&nbsp;<b>Centrifugal Pump</b>&nbsp;is generally used to provide energy to a liquid material stream. The energy supplied is in form of pressure.</div><div><br></div><div><div><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The centrifugal pump model have following connection ports:</span></div><div><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">power required</span></font></li></ul></ol></div></div></div><div><br></div><div><br></div>To simulate a centrifugal pump, Efficiency (<b>Eff</b>) of the pump should be provided as calculation parameter. T<span style=\"font-size: 12px;\">he variable&nbsp;<b>Eff</b>&nbsp;is defined as of type&nbsp;</span><i style=\"font-size: 12px;\">parameter Real.<br></i>During simulation, its value can specified directly under <b>Pump&nbsp;Specifications</b>&nbsp;by double clicking on the pump model instance.<div><br></div><div><br></div><div>Additionally one of the following input variables must be defined:<div><ol><li>Outlet Pressure (<b>Pout</b>)</li><li>Pressure Increase (<b>Pdel</b>)</li><li>Power Required (<b>Q</b>)</li></ol><div><div style=\"font-size: 12px;\">These variables are declared of type&nbsp;<i>Real.</i></div><div style=\"font-size: 12px;\">During simulation, value of one of these variables need to be defined in the equation section.</div></div><div><br></div></div><div><br></div><div><span style=\"font-size: 12px;\">The power <b>Q</b> is the shaft power, F Pdel/(rho Eff). All of it goes into the liquid: the losses heat it, so the outlet temperature rises more for a lower efficiency. <b>NPSH</b> is the net positive suction head available, in metres of the pumped liquid: (inlet pressure - vapour pressure at the inlet temperature)/(mass density x g), without the velocity head and with an ideal vapour pressure.</span></div><div><br></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Centrifugal Pump, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.Pump\" style=\"font-size: 12px;\">Centrifugal Pump Example</a><span style=\"font-size: 12px;\">.</span></div></div><!--EndFragment--></body></html>"));
+    Documentation(info = "<html><head></head><body><!--StartFragment--><div>The&nbsp;<b>Centrifugal Pump</b>&nbsp;is generally used to provide energy to a liquid material stream. The energy supplied is in form of pressure.</div><div><br></div><div><div><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The centrifugal pump model have following connection ports:</span></div><div><div style=\"orphans: 2; widows: 2;\"><ol><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">Two Material Streams:</span></font></li><ul><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">One Energy Stream:</span></font></li><ul><li><font face=\"Arial, Helvetica, sans-serif\"><span style=\"font-size: 13px;\">power required</span></font></li></ul></ol></div></div></div><div><br></div><div><br></div>To simulate a centrifugal pump, Efficiency (<b>Eff</b>) of the pump should be provided as calculation parameter. T<span style=\"font-size: 12px;\">he variable&nbsp;<b>Eff</b>&nbsp;is defined as of type&nbsp;</span><i style=\"font-size: 12px;\">parameter Real.<br></i>During simulation, its value can specified directly under <b>Pump&nbsp;Specifications</b>&nbsp;by double clicking on the pump model instance.<div><br></div><div><br></div><div>Additionally one of the following input variables must be defined:<div><ol><li>Outlet Pressure (<b>Pout</b>)</li><li>Pressure Increase (<b>Pdel</b>)</li><li>Power Required (<b>Q</b>)</li></ol><div><div style=\"font-size: 12px;\">These variables are declared of type&nbsp;<i>Real.</i></div><div style=\"font-size: 12px;\">During simulation, value of one of these variables need to be defined in the equation section.</div></div><div><br></div></div><div><br></div><div><span style=\"font-size: 12px;\">The power <b>Q</b> is the shaft power, F Pdel/(rho Eff). All of it goes into the liquid: the losses heat it, so the outlet temperature rises more for a lower efficiency. <b>NPSH</b> is the net positive suction head available, in metres of the pumped liquid: (inlet pressure - bubble point pressure at the inlet temperature)/(mass density x g), without the velocity head. A negative value means that the liquid would boil at the suction.</span></div><div><br></div><div><span style=\"font-size: 12px;\">The bubble point comes from the thermodynamic package of <b>State</b>, by default Raoult's law. For streams with another package, redeclare it with the same package; with Raoult's law a dissolved gas gives a far too high bubble point, and the NPSH becomes far too low:</span></div><pre>model StatePR
+  extends Simulator.Files.Models.MixtureState;
+  extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+end StatePR;
+Simulator.UnitOperations.CentrifugalPump B1(redeclare model State = StatePR, ...);</pre><div><span style=\"font-size: 12px;\">Only the NPSH depends on it, not the outlet stream or the power. A fluid without a bubble point at the inlet temperature cannot boil; its vapour pressure is taken as 0.</span></div><div><br></div><div><span style=\"font-size: 12px;\">For detailed explanation on how to use this model to simulate a Centrifugal Pump, go to&nbsp;</span><a href=\"modelica://Simulator.Examples.Pump\" style=\"font-size: 12px;\">Centrifugal Pump Example</a><span style=\"font-size: 12px;\">.</span></div></div><!--EndFragment--></body></html>"));
     
 end CentrifugalPump;

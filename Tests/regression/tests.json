@@ -389,6 +389,13 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.MixtureDensity",
+   "model": "HeatExchangerChecks.MixtureDensity",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltMode",
    "model": "HeatExchangerChecks.MisspeltMode",
    "files": [
@@ -884,6 +891,27 @@
   {
    "name": "PumpChecks.Water",
    "model": "PumpChecks.Water",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.DissolvedGas",
+   "model": "PumpChecks.DissolvedGas",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.NonIdeal",
+   "model": "PumpChecks.NonIdeal",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.NoBubblePoint",
+   "model": "PumpChecks.NoBubblePoint",
    "files": [
     "Tests/regression/models/PumpChecks.mo"
    ]
@@ -1681,6 +1709,13 @@
   {
    "name": "CorrelationChecks.Functions",
    "model": "CorrelationChecks.Functions",
+   "files": [
+    "Tests/regression/models/CorrelationChecks.mo"
+   ]
+  },
+  {
+   "name": "CorrelationChecks.CorrectedValues",
+   "model": "CorrelationChecks.CorrectedValues",
    "files": [
     "Tests/regression/models/CorrelationChecks.mo"
    ]

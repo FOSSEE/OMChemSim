@@ -166,6 +166,36 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     assert(abs(Qh / Qc - 1) < 1e-6 and abs(Qh / (500 * 30 * LMTD) - 1) < 1e-6, "Heat balance not closed");
   end PartialCondenser;
 
+  model MixtureDensity "Equimolar n-hexane/n-hexadecane at 298.15 K, molecules of very different size: density from the literature densities 654.8 and 770.2 kg/m3 with additive volumes, 734.5 kg/m3 (the mean of the molar densities, used before, gives 860). The exchanger is so small that the temperature hardly changes"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Nhexane c6;
+    parameter data.Nhexadecane c16;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {c6, c16, wat};
+    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Outlet Temperature UA");
+    final parameter Real rhoRef(unit = "kg/m3") = (0.5 * 86.177 + 0.5 * 226.446) / (0.5 * 86.177 / 654.8 + 0.5 * 226.446 / 770.2) "Hand calculation: 734.5";
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+    S1.T = 298.15;
+    S1.P = 5e5;
+    S1.F_p[1] = 50;
+    S1.x_pc[1, :] = {0.5, 0.5, 0};
+    S2.T = 290;
+    S2.P = 5e5;
+    S2.F_p[1] = 100;
+    S2.x_pc[1, :] = {0, 0, 1};
+    B1.U = 500;
+    B1.A = 0.1;
+    assert(abs(B1.rho_h / rhoRef - 1) < 0.01, "Density " + String(B1.rho_h) + " kg/m3, by hand " + String(rhoRef));
+    assert(abs(B1.rho_c / 998.8 - 1) < 0.01, "Water density " + String(B1.rho_c) + " kg/m3");
+  end MixtureDensity;
+
   model MisspeltMode "Heat exchanger with Mode = \"Counter Current\": was silently co-current (or short of equations) before; must now be rejected"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));
   end MisspeltMode;

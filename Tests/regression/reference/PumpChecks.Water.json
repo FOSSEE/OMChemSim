@@ -1,7 +1,7 @@
 {
  "test": "PumpChecks.Water",
  "model": "PumpChecks.Water",
- "created": "2026-12-25T00:56:35",
+ "created": "2026-12-28T19:37:22",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -82,6 +82,72 @@
   },
   "B1.rho_c[1]": {
    "end": 55303.5554268
+  },
+  "B1.suction.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.K_c[1]": {
+   "end": 0.0313195742046
+  },
+  "B1.suction.Pbubl": {
+   "end": 3173.45585628
+  },
+  "B1.suction.Pdew": {
+   "end": 3173.45585628
+  },
+  "B1.suction.Pvap_c[1]": {
+   "end": 3173.45585628
+  },
+  "B1.suction.Sres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Sres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Sres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.gma_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.retrograde": {
+   "end": 0.0
+  },
+  "B1.suction.x_pc[1,1]": {
+   "end": 1.0
+  },
+  "B1.suction.x_pc[2,1]": {
+   "end": 1.0
+  },
+  "B1.suction.x_pc[3,1]": {
+   "end": 1.0
   },
   "B1.xin_c[1]": {
    "end": 1.0
@@ -166,6 +232,72 @@
   },
   "B2.rho_c[1]": {
    "end": 55303.5554268
+  },
+  "B2.suction.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "B2.suction.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "B2.suction.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "B2.suction.Hres_p[1]": {
+   "end": 0.0
+  },
+  "B2.suction.Hres_p[2]": {
+   "end": 0.0
+  },
+  "B2.suction.Hres_p[3]": {
+   "end": 0.0
+  },
+  "B2.suction.K_c[1]": {
+   "end": 0.0313195742046
+  },
+  "B2.suction.Pbubl": {
+   "end": 3173.45585628
+  },
+  "B2.suction.Pdew": {
+   "end": 3173.45585628
+  },
+  "B2.suction.Pvap_c[1]": {
+   "end": 3173.45585628
+  },
+  "B2.suction.Sres_p[1]": {
+   "end": 0.0
+  },
+  "B2.suction.Sres_p[2]": {
+   "end": 0.0
+  },
+  "B2.suction.Sres_p[3]": {
+   "end": 0.0
+  },
+  "B2.suction.gma_c[1]": {
+   "end": 1.0
+  },
+  "B2.suction.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "B2.suction.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "B2.suction.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "B2.suction.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "B2.suction.retrograde": {
+   "end": 0.0
+  },
+  "B2.suction.x_pc[1,1]": {
+   "end": 1.0
+  },
+  "B2.suction.x_pc[2,1]": {
+   "end": 1.0
+  },
+  "B2.suction.x_pc[3,1]": {
+   "end": 1.0
   },
   "B2.xin_c[1]": {
    "end": 1.0

@@ -1,0 +1,33 @@
+{
+ "test": "CorrelationChecks.CorrectedValues",
+ "model": "CorrelationChecks.CorrectedValues",
+ "created": "2026-12-28T19:43:18",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {
+  "Cp[1]": {
+   "end": 83.6299384131
+  },
+  "Cp[2]": {
+   "end": 105.032480518
+  },
+  "Cp[3]": {
+   "end": 168.702265333
+  },
+  "Zc": {
+   "end": 0.308103614105
+  },
+  "rho[1]": {
+   "end": 1245.6636725
+  },
+  "rho[2]": {
+   "end": 1091.44037919
+  },
+  "rho[3]": {
+   "end": 956.443782467
+  }
+ }
+}

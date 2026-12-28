@@ -108,6 +108,10 @@ The first indice of the array refers to the equation number from the Chemsep Dat
 which is used to calculate the property value as function of temperature. Remaining 
 indices are the actual coefficients that are used in the equation to calculate the property.
 
+The values are those of the ChemSep files, with three corrections: the liquid density of
+``TwoThreeThreeThreeTetrafluoroPropene`` (R1234yf), the critical volume of ``Diisopropylamine`` and the upper
+temperature limit of the liquid heat capacity of ``Water``.
+
 Every component of Chemsep Database is a separate model where the ``GeneralProperties`` model is then extended 
 and then the property values are passed for the corresponding parameter variables.
 

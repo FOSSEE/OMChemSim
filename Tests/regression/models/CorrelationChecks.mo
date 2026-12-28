@@ -61,6 +61,28 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     assert(max(relerr) < 1e-12, "A property function differs from the reference: largest relative error " + String(max(relerr)));
   end Functions;
 
+  model CorrectedValues "Values that getComp.py corrects because they are wrong or too narrow in the ChemSep files, against literature values"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    import TF = Simulator.Files.ThermodynamicFunctions;
+    parameter data.TwoThreeThreeThreeTetrafluoroPropene r1234yf;
+    parameter data.Diisopropylamine dipa;
+    parameter data.Water wat;
+    //Saturated liquid of R1234yf (equation of state of Lemmon and Akasaka, 2022), kg/m3
+    constant Real T1[3] = {250, 298.15, 330}, rho1[3] = {1245.33, 1091.74, 956.86};
+    Real rho[3] = {TF.LiquidDensity(r1234yf.LiqDen, r1234yf.Tc, T1[i]) * r1234yf.MW * 1e-3 for i in 1:3};
+    Real Zc = dipa.Pc * dipa.Vc * 1e-3 / (Modelica.Constants.R * dipa.Tc) "Critical compressibility of diisopropylamine from its Tc, Pc and Vc";
+    //Saturated water, IAPWS, kJ/(kmol.K)
+    constant Real T3[3] = {500, 573.15, 620}, Cp3[3] = {83.9, 103.6, 168.5};
+    Real Cp[3] = {TF.LiqCpId(wat.LiqCp, T3[i], wat.Tc, wat.VapCp, wat.LiqCpT) for i in 1:3};
+  equation
+    for i in 1:3 loop
+      assert(abs(rho[i] / rho1[i] - 1) < 0.003, "R1234yf at " + String(T1[i]) + " K: " + String(rho[i]) + " kg/m3, literature " + String(rho1[i]));
+      assert(abs(Cp[i] / Cp3[i] - 1) < 0.02, "Water at " + String(T3[i]) + " K: " + String(Cp[i]) + " kJ/(kmol.K), IAPWS " + String(Cp3[i]));
+    end for;
+    assert(abs(Zc / dipa.Cc - 1) < 0.01, "Diisopropylamine: Zc = " + String(Zc) + " from Vc, listed " + String(dipa.Cc));
+  end CorrectedValues;
+
   model CarbonateAmineBubble "Raoult stream of diethyl carbonate and diethanolamine (vapour pressures: ChemSep equation 10; carbonate Cp: equation 4) at 1 atm, half vaporised"
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;

@@ -1714,6 +1714,13 @@
    ]
   },
   {
+   "name": "CorrelationChecks.CorrectedValues",
+   "model": "CorrelationChecks.CorrectedValues",
+   "files": [
+    "Tests/regression/models/CorrelationChecks.mo"
+   ]
+  },
+  {
    "name": "CorrelationChecks.CarbonateAmineBubble",
    "model": "CorrelationChecks.CarbonateAmineBubble",
    "files": [

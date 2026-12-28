@@ -389,6 +389,13 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.MixtureDensity",
+   "model": "HeatExchangerChecks.MixtureDensity",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltMode",
    "model": "HeatExchangerChecks.MisspeltMode",
    "files": [

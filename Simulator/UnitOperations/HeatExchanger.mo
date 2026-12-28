@@ -645,14 +645,11 @@ f5 = 1 / he;
     rho3[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Tcm, Pcout, xvapcin);
     rho4[i] = Simulator.Files.TransportProperties.PhaseDensity(C[i].LiqDen, C[i].Tc, Thm, Phout, xvaphin);
   end for;
-  rho_cin = sum(xcin_pc[1, :] .* rho1[:]) * 1E-3 * MWcin;
-  rho_hin = sum(xhin_pc[1, :] .* rho2[:]) * 1E-3 * MWhin;
-  rho_cout = sum(xcout_pc[1, :] .* rho3[:]) * 1E-3 * MWcout;
-  rho_hout = sum(xhout_pc[1, :] .* rho4[:]) * 1E-3 * MWhout;
-//rho_cin = 1035.41732;
-//rho_hin = 669.43412;
-//rho_hout = 705.29712;
-//rho_cout = 1020.06001;
+//The molar volumes of the components add up, not their densities
+  rho_cin = 1E-3 * MWcin / sum(xcin_pc[1, :] ./ rho1[:]);
+  rho_hin = 1E-3 * MWhin / sum(xhin_pc[1, :] ./ rho2[:]);
+  rho_cout = 1E-3 * MWcout / sum(xcout_pc[1, :] ./ rho3[:]);
+  rho_hout = 1E-3 * MWhout / sum(xhout_pc[1, :] ./ rho4[:]);
 rho_c = (rho_cin + rho_cout)/2;
 rho_h = (rho_hin + rho_hout)/2;
 //=======================================================================================================

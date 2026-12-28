@@ -89,6 +89,8 @@ Aditionally, array variables for the following temperature dependent properties 
 +------------------+------------------------------------------------+----------------+
 |LiqCp[6]          |Liquid Heat Capacity Coefficients               |J/[kmol.K]      |
 +------------------+------------------------------------------------+----------------+
+|LiqCpT[2]         |Fitted Temperature Range of LiqCp               |K               |
++------------------+------------------------------------------------+----------------+
 |HOV[6]            |Heat of Vaporization Coefficients               |J/kmol          |
 +------------------+------------------------------------------------+----------------+
 |VapCp[6]          |Ideal Gas Heat Capacity Coefficients            |J/[kmol.K]      |

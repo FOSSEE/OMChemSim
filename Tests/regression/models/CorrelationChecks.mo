@@ -17,8 +17,12 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     parameter data.OneTwoPropyleneglycol pg;
     parameter data.OneOneDifluoroethane dfe;
     parameter data.Methane meth;
-    constant Integer n = 23;
-    constant Real ref[n] = {47801.42222079389, 29186.549410160078, 34.2452087750835, 20.786, 29.336670719999997, 112.98319519213602, 158.72747999999999, 314.92383599999994, 366.58840000000004, 54032.28345309602, 10483.242549611423, 40.090785014242016, 106517.7876168766, 101006.95742243004, 0.0, 4883.109702450582, 0.000607153709112461, 0.0, 10895.640128613275, 107.24051663450459, 61.15821825153978, 35.89680787767059, 35.89680787767059};
+    parameter data.Nnonane non;
+    parameter data.Bromine br2;
+    parameter data.Sulfurdioxide so2;
+    parameter data.Ethyleneoxide eto;
+    constant Integer n = 28;
+    constant Real ref[n] = {47801.42222079389, 29186.549410160078, 34.2452087750835, 20.786, 29.336670719999997, 112.98319519213602, 158.72747999999999, 314.92383599999994, 366.58840000000004, 54032.28345309602, 10483.242549611423, 40.090785014242016, 106517.7876168766, 101006.95742243004, 0.0, 4883.109702450582, 0.000607153709112461, 0.0, 10895.640128613275, 107.24051663450459, 61.15821825153978, 35.89680787767059, 35.89680787767059, 298.74040629862833, 75.351, 87.27822322354652, 86.99384891279276, 284.5624443807263};
     Real val[n], relerr[n];
     Real slope "Change of the liquid enthalpy of methane with temperature at 300 K, kJ/(kmol.K)";
   equation
@@ -45,6 +49,11 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     val[21] = TF.LiqCpId(meth.LiqCp, 150, meth.Tc, meth.VapCp) "eq. 16, below Tc";
     val[22] = TF.LiqCpId(meth.LiqCp, 300, meth.Tc, meth.VapCp) "above Tc: ideal gas";
     val[23] = val[22] + (if abs(slope / val[22] - 1) < 1e-5 then 0 else 1) "above Tc: also the slope of the liquid enthalpy";
+    val[24] = TF.LiqCpId(non.LiqCp, 420, non.Tc, non.VapCp, non.LiqCpT) "above the fitted range: value at its end, 325 K";
+    val[25] = TF.LiqCpId(br2.LiqCp, 500, br2.Tc, br2.VapCp, br2.LiqCpT) "above the fitted range (331.9 K); infinite without the limit";
+    val[26] = TF.LiqCpId(so2.LiqCp, 100, so2.Tc, so2.VapCp, so2.LiqCpT) "below the fitted range: value at its start, 197.67 K";
+    val[27] = TF.LiqCpId(eto.LiqCp, 453.766, eto.Tc, eto.VapCp, eto.LiqCpT) "above the fitted range";
+    val[28] = TF.LiqCpId(non.LiqCp, 300, non.Tc, non.VapCp, non.LiqCpT) "within the fitted range";
     slope = (TF.HLiqId(meth.SH, meth.VapCp, meth.HOV, meth.Tc, 301) - TF.HLiqId(meth.SH, meth.VapCp, meth.HOV, meth.Tc, 299)) / 2;
     for k in 1:n loop
       relerr[k] = if ref[k] == 0 then abs(val[k]) else abs(val[k] / ref[k] - 1);

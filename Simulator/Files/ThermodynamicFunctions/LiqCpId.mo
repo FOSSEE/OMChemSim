@@ -6,15 +6,20 @@ within Simulator.Files.ThermodynamicFunctions;
     input Real T(unit = "K") "Temperature";
     input Real Tc(unit = "K") = 0 "Critical temperature, from chemsep database; 0: not given";
     input Real VapCp[6] = zeros(6) "Ideal gas heat capacity coefficients, from chemsep database";
+    input Real LiqCpT[2](each unit = "K") = {0, 0} "Fitted range of the coefficients, from chemsep database; {0, 0}: no limits";
     output Real Cpliq(unit = "kJ/(kmol.K)") "Specific heat of liquid";
+  protected
+    Real Tfit(unit = "K") "Temperature, limited to the fitted range";
   algorithm
+// Outside the fitted range the value at its end is kept: many correlations grow without limit there
+    Tfit := if LiqCpT[2] > 0 then min(max(T, LiqCpT[1]), LiqCpT[2]) else T;
 // A component without usable data (none, or an unimplemented form) gets 0
     if Tc > 0 and T >= Tc then
-// Dissolved gas: the liquid correlations end below Tc and grow without limit above it. The ideal gas value is also
+// Dissolved gas: no liquid data. The ideal gas value is also
 // the slope of the liquid enthalpy HLiqId there, whose heat of vaporization is 0 from Tc on
       Cpliq := Simulator.Files.ThermodynamicFunctions.VapCpId(VapCp, T);
     elseif Simulator.Files.ThermodynamicFunctions.CorrelationAvailable(LiqCp, Tc > 0) then
-      Cpliq := Simulator.Files.ThermodynamicFunctions.Correlation(LiqCp, T, Tc) / 1000;
+      Cpliq := Simulator.Files.ThermodynamicFunctions.Correlation(LiqCp, Tfit, Tc) / 1000;
     else
       Cpliq := 0;
     end if;

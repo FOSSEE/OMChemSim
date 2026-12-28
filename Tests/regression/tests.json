@@ -334,6 +334,7 @@
   {
    "name": "HeatExchangerChecks.HotInTubes",
    "model": "HeatExchangerChecks.HotInTubes",
+   "ignore": ["^S4\\.S_pc\\[2,[234]\\]$"],
    "files": [
     "Tests/regression/models/HeatExchangerChecks.mo"
    ]

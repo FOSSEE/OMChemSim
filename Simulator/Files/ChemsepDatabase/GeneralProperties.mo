@@ -29,6 +29,7 @@ record GeneralProperties "Model to declare the variables for thermophysical prop
   parameter Real LiqDen[6] "Liquid Density Coefficients: equation number and coefficients (the correlation gives kmol/m3)";
   parameter Real VP[6] "Vapor Pressure Coefficients: equation number and coefficients (the correlation gives Pa)";
   parameter Real LiqCp[6] "Liquid Heat Capacity Coefficients: equation number and coefficients (the correlation gives J/(kmol.K))";
+  parameter Real LiqCpT[2](each unit="K") = {0, 0} "Lowest and highest temperature of the fitted range of LiqCp; {0, 0}: not given, no limits";
   parameter Real HOV[6] "Heat of Vaporization Coefficients: equation number and coefficients (the correlation gives J/kmol)";
   parameter Real VapCp[6] "Ideal Gas Heat Capacity Coefficients: equation number and coefficients (the correlation gives J/(kmol.K))";
   parameter Real LiqVis[6] "Liquid Viscosity Coefficients: equation number and coefficients (the correlation gives Pa.s)";
@@ -58,6 +59,10 @@ record GeneralProperties "Model to declare the variables for thermophysical prop
     <td>LiqCp[6]</td>
     <td>Liquid Heat Capacity Coefficients</td>
     <td>J/[kmol.K]</td>
+  </tr><tr>
+    <td>LiqCpT[2]</td>
+    <td>Lowest and highest temperature of the fitted range of LiqCp</td>
+    <td>K</td>
   </tr>     <tr>
     <td>HOV[6]</td>
     <td>Heat of Vaporization Coefficients</td>

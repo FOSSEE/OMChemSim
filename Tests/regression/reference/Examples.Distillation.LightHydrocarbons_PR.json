@@ -1,7 +1,7 @@
 {
  "test": "Examples.Distillation.LightHydrocarbons_PR",
  "model": "Simulator.Examples.Distillation.LightHydrocarbons_PR",
- "created": "2026-12-26T00:15:16",
+ "created": "2026-12-26T01:21:07",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -8376,28 +8376,28 @@
    "end": 0.0
   },
   "S2.Cp_p[1]": {
-   "end": 123.435409212
+   "end": 118.546710733
   },
   "S2.Cp_p[2]": {
-   "end": 123.435409212
+   "end": 118.546710733
   },
   "S2.Cp_p[3]": {
    "end": 0.0
   },
   "S2.Cp_pc[1,1]": {
-   "end": 30.8516270585
+   "end": 29.6297385969
   },
   "S2.Cp_pc[1,2]": {
-   "end": 86.9231254756
+   "end": 83.4805075591
   },
   "S2.Cp_pc[1,3]": {
-   "end": 5.6373798412
+   "end": 5.414109627
   },
   "S2.Cp_pc[1,4]": {
-   "end": 0.0232768367367
+   "end": 0.022354950245
   },
   "S2.Cp_pc[2,1]": {
-   "end": 143.807743199
+   "end": 124.248369682
   },
   "S2.Cp_pc[2,2]": {
    "end": 115.0172563

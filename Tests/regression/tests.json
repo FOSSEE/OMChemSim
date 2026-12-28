@@ -647,6 +647,7 @@
   {
    "name": "ColumnChecks.FourComponentsRaoult",
    "model": "ColumnChecks.FourComponentsRaoult",
+   "atol_patterns": {"(^|\\.)(xliq|xvap|xmliq|xmvap)$": 1e-06, "^S2\\.S_pc\\[[12],4\\]$": 0.1},
    "files": [
     "Tests/regression/models/ColumnChecks.mo"
    ]

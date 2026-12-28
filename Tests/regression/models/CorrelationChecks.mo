@@ -16,9 +16,11 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     parameter data.Hydrogen h2;
     parameter data.OneTwoPropyleneglycol pg;
     parameter data.OneOneDifluoroethane dfe;
-    constant Integer n = 19;
-    constant Real ref[n] = {47801.42222079389, 29186.549410160078, 34.2452087750835, 20.786, 29.336670719999997, 112.98319519213602, 158.72747999999999, 314.92383599999994, 366.58840000000004, 54032.28345309602, 10483.242549611423, 40.090785014242016, 106517.7876168766, 101006.95742243004, 0.0, 4883.109702450582, 0.000607153709112461, 0.0, 10895.640128613275};
+    parameter data.Methane meth;
+    constant Integer n = 23;
+    constant Real ref[n] = {47801.42222079389, 29186.549410160078, 34.2452087750835, 20.786, 29.336670719999997, 112.98319519213602, 158.72747999999999, 314.92383599999994, 366.58840000000004, 54032.28345309602, 10483.242549611423, 40.090785014242016, 106517.7876168766, 101006.95742243004, 0.0, 4883.109702450582, 0.000607153709112461, 0.0, 10895.640128613275, 107.24051663450459, 61.15821825153978, 35.89680787767059, 35.89680787767059};
     Real val[n], relerr[n];
+    Real slope "Change of the liquid enthalpy of methane with temperature at 300 K, kJ/(kmol.K)";
   equation
     val[1] = TF.Psat(dbc.VP, 450) "eq. 10";
     val[2] = TF.Psat(dea.VP, 500) "eq. 10";
@@ -37,8 +39,13 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     val[15] = TF.LiqCpId(dbc.LiqCp, 400) "no data: 0";
     val[16] = TF.Dens(dbc.LiqDen, dbc.Tc, 400, 101325) "eq. 106";
     val[17] = Simulator.Files.TransportProperties.LiqVis(dbc.LiqVis, 350) "eq. 115";
-    val[18] = TF.LiqCpId(dfe.LiqCp, 250) "eq. 114 needs Tc, which LiqCpId lacks: 0";
+    val[18] = TF.LiqCpId(dfe.LiqCp, 250) "eq. 114 without the Tc it needs: 0";
     val[19] = TF.Psat(pg.VP, 400) "eq. 16";
+    val[20] = TF.LiqCpId(dfe.LiqCp, 250, dfe.Tc, dfe.VapCp) "eq. 114";
+    val[21] = TF.LiqCpId(meth.LiqCp, 150, meth.Tc, meth.VapCp) "eq. 16, below Tc";
+    val[22] = TF.LiqCpId(meth.LiqCp, 300, meth.Tc, meth.VapCp) "above Tc: ideal gas";
+    val[23] = val[22] + (if abs(slope / val[22] - 1) < 1e-5 then 0 else 1) "above Tc: also the slope of the liquid enthalpy";
+    slope = (TF.HLiqId(meth.SH, meth.VapCp, meth.HOV, meth.Tc, 301) - TF.HLiqId(meth.SH, meth.VapCp, meth.HOV, meth.Tc, 299)) / 2;
     for k in 1:n loop
       relerr[k] = if ref[k] == 0 then abs(val[k]) else abs(val[k] / ref[k] - 1);
     end for;

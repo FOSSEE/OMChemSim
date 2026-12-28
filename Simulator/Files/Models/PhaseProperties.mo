@@ -20,7 +20,7 @@ equation
   xvap = F_p[3] / F_p[1];
 //Ideal-gas and ideal-liquid component properties
   for i in 1:Nc loop
-    Cp_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, T);
+    Cp_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, T, C[i].Tc, C[i].VapCp);
     Cp_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, T);
     H_pc[2, i] = ThermodynamicFunctions.HLiqId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);
     H_pc[3, i] = ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, T);

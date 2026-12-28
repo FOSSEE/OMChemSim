@@ -889,6 +889,27 @@
    ]
   },
   {
+   "name": "PumpChecks.DissolvedGas",
+   "model": "PumpChecks.DissolvedGas",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.NonIdeal",
+   "model": "PumpChecks.NonIdeal",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
+   "name": "PumpChecks.NoBubblePoint",
+   "model": "PumpChecks.NoBubblePoint",
+   "files": [
+    "Tests/regression/models/PumpChecks.mo"
+   ]
+  },
+  {
    "name": "ReactionInvariance.PFR",
    "model": "ReactionInvariance.PFR",
    "files": [

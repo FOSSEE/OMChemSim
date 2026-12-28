@@ -1,7 +1,7 @@
 {
  "test": "Examples.Pump.PumpSimulation",
  "model": "Simulator.Examples.Pump.PumpSimulation",
- "created": "2026-12-25T00:56:12",
+ "created": "2026-12-28T19:37:13",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -130,6 +130,108 @@
   },
   "B1.rho_c[2]": {
    "end": 9363.68810684
+  },
+  "B1.suction.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Hres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.K_c[1]": {
+   "end": 0.13462397654
+  },
+  "B1.suction.K_c[2]": {
+   "end": 0.0406755376728
+  },
+  "B1.suction.P": {
+   "end": 101325.0
+  },
+  "B1.suction.Pbubl": {
+   "end": 8881.11163883
+  },
+  "B1.suction.Pdew": {
+   "end": 6330.26094131
+  },
+  "B1.suction.Pvap_c[1]": {
+   "end": 13640.774423
+  },
+  "B1.suction.Pvap_c[2]": {
+   "end": 4121.4488547
+  },
+  "B1.suction.Sres_p[1]": {
+   "end": 0.0
+  },
+  "B1.suction.Sres_p[2]": {
+   "end": 0.0
+  },
+  "B1.suction.Sres_p[3]": {
+   "end": 0.0
+  },
+  "B1.suction.T": {
+   "end": 300.0
+  },
+  "B1.suction.gma_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.gma_c[2]": {
+   "end": 1.0
+  },
+  "B1.suction.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.suction.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "B1.suction.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.suction.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "B1.suction.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "B1.suction.retrograde": {
+   "end": 0.0
+  },
+  "B1.suction.x_pc[1,1]": {
+   "end": 0.5
+  },
+  "B1.suction.x_pc[1,2]": {
+   "end": 0.5
+  },
+  "B1.suction.x_pc[2,1]": {
+   "end": 0.5
+  },
+  "B1.suction.x_pc[2,2]": {
+   "end": 0.5
+  },
+  "B1.suction.x_pc[3,1]": {
+   "end": 0.5
+  },
+  "B1.suction.x_pc[3,2]": {
+   "end": 0.5
   },
   "B1.xin_c[1]": {
    "end": 0.5

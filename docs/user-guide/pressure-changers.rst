@@ -131,6 +131,18 @@ Additionally one of the following input variables must be defined:
 
 These variables are declared of type Real. During simulation, value of one of these variables need to be defined in the equation section.
 
+The pump also calculates the net positive suction head available, ``NPSH``. It needs the bubble point of the
+liquid, which comes from the thermodynamic package of the model ``State``, by default Raoult's law. If the streams
+use another package, redeclare ``State`` with the same one ::
+
+	model StatePR
+	  extends Simulator.Files.Models.MixtureState;
+	  extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+	end StatePR;
+	Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR);
+
+Only ``NPSH`` depends on it, not the outlet stream or the power.
+
 Simulating a Centrifugal Pump
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

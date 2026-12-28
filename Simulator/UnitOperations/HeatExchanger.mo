@@ -739,7 +739,7 @@ end if;
 //=====================================================================================================
 //Specific Heat Routine for Hot-Inlet
 for i in 1:Nc loop
-Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Thin, 0.99 * C[i].Tc));
+Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Thin, 0.99 * C[i].Tc), C[i].Tc, C[i].VapCp, C[i].LiqCpT);
 Cph_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Thin);
 end for;
 //==================================================================================================
@@ -752,7 +752,7 @@ end for;
  
 //Specific Heat Routine for Cold-Inlet
 for i in 1:Nc loop
-Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Tcin, 0.99 * C[i].Tc));
+Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Tcin, 0.99 * C[i].Tc), C[i].Tc, C[i].VapCp, C[i].LiqCpT);
 Cpc_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Tcin);
 end for;
 

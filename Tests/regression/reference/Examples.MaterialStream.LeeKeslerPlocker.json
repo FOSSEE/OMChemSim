@@ -1,7 +1,7 @@
 {
  "test": "Examples.MaterialStream.LeeKeslerPlocker",
  "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker",
- "created": "2026-12-22T23:50:09",
+ "created": "2026-12-26T00:15:53",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -9,25 +9,25 @@
  ],
  "values": {
   "Cp_p[1]": {
-   "end": "inf"
+   "end": 177.969033264
   },
   "Cp_p[2]": {
-   "end": "inf"
+   "end": 206.936894958
   },
   "Cp_p[3]": {
    "end": 46.6129026862
   },
   "Cp_pc[1,1]": {
-   "end": "inf"
+   "end": 26.6953549896
   },
   "Cp_pc[1,2]": {
-   "end": "inf"
+   "end": 44.4922583159
   },
   "Cp_pc[1,3]": {
-   "end": "inf"
+   "end": 106.781419958
   },
   "Cp_pc[2,1]": {
-   "end": "inf"
+   "end": 29.027290903
   },
   "Cp_pc[2,2]": {
    "end": 193.311083787
@@ -430,6 +430,9 @@
   },
   "phivapdew_c[3]": {
    "end": 1.0
+  },
+  "retrograde": {
+   "end": 0.0
   },
   "x_pc[1,1]": {
    "end": 0.15

@@ -13,13 +13,15 @@ The valve model has two material streams connection ports as:
  - feed stream
  - outlet stream
 
-To simulate a valve, one of the following variables must be provided:
+One value must be given. Choose which one in ``Spec`` (tab Valve Specifications, group Outlet Specification) and enter it below it:
 
- - Outlet Pressure ``Pout``
- - Pressure Drop ``Pdel``
+ - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
+ - ``PressureDrop``: Pressure Drop ``Pdel_spec`` (Pa)
+ - ``Equation`` (default): one of the variables ``Pout`` or ``Pdel`` is given in the equation section, as in the example below
 
-These variables are declared of type Real.
-During simulation, value of one of these variables need to be defined in the equation section.
+Do not give an equation as well when a value is chosen in ``Spec``.
+
+In the example ``Valve.ValveFromDialog`` all the values are entered in the dialogs.
 
 Simulating a Valve
 ~~~~~~~~~~~~~~~~~~~~~~

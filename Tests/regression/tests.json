@@ -979,6 +979,35 @@
    "model": "Simulator.Examples.Valve.ValveSimulation"
   },
   {
+   "name": "Examples.Valve.ValveFromDialog",
+   "model": "Simulator.Examples.Valve.ValveFromDialog"
+  },
+  {
+   "name": "ValveChecks.ThreeSpecs",
+   "model": "ValveChecks.ThreeSpecs",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ]
+  },
+  {
+   "name": "ValveChecks.NoPressure",
+   "model": "ValveChecks.NoPressure",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no value for the outlet pressure, which the valve must reject"
+  },
+  {
+   "name": "ValveChecks.DropTooLarge",
+   "model": "ValveChecks.DropTooLarge",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a pressure drop larger than the inlet pressure, which the valve must reject"
+  },
+  {
    "name": "Examples.Valve.LPGLetdown",
    "model": "Simulator.Examples.Valve.LPGLetdown"
   },

@@ -37,6 +37,32 @@ package Valve "Example of Simulating a Valve"
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Valve example where all the components are defined, material stream &amp; valve specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://Simulator.UnitOperations.Valve\" style=\"font-size: 12px;\">Valve</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div><b>Pressure:</b>&nbsp;202650 Pa</div><div><b>Temperature:</b>&nbsp;372 K</div><div><br></div><b>Valve Specification:</b>&nbsp;Pressure Drop: 101325 Pa</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;</div></body></html>"));
       end ValveSimulation;
 
+  model ValveFromDialog "Reducing the pressure of a hot liquid to 1 atm, with all the values entered in the dialogs"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+    Simulator.Examples.Valve.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 365, P_feed = 202650, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) annotation(
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Valve.MS S2(Nc = Nc, C = C) annotation(
+      Placement(visible = true, transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.UnitOperations.Valve B1(Nc = Nc, C = C, Spec = Simulator.Types.ValveSpec.OutletPressure, Pout_spec = 101325) annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
+  equation
+    connect(S1.Out, B1.In) annotation(
+      Line(points = {{-60, 0}, {-14, 0}}, color = {0, 70, 70}));
+    connect(B1.Out, S2.In) annotation(
+      Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet pressure of the <a href=\"modelica://Simulator.UnitOperations.Valve\">Valve</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
+<p><b>Component system:</b> methanol, ethanol, water (Raoult's law)<br><b>Feed:</b> 100 mol/s at 365 K and 202650 Pa (liquid), mole fractions 0.33, 0.33, 0.34<br><b>Valve:</b> <code>Spec = OutletPressure</code>, <code>Pout_spec = 101325</code> Pa</p>
+<p><b>Result:</b> 4.5 % of the liquid evaporates and the stream cools to 351.1 K.</p>
+<p>To give the pressure drop instead, choose <code>PressureDrop</code> in <code>Spec</code>.</p></body></html>"));
+  end ValveFromDialog;
+
   model MSSRK "Extension of MaterialStream with Soave-Redlich-Kwong"
     extends Simulator.Streams.MaterialStream;
     extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong;

@@ -735,8 +735,9 @@ LMTDf = LMTD;
 end if;
 //=====================================================================================================
 //Specific Heat Routine for Hot-Inlet
+//LiqCpId itself keeps to the fitted range and takes the ideal gas value for a dissolved gas (T >= Tc), as the streams do
 for i in 1:Nc loop
-Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Thin, 0.99 * C[i].Tc), C[i].Tc, C[i].VapCp, C[i].LiqCpT);
+Cph_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, Thin, C[i].Tc, C[i].VapCp, C[i].LiqCpT);
 Cph_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Thin);
 end for;
 //==================================================================================================
@@ -749,7 +750,7 @@ end for;
  
 //Specific Heat Routine for Cold-Inlet
 for i in 1:Nc loop
-Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, min(Tcin, 0.99 * C[i].Tc), C[i].Tc, C[i].VapCp, C[i].LiqCpT);
+Cpc_pc[2, i] = ThermodynamicFunctions.LiqCpId(C[i].LiqCp, Tcin, C[i].Tc, C[i].VapCp, C[i].LiqCpT);
 Cpc_pc[3, i] = ThermodynamicFunctions.VapCpId(C[i].VapCp, Tcin);
 end for;
 

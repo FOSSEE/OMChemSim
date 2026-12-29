@@ -1,7 +1,7 @@
 {
  "test": "HeatExchangerChecks.GasInShell",
  "model": "HeatExchangerChecks.GasInShell",
- "created": "2026-12-26T01:22:45",
+ "created": "2026-12-28T20:38:47",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -51,7 +51,7 @@
    "end": 75.5425835956
   },
   "B1.Cpc_pc[2,1]": {
-   "end": 85.039763624
+   "end": 29.1320055316
   },
   "B1.Cpc_pc[2,2]": {
    "end": 165.417364105
@@ -90,10 +90,10 @@
    "end": 0.0
   },
   "B1.Cph_pc[2,1]": {
-   "end": 85.039763624
+   "end": 29.3333057314
   },
   "B1.Cph_pc[2,2]": {
-   "end": 165.417364105
+   "end": 41.9008980881
   },
   "B1.Cph_pc[2,3]": {
    "end": 77.4455998701

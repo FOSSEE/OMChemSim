@@ -196,6 +196,36 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     assert(abs(B1.rho_c / 998.8 - 1) < 0.01, "Water density " + String(B1.rho_c) + " kg/m3");
   end MixtureDensity;
 
+  model DissolvedGas "Liquid n-hexane with 5 mol% dissolved methane (T > Tc) in the tubes: heat capacity as in the streams, 199 kJ/(kmol.K) (methane counted 827 instead of 36 before)"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methane c1;
+    parameter data.Nhexane c6;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {c1, c6, wat};
+    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Design", TubeFluid = Simulator.Types.TubeSideFluid.Hot);
+    Real CpRef(unit = "kJ/(kmol.K)") "Methane as an ideal gas, n-hexane as a liquid";
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+    S1.T = 330;
+    S1.P = 120e5;
+    S1.F_p[1] = 300;
+    S1.x_pc[1, :] = {0.05, 0.95, 0};
+    S2.T = 295;
+    S2.P = 5e5;
+    S2.F_p[1] = 1500;
+    S2.x_pc[1, :] = {0, 0, 1};
+    CpRef = 0.05 * Simulator.Files.ThermodynamicFunctions.VapCpId(c1.VapCp, 330) + 0.95 * Simulator.Files.ThermodynamicFunctions.Correlation(c6.LiqCp, 330) / 1000;
+    assert(S1.xvap < 1e-6 and S3.xvap < 1e-6, "The hot stream must be liquid");
+    assert(abs(B1.Cphin / CpRef - 1) < 1e-6, "Heat capacity " + String(B1.Cphin) + " kJ/(kmol.K), expected " + String(CpRef));
+    assert(abs(B1.Cphin / S1.Cp_p[2] - 1) < 1e-6, "Heat capacity " + String(B1.Cphin) + " kJ/(kmol.K), in the stream " + String(S1.Cp_p[2]));
+  end DissolvedGas;
+
   model MisspeltMode "Heat exchanger with Mode = \"Counter Current\": was silently co-current (or short of equations) before; must now be rejected"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));
   end MisspeltMode;

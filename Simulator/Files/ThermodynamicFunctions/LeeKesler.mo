@@ -86,7 +86,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
         fhi := residual(reference, Tr, Pr, hi);
       end while;
     else
-      hi := max(10, 2 * Tr / max(Pr, 1e-12));
+      hi := max(10, 2 * Tr / max(Pr, 1e-70));
       fhi := residual(reference, Tr, Pr, hi);
       while fhi <= 0 and hi < 1e7 loop
         hi := hi * 10;
@@ -225,7 +225,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     xn := if sum(x) > 1e-12 then x / sum(x) else xfallback / sum(xfallback);
     (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T);
     (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, xn, eta);
-    (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+    (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-60) / Pcm, wm, liquid);
     zcm := 0.2905 - 0.085 * wm;
     W := Tcm * Vcm ^ eta;
 //ln phi_i = d(n ln phi_m)/dn_i through Tcm, Pcm and wm at fixed T, P:
@@ -256,7 +256,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     if sum(x) > 1e-12 then
       (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T);
       (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, x / sum(x), 0.25);
-      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-60) / Pcm, wm, liquid);
       H := R * Tcm * h;
       S := R * s;
     else
@@ -280,7 +280,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     if sum(x) > 1e-12 then
       Vc := {(0.2905 - 0.085 * w[i]) * R * Tc[i] / Pc[i] for i in 1:Nc};
       (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tc, Vc, w, ones(Nc, Nc), x / sum(x), 1);
-      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-6) / Pcm, wm, liquid);
+      (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-60) / Pcm, wm, liquid);
       H := R * Tcm * h;
       S := R * s;
     else
@@ -288,6 +288,65 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
       S := 0;
     end if;
   end departureLK;
+
+  function pureSaturationLKP "Saturation pressure of a pure component at T with LKP"
+    extends Modelica.Icons.Function;
+    input Real Tc, Pc, Vc, w, MW;
+    input Boolean H2;
+    input Real T;
+    output Real Psat(unit = "Pa") "Saturation pressure, 1e12 Pa if there is none";
+    output Real K "Fugacity coefficient of the liquid / of the vapour at Psat";
+    output Boolean converged "false: none, T is at or above the critical temperature";
+  protected
+    Real Tce[1], Vce[1], we[1], Tcm, Pcm, Vcm, wm, v[1, 1], t[1, 1], zL, zV, lL, lV, h, s, dw, dl, lo, hi, Pn;
+  algorithm
+    Psat := Pc * exp(5.373 * (1 + w) * (1 - Tc / T));
+    K := 1;
+    converged := false;
+    (Tce, Vce, we) := effective(1, {Tc}, {Vc}, {w}, {MW}, {H2}, T);
+    (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(1, Tce, Vce, we, {{1}}, {1}, 0.25);
+    if T < Tcm then
+      lo := 0;
+      hi := 0;
+      for it in 1:200 loop
+        (zL, lL, h, s, dw) := corresponding(T / Tcm, Psat / Pcm, wm, true);
+        (zV, lV, h, s, dw) := corresponding(T / Tcm, Psat / Pcm, wm, false);
+        if zV - zL < 1e-7 * abs(zV) then
+//One phase only: a dense fluid is above the saturation pressure, a light one below it
+          if zV * T / Psat < 0.3 * Tcm / Pcm then
+            hi := Psat;
+            Pn := if lo > 0 then sqrt(lo * hi) else 0.95 * Psat;
+          else
+            lo := Psat;
+            Pn := if hi > 0 then sqrt(lo * hi) else 1.05 * Psat;
+          end if;
+        else
+          dl := lL - lV;
+          K := exp(dl);
+          converged := abs(dl) < 1e-13 * max(1, abs(lL));
+          if dl > 0 then
+            lo := Psat;
+          else
+            hi := Psat;
+          end if;
+//Newton step in ln(P): d(ln phi)/d(ln P) = z - 1
+          Pn := Psat * exp(max(-2, min(2, dl / (zV - zL))));
+          if lo > 0 and hi > 0 and (Pn < lo or Pn > hi) then
+            Pn := sqrt(lo * hi);
+          end if;
+        end if;
+        if converged or lo > 0 and hi > 0 and hi - lo < 1e-15 * lo then
+          converged := true;
+          break;
+        end if;
+        Psat := Pn;
+      end for;
+    end if;
+    if not converged then
+      Psat := 1e12;
+      K := 1;
+    end if;
+  end pureSaturationLKP;
 
   function saturationLKP "Bubble (or dew) pressure of z at T with LKP, by successive substitution from Wilson K-values, avoiding the trivial solution"
     extends Modelica.Icons.Function;
@@ -307,6 +366,12 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     for i in 1:Nc loop
       W[i] := Pc[i] * exp(5.373 * (1 + w[i]) * (1 - Tc[i] / T));
     end for;
+    if Nc == 1 then
+//Pure component: K = 1 is the solution, not a sign of the trivial one
+      (Psat, S, converged) := pureSaturationLKP(Tc[1], Pc[1], Vc[1], w[1], MW[1], H2[1], T);
+      K := fill(S, Nc);
+      return;
+    end if;
     if bubble then
       Psat := sum(z .* W);
       u := z .* W / Psat;

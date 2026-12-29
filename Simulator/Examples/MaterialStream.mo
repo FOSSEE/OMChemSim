@@ -20,6 +20,42 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://Simulator.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;351 K</div></div></div></body></html>"));
       end TPflash;
 
+  model FeedFromDialog "Material Stream simulation with the feed conditions entered in the parameter dialog instead of equations"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Molar flow and mole fractions" annotation(
+      Placement(visible = true, transformation(origin = {0, 20}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.Mass, Fm_feed = 3190.16, FractionSpec = Simulator.Types.FractionBasis.Mass, z_feed = {0.33145, 0.47655, 0.192}) "The same stream in mass flow and mass fractions" annotation(
+      Placement(visible = true, transformation(origin = {0, -20}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.ComponentMolar, Fc_feed = {33, 33, 34}) "The same stream in molar flows of the components" annotation(
+      Placement(visible = true, transformation(origin = {0, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose conditions are entered in the dialog of the stream, tab <b>Feed</b>, instead of the equation section. S1 is the stream of <a href=\"modelica://Simulator.Examples.MaterialStream.TPflash\">TPflash</a>; S2 is the same stream given by its mass flow and mass fractions (rounded), and S3 by the molar flow of each component.</p></body></html>"));
+  end FeedFromDialog;
+
+  model FeedVapourFraction "Feed streams given by a vapour fraction and the pressure or the temperature"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Saturated liquid at 1 atm" annotation(
+      Placement(visible = true, transformation(origin = {0, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.5, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Half vaporised at 1 atm" annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 351, xvap_feed = 1, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Saturated vapour at 351 K" annotation(
+      Placement(visible = true, transformation(origin = {0, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose vapour mole fraction <code>xvap_feed</code> is given in the dialog, tab <b>Feed</b>. With <code>FlashSpec = PVF</code> the pressure is given and the temperature is calculated (S1: bubble point, S2: 50 % vapour); with <code>FlashSpec = TVF</code> the temperature is given and the pressure is calculated (S3: dew point).</p></body></html>"));
+  end FeedVapourFraction;
+
   model TVFflash"Material Stream simulation with temperature and vapor fraction flash specifications"
   
     import data = Simulator.Files.ChemsepDatabase;
@@ -261,6 +297,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
 <p>This is a package consisting of examples demonstrating different ways in which a material stream can be defined and simulated. Following are the different examples of material stream simulation which are available in this package:
 <ol>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.TPflash\" style=\"font-size: 12px;\">TPflash</a>: Created to simulate a material stream with Raoults Law when temperature and pressure conditions are known</li>
+<li><a href=\"modelica://Simulator.Examples.MaterialStream.FeedFromDialog\" style=\"font-size: 12px;\">FeedFromDialog</a>: Created to simulate material streams with Raoults Law whose temperature, pressure, flow and composition are entered in the parameter dialog</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.TVFflash\" style=\"font-size: 12px;\">TVFflash</a>: Created to simulate a material stream with Raoults Law when temperature and vapor phase mole fraction conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PVFflash\" style=\"font-size: 12px;\">PVFflash</a>: Created to simulate a material stream with Raoults Law when pressure and vapor phase mole fraction conditions are known</li>
 <li><a href=\"modelica://Simulator.Examples.MaterialStream.PHflash\" style=\"font-size: 12px;\">PHflash</a>: Created to simulate a material stream with Raoults Law when pressure and enthalpy conditions are known</li>

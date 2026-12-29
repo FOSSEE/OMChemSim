@@ -141,6 +141,57 @@ This completes the material stream package. Now click on ``Simulate`` button to 
  .. note::
  		 You can also find this example named ``CompositeMS`` in the ``Simulator`` library under ``Examples`` package.
 	 
+Entering the Feed Conditions in the Dialog
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Instead of writing equations, the conditions of a feed stream can be entered in its parameter dialog:
+
+ 1. Double click on the stream, for example ``S1``, and open the tab ``Feed``.
+
+ 2. Tick ``IsFeed``.
+
+ 3. Select in ``FlashSpec`` which two conditions are given, and enter them. The third one is calculated:
+
+    - ``PT``: pressure ``P_feed`` in Pa and temperature ``T_feed`` in K
+    - ``PVF``: pressure ``P_feed`` and vapour mole fraction ``xvap_feed``
+    - ``TVF``: temperature ``T_feed`` and vapour mole fraction ``xvap_feed``
+
+    A vapour fraction of 0 is a saturated liquid (bubble point), 1 a saturated vapour (dew point).
+
+ 4. Select in ``FlowSpec`` how the flow is given, and enter it:
+
+    - ``Molar``: total molar flow ``F_feed`` in mol/s
+    - ``Mass``: total mass flow ``Fm_feed`` in g/s
+    - ``ComponentMolar``: molar flow of each component, ``Fc_feed`` in mol/s
+    - ``ComponentMass``: mass flow of each component, ``Fmc_feed`` in g/s
+
+ 5. With a total flow, select mole or mass fractions in ``FractionSpec`` and enter one fraction for each component in
+    ``z_feed``. They must add up to 1. The flows of the components already give the composition.
+
+Components are always in the order of ``C``.
+
+The text view then shows ::
+
+	  Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 368, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5}) annotation( ...);
+
+and no equations are needed for ``S1``. The feed conditions also serve as its initial guesses, so ``Pg`` and the other
+guesses need not be given.
+
+The example ``MaterialStream.FeedVapourFraction`` has feeds with a given vapour fraction. Such a state does not exist above
+the critical point of the mixture. With a given temperature the stream then stops with a message; with a given pressure a
+warning appears at the start, and the search can take minutes before it fails. Near the critical point the calculation is
+slow, and two temperatures or pressures can have the same vapour fraction, of which one is found. A pure component boils at
+one temperature, so for example wet steam can only be given by its vapour fraction, not with ``PT``.
+
+ .. note::
+ 		 Do not tick ``IsFeed`` for a stream whose inlet is connected to a unit operation, and do not give equations for
+ 		 the same stream as well: the model would have more equations than unknowns. For other flash specifications, such
+ 		 as the pressure and the enthalpy, use the equation section.
+
+ .. warning::
+ 		 In the equation section, ``S1.xvap = 0`` or ``S1.xvap = 1`` does not give the bubble or dew point: every subcooled
+ 		 liquid has a vapour fraction of 0 and every superheated vapour of 1. Write ``S1.P = S1.Pbubl`` or
+ 		 ``S1.P = S1.Pdew`` instead, or use ``FlashSpec`` in the dialog.
+
 Energy Stream
 -----------------
 

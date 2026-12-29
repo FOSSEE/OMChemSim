@@ -431,6 +431,140 @@
    "model": "Simulator.Examples.MaterialStream.TPflash"
   },
   {
+   "name": "Examples.MaterialStream.FeedFromDialog",
+   "model": "Simulator.Examples.MaterialStream.FeedFromDialog"
+  },
+  {
+   "name": "Examples.MaterialStream.FeedVapourFraction",
+   "model": "Simulator.Examples.MaterialStream.FeedVapourFraction"
+  },
+  {
+   "name": "FeedChecks.SameAsEquations",
+   "model": "FeedChecks.SameAsEquations",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.HighPressure",
+   "model": "FeedChecks.HighPressure",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.HotHighPressure",
+   "model": "FeedChecks.HotHighPressure",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.RoundedFractions",
+   "model": "FeedChecks.RoundedFractions",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.VapourFractionRaoult",
+   "model": "FeedChecks.VapourFractionRaoult",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.VapourFractionPR",
+   "model": "FeedChecks.VapourFractionPR",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.WetSteam",
+   "model": "FeedChecks.WetSteam",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.UpperDewPoint",
+   "model": "FeedChecks.UpperDewPoint",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.WrongVapourFraction",
+   "model": "FeedChecks.WrongVapourFraction",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: vapour fraction of 1.2, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.AboveCritical",
+   "model": "FeedChecks.AboveCritical",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: vapour fraction given at a temperature above the critical point, where no such state exists"
+  },
+  {
+   "name": "FeedChecks.WrongSum",
+   "model": "FeedChecks.WrongSum",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the fractions of the feed add up to 0.99, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.NoComposition",
+   "model": "FeedChecks.NoComposition",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: feed without a composition, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.WrongFlow",
+   "model": "FeedChecks.WrongFlow",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the mass flow is entered but the molar flow selected, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.OneComponentAbsent",
+   "model": "FeedChecks.OneComponentAbsent",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.NoComponentFlows",
+   "model": "FeedChecks.NoComponentFlows",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: component mass flows entered but molar flows selected, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.NegativeFlow",
+   "model": "FeedChecks.NegativeFlow",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: negative flow of a component, which the stream must reject"
+  },
+  {
    "name": "Examples.MaterialStream.TVFflash",
    "model": "Simulator.Examples.MaterialStream.TVFflash"
   },
@@ -1662,6 +1796,34 @@
    "model": "WilsonChecks.Volumes",
    "files": [
     "Tests/regression/models/WilsonChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.WaterPR",
+   "model": "SaturationChecks.WaterPR",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.WaterSRK",
+   "model": "SaturationChecks.WaterSRK",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.WaterLKP",
+   "model": "SaturationChecks.WaterLKP",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.ColdDewPoint",
+   "model": "SaturationChecks.ColdDewPoint",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
    ]
   },
   {

@@ -189,8 +189,8 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
     xn := if sum(x) > 1e-12 then x / sum(x) else xfallback / sum(xfallback);
     (am, dam, ax, bm, b) := mixture(eos, Nc, Tc, Pc, w, kij, xn, T);
-    A := am * max(P, 1e-6) / (R * T) ^ 2;
-    B := bm * max(P, 1e-6) / (R * T);
+    A := am * max(P, 1e-60) / (R * T) ^ 2;
+    B := bm * max(P, 1e-60) / (R * T);
     Z := compressibility(eos, A, B, liquid);
     L := log((Z + sigma * B) / (Z + epsilon * B));
     for i in 1:Nc loop
@@ -215,8 +215,8 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
     if sum(x) > 1e-12 then
       (am, dam, ax, bm, b) := mixture(eos, Nc, Tc, Pc, w, kij, x / sum(x), T);
-      A := am * max(P, 1e-6) / (R * T) ^ 2;
-      B := bm * max(P, 1e-6) / (R * T);
+      A := am * max(P, 1e-60) / (R * T) ^ 2;
+      B := bm * max(P, 1e-60) / (R * T);
       Z := compressibility(eos, A, B, liquid);
       L := log((Z + sigma * B) / (Z + epsilon * B));
       H := R * T * (Z - 1) + (T * dam - am) / (d * bm) * L;
@@ -226,6 +226,66 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
       S := 0;
     end if;
   end departure;
+
+  function pureSaturation "Saturation pressure of a pure component at T"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Real Tc, Pc, w, T;
+    output Real Psat(unit = "Pa") "Saturation pressure, 1e12 Pa if there is none";
+    output Real K "Fugacity coefficient of the liquid / of the vapour at Psat";
+    output Boolean converged "false: none, T is at or above the critical temperature";
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real a, da, ax[1], b, bi[1], ZL, ZV, dl, lo, hi, Pn, phL[1], phV[1];
+  algorithm
+    Psat := Pc * exp(5.373 * (1 + w) * (1 - Tc / T));
+    K := 1;
+    converged := false;
+    if T < Tc then
+      (a, da, ax, b, bi) := mixture(eos, 1, {Tc}, {Pc}, {w}, {{0}}, {1}, T);
+      lo := 0;
+      hi := 0;
+      for it in 1:200 loop
+        ZL := compressibility(eos, a * Psat / (R * T) ^ 2, b * Psat / (R * T), true);
+        ZV := compressibility(eos, a * Psat / (R * T) ^ 2, b * Psat / (R * T), false);
+        if ZV - ZL < 1e-7 * ZV then
+//One phase only: a dense fluid is above the saturation pressure, a light one below it
+          if ZV * R * T / Psat < 0.32 * R * Tc / Pc then
+            hi := Psat;
+            Pn := if lo > 0 then sqrt(lo * hi) else 0.95 * Psat;
+          else
+            lo := Psat;
+            Pn := if hi > 0 then sqrt(lo * hi) else 1.05 * Psat;
+          end if;
+        else
+          phL := lnPhi(eos, 1, {Tc}, {Pc}, {w}, {{0}}, {1}, {1}, T, Psat, true);
+          phV := lnPhi(eos, 1, {Tc}, {Pc}, {w}, {{0}}, {1}, {1}, T, Psat, false);
+          dl := phL[1] - phV[1];
+          K := exp(dl);
+          converged := abs(dl) < 1e-13 * max(1, abs(phL[1]));
+          if dl > 0 then
+            lo := Psat;
+          else
+            hi := Psat;
+          end if;
+//Newton step in ln(P): d(ln phi)/d(ln P) = Z - 1
+          Pn := Psat * exp(max(-2, min(2, dl / (ZV - ZL))));
+          if lo > 0 and hi > 0 and (Pn < lo or Pn > hi) then
+            Pn := sqrt(lo * hi);
+          end if;
+        end if;
+        if converged or lo > 0 and hi > 0 and hi - lo < 1e-15 * lo then
+          converged := true;
+          break;
+        end if;
+        Psat := Pn;
+      end for;
+    end if;
+    if not converged then
+      Psat := 1e12;
+      K := 1;
+    end if;
+  end pureSaturation;
 
   function saturation "Bubble (or dew) pressure of z at T by successive substitution from Wilson K-values, avoiding the trivial solution"
     extends Modelica.Icons.Function;
@@ -246,6 +306,12 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     for i in 1:Nc loop
       W[i] := Pc[i] * exp(5.373 * (1 + w[i]) * (1 - Tc[i] / T));
     end for;
+    if Nc == 1 then
+//Pure component: K = 1 is the solution, not a sign of the trivial one
+      (Psat, S, converged) := pureSaturation(eos, Tc[1], Pc[1], w[1], T);
+      K := fill(S, Nc);
+      return;
+    end if;
 //Accelerated; if that finds nothing, once more without extrapolation, which can step over a
 //saturation point close to the highest temperature of the two-phase region
     for accelerate in {true, false} loop

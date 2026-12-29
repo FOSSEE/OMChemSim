@@ -9,9 +9,10 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   //    phi_i   : vapour fugacity coefficient, Redlich-Kwong equation of state
   //  The bubble- and dew-point quantities are computed with the same model, so
   //  the phase-region test of the stream agrees with its flash K-values.
-  //  Enthalpy, entropy and heat capacity are ideal (residual terms are zero).
+  //  Enthalpy, entropy and heat capacity: ideal gas + Lee-Kesler departure.
   //====================================================================
   import Simulator.Files.ThermodynamicFunctions.*;
+  import Simulator.Files.ThermodynamicFunctions.LeeKesler.{departureLK, heatCapacityLK};
   import Simulator.Files.ThermodynamicFunctions.GraysonStreed.{activity, flash, upperBoundary, dewPoint};
   parameter Integer Nc "Number of components";
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
@@ -20,6 +21,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   parameter Real V_c[Nc](each unit = "cm3/mol") = C.ChaoSeadLV * 1000 "Liquid molar volume (ChemSep, converted from m3/kmol)";
   parameter Real T_c[Nc] = C.Tc;
   parameter Real Pc_c[Nc] = C.Pc;
+  parameter Real AF_c[Nc] = C.AF "Acentric factors for the Lee-Kesler departures";
   parameter Integer Kind_c[Nc] = {if Modelica.Utilities.Strings.isEqual(C[i].CAS, "1333-74-0") then 1 elseif Modelica.Utilities.Strings.isEqual(C[i].CAS, "74-82-8") then 2 else 0 for i in 1:Nc} "Correlation set: 0 general, 1 hydrogen, 2 methane";
   //====================================================================
   //Variables shared with the material stream
@@ -35,6 +37,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   //Internal variables
   Real Kbubl_c[Nc], Kdew_c[Nc] "K-values at the bubble and dew point of the feed";
   Real Pbublc(unit = "Pa"), Pdewc(unit = "Pa") "Upper limit of the two-phase region (bubble point, or upper dew point if retrograde) and dew point of the feed x_pc[1, :] at T";
+  Real HdepL, HdepV "Enthalpy departures of liquid and vapour", SdepL, SdepV "Entropy departures";
   Boolean bublok, dewok "Upper limit and dew point found";
 equation
 //Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
@@ -60,9 +63,20 @@ equation
     gmadew_c[i] = Kdew_c[i] * Pdewc / Pvap_c[i];
     phivapdew_c[i] = 1;
   end for;
-  Cpres_p[:] = zeros(3);
-  Hres_p[:] = zeros(3);
-  Sres_p[:] = zeros(3);
+//Enthalpy, entropy and heat capacity: ideal gas + Lee-Kesler departure, as in DWSIM. The stream's liquid component
+//properties are ideal gas - heat of vaporisation (enthalpy), ideal gas at Psat - heat of vaporisation / T (entropy)
+//and the liquid correlation (heat capacity), so those terms are taken out again here.
+  (HdepL, SdepL) = departureLK(Nc, T_c, Pc_c, AF_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+  (HdepV, SdepV) = departureLK(Nc, T_c, Pc_c, AF_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
+  Hres_p[1] = 0;
+  Sres_p[1] = 0;
+  Cpres_p[1] = 0;
+  Hres_p[2] = HdepL + sum(x_pc[2, i] * HV(C[i].HOV, C[i].Tc, T) for i in 1:Nc);
+  Sres_p[2] = SdepL + sum(x_pc[2, i] * (HV(C[i].HOV, C[i].Tc, T) / T + Modelica.Constants.R * log(Pvap_c[i] / P)) for i in 1:Nc);
+  Cpres_p[2] = heatCapacityLK(Nc, T_c, Pc_c, AF_c, {x_pc[2, i] for i in 1:Nc}, T, P, true) + sum(x_pc[2, i] * (VapCpId(C[i].VapCp, T) - LiqCpId(C[i].LiqCp, T, C[i].Tc, C[i].VapCp, C[i].LiqCpT)) for i in 1:Nc);
+  Hres_p[3] = HdepV;
+  Sres_p[3] = SdepV;
+  Cpres_p[3] = heatCapacityLK(Nc, T_c, Pc_c, AF_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   annotation(
     Documentation(info = "<html><head></head><body>
 <p>Grayson-Streed (Chao-Seader) property package: K<sub>i</sub> = &nu;<sub>i</sub>&middot;&gamma;<sub>i</sub>/&phi;<sub>i</sub>.</p>
@@ -73,6 +87,6 @@ equation
 </ul>
 <p>The acentric factor, solubility parameter and liquid volume default to the ChemSep Chao-Seader data (ChaoSeadAF, ChaoSeadSP in (J/m<sup>3</sup>)<sup>0.5</sup>, ChaoSeadLV); W_c, SP_c and V_c (cm<sup>3</sup>/mol) can be overridden.</p>
 <p>Bubble and dew point pressures come from the same model, so the phase-region test agrees with the flash. They are found by a search in pressure (<a href=\"modelica://Simulator.Files.ThermodynamicFunctions.GraysonStreed\">GraysonStreed functions</a>), which needs no initial guesses. Many mixtures with hydrogen have no bubble point; <code>Pbubl</code> is then 10<sup>12</sup> Pa. Above the critical temperature <code>Pbubl</code> can be an upper dew point (<code>retrograde</code> is true).</p>
-<p>Enthalpy, entropy and heat capacity are ideal (no residual terms).</p>
+<p>Enthalpy, entropy and heat capacity are those of the ideal gas plus the departures of the Lee-Kesler (1975) correlation for each phase, as in DWSIM (<a href=\"modelica://Simulator.Files.ThermodynamicFunctions.LeeKesler\">LeeKesler</a>, the same as in PengRobinsonLeeKesler). They use the ordinary acentric factors (AF), not those of the Chao-Seader data.</p>
 </body></html>"));
 end GraysonStreed;

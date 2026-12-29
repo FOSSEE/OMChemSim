@@ -173,6 +173,29 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     dlnphidw := (l1 - l0) / wh;
   end corresponding;
 
+  function fluidCp "(Cp - Cpig)/R of one fluid at Tr, Pr"
+    extends Modelica.Icons.Function;
+    input Boolean reference;
+    input Real Tr, Pr;
+    input Boolean liquid;
+    output Real cp;
+  protected
+    Real b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma, B, C, D, E, g, Vr, cv, PT, PV;
+  algorithm
+    (b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, beta, gamma) := constants(reference);
+    Vr := reducedVolume(reference, Tr, Pr, liquid);
+    B := b1 - b2 / Tr - b3 / Tr ^ 2 - b4 / Tr ^ 3;
+    C := c1 - c2 / Tr + c3 / Tr ^ 3;
+    D := d1 + d2 / Tr;
+    g := exp(-gamma / Vr ^ 2);
+    E := c4 / (2 * Tr ^ 3 * gamma) * (beta + 1 - (beta + 1 + gamma / Vr ^ 2) * g);
+    cv := 2 * (b3 + 3 * b4 / Tr) / (Tr ^ 2 * Vr) - 3 * c3 / (Tr ^ 3 * Vr ^ 2) - 6 * E;
+//dPr/dTr at constant Vr and dPr/dVr at constant Tr
+    PT := 1 / Vr * (1 + (b1 + b3 / Tr ^ 2 + 2 * b4 / Tr ^ 3) / Vr + (c1 - 2 * c3 / Tr ^ 3) / Vr ^ 2 + d1 / Vr ^ 5 - 2 * c4 / (Tr ^ 3 * Vr ^ 2) * (beta + gamma / Vr ^ 2) * g);
+    PV := -Tr / Vr ^ 2 * (1 + 2 * B / Vr + 3 * C / Vr ^ 2 + 6 * D / Vr ^ 5 + c4 / (Tr ^ 3 * Vr ^ 2) * (3 * beta + (5 - 2 * (beta + gamma / Vr ^ 2)) * gamma / Vr ^ 2) * g);
+    cp := cv - 1 - Tr * PT ^ 2 / PV;
+  end fluidCp;
+
   function effective "Critical constants used in the LKP mixing rules: hydrogen gets the effective (quantum-corrected) constants of Gunn, Chueh and Prausnitz"
     extends Modelica.Icons.Function;
     input Integer Nc;
@@ -305,6 +328,28 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
       S := 0;
     end if;
   end departureLK;
+
+  function heatCapacityLK "Lee-Kesler (1975) heat capacity departure from the ideal gas at T, P: the temperature derivative of the enthalpy of departureLK (zero for an absent phase)"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc];
+    input Real x[Nc], T, P;
+    input Boolean liquid;
+    output Real Cp(unit = "kJ/(kmol.K)");
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real Vc[Nc], Tcm, Pcm, Vcm, wm, v[Nc, Nc], t[Nc, Nc], cp0, cp1;
+  algorithm
+    if sum(x) > 1e-12 then
+      Vc := {(0.2905 - 0.085 * w[i]) * R * Tc[i] / Pc[i] for i in 1:Nc};
+      (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tc, Vc, w, ones(Nc, Nc), x / sum(x), 1);
+      cp0 := fluidCp(false, T / Tcm, max(P, 1e-60) / Pcm, liquid);
+      cp1 := fluidCp(true, T / Tcm, max(P, 1e-60) / Pcm, liquid);
+      Cp := R * (cp0 + wm / wh * (cp1 - cp0));
+    else
+      Cp := 0;
+    end if;
+  end heatCapacityLK;
 
   function pureSaturationLKP "Saturation pressure of a pure component at T with LKP"
     extends Modelica.Icons.Function;

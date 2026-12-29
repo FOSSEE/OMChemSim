@@ -89,6 +89,36 @@ package GraysonStreedChecks "Bubble and dew points and flash with Grayson-Streed
     assert(abs(S3.F_p[1] - 58.93617066) < 1e-4 and abs(S2.F_p[1] - 41.06382934) < 1e-4, "Wrong flows of the phases");
   end Separator;
 
+  model Energies "Enthalpy, entropy and heat capacity of the high-pressure separator feed: Lee-Kesler departures against an independent Python implementation"
+    extends Refinery;
+    MSGS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 320, P_feed = 50e5, F_feed = 100, z_feed = {0.45, 0.15, 0.05, 0.1, 0.05, 0.2});
+    Real Hig[2] "Ideal gas enthalpy with the composition of the liquid and the vapour", Cpig[2] "Ideal gas heat capacity";
+    MSGS A(Nc = Nc, C = C, IsFeed = true, T_feed = 400, P_feed = 20e5, F_feed = 1, z_feed = {0, 0, 0.2, 0.3, 0, 0.5}) "Subcooled liquid";
+    MSGS B(Nc = Nc, C = C, IsFeed = true, T_feed = 400.01, P_feed = 20e5, F_feed = 1, z_feed = {0, 0, 0.2, 0.3, 0, 0.5}) "The same, 0.01 K hotter";
+  equation
+    for p in 1:2 loop
+      Hig[p] = sum(S1.x_pc[p + 1, i] * Simulator.Files.ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, S1.T) for i in 1:Nc);
+      Cpig[p] = sum(S1.x_pc[p + 1, i] * Simulator.Files.ThermodynamicFunctions.VapCpId(C[i].VapCp, S1.T) for i in 1:Nc);
+    end for;
+    assert(abs(S1.H_p[2] - Hig[1] + 35227.4367) < 0.05 and abs(S1.H_p[3] - Hig[2] + 62.8456) < 0.001, "Wrong enthalpy departure");
+    assert(abs(S1.SdepL + 64.208654) < 1e-4 and abs(S1.SdepV + 0.287995) < 1e-5, "Wrong entropy departure");
+    assert(abs(S1.Cp_p[2] - Cpig[1] - 60.1646) < 1e-3 and abs(S1.Cp_p[3] - Cpig[2] - 0.657409) < 1e-5, "Wrong heat capacity departure");
+    assert(abs((B.H_p[1] - A.H_p[1]) / 0.01 / A.Cp_p[1] - 1) < 1e-3, "The heat capacity is not the temperature derivative of the enthalpy");
+  end Energies;
+
+  model RealFluids "Heat to take n-hexane from the liquid at 300 K, 30 bar to the vapour at 480 K, 5 bar, and methane at 100 bar from 250 to 400 K, against reference equations of state (CoolProp)"
+    extends Modelica.Icons.Example;
+    parameter data.Nhexane c6;
+    parameter data.Methane c1;
+    MSGS L(Nc = 1, C = {c6}, IsFeed = true, T_feed = 300, P_feed = 30e5, F_feed = 1, z_feed = {1});
+    MSGS V(Nc = 1, C = {c6}, IsFeed = true, T_feed = 480, P_feed = 5e5, F_feed = 1, z_feed = {1});
+    MSGS G1(Nc = 1, C = {c1}, IsFeed = true, T_feed = 250, P_feed = 100e5, F_feed = 1, z_feed = {1});
+    MSGS G2(Nc = 1, C = {c1}, IsFeed = true, T_feed = 400, P_feed = 100e5, F_feed = 1, z_feed = {1});
+  equation
+    assert(abs((V.H_p[1] - L.H_p[1]) / 62500 - 1) < 0.01, "Hexane: " + String(V.H_p[1] - L.H_p[1]) + " J/mol instead of about 62500");
+    assert(abs((G2.H_p[1] - G1.H_p[1]) / 7290 - 1) < 0.02 and abs(G1.Cp_p[1] / 66.9 - 1) < 0.02, "Methane: " + String(G2.H_p[1] - G1.H_p[1]) + " J/mol instead of about 7290");
+  end RealFluids;
+
   model Depropaniser "Propane and butane at 15 bar"
     extends Modelica.Icons.Example;
     parameter data.Propane prop;

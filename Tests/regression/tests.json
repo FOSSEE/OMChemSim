@@ -1827,6 +1827,20 @@
    ]
   },
   {
+   "name": "GraysonStreedChecks.Energies",
+   "model": "GraysonStreedChecks.Energies",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.RealFluids",
+   "model": "GraysonStreedChecks.RealFluids",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Depropaniser",
    "model": "GraysonStreedChecks.Depropaniser",
    "files": [

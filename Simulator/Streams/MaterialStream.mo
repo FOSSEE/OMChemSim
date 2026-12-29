@@ -11,10 +11,15 @@ model MaterialStream "Model representing Material Stream"
     Evaluate = true,
     choices(checkBox = true),
     Dialog(tab = "Feed"));
-  parameter Real T_feed(unit = "K") = 298.15 "Temperature" annotation(
-    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed));
+  parameter Simulator.Types.FlashSpec FlashSpec = Simulator.Types.FlashSpec.PT "Which two conditions are given; the third is calculated" annotation(
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed),
+    Evaluate = true);
   parameter Real P_feed(unit = "Pa") = 101325 "Pressure" annotation(
-    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed));
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.TVF));
+  parameter Real T_feed(unit = "K") = 298.15 "Temperature" annotation(
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.PVF));
+  parameter Real xvap_feed(unit = "1") = 0 "Vapour mole fraction: 0 saturated liquid (bubble point), 1 saturated vapour (dew point)" annotation(
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.PT));
   parameter Simulator.Types.FlowBasis FlowSpec = Simulator.Types.FlowBasis.Molar "Total flow and fractions, or the flow of each component" annotation(
     Dialog(tab = "Feed", group = "Flow", enable = IsFeed),
     Evaluate = true);
@@ -33,6 +38,11 @@ model MaterialStream "Model representing Material Stream"
     Dialog(tab = "Feed", group = "Composition (with a total flow)", enable = IsFeed and (FlowSpec == Simulator.Types.FlowBasis.Molar or FlowSpec == Simulator.Types.FlowBasis.Mass)));
   final parameter Real x_feed[Nc](each unit = "1") = if not IsFeed then fill(1 / Nc, Nc) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMolar then Simulator.Files.OtherFunctions.FeedComponents(Fc_feed) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMass then Simulator.Files.OtherFunctions.FeedComponents(Fmc_feed ./ C[:].MW) else Simulator.Files.OtherFunctions.FeedFractions(z_feed, C[:].MW, FractionSpec == Simulator.Types.FractionBasis.Mass) "Mole fractions of the feed";
   final parameter Real Fmol_feed(unit = "mol/s") = if not IsFeed then 60 elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMolar then sum(Fc_feed) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMass then sum(Fmc_feed ./ C[:].MW) else Simulator.Files.OtherFunctions.FeedFlow(F_feed, Fm_feed, FlowSpec == Simulator.Types.FlowBasis.Mass, x_feed, C[:].MW) "Molar flow of the feed";
+  final parameter Real Pg_feed(unit = "Pa") = if IsFeed and FlashSpec == Simulator.Types.FlashSpec.TVF then Simulator.GuessModels.FeedPressure(C[:].Tc, C[:].Pc, C[:].AF, x_feed, T_feed, xvap_feed) elseif IsFeed then P_feed else 101325 "Pressure guess";
+  final parameter Real Tg_feed(unit = "K") = if IsFeed and FlashSpec == Simulator.Types.FlashSpec.PVF then Simulator.GuessModels.FeedTemperature(C[:].Tc, C[:].Pc, C[:].AF, x_feed, P_feed, xvap_feed) elseif IsFeed then T_feed else 0 "Temperature guess";
+  final parameter Boolean TwoPhase_feed = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.PT and xvap_feed > 0 and xvap_feed < 1 "true: feed with a given vapour fraction between 0 and 1. It is in two phases, also when the bubble and dew points coincide (pure component)";
+  final parameter Boolean Liquid_feed = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.PT and xvap_feed <= 0 "true: feed given as saturated liquid";
+  final parameter Boolean Vapour_feed = IsFeed and FlashSpec <> Simulator.Types.FlashSpec.PT and xvap_feed >= 1 "true: feed given as saturated vapour";
   //Stream variables
   Real xmliq(unit = "1", start = xliqg, min = 0, max = 1) "Liquid Phase mass fraction";
   Real xmvap(unit = "1",start =xvapg, min = 0, max = 1) "Vapor Phase Mass fraction";
@@ -47,14 +57,25 @@ model MaterialStream "Model representing Material Stream"
     Placement(visible = true, transformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
 
 //The conditions of a feed are also its start values. (A component that is absent gets a trace: the guesses divide by them)
-  extends GuessModels.InitialGuess(Pg = if IsFeed then P_feed else 101325, Tguess = if IsFeed then T_feed else 0, Fg = if IsFeed then Fmol_feed else 60, zguess = if IsFeed then x_feed .+ 1e-4 else fill(1 / Nc, Nc));
+  extends GuessModels.InitialGuess(Pg = Pg_feed, Tguess = Tg_feed, Fg = if IsFeed then Fmol_feed else 60, zguess = if IsFeed then x_feed .+ 1e-4 else fill(1 / Nc, Nc));
 
 equation
 //Feed conditions from the dialog
   if IsFeed then
-    assert(T_feed > 0 and P_feed > 0, "Feed stream: the temperature T_feed (K) and the pressure P_feed (Pa) must be greater than 0.");
-    T = T_feed;
-    P = P_feed;
+    if FlashSpec == Simulator.Types.FlashSpec.PT then
+      assert(T_feed > 0 and P_feed > 0, "Feed stream: the temperature T_feed (K) and the pressure P_feed (Pa) must be greater than 0.");
+      T = T_feed;
+      P = P_feed;
+    else
+      if FlashSpec == Simulator.Types.FlashSpec.PVF then
+        P = P_feed;
+      else
+        T = T_feed;
+      end if;
+//Vapour fraction, or bubble and dew point for a fraction of 0 and 1
+      0 = Simulator.Files.OtherFunctions.FeedVapourFraction(xvap_feed, FlashSpec == Simulator.Types.FlashSpec.TVF, {x_pc[1, i] for i in 1:Nc}, C[:].Tc, K_c, T, P, Pbubl, Pdew, retrograde);
+      assert(P < 1e11 and not (Liquid_feed and retrograde), "Feed stream: no state with the vapour fraction " + String(xvap_feed) + " was found at this " + (if FlashSpec == Simulator.Types.FlashSpec.PVF then "pressure" else "temperature") + ". It may be above the critical point of the mixture.");
+    end if;
     F_p[1] = Fmol_feed;
     for i in 1:Nc loop
       x_pc[1, i] = x_feed[i];
@@ -86,12 +107,12 @@ equation
   //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
   //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
   //When Pbubl is an upper dew point (retrograde), the single phase at or above it is vapour.
-  if P >= Pbubl * (1 - 1e-7) and not retrograde then
+  if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then
 //below bubble point region
     xm_pc[3, :] = zeros(Nc);
     Fm_pc[1, :] = xm_pc[1, :] .* Fm_p[1];
     xm_pc[2, :] = xm_pc[1, :];
-  elseif P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) then
+  elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then
     for i in 1:Nc loop
       Fm_pc[:, i] = xm_pc[:, i] .* Fm_p[:];
     end for;
@@ -112,20 +133,20 @@ equation
   Fm_p[:] = F_p[:] .* MW_p[:];
 //Phase heat capacities, enthalpies and entropies: in PhaseProperties
 //Bubble and dew point pressures: in PhaseEquilibrium
-  if P >= Pbubl * (1 - 1e-7) and not retrograde then
+  if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then
 //below bubble point region
     x_pc[3, :] = zeros(Nc);
 //    sum(x_pc[2, :]) = 1;
     F_p[3] = 0;
     x_pc[2, :] = x_pc[1, :];
-  elseif P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) then
+  elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then
 //VLE region
     for i in 1:Nc loop
       x_pc[3, i] = K_c[i] * x_pc[2, i];
       x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
     end for;
     //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
-    xvap = Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, {x_pc[1, i] for i in 1:Nc}, K_c);
+    xvap = if TwoPhase_feed then xvap_feed else Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, {x_pc[1, i] for i in 1:Nc}, K_c);
 //sum y = 1
   else
 //above dew point region

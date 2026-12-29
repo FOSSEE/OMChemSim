@@ -149,7 +149,13 @@ Instead of writing equations, the conditions of a feed stream can be entered in 
 
  2. Tick ``IsFeed``.
 
- 3. Enter the temperature ``T_feed`` in K and the pressure ``P_feed`` in Pa.
+ 3. Select in ``FlashSpec`` which two conditions are given, and enter them. The third one is calculated:
+
+    - ``PT``: pressure ``P_feed`` in Pa and temperature ``T_feed`` in K
+    - ``PVF``: pressure ``P_feed`` and vapour mole fraction ``xvap_feed``
+    - ``TVF``: temperature ``T_feed`` and vapour mole fraction ``xvap_feed``
+
+    A vapour fraction of 0 is a saturated liquid (bubble point), 1 a saturated vapour (dew point).
 
  4. Select in ``FlowSpec`` how the flow is given, and enter it:
 
@@ -170,10 +176,21 @@ The text view then shows ::
 and no equations are needed for ``S1``. The feed conditions also serve as its initial guesses, so ``Pg`` and the other
 guesses need not be given.
 
+The example ``MaterialStream.FeedVapourFraction`` has feeds with a given vapour fraction. Such a state does not exist above
+the critical point of the mixture. With a given temperature the stream then stops with a message; with a given pressure a
+warning appears at the start, and the search can take minutes before it fails. Near the critical point the calculation is
+slow, and two temperatures or pressures can have the same vapour fraction, of which one is found. A pure component boils at
+one temperature, so for example wet steam can only be given by its vapour fraction, not with ``PT``.
+
  .. note::
  		 Do not tick ``IsFeed`` for a stream whose inlet is connected to a unit operation, and do not give equations for
- 		 the same stream as well: the model would have more equations than unknowns. For other flash specifications than
- 		 temperature and pressure, use the equation section.
+ 		 the same stream as well: the model would have more equations than unknowns. For other flash specifications, such
+ 		 as the pressure and the enthalpy, use the equation section.
+
+ .. warning::
+ 		 In the equation section, ``S1.xvap = 0`` or ``S1.xvap = 1`` does not give the bubble or dew point: every subcooled
+ 		 liquid has a vapour fraction of 0 and every superheated vapour of 1. Write ``S1.P = S1.Pbubl`` or
+ 		 ``S1.P = S1.Pdew`` instead, or use ``FlashSpec`` in the dialog.
 
 Energy Stream
 -----------------

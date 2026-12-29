@@ -435,6 +435,10 @@
    "model": "Simulator.Examples.MaterialStream.FeedFromDialog"
   },
   {
+   "name": "Examples.MaterialStream.FeedVapourFraction",
+   "model": "Simulator.Examples.MaterialStream.FeedVapourFraction"
+  },
+  {
    "name": "FeedChecks.SameAsEquations",
    "model": "FeedChecks.SameAsEquations",
    "files": [
@@ -461,6 +465,52 @@
    "files": [
     "Tests/regression/models/FeedChecks.mo"
    ]
+  },
+  {
+   "name": "FeedChecks.VapourFractionRaoult",
+   "model": "FeedChecks.VapourFractionRaoult",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.VapourFractionPR",
+   "model": "FeedChecks.VapourFractionPR",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.WetSteam",
+   "model": "FeedChecks.WetSteam",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.UpperDewPoint",
+   "model": "FeedChecks.UpperDewPoint",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.WrongVapourFraction",
+   "model": "FeedChecks.WrongVapourFraction",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: vapour fraction of 1.2, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.AboveCritical",
+   "model": "FeedChecks.AboveCritical",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: vapour fraction given at a temperature above the critical point, where no such state exists"
   },
   {
    "name": "FeedChecks.WrongSum",

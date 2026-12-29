@@ -6,3 +6,5 @@ AbsorberProfile
 WilsonBubbleTemperature
 KeepStart
 KeepStartDerivative
+FeedTemperature
+FeedPressure

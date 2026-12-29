@@ -38,6 +38,24 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
       Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose conditions are entered in the dialog of the stream, tab <b>Feed</b>, instead of the equation section. S1 is the stream of <a href=\"modelica://Simulator.Examples.MaterialStream.TPflash\">TPflash</a>; S2 is the same stream given by its mass flow and mass fractions (rounded), and S3 by the molar flow of each component.</p></body></html>"));
   end FeedFromDialog;
 
+  model FeedVapourFraction "Feed streams given by a vapour fraction and the pressure or the temperature"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Saturated liquid at 1 atm" annotation(
+      Placement(visible = true, transformation(origin = {0, 40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.5, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Half vaporised at 1 atm" annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 351, xvap_feed = 1, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Saturated vapour at 351 K" annotation(
+      Placement(visible = true, transformation(origin = {0, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose vapour mole fraction <code>xvap_feed</code> is given in the dialog, tab <b>Feed</b>. With <code>FlashSpec = PVF</code> the pressure is given and the temperature is calculated (S1: bubble point, S2: 50 % vapour); with <code>FlashSpec = TVF</code> the temperature is given and the pressure is calculated (S3: dew point).</p></body></html>"));
+  end FeedVapourFraction;
+
   model TVFflash"Material Stream simulation with temperature and vapor fraction flash specifications"
   
     import data = Simulator.Files.ChemsepDatabase;

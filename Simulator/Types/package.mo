@@ -3,6 +3,11 @@ within Simulator;
 package Types "Choices for the options of unit operations (enumerations)"
   extends Modelica.Icons.TypesPackage;
 
+  type FlashSpec = enumeration(
+      PT "Pressure and temperature",
+      PVF "Pressure and vapour mole fraction",
+      TVF "Temperature and vapour mole fraction") "Which two quantities fix the state of a feed stream";
+
   type FlowBasis = enumeration(
       Molar "Molar flow, mol/s",
       Mass "Mass flow, g/s",

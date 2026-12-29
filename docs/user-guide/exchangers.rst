@@ -23,15 +23,24 @@ The above variables have been declared of type parameter Real.
 During simulation, their values can specified directly under Heater Specifications by double clicking on the heater model instance.
 
 
-In addition to the above parameters, any one additional variable from the below list must be provided for the model to simulate successfully:
+In addition, one value at the outlet must be given. Choose which one in ``Spec`` (group Outlet Specification) and enter it below it:
 
- - Outlet Temperature ``Tout``
- - Temperature Increase ``Tdel``
- - Heat Added ``Q``
- - Outlet Stream Vapor Phase Mole Fraction ``xvapout``
+ - ``OutletTemperature``: Outlet Temperature ``Tout_spec`` (K)
+ - ``TemperatureChange``: Temperature Increase ``Tdel_spec`` (K)
+ - ``HeatDuty``: Heat Added ``Q_spec`` (W)
+ - ``VapourFraction``: Outlet Stream Vapor Phase Mole Fraction ``xvapout_spec`` (0 is the bubble point, 1 the dew point)
+ - ``Equation`` (default): one of the variables ``Tout``, ``Tdel``, ``Q`` or ``xvapout`` is given in the equation section, as in the example below
 
-These variables are declared of type Real.
-During simulation, value of one of these variables need to be defined in the equation section.
+Do not give an equation as well when a value is chosen in ``Spec``.
+
+For ``VapourFraction`` the heater calculates the bubble and dew points at the outlet. With a thermodynamic package other than Raoult's law, redeclare ``State`` with a model that extends ``Simulator.Files.Models.MixtureState`` and the same package as the streams ::
+
+        model StateNRTL
+          extends Simulator.Files.Models.MixtureState;
+          extends Simulator.Files.ThermodynamicPackages.NRTL;
+        end StateNRTL;
+
+In the example ``Heater.HeaterFromDialog`` all the values are entered in the dialogs.
 
 Simulating a Heater
 ~~~~~~~~~~~~~~~~~~~

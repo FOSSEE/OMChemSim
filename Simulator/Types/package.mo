@@ -3,6 +3,13 @@ within Simulator;
 package Types "Choices for the options of unit operations (enumerations)"
   extends Modelica.Icons.TypesPackage;
 
+  type ThermalSpec = enumeration(
+      Equation "Given by an equation in the model, or through the energy stream",
+      OutletTemperature "Outlet temperature",
+      TemperatureChange "Temperature increase (heater)",
+      HeatDuty "Heat added (heater)",
+      VapourFraction "Vapour mole fraction of the outlet") "Which value fixes the outlet of a heater";
+
   type FlashSpec = enumeration(
       PT "Pressure and temperature",
       PVF "Pressure and vapour mole fraction",

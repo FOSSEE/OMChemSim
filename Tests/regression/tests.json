@@ -427,6 +427,56 @@
    "model": "Simulator.Examples.Heater.HeaterSimulation"
   },
   {
+   "name": "Examples.Heater.HeaterFromDialog",
+   "model": "Simulator.Examples.Heater.HeaterFromDialog"
+  },
+  {
+   "name": "HeaterChecks.FourSpecs",
+   "model": "HeaterChecks.FourSpecs",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ]
+  },
+  {
+   "name": "HeaterChecks.BubbleDew",
+   "model": "HeaterChecks.BubbleDew",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ]
+  },
+  {
+   "name": "HeaterChecks.VapourFractionNRTL",
+   "model": "HeaterChecks.VapourFractionNRTL",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ]
+  },
+  {
+   "name": "HeaterChecks.Water",
+   "model": "HeaterChecks.Water",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ]
+  },
+  {
+   "name": "HeaterChecks.WrongState",
+   "model": "HeaterChecks.WrongState",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the streams use NRTL and the State model of the heater Raoult's law, which the heater must reject"
+  },
+  {
+   "name": "HeaterChecks.NoTemperature",
+   "model": "HeaterChecks.NoTemperature",
+   "files": [
+    "Tests/regression/models/HeaterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no value for the outlet temperature, which the heater must reject"
+  },
+  {
    "name": "Examples.MaterialStream.TPflash",
    "model": "Simulator.Examples.MaterialStream.TPflash"
   },

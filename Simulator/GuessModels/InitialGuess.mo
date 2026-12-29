@@ -49,20 +49,14 @@ model InitialGuess
     initial equation
 //Guessed composition, normalised so that it sums to 1
       xguess = zguess / sum(zguess);
-//Initial guess for tray temperature
-      if Tguess > 0 then
-//Given by the user
-        Temp = Tguess;
-      elseif HalfVapourGuess then
-//Between the bubble and dew temperatures; unlike their average it is not pulled far down by a supercritical component
-        Temp = Simulator.GuessModels.HalfVapourTemperature(C[:].VP, xguess, Pg, Tbg, Tdg);
-      else
-        Temp = (Tbg + Tdg) / 2;
-      end if;
-//Generation of Dew Temperatures for DC_guess
-      Pg = 1 / sum(xguess[:] ./ Psatdg);
-//Generation of Bubble Temperature for DC guess-(Temperatures)
-      Pg = sum(xguess[:] .* Psatbg[:]);
+//If-expressions, not if-equations: OpenModelica would evaluate the condition while translating, and Tguess (the
+//temperature of a feed) could not be changed between two runs
+//Guessed temperature: given by the user; or, with HalfVapourGuess, between the bubble and dew temperatures (unlike
+//their average it is not pulled far down by a supercritical component); or their average
+      Temp = if Tguess > 0 then Tguess elseif HalfVapourGuess then Simulator.GuessModels.HalfVapourTemperature(C[:].VP, xguess, Pg, Tbg, Tdg) else (Tbg + Tdg) / 2;
+//Bubble and dew temperatures at Pg. Only needed to estimate the temperature: at a high pressure they may not exist
+      0 = if Tguess > 0 then Tbg - Tguess else sum(xguess[:] .* Psatbg[:]) - Pg;
+      0 = if Tguess > 0 then Tdg - Tguess else 1 / sum(xguess[:] ./ Psatdg) - Pg;
       for i in 1:Nc loop
         Psatbg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tbg);
         Psatdg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tdg);
@@ -77,16 +71,9 @@ model InitialGuess
       end for;
       xliqg = 1 - xvapg;
 //=============================================================================
-      if HalfVapourGuess and Tguess <= 0 then
-//Temp is where the guessed feed is half vaporised, so the phase compositions below follow from Raoult's law and sum to 1
-        xvapg = 0.5;
-      elseif Pg >= Pmax then
-        xvapg = 0;
-      elseif Pg >= Pmin then
-        xvapg = (Pg - Pmin) / (Pmax - Pmin);
-      else
-        xvapg = 1;
-      end if;
+//With HalfVapourGuess, Temp is where the guessed feed is half vaporised, so the phase compositions below follow from
+//Raoult's law and sum to 1
+      xvapg = if HalfVapourGuess and Tguess <= 0 then 0.5 elseif Pg >= Pmax then 0 elseif Pg >= Pmin then (Pg - Pmin) / (Pmax - Pmin) else 1;
 //==============================================================================
       if xvapg > 1 then
         Beta = 1;

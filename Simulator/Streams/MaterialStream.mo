@@ -6,6 +6,33 @@ model MaterialStream "Model representing Material Stream"
   import Simulator.Files.*;
   //Thermodynamic package variables, bubble and dew points, phase flows and phase properties
   extends Simulator.Files.Models.PhaseProperties(P(start = Pg), T(start = Tg), Pbubl(start = Pmin), Pdew(start = Pmax), x_pc(start = {xguess, xg, yg}), F_p(start = {Fg, Fliqg, Fvapg}), xliq(start = xliqg), xvap(start = xvapg), Cp_p(start = {Hmixg, Hliqg, Hvapg}), H_p(start = {Hmixg, Hliqg, Hvapg}));
+  //Feed conditions entered in the dialog
+  parameter Boolean IsFeed = false "true: feed stream, with the conditions entered here. false: they come from the connected unit or from equations" annotation(
+    Evaluate = true,
+    choices(checkBox = true),
+    Dialog(tab = "Feed"));
+  parameter Real T_feed(unit = "K") = 298.15 "Temperature" annotation(
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed));
+  parameter Real P_feed(unit = "Pa") = 101325 "Pressure" annotation(
+    Dialog(tab = "Feed", group = "Conditions", enable = IsFeed));
+  parameter Simulator.Types.FlowBasis FlowSpec = Simulator.Types.FlowBasis.Molar "Total flow and fractions, or the flow of each component" annotation(
+    Dialog(tab = "Feed", group = "Flow", enable = IsFeed),
+    Evaluate = true);
+  parameter Real F_feed(unit = "mol/s") = 0 "Molar flow" annotation(
+    Dialog(tab = "Feed", group = "Flow", enable = IsFeed and FlowSpec == Simulator.Types.FlowBasis.Molar));
+  parameter Real Fm_feed(unit = "g/s") = 0 "Mass flow" annotation(
+    Dialog(tab = "Feed", group = "Flow", enable = IsFeed and FlowSpec == Simulator.Types.FlowBasis.Mass));
+  parameter Real Fc_feed[Nc](each unit = "mol/s") = zeros(Nc) "Molar flow of each component, in the order of C" annotation(
+    Dialog(tab = "Feed", group = "Flow", enable = IsFeed and FlowSpec == Simulator.Types.FlowBasis.ComponentMolar));
+  parameter Real Fmc_feed[Nc](each unit = "g/s") = zeros(Nc) "Mass flow of each component, in the order of C" annotation(
+    Dialog(tab = "Feed", group = "Flow", enable = IsFeed and FlowSpec == Simulator.Types.FlowBasis.ComponentMass));
+  parameter Simulator.Types.FractionBasis FractionSpec = Simulator.Types.FractionBasis.Mole "Mole or mass fractions" annotation(
+    Dialog(tab = "Feed", group = "Composition (with a total flow)", enable = IsFeed and (FlowSpec == Simulator.Types.FlowBasis.Molar or FlowSpec == Simulator.Types.FlowBasis.Mass)),
+    Evaluate = true);
+  parameter Real z_feed[Nc](each unit = "1") = zeros(Nc) "Fractions of the components, in the order of C; they must add up to 1" annotation(
+    Dialog(tab = "Feed", group = "Composition (with a total flow)", enable = IsFeed and (FlowSpec == Simulator.Types.FlowBasis.Molar or FlowSpec == Simulator.Types.FlowBasis.Mass)));
+  final parameter Real x_feed[Nc](each unit = "1") = if not IsFeed then fill(1 / Nc, Nc) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMolar then Simulator.Files.OtherFunctions.FeedComponents(Fc_feed) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMass then Simulator.Files.OtherFunctions.FeedComponents(Fmc_feed ./ C[:].MW) else Simulator.Files.OtherFunctions.FeedFractions(z_feed, C[:].MW, FractionSpec == Simulator.Types.FractionBasis.Mass) "Mole fractions of the feed";
+  final parameter Real Fmol_feed(unit = "mol/s") = if not IsFeed then 60 elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMolar then sum(Fc_feed) elseif FlowSpec == Simulator.Types.FlowBasis.ComponentMass then sum(Fmc_feed ./ C[:].MW) else Simulator.Files.OtherFunctions.FeedFlow(F_feed, Fm_feed, FlowSpec == Simulator.Types.FlowBasis.Mass, x_feed, C[:].MW) "Molar flow of the feed";
   //Stream variables
   Real xmliq(unit = "1", start = xliqg, min = 0, max = 1) "Liquid Phase mass fraction";
   Real xmvap(unit = "1",start =xvapg, min = 0, max = 1) "Vapor Phase Mass fraction";
@@ -19,9 +46,20 @@ model MaterialStream "Model representing Material Stream"
   Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(
     Placement(visible = true, transformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
 
-  extends GuessModels.InitialGuess;
+//The conditions of a feed are also its start values. (A component that is absent gets a trace: the guesses divide by them)
+  extends GuessModels.InitialGuess(Pg = if IsFeed then P_feed else 101325, Tguess = if IsFeed then T_feed else 0, Fg = if IsFeed then Fmol_feed else 60, zguess = if IsFeed then x_feed .+ 1e-4 else fill(1 / Nc, Nc));
 
 equation
+//Feed conditions from the dialog
+  if IsFeed then
+    assert(T_feed > 0 and P_feed > 0, "Feed stream: the temperature T_feed (K) and the pressure P_feed (Pa) must be greater than 0.");
+    T = T_feed;
+    P = P_feed;
+    F_p[1] = Fmol_feed;
+    for i in 1:Nc loop
+      x_pc[1, i] = x_feed[i];
+    end for;
+  end if;
 //Connector equations
   In.P = P;
   In.T = T;
@@ -104,7 +142,7 @@ algorithm
 annotation(
     Documentation(info = "<html><head></head><body><div><!--StartFragment-->A <strong>Material Stream</strong> represents whatever enters and leaves the simulation passing through the unit operations.<!--EndFragment-->
 
-</div><div><br></div><div>For variables which are decalared as 1-D array, the array size represent the phase where the array element indices 1 represents mixed phase, 2 represents liquid phase and 3 represents vapor phase.</div><div><br></div><div>For example, variable <b>F_p[3]</b> represents <i>Total molar flow in different phase</i>. So when simulated, the variables in the results will be as follow:</div><div>F_p[1] is Molar flow in mixed phase</div><div>F_p[2] is Molar flow in liquid phase</div><div>F_p[3] is Molar flow in vapor phase</div><div><br></div><div><br></div><div>For variables which are decalared as 2-D array, the first indice represent phase and second indice represents components.<div><br></div><div>For example, variable&nbsp;<b>F_pc[3,Nc]</b>&nbsp;represents <i>Component&nbsp;molar flow in different phase</i>. So when simulated, the variables in the results will be as follow:</div><div>F_pc[1,Nc] is Molar flow of Nc<sup>th</sup> in mixed phase</div><div>F_pc[2,Nc] is Molar flow of Nc<sup>th</sup> in liquid phase</div><div>F_pc[3,Nc] is Molar flow of Nc<sup>th</sup> in vapor phase</div></div><div><br></div><div><br></div><div><!--StartFragment--><span style=\"font-size: 12px;\">For demonstration on how to use this model to simulate a Material Stream,</span><span style=\"font-size: 12px;\">&nbsp;go to&nbsp;<a href=\"modelica://Simulator.Examples.CompositeMS\">Material Stream Example</a></span><!--EndFragment--></div></body></html>"));
+</div><div><br></div><div>For variables which are decalared as 1-D array, the array size represent the phase where the array element indices 1 represents mixed phase, 2 represents liquid phase and 3 represents vapor phase.</div><div><br></div><div>For example, variable <b>F_p[3]</b> represents <i>Total molar flow in different phase</i>. So when simulated, the variables in the results will be as follow:</div><div>F_p[1] is Molar flow in mixed phase</div><div>F_p[2] is Molar flow in liquid phase</div><div>F_p[3] is Molar flow in vapor phase</div><div><br></div><div><br></div><div>For variables which are decalared as 2-D array, the first indice represent phase and second indice represents components.<div><br></div><div>For example, variable&nbsp;<b>F_pc[3,Nc]</b>&nbsp;represents <i>Component&nbsp;molar flow in different phase</i>. So when simulated, the variables in the results will be as follow:</div><div>F_pc[1,Nc] is Molar flow of Nc<sup>th</sup> in mixed phase</div><div>F_pc[2,Nc] is Molar flow of Nc<sup>th</sup> in liquid phase</div><div>F_pc[3,Nc] is Molar flow of Nc<sup>th</sup> in vapor phase</div></div><div><br></div><div><br></div><div><b>Feed conditions.</b> A stream that leaves a unit operation gets its state from there. For a feed stream there are two ways:</div><ul><li><b>In the dialog</b>: tick <b>IsFeed</b> on the tab <b>Feed</b> and enter temperature and pressure, and either the total molar or mass flow with mole or mass fractions, or the molar or mass flow of each component (<b>FlowSpec</b>). Components are in the order of C. The values also serve as the initial guesses. The fractions must add up to 1.</li><li><b>In the equation section</b> (IsFeed not ticked, the default), for example S1.T = 351. This way other pairs than temperature and pressure can be given too, such as pressure and vapour fraction.</li></ul><div>Do not tick IsFeed for a stream whose inlet is connected, and do not use both ways for one stream: the model then has more equations than unknowns.</div><div><br></div><div><!--StartFragment--><span style=\"font-size: 12px;\">For demonstration on how to use this model to simulate a Material Stream,</span><span style=\"font-size: 12px;\">&nbsp;go to&nbsp;<a href=\"modelica://Simulator.Examples.CompositeMS\">Material Stream Example</a></span><!--EndFragment--></div></body></html>"));
     
     end MaterialStream;
 

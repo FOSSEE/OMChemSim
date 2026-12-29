@@ -431,6 +431,90 @@
    "model": "Simulator.Examples.MaterialStream.TPflash"
   },
   {
+   "name": "Examples.MaterialStream.FeedFromDialog",
+   "model": "Simulator.Examples.MaterialStream.FeedFromDialog"
+  },
+  {
+   "name": "FeedChecks.SameAsEquations",
+   "model": "FeedChecks.SameAsEquations",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.HighPressure",
+   "model": "FeedChecks.HighPressure",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.HotHighPressure",
+   "model": "FeedChecks.HotHighPressure",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.RoundedFractions",
+   "model": "FeedChecks.RoundedFractions",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.WrongSum",
+   "model": "FeedChecks.WrongSum",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the fractions of the feed add up to 0.99, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.NoComposition",
+   "model": "FeedChecks.NoComposition",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: feed without a composition, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.WrongFlow",
+   "model": "FeedChecks.WrongFlow",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the mass flow is entered but the molar flow selected, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.OneComponentAbsent",
+   "model": "FeedChecks.OneComponentAbsent",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
+   "name": "FeedChecks.NoComponentFlows",
+   "model": "FeedChecks.NoComponentFlows",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: component mass flows entered but molar flows selected, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.NegativeFlow",
+   "model": "FeedChecks.NegativeFlow",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: negative flow of a component, which the stream must reject"
+  },
+  {
    "name": "Examples.MaterialStream.TVFflash",
    "model": "Simulator.Examples.MaterialStream.TVFflash"
   },

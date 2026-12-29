@@ -3,6 +3,16 @@ within Simulator;
 package Types "Choices for the options of unit operations (enumerations)"
   extends Modelica.Icons.TypesPackage;
 
+  type FlowBasis = enumeration(
+      Molar "Molar flow, mol/s",
+      Mass "Mass flow, g/s",
+      ComponentMolar "Molar flow of each component, mol/s",
+      ComponentMass "Mass flow of each component, g/s") "How the flow of a feed stream is given; the flows of the components also give the composition";
+
+  type FractionBasis = enumeration(
+      Mole "Mole fractions",
+      Mass "Mass fractions") "How the composition of a feed stream is given";
+
   type OutletPressure = enumeration(
       InletMinimum "Minimum of the inlet pressures",
       InletAverage "Average of the inlet pressures",

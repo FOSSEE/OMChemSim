@@ -141,6 +141,40 @@ This completes the material stream package. Now click on ``Simulate`` button to 
  .. note::
  		 You can also find this example named ``CompositeMS`` in the ``Simulator`` library under ``Examples`` package.
 	 
+Entering the Feed Conditions in the Dialog
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Instead of writing equations, the conditions of a feed stream can be entered in its parameter dialog:
+
+ 1. Double click on the stream, for example ``S1``, and open the tab ``Feed``.
+
+ 2. Tick ``IsFeed``.
+
+ 3. Enter the temperature ``T_feed`` in K and the pressure ``P_feed`` in Pa.
+
+ 4. Select in ``FlowSpec`` how the flow is given, and enter it:
+
+    - ``Molar``: total molar flow ``F_feed`` in mol/s
+    - ``Mass``: total mass flow ``Fm_feed`` in g/s
+    - ``ComponentMolar``: molar flow of each component, ``Fc_feed`` in mol/s
+    - ``ComponentMass``: mass flow of each component, ``Fmc_feed`` in g/s
+
+ 5. With a total flow, select mole or mass fractions in ``FractionSpec`` and enter one fraction for each component in
+    ``z_feed``. They must add up to 1. The flows of the components already give the composition.
+
+Components are always in the order of ``C``.
+
+The text view then shows ::
+
+	  Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 368, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5}) annotation( ...);
+
+and no equations are needed for ``S1``. The feed conditions also serve as its initial guesses, so ``Pg`` and the other
+guesses need not be given.
+
+ .. note::
+ 		 Do not tick ``IsFeed`` for a stream whose inlet is connected to a unit operation, and do not give equations for
+ 		 the same stream as well: the model would have more equations than unknowns. For other flash specifications than
+ 		 temperature and pressure, use the equation section.
+
 Energy Stream
 -----------------
 

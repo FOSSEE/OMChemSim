@@ -43,6 +43,36 @@ package Cooler "Example of Simulating a Cooler"
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Cooler example where all the components are defined, material stream &amp; cooler specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://Simulator.UnitOperations.Cooler\" style=\"font-size: 12px;\">Cooler</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;353 K</div><div><br></div><b>Cooler Specification:</b>&nbsp;Heat removed: 2000000 W</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Efficiency: 100%</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Pressure Drop: 0 Pa</div></body></html>"));
       end CoolerSimulation;
 
+  model CoolerFromDialog "Condensing a vapour to saturated liquid, with all the values entered in the dialogs"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Methanol meth;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+    Simulator.Examples.Cooler.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 400, P_feed = 101325, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) annotation(
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Cooler.MS S2(Nc = Nc, C = C) annotation(
+      Placement(visible = true, transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E1 annotation(
+      Placement(visible = true, transformation(origin = {70, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.UnitOperations.Cooler B1(Nc = Nc, C = C, Pdel = 0, Eff = 1, Spec = Simulator.Types.ThermalSpec.VapourFraction, xvapout_spec = 0) annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+  equation
+    connect(S1.Out, B1.In) annotation(
+      Line(points = {{-60, 0}, {-10, 0}}, color = {0, 70, 70}));
+    connect(B1.Out, S2.In) annotation(
+      Line(points = {{10, 0}, {60, 0}}, color = {0, 70, 70}));
+    connect(B1.En, E1.In) annotation(
+      Line(points = {{10, -10}, {10, -40}, {60, -40}}, color = {255, 0, 0}));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://Simulator.UnitOperations.Cooler\">Cooler</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
+<p><b>Component system:</b> methanol, ethanol, water (Raoult's law)<br><b>Feed:</b> 100 mol/s at 400 K and 101325 Pa (vapour), mole fractions 0.33, 0.33, 0.34<br><b>Cooler:</b> no pressure drop, efficiency 1, <code>Spec = VapourFraction</code>, <code>xvapout_spec = 0</code> (bubble point)</p>
+<p><b>Result:</b> outlet temperature 350.8 K, heat removed 4.108 MW.</p>
+<p>To give another value, choose it in <code>Spec</code>: the outlet temperature, the temperature drop or the heat removed.</p></body></html>"));
+  end CoolerFromDialog;
+
   model MSPR78 "Extension of MaterialStream with Peng-Robinson (1978)"
     extends Simulator.Streams.MaterialStream;
     extends Simulator.Files.ThermodynamicPackages.PengRobinson1978;

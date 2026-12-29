@@ -6,3 +6,4 @@ PhaseEquilibrium
 PhaseProperties
 MixtureState
 MixtureStateRaoult
+OutletVapourFraction

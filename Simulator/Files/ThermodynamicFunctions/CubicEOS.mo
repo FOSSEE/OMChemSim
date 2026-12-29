@@ -134,6 +134,78 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     end if;
   end compressibility;
 
+  function pureTerms "sqrt(a), (da/dT)/a and b of the pure components at T"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc], T;
+    output Real sa[Nc] "sqrt(a)";
+    output Real da[Nc] "(da/dT) / a";
+    output Real b[Nc];
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real u, wc, sigma, epsilon, d, Oa, Ob;
+    Real mi, s, q;
+  algorithm
+    (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
+    for i in 1:Nc loop
+      mi := m(eos, w[i]);
+      q := Oa * R ^ 2 * Tc[i] ^ 2 / Pc[i];
+      s := 1 + mi * (1 - sqrt(T / Tc[i]));
+      sa[i] := sqrt(q) * abs(s);
+      da[i] := -mi / (s * sqrt(T * Tc[i]));
+      b[i] := Ob * R * Tc[i] / Pc[i];
+    end for;
+  end pureTerms;
+
+  function pairTerms "a_ij = (1 - kij) sqrt(a_i a_j) and b_i at T: they do not depend on composition or pressure, so an iteration at fixed T needs them only once"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc], T;
+    output Real aij[Nc, Nc];
+    output Real b[Nc];
+  protected
+    Real sa[Nc], da[Nc];
+  algorithm
+    (sa, da, b) := pureTerms(eos, Nc, Tc, Pc, w, T);
+    for i in 1:Nc loop
+      for j in 1:Nc loop
+        aij[i, j] := (1 - kij[i, j]) * sa[i] * sa[j];
+      end for;
+    end for;
+  end pairTerms;
+
+  function mixingRules "Mixture a and b (van der Waals mixing rules) from the pair terms"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real aij[Nc, Nc], b[Nc] "From pairTerms";
+    input Real x[Nc] "Composition; it need not add up to 1";
+    output Real am "a of the mixture";
+    output Real ax[Nc] "sum_j x_j a_ij";
+    output Real bm "b of the mixture";
+  protected
+    Real s, t;
+  algorithm
+    s := 0;
+    for i in 1:Nc loop
+      s := s + x[i];
+    end for;
+    am := 0;
+    bm := 0;
+    for i in 1:Nc loop
+      t := 0;
+      for j in 1:Nc loop
+        t := t + x[j] * aij[i, j];
+      end for;
+      ax[i] := t / s;
+      am := am + x[i] * ax[i];
+      bm := bm + x[i] * b[i];
+    end for;
+    am := am / s;
+    bm := bm / s;
+  end mixingRules;
+
   function mixture "Mixture parameters a, da/dT and b (van der Waals mixing rules)"
     extends Modelica.Icons.Function;
     input Kind eos;
@@ -145,19 +217,9 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     output Real bm "b of the mixture";
     output Real b[Nc];
   protected
-    constant Real R = Modelica.Constants.R;
-    Real u, wc, sigma, epsilon, d, Oa, Ob;
-    Real mi, s, sa[Nc] "sqrt(a)", da[Nc] "(da/dT) / a", q;
+    Real sa[Nc] "sqrt(a)", da[Nc] "(da/dT) / a";
   algorithm
-    (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
-    for i in 1:Nc loop
-      mi := m(eos, w[i]);
-      q := Oa * R ^ 2 * Tc[i] ^ 2 / Pc[i];
-      s := 1 + mi * (1 - sqrt(T / Tc[i]));
-      sa[i] := sqrt(q) * abs(s);
-      da[i] := -mi / (s * sqrt(T * Tc[i]));
-      b[i] := Ob * R * Tc[i] / Pc[i];
-    end for;
+    (sa, da, b) := pureTerms(eos, Nc, Tc, Pc, w, T);
     am := 0;
     dam := 0;
     for i in 1:Nc loop
@@ -182,21 +244,54 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     input Boolean liquid;
     output Real lnphi[Nc];
   protected
+    Real aij[Nc, Nc], b[Nc];
+  algorithm
+    (aij, b) := pairTerms(eos, Nc, Tc, Pc, w, kij, T);
+    lnphi := lnPhiPairs(eos, Nc, aij, b, x, xfallback, T, P, liquid);
+  end lnPhi;
+
+  function lnPhiPairs "Log fugacity coefficients of the composition x, from the pair terms at T"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real aij[Nc, Nc], b[Nc] "From pairTerms";
+    input Real x[Nc] "Composition; it need not add up to 1";
+    input Real xfallback[Nc] "x of an absent phase is zero: the fallback keeps the (unused) result defined";
+    input Real T, P;
+    input Boolean liquid;
+    output Real lnphi[Nc];
+  protected
+    Real am, ax[Nc], bm;
+  algorithm
+    (am, ax, bm) := mixingRules(Nc, aij, b, if sum(x) > 1e-12 then x else xfallback);
+    lnphi := lnPhiMixture(eos, Nc, b, am, ax, bm, T, P, liquid);
+  end lnPhiPairs;
+
+  function lnPhiMixture "Log fugacity coefficients from the mixture terms: for a composition that stays the same while the pressure changes"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real b[Nc] "From pairTerms";
+    input Real am, ax[Nc], bm "From mixingRules";
+    input Real T, P;
+    input Boolean liquid;
+    output Real lnphi[Nc];
+  protected
     constant Real R = Modelica.Constants.R;
     Real u, wc, sigma, epsilon, d, Oa, Ob;
-    Real xn[Nc], am, dam, ax[Nc], bm, b[Nc], A, B, Z, L;
+    Real A, B, Z, L, q, c;
   algorithm
     (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
-    xn := if sum(x) > 1e-12 then x / sum(x) else xfallback / sum(xfallback);
-    (am, dam, ax, bm, b) := mixture(eos, Nc, Tc, Pc, w, kij, xn, T);
     A := am * max(P, 1e-60) / (R * T) ^ 2;
     B := bm * max(P, 1e-60) / (R * T);
     Z := compressibility(eos, A, B, liquid);
     L := log((Z + sigma * B) / (Z + epsilon * B));
+    q := A / (d * B) * L;
+    c := log(Z - B);
     for i in 1:Nc loop
-      lnphi[i] := b[i] / bm * (Z - 1) - log(Z - B) - A / (d * B) * (2 * ax[i] / am - b[i] / bm) * L;
+      lnphi[i] := b[i] / bm * (Z - 1) - c - q * (2 * ax[i] / am - b[i] / bm);
     end for;
-  end lnPhi;
+  end lnPhiMixture;
 
   function departure "Enthalpy and entropy departures from the ideal gas at T, P (zero for an absent phase)"
     extends Modelica.Icons.Function;
@@ -300,6 +395,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
   protected
     Real W[Nc] "Wilson: K = W/P", u[Nc] "Incipient phase", unew[Nc], S, Pn;
     Real l[Nc + 1] "ln of the incipient phase and of Psat", l1[Nc + 1], dl[Nc + 1], dl0[Nc + 1], lam;
+    Real aij[Nc, Nc], b[Nc], am, ax[Nc], bm "Pair terms at T, and mixture terms of z";
     Boolean near, extrapolated;
     Integer restarts, n "Steps since the last extrapolation or restart";
   algorithm
@@ -312,6 +408,9 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
       K := fill(S, Nc);
       return;
     end if;
+//a_ij and b at T, and the mixture terms of z, are the same in every step
+    (aij, b) := pairTerms(eos, Nc, Tc, Pc, w, kij, T);
+    (am, ax, bm) := mixingRules(Nc, aij, b, z);
 //Accelerated; if that finds nothing, once more without extrapolation, which can step over a
 //saturation point close to the highest temperature of the two-phase region
     for accelerate in {true, false} loop
@@ -331,9 +430,9 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
       dl0 := dl;
       for it in 1:1000 loop
         if bubble then
-          K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, false));
+          K := exp(lnPhiMixture(eos, Nc, b, am, ax, bm, T, Psat, true) - lnPhiPairs(eos, Nc, aij, b, u, z, T, Psat, false));
         else
-          K := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, u, z, T, Psat, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, Psat, false));
+          K := exp(lnPhiPairs(eos, Nc, aij, b, u, z, T, Psat, true) - lnPhiMixture(eos, Nc, b, am, ax, bm, T, Psat, false));
         end if;
         if max(abs(K .- 1)) < 1e-5 then
 //Trivial solution (both phases on the same root): restart lower for a bubble point, higher for a dew point
@@ -397,7 +496,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     extends Modelica.Icons.Function;
     input Kind eos;
     input Integer Nc;
-    input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc];
+    input Real aij[Nc, Nc], b[Nc] "From pairTerms";
     input Real z[Nc], T, P;
     input Real d[Nc] "ln(z) + ln(phi(z)) of the mixture";
     input Real U0[Nc] "Start: mole numbers of the trial phase";
@@ -414,7 +513,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     dl0 := zeros(Nc);
     nontrivial := true;
     for it in 1:1000 loop
-      ln := d - lnPhi(eos, Nc, Tc, Pc, w, kij, exp(l), z, T, P, liquid);
+      ln := d - lnPhiPairs(eos, Nc, aij, b, exp(l), z, T, P, liquid);
       dl := ln - l;
       if sum((ln - lz) .^ 2) < 1e-4 then
         l := ln;
@@ -455,6 +554,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     output Boolean retrograde "true: Psat is an upper dew point (z is the vapour)";
   protected
     Real lz[Nc], P, Pd, Kd[Nc], lo, hi, flo, fhi, f, step, tol, d[Nc], dL[Nc], dV[Nc];
+    Real aij[Nc, Nc], b[Nc], am, ax[Nc], bm "Pair terms at T, and mixture terms of z";
     Real UL[Nc], UV[Nc], UL1[Nc], UV1[Nc], sL, sV;
     Boolean dewok, nL, nV, haslo, hashi, inside;
     Integer side;
@@ -468,6 +568,8 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
 //two-phase region up from it until the mixture is stable against both a liquid-like and a
 //vapour-like trial phase, then close in on that limit.
         lz := log({max(z[i], 1e-250) for i in 1:Nc});
+        (aij, b) := pairTerms(eos, Nc, Tc, Pc, w, kij, T);
+        (am, ax, bm) := mixingRules(Nc, aij, b, z);
         UL := exp(lz) ./ Kd;
         UV := exp(lz) .* Kd;
         lo := Pd;
@@ -490,11 +592,11 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
             tol := 1e-13;
           end if;
 //Mixture on its stable root
-          dL := lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, P, true);
-          dV := lnPhi(eos, Nc, Tc, Pc, w, kij, z, z, T, P, false);
+          dL := lnPhiMixture(eos, Nc, b, am, ax, bm, T, P, true);
+          dV := lnPhiMixture(eos, Nc, b, am, ax, bm, T, P, false);
           d := lz + (if sum(z .* dL) < sum(z .* dV) then dL else dV);
-          (sL, UL1, nL) := stationaryPoint(eos, Nc, Tc, Pc, w, kij, z, T, P, d, UL, true, tol);
-          (sV, UV1, nV) := stationaryPoint(eos, Nc, Tc, Pc, w, kij, z, T, P, d, UV, false, tol);
+          (sL, UL1, nL) := stationaryPoint(eos, Nc, aij, b, z, T, P, d, UL, true, tol);
+          (sV, UV1, nV) := stationaryPoint(eos, Nc, aij, b, z, T, P, d, UV, false, tol);
           f := if nL and nV then max(sL, sV) elseif nL then sL elseif nV then sV else 0;
           inside := (nL or nV) and f > (if hi <= 0 then 1e-9 else 0);
           if inside then
@@ -565,6 +667,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     output Real K[Nc];
   protected
     Real f, beta, lo, hi, g, x[Nc], y[Nc], Knew[Nc];
+    Real aij[Nc, Nc], b[Nc] "Pair terms at T, the same in every step";
   algorithm
     if P >= Pb then
       K := Kb;
@@ -578,13 +681,17 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         f := log(P / Pd) / log(Pb / Pd);
         K := exp((1 - f) * log(Kd) + f * log(Kb));
       end if;
+      (aij, b) := pairTerms(eos, Nc, Tc, Pc, w, kij, T);
       for it in 1:2000 loop
 //Rachford-Rice by bisection on [0, 1] (the function decreases with beta)
         lo := 0;
         hi := 1;
         for k in 1:100 loop
           beta := (lo + hi) / 2;
-          g := sum(z .* (K .- 1) ./ (1 .+ beta * (K .- 1)));
+          g := 0;
+          for i in 1:Nc loop
+            g := g + z[i] * (K[i] - 1) / (1 + beta * (K[i] - 1));
+          end for;
           if g > 0 then
             lo := beta;
           else
@@ -593,7 +700,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         end for;
         x := z ./ (1 .+ beta * (K .- 1));
         y := K .* x;
-        Knew := exp(lnPhi(eos, Nc, Tc, Pc, w, kij, x / sum(x), z, T, P, true) - lnPhi(eos, Nc, Tc, Pc, w, kij, y / sum(y), z, T, P, false));
+        Knew := exp(lnPhiPairs(eos, Nc, aij, b, x, z, T, P, true) - lnPhiPairs(eos, Nc, aij, b, y, z, T, P, false));
         if max(abs(Knew ./ K .- 1)) < 1e-14 then
           K := Knew;
           break;

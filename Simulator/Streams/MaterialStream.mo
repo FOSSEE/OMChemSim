@@ -133,28 +133,23 @@ equation
   Fm_p[:] = F_p[:] .* MW_p[:];
 //Phase heat capacities, enthalpies and entropies: in PhaseProperties
 //Bubble and dew point pressures: in PhaseEquilibrium
-  if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then
-//below bubble point region
-    x_pc[3, :] = zeros(Nc);
-//    sum(x_pc[2, :]) = 1;
-    F_p[3] = 0;
-    x_pc[2, :] = x_pc[1, :];
-  elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then
-//VLE region
-    for i in 1:Nc loop
-      x_pc[3, i] = K_c[i] * x_pc[2, i];
-      x_pc[2, i] = x_pc[1, i] ./ (1 + xvap * (K_c[i] - 1));
-    end for;
-    //Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
-    xvap = if TwoPhase_feed then xvap_feed else Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, {x_pc[1, i] for i in 1:Nc}, K_c);
-//sum y = 1
-  else
-//above dew point region
-    x_pc[2, :] = zeros(Nc);
-//    sum(x_pc[3, :]) = 1;
-    F_p[2] = 0;
-    x_pc[3, :] = x_pc[1, :];
-  end if;
+//Phase split: at or above the bubble point (liquid), between the dew and bubble points (two phases), or
+//at or below the dew point (vapour). It is written as if-expressions, not as an if-equation: every
+//variable then has its own explicit equation in each region. With an if-equation, OpenModelica has to
+//iterate on all the phase compositions together with an unknown temperature (2 Nc + 2 unknowns instead of 1).
+//Vapour fraction: Rachford-Rice, solved by bisection in a function (no spurious root at infinite vapour fraction)
+  xvap = if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then 0
+    elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then (if TwoPhase_feed then xvap_feed else Simulator.Files.ThermodynamicFunctions.RachfordRice(Nc, {x_pc[1, i] for i in 1:Nc}, K_c))
+    else 1;
+//Phase compositions; those of an absent phase are 0
+  for i in 1:Nc loop
+    x_pc[2, i] = if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then x_pc[1, i]
+      elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then x_pc[1, i] / (1 + xvap * (K_c[i] - 1))
+      else 0;
+    x_pc[3, i] = if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then 0
+      elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then K_c[i] * x_pc[1, i] / (1 + xvap * (K_c[i] - 1))
+      else x_pc[1, i];
+  end for;
 algorithm
   for i in 1:Nc loop
     MW_p[:] := MW_p[:] + C[i].MW * x_pc[:, i];

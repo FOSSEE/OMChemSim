@@ -398,7 +398,7 @@ package GraysonStreed "Grayson-Streed (Chao-Seader) functions: fugacities, bubbl
   algorithm
     if P >= Pb then
       K := Kb;
-    elseif P <= Pd then
+    elseif P <= Pd * (1 + 1e-7) then // same tolerance as the stream: a dew-point vapour is one phase whatever the last-digit rounding
       K := Kd;
     else
       for i in 1:Nc loop

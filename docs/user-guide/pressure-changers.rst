@@ -125,13 +125,16 @@ To simulate a centrifugal pump, Efficiency ``Eff`` of the pump should be provide
 The variable ``Eff`` is defined as of type parameter Real.
 During simulation, its value can specified directly under Pump Specifications by double clicking on the pump model instance.
 
-Additionally one of the following input variables must be defined:
+In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Pump Specifications, group Outlet Specification) and enter it below it:
 
- - Outlet Pressure ``Pout``
- - Pressure Increase ``Pdel``
- - Power Required ``Q``
+ - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
+ - ``PressureChange``: Pressure Increase ``Pdel_spec`` (Pa)
+ - ``Power``: Power Required ``Q_spec`` (W)
+ - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
 
-These variables are declared of type Real. During simulation, value of one of these variables need to be defined in the equation section.
+Do not give an equation as well when a value is chosen in ``Spec``.
+
+In the example ``Pump.PumpFromDialog`` all the values are entered in the dialogs.
 
 The pump also calculates the net positive suction head available, ``NPSH``. It needs the bubble point of the
 liquid, which comes from the thermodynamic package of the model ``State``, by default Raoult's law. If the streams
@@ -253,14 +256,17 @@ To simulate an adiabatic compressor, Efficiency ``Eff`` of the compressor should
 The variable ``Eff`` is defined as of type parameter Real. 
 During simulation, its value can specified directly under Compressor Specifications by double clicking on the compressor model instance.
 
-Additionally one of the following input variables must be defined:
+In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Compressor Specifications, group Outlet Specification) and enter it below it:
 
- - Outlet Pressure ``Pout``
- - Pressure Increase ``Pdel``
- - Power Required ``Q``
+ - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
+ - ``PressureChange``: Pressure Increase ``Pdel_spec`` (Pa)
+ - ``Power``: Power Required ``Q_spec`` (W)
+ - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
 
-These variables are declared of type Real.
-During simulation, value of one of these variables need to be defined in the equation section.
+Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power needed
+for a liquid hardly depends on the pressure.
+
+In the example ``Compressor.CompressorFromDialog`` all the values are entered in the dialogs.
 
 Simulating an Adiabatic Compressor
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -386,11 +392,17 @@ The adiabatic expander model has the following connection ports:
 
 To simulate an adiabatic expander, the efficiency ``Eff`` must be provided as a calculation parameter. It is of type Real. During simulation, its value can be specified directly under ``Expander Specifications`` by double clicking on the expander instance.
 
-Additionally, one of the following variables must be specified in the equation section:
+In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Expander Specifications, group Outlet Specification) and enter it below it:
 
-- Outlet pressure ``Pout``
-- Pressure drop ``Pdel``
-- Power ``Q``. It is negative, because the expander generates power
+ - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
+ - ``PressureChange``: Pressure Drop ``Pdel_spec`` (Pa)
+ - ``Power``: Power Generated ``Q_spec`` (W), as a positive number. The result ``Q`` is negative, because power leaves the expander
+ - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
+
+Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power needed
+for a liquid hardly depends on the pressure.
+
+In the example ``Expander.ExpanderFromDialog`` all the values are entered in the dialogs.
 
 Simulating an Adiabatic Expander
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -183,6 +183,10 @@
    "model": "Simulator.Examples.Compressor.CompressorSimulation"
   },
   {
+   "name": "Examples.Compressor.CompressorFromDialog",
+   "model": "Simulator.Examples.Compressor.CompressorFromDialog"
+  },
+  {
    "name": "Examples.Compressor.NaturalGasCompression",
    "model": "Simulator.Examples.Compressor.NaturalGasCompression"
   },
@@ -342,6 +346,10 @@
   {
    "name": "Examples.Expander.ExpanderSimulation",
    "model": "Simulator.Examples.Expander.ExpanderSimulation"
+  },
+  {
+   "name": "Examples.Expander.ExpanderFromDialog",
+   "model": "Simulator.Examples.Expander.ExpanderFromDialog"
   },
   {
    "name": "Examples.Flash.FlashSimulation",
@@ -762,6 +770,49 @@
   {
    "name": "Examples.Pump.PumpSimulation",
    "model": "Simulator.Examples.Pump.PumpSimulation"
+  },
+  {
+   "name": "Examples.Pump.PumpFromDialog",
+   "model": "Simulator.Examples.Pump.PumpFromDialog"
+  },
+  {
+   "name": "PressureChangerChecks.PumpSpecs",
+   "model": "PressureChangerChecks.PumpSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.CompressorSpecs",
+   "model": "PressureChangerChecks.CompressorSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.ExpanderSpecs",
+   "model": "PressureChangerChecks.ExpanderSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.NoPressure",
+   "model": "PressureChangerChecks.NoPressure",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no value for the outlet pressure, which the compressor must reject"
+  },
+  {
+   "name": "PressureChangerChecks.NegativePower",
+   "model": "PressureChangerChecks.NegativePower",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: generated power entered as a negative number, which the expander must reject"
   },
   {
    "name": "Examples.ShortcutColumn.ShortcutSimulation",

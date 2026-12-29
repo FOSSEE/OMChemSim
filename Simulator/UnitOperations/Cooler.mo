@@ -83,9 +83,10 @@ equation
   Tin - Tdel = Tout;
 //temperature calculation
 //Value given in the dialog (Spec = Equation: by an equation outside this model, or through the energy stream)
+//An invalid entry is replaced by the inlet value: otherwise the property package stops first, with an unclear message
   if Spec == Simulator.Types.ThermalSpec.OutletTemperature then
     assert(Tout_spec > 0, "Cooler: enter the outlet temperature Tout_spec (K).");
-    Tout = Tout_spec;
+    Tout = if Tout_spec > 0 then Tout_spec else Tin;
   elseif Spec == Simulator.Types.ThermalSpec.TemperatureChange then
     Tdel = Tdel_spec;
   elseif Spec == Simulator.Types.ThermalSpec.HeatDuty then

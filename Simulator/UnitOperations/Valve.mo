@@ -65,13 +65,14 @@ equation
   Tin + Tdel = Tout;
 //temperature calculation
 //Value given in the dialog (Spec = Equation: by an equation outside this model)
+//An invalid entry is replaced by the inlet value: otherwise the property package stops first, with an unclear message
   if Spec == Simulator.Types.ValveSpec.OutletPressure then
     assert(Pout_spec > 0, "Valve: enter the outlet pressure Pout_spec (Pa).");
     assert(Pout_spec <= Pin, "Valve: the outlet pressure Pout_spec = " + String(Pout_spec) + " Pa is higher than the inlet pressure " + String(Pin) + " Pa. A valve can only reduce the pressure.", AssertionLevel.warning);
-    Pout = Pout_spec;
+    Pout = if Pout_spec > 0 then Pout_spec else Pin;
   elseif Spec == Simulator.Types.ValveSpec.PressureDrop then
     assert(Pdel_spec < Pin, "Valve: the pressure drop Pdel_spec = " + String(Pdel_spec) + " Pa must be smaller than the inlet pressure " + String(Pin) + " Pa.");
-    Pdel = Pdel_spec;
+    Pdel = if Pdel_spec < Pin then Pdel_spec else 0;
   end if;
   annotation(
     Documentation(info = "<html><head></head><body><!--StartFragment--><span style=\"font-size: 12px;\">The&nbsp;<b>Valve</b>&nbsp;is used to simulate the pressure manipulation process of a material stream.</span><div><br></div><div><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px; orphans: 2; widows: 2;\">The valve model have t</span><span style=\"font-size: 13px; font-family: Arial, Helvetica, sans-serif; orphans: 2; widows: 2;\">wo Material Streams connection ports as:</span></div><div><div style=\"orphans: 2; widows: 2;\"><ol><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">feed stream</span></li><li><span style=\"font-family: Arial, Helvetica, sans-serif; font-size: 13px;\">outlet stream</span></li></ol></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><p>One value must be given. Choose which one in <b>Spec</b> (tab Valve Specifications, group Outlet Specification) and enter it below; the other is calculated:</p>

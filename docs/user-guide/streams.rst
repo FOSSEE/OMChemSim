@@ -179,7 +179,9 @@ guesses need not be given.
 The example ``MaterialStream.FeedVapourFraction`` has feeds with a given vapour fraction. Such a state does not exist above
 the critical point of the mixture. With a given temperature the stream then stops with a message; with a given pressure a
 warning appears at the start, and the search can take minutes before it fails. Near the critical point the calculation is
-slow, and two temperatures or pressures can have the same vapour fraction, of which one is found. A pure component boils at
+slow, and two temperatures or pressures can have the same vapour fraction, of which one is found. A mixture with
+hydrogen often has no bubble point either: only part of the hydrogen dissolves, so that small vapour fractions do not exist
+(they also end with the message or after a long search). A pure component boils at
 one temperature, so for example wet steam can only be given by its vapour fraction, not with ``PT``.
 
  .. note::

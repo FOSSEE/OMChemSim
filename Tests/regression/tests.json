@@ -1799,6 +1799,83 @@
    ]
   },
   {
+   "name": "GraysonStreedChecks.Streams",
+   "model": "GraysonStreedChecks.Streams",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.GivenVapourFraction",
+   "model": "GraysonStreedChecks.GivenVapourFraction",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.PureComponent",
+   "model": "GraysonStreedChecks.PureComponent",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.Separator",
+   "model": "GraysonStreedChecks.Separator",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.Energies",
+   "model": "GraysonStreedChecks.Energies",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.RealFluids",
+   "model": "GraysonStreedChecks.RealFluids",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.Depropaniser",
+   "model": "GraysonStreedChecks.Depropaniser",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.SeparatorPR",
+   "model": "HydrogenChecks.SeparatorPR",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.SeparatorSRK",
+   "model": "HydrogenChecks.SeparatorSRK",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.SeparatorLKP",
+   "model": "HydrogenChecks.SeparatorLKP",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.GivenVapourFraction",
+   "model": "HydrogenChecks.GivenVapourFraction",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
    "name": "SaturationChecks.WaterPR",
    "model": "SaturationChecks.WaterPR",
    "files": [

@@ -338,8 +338,10 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         if max(abs(K .- 1)) < 1e-5 then
 //Trivial solution (both phases on the same root): restart lower for a bubble point, higher for a dew point
           restarts := restarts + 1;
-          if restarts > 60 then
-            break; // no saturation point at this temperature
+          if restarts > (if bubble then 15 else 60) then
+//No saturation point at this temperature. (In a scan of 300 mixtures from 90 K to above their critical
+//temperatures, no bubble point needed more than 6 restarts, but dew points at high pressure up to 25.)
+            break;
           end if;
           Psat := if bubble then 0.8 * Psat else 1.25 * Psat;
           u := if bubble then z .* W / sum(z .* W) else z ./ W / sum(z ./ W);

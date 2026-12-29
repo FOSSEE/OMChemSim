@@ -1799,6 +1799,41 @@
    ]
   },
   {
+   "name": "GraysonStreedChecks.Streams",
+   "model": "GraysonStreedChecks.Streams",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.GivenVapourFraction",
+   "model": "GraysonStreedChecks.GivenVapourFraction",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.PureComponent",
+   "model": "GraysonStreedChecks.PureComponent",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.Separator",
+   "model": "GraysonStreedChecks.Separator",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
+   "name": "GraysonStreedChecks.Depropaniser",
+   "model": "GraysonStreedChecks.Depropaniser",
+   "files": [
+    "Tests/regression/models/GraysonStreedChecks.mo"
+   ]
+  },
+  {
    "name": "HydrogenChecks.SeparatorPR",
    "model": "HydrogenChecks.SeparatorPR",
    "files": [

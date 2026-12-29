@@ -24,5 +24,5 @@ equation
 //Port.xvap comes from the stream connected to the outlet
   assert(abs(Port.xvap - v) < 1e-3, "The outlet stream has a vapour fraction of " + String(Port.xvap) + " instead of the specified " + String(v) + ". The State model of the unit must use the same thermodynamic package as the streams (default: Raoult's law). For a pure component only 0 and 1 are possible.");
   annotation(
-    Documentation(info = "<html><head></head><body><p>Used by a unit whose outlet is specified by its vapour mole fraction, such as the <a href=\"modelica://Simulator.UnitOperations.Heater\">Heater</a> with <code>Spec = VapourFraction</code>. It calculates the bubble and dew points at the outlet with a thermodynamic package and from them the temperature, also for 0 (saturated liquid) and 1 (saturated vapour).</p></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Used by a unit whose outlet is specified by its vapour mole fraction, such as the <a href=\"modelica://Simulator.UnitOperations.Heater\">Heater</a> and the <a href=\"modelica://Simulator.UnitOperations.Cooler\">Cooler</a> with <code>Spec = VapourFraction</code>. It calculates the bubble and dew points at the outlet with a thermodynamic package and from them the temperature, also for 0 (saturated liquid) and 1 (saturated vapour).</p></body></html>"));
 end OutletVapourFraction;

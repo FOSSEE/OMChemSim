@@ -6,9 +6,9 @@ package Types "Choices for the options of unit operations (enumerations)"
   type ThermalSpec = enumeration(
       Equation "Given by an equation in the model, or through the energy stream",
       OutletTemperature "Outlet temperature",
-      TemperatureChange "Temperature increase (heater)",
-      HeatDuty "Heat added (heater)",
-      VapourFraction "Vapour mole fraction of the outlet") "Which value fixes the outlet of a heater";
+      TemperatureChange "Temperature increase (heater) or temperature drop (cooler)",
+      HeatDuty "Heat added (heater) or heat removed (cooler)",
+      VapourFraction "Vapour mole fraction of the outlet") "Which value fixes the outlet of a heater or cooler";
 
   type FlashSpec = enumeration(
       PT "Pressure and temperature",

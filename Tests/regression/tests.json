@@ -1749,6 +1749,34 @@
    ]
   },
   {
+   "name": "SaturationChecks.WaterPR",
+   "model": "SaturationChecks.WaterPR",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.WaterSRK",
+   "model": "SaturationChecks.WaterSRK",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.WaterLKP",
+   "model": "SaturationChecks.WaterLKP",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
+   "name": "SaturationChecks.ColdDewPoint",
+   "model": "SaturationChecks.ColdDewPoint",
+   "files": [
+    "Tests/regression/models/SaturationChecks.mo"
+   ]
+  },
+  {
    "name": "RetrogradeChecks.RetrogradeSRK",
    "model": "RetrogradeChecks.RetrogradeSRK",
    "files": [

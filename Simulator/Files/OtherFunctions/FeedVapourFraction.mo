@@ -18,7 +18,7 @@ protected
 algorithm
   b := log(max(Pbubl, 1e-60) / max(P, 1e-60)); // > 0 below the bubble point pressure
   d := log(max(Pdew, 1e-60) / max(P, 1e-60)); // > 0 below the dew point pressure
-  if Pbubl > 1e11 and not Tgiven then
+  if Pdew > 1e11 and not Tgiven then
 //Above the highest temperature with two phases: more vapour than any specification. The slope leads the solver back
     f := 2 - v + 30 * log(max(T, 1) / sum(z .* Tc));
   elseif v <= 0 or v < 1 and abs(b - d) < 1e-6 then

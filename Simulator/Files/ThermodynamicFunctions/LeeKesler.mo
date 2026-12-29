@@ -72,17 +72,35 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
   protected
     Real lo, hi, flo, fhi, fm, Vm;
   algorithm
-//Bracket by a geometric scan: the residual is -inf at Vr -> 0 and +inf at Vr -> inf, so the
-//first sign change from below is the smallest root and the first from above the largest.
-    if liquid then
+//The residual is -inf at Vr -> 0 and +inf at Vr -> inf. Above the critical temperature or pressure of the fluid
+//(checked numerically for both fluids: Tr > 0.998, or Pr > 1 with Tr > 0.4) it has one root only: bracket it at once.
+//Otherwise scan in small steps, so that the first sign change from below is the smallest root and the first from
+//above the largest. Below Vr = 0.07 there is at most one root.
+    if Tr > 1.01 or Pr > 1.1 and Tr > 0.4 then
       lo := 1e-3;
-      flo := residual(reference, Tr, Pr, lo);
-      hi := lo;
-      fhi := flo;
-      while fhi < 0 and hi < 1e7 loop
+      hi := max(1, Tr / max(Pr, 1e-70));
+      flo := residual(reference, Tr, Pr, hi);
+      if flo > 0 then
+        while flo > 0 and hi > 2e-3 loop
+          hi := hi / 2;
+          flo := residual(reference, Tr, Pr, hi);
+        end while;
+        lo := if flo > 0 then 1e-3 else hi;
+        hi := 2 * hi;
+      else
+        while flo <= 0 and hi < 1e300 loop
+          lo := hi;
+          hi := 2 * hi;
+          flo := residual(reference, Tr, Pr, hi);
+        end while;
+      end if;
+    elseif liquid then
+      lo := 1e-3;
+      hi := 0.07;
+      fhi := residual(reference, Tr, Pr, hi);
+      while fhi < 0 and hi < 1e300 loop
         lo := hi;
-        flo := fhi;
-        hi := hi * 1.02;
+        hi := hi * (if hi < 10 then 1.02 else 2);
         fhi := residual(reference, Tr, Pr, hi);
       end while;
     else
@@ -96,7 +114,6 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
       flo := fhi;
       while flo > 0 and lo > 1e-3 loop
         hi := lo;
-        fhi := flo;
         lo := lo / 1.02;
         flo := residual(reference, Tr, Pr, lo);
       end while;
@@ -398,6 +415,12 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
         u := if bubble then z .* W / sum(z .* W) else z ./ W / sum(z ./ W);
       else
         S := if bubble then sum(z .* K) else sum(z ./ K);
+        if not (S > 0 and (if bubble then Psat * S else Psat / max(S, 1e-300)) < 1e10) then
+//The search runs away to pressures where the equation has no meaning: there is no such point
+          Psat := 1e12;
+          K := fill(1, Nc);
+          break;
+        end if;
         unew := if bubble then z .* K / S else z ./ K / S;
         Pn := if bubble then Psat * S else Psat / S;
         converged := abs(S - 1) < 1e-13 and max(abs(unew - u)) < 1e-13;
@@ -470,7 +493,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     input Real z[Nc], T;
     output Real Psat(unit = "Pa") "Bubble pressure or upper dew pressure";
     output Real K[Nc] "K-values there";
-    output Boolean found "false: no upper limit; Psat is then the dew pressure, or 1e12 Pa without one";
+    output Boolean found "false: no upper limit; Psat is then 1e12 Pa";
     output Boolean retrograde "true: Psat is an upper dew point (z is the vapour)";
   protected
     Real lz[Nc], P, Pd, Kd[Nc], lo, hi, flo, fhi, f, step, tol, d[Nc], dL[Nc], dV[Nc];
@@ -501,7 +524,8 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
         for k in 1:300 loop
           if hi <= 0 then
             P := P * (1 + step);
-            step := min(0.1, 1.5 * step);
+//Larger steps at low pressure, where the dew point of a heavy component can be far below 1 Pa
+            step := min(if P < 1e4 then 2 else 0.1, 1.5 * step);
             tol := 1e-6;
           else
             P := if haslo and hashi then lo + (hi - lo) * flo / (flo - fhi) else (lo + hi) / 2;
@@ -551,7 +575,7 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
             end if;
             break;
           end if;
-          if hi <= 0 and P > 1e10 then
+          if hi <= 0 and P > 1e9 then // 10 000 bar: beyond the use of the equation
             break;
           end if;
         end for;
@@ -564,8 +588,9 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
         end if;
       end if;
       if not found then
-//No upper limit: the dew pressure, or without one (fluid taken as vapour) a very high pressure
-        Psat := if dewok then Pd else 1e12;
+//No upper limit (two phases at any pressure above the dew point, as for many mixtures with hydrogen),
+//or no saturation at all (then the fluid is taken as vapour)
+        Psat := 1e12;
         K := fill(1, Nc);
       end if;
     end if;
@@ -589,8 +614,13 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     elseif P <= Pd then
       K := Kd;
     else
-      f := log(P / Pd) / log(Pb / Pd);
-      K := exp((1 - f) * log(Kd) + f * log(Kb));
+      if Pb > 1e11 then
+//No upper limit of the two-phase region: from the dew point, with K inversely proportional to the pressure
+        K := Kd * Pd / P;
+      else
+        f := log(P / Pd) / log(Pb / Pd);
+        K := exp((1 - f) * log(Kd) + f * log(Kb));
+      end if;
       for it in 1:2000 loop
         lo := 0;
         hi := 1;

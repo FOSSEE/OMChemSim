@@ -1799,6 +1799,34 @@
    ]
   },
   {
+   "name": "HydrogenChecks.SeparatorPR",
+   "model": "HydrogenChecks.SeparatorPR",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.SeparatorSRK",
+   "model": "HydrogenChecks.SeparatorSRK",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.SeparatorLKP",
+   "model": "HydrogenChecks.SeparatorLKP",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
+   "name": "HydrogenChecks.GivenVapourFraction",
+   "model": "HydrogenChecks.GivenVapourFraction",
+   "files": [
+    "Tests/regression/models/HydrogenChecks.mo"
+   ]
+  },
+  {
    "name": "SaturationChecks.WaterPR",
    "model": "SaturationChecks.WaterPR",
    "files": [

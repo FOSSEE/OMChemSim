@@ -33,3 +33,6 @@ EOSConstants
 LiquidFugacityCoeffcient
 WilsonVolume
 gammaWilson
+gammaNRTL
+gammaUNIQUAC
+GammaPhi

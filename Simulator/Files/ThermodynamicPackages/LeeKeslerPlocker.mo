@@ -2,13 +2,13 @@ within Simulator.Files.ThermodynamicPackages;
 
 model LeeKeslerPlocker "Lee-Kesler-Plocker property package"
   //====================================================================
-  //  K_i = phi_liq,i / phi_vap,i, enthalpy and entropy departures, all from the
+  //  K_i = phi_liq,i / phi_vap,i, enthalpy, entropy and heat capacity departures, all from the
   //  Lee-Kesler-Plocker corresponding-states correlation (Simulator.Files.ThermodynamicFunctions.LeeKesler).
   //  Same structure as CubicEquationOfState: bubble and dew points and the flash are solved
   //  inside functions, so the stream's phase-region test agrees with its flash.
   //====================================================================
   import Simulator.Files.ThermodynamicFunctions.*;
-  import Simulator.Files.ThermodynamicFunctions.LeeKesler.{flashKLKP, saturationLKP, departureLKP, upperBoundaryLKP};
+  import Simulator.Files.ThermodynamicFunctions.LeeKesler.{flashKLKP, saturationLKP, departureLKP, heatCapacityLKP, upperBoundaryLKP};
   parameter Integer Nc "Number of components";
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
   parameter Real kij_c[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPLKP(Nc, C.CAS) "Binary interaction parameters (1 = none)";
@@ -61,7 +61,10 @@ equation
   Sres_p[2] = SdepL + sum(x_pc[2, i] * (HV(C[i].HOV, C[i].Tc, T) / T + Modelica.Constants.R * log(Pvap_c[i] / P)) for i in 1:Nc);
   Hres_p[3] = HdepV;
   Sres_p[3] = SdepV;
-  Cpres_p[:] = zeros(3);
+//Heat capacity: ideal gas + departure. The liquid correlation of the stream is taken out again
+  Cpres_p[1] = 0;
+  Cpres_p[2] = heatCapacityLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[2, i] for i in 1:Nc}, T, P, true) + sum(x_pc[2, i] * (VapCpId(C[i].VapCp, T) - LiqCpId(C[i].LiqCp, T, C[i].Tc, C[i].VapCp, C[i].LiqCpT)) for i in 1:Nc);
+  Cpres_p[3] = heatCapacityLKP(Nc, Tc_c, Vc_c, w_c, MW_c, H2_c, kij_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   annotation(
-    Documentation(info = "<html><head></head><body><p>Lee-Kesler-Pl&ouml;cker (LKP) corresponding-states property package: fugacity coefficients of both phases, enthalpy and entropy departures from the Lee-Kesler correlation with the mixing rules of Pl&ouml;cker, Knapp and Prausnitz (1978) and binary interaction parameters from <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.BIPLKP\">BIPLKP</a> (pairs not in the table: k<sub>ij</sub> = 1). Hydrogen uses the effective critical constants of Gunn, Chueh and Prausnitz, which depend on temperature. Equations: <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.LeeKesler\">LeeKesler</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup>/&phi;<sub>i</sub><sup>V</sup>; the liquid uses the smallest and the vapour the largest root of each reference fluid. Bubble and dew pressures come from the same model, so the stream's phase region agrees with its flash. The heat capacity is that of the ideal-gas and liquid correlations (no departure term).</p><p>LKP is meant for hydrocarbons and light gases, including hydrogen, at high pressure; it is not suited to polar or associating mixtures.</p><p>Many mixtures with hydrogen have no bubble point: they are in two phases at any pressure above the dew point. <code>Pbubl</code> is then 10<sup>12</sup> Pa.</p><p>Between the critical temperature of the mixture and its cricondentherm there is no bubble point but a second, upper dew point (retrograde condensation). <code>Pbubl</code> is then that upper dew pressure and <code>retrograde</code> is true, so the stream is two-phase between the two dew points. The single phase at or above it is reported as vapour. Within about 1 K of the cricondentherm the very narrow two-phase band may not be found, and the stream is then vapour.</p></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Lee-Kesler-Pl&ouml;cker (LKP) corresponding-states property package: fugacity coefficients of both phases, enthalpy, entropy and heat capacity departures from the Lee-Kesler correlation with the mixing rules of Pl&ouml;cker, Knapp and Prausnitz (1978) and binary interaction parameters from <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.BIPLKP\">BIPLKP</a> (pairs not in the table: k<sub>ij</sub> = 1). Hydrogen uses the effective critical constants of Gunn, Chueh and Prausnitz, which depend on temperature. Equations: <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.LeeKesler\">LeeKesler</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup>/&phi;<sub>i</sub><sup>V</sup>; the liquid uses the smallest and the vapour the largest root of each reference fluid. Bubble and dew pressures come from the same model, so the stream's phase region agrees with its flash. The heat capacity is the temperature derivative of the enthalpy, also for the liquid.</p><p>LKP is meant for hydrocarbons and light gases, including hydrogen, at high pressure; it is not suited to polar or associating mixtures.</p><p>Many mixtures with hydrogen have no bubble point: they are in two phases at any pressure above the dew point. <code>Pbubl</code> is then 10<sup>12</sup> Pa.</p><p>Between the critical temperature of the mixture and its cricondentherm there is no bubble point but a second, upper dew point (retrograde condensation). <code>Pbubl</code> is then that upper dew pressure and <code>retrograde</code> is true, so the stream is two-phase between the two dew points. The single phase at or above it is reported as vapour. Within about 1 K of the cricondentherm the very narrow two-phase band may not be found, and the stream is then vapour.</p></body></html>"));
 end LeeKeslerPlocker;

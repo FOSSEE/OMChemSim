@@ -23,6 +23,7 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   parameter Real Pc_c[Nc] = C.Pc;
   parameter Real AF_c[Nc] = C.AF "Acentric factors for the Lee-Kesler departures";
   parameter Integer Kind_c[Nc] = {if Modelica.Utilities.Strings.isEqual(C[i].CAS, "1333-74-0") then 1 elseif Modelica.Utilities.Strings.isEqual(C[i].CAS, "74-82-8") then 2 else 0 for i in 1:Nc} "Correlation set: 0 general, 1 hydrogen, 2 methane";
+  final parameter String NoData = MissingComponents(Nc, C.name, {SP_c[i] > 0 and V_c[i] > 0 for i in 1:Nc}) "Components without Chao-Seader data";
   //====================================================================
   //Variables shared with the material stream
   Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
@@ -39,6 +40,9 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   Real Pbublc(unit = "Pa"), Pdewc(unit = "Pa") "Upper limit of the two-phase region (bubble point, or upper dew point if retrograde) and dew point of the feed x_pc[1, :] at T";
   Real HdepL, HdepV "Enthalpy departures of liquid and vapour", SdepL, SdepV "Entropy departures";
   Boolean bublok, dewok "Upper limit and dew point found";
+initial equation
+//Only a warning, as for pairs without interaction parameters. In an array (the trays of a column) only the first element gives it
+  assert(not Simulator.Files.OtherFunctions.FirstOfArray(getInstanceName()) or NoData == "", "Grayson-Streed: no Chao-Seader data for " + NoData + ". Zeros are used, and the results can be far off. Enter values in W_c, SP_c and V_c, or use another package.", AssertionLevel.warning);
 equation
 //Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
 //In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
@@ -88,5 +92,7 @@ equation
 <p>The acentric factor, solubility parameter and liquid volume default to the ChemSep Chao-Seader data (ChaoSeadAF, ChaoSeadSP in (J/m<sup>3</sup>)<sup>0.5</sup>, ChaoSeadLV); W_c, SP_c and V_c (cm<sup>3</sup>/mol) can be overridden.</p>
 <p>Bubble and dew point pressures come from the same model, so the phase-region test agrees with the flash. They are found by a search in pressure (<a href=\"modelica://Simulator.Files.ThermodynamicFunctions.GraysonStreed\">GraysonStreed functions</a>), which needs no initial guesses. Many mixtures with hydrogen have no bubble point; <code>Pbubl</code> is then 10<sup>12</sup> Pa. Above the critical temperature <code>Pbubl</code> can be an upper dew point (<code>retrograde</code> is true).</p>
 <p>Enthalpy, entropy and heat capacity are those of the ideal gas plus the departures of the Lee-Kesler (1975) correlation for each phase, as in DWSIM (<a href=\"modelica://Simulator.Files.ThermodynamicFunctions.LeeKesler\">LeeKesler</a>, the same as in PengRobinsonLeeKesler). They use the ordinary acentric factors (AF), not those of the Chao-Seader data.</p>
+<p>53 components of the database have no solubility parameter or no liquid volume. The package gives a warning for them, because the results can be far off.</p>
+<p>Range: hydrocarbons, with hydrogen and light gases, up to about 700 K (800 &deg;F) and 207 bar (3000 psia), but not above 0.8 of the critical pressure of the mixture, and with the liquid below 0.93 of its pseudo-critical temperature (mole fraction average of the critical temperatures). The lower limit is about 200 K (-100 &deg;F). The package does not check these limits. It is not meant for polar components.</p>
 </body></html>"));
 end GraysonStreed;

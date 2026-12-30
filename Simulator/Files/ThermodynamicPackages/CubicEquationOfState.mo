@@ -16,7 +16,7 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   //  liquid component properties. Heat capacity is ideal (Cpres_p = 0).
   //====================================================================
   import Simulator.Files.ThermodynamicFunctions.*;
-  import Simulator.Files.ThermodynamicFunctions.CubicEOS.{flashK, saturation, departure, upperBoundary};
+  import Simulator.Files.ThermodynamicFunctions.CubicEOS.{flashK, saturation, departure, heatCapacity, upperBoundary};
   parameter Integer Nc "Number of components";
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
   parameter Simulator.Files.ThermodynamicFunctions.CubicEOS.Kind eos "Cubic equation of state";
@@ -43,6 +43,7 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   Boolean retrograde "The upper limit is a second dew point (temperature between the mixture critical point and the cricondentherm); Pbubl is then the upper dew pressure";
   Real HdepL(unit = "kJ/kmol"), HdepV(unit = "kJ/kmol") "Enthalpy departures from the ideal gas";
   Real SdepL(unit = "kJ/(kmol.K)"), SdepV(unit = "kJ/(kmol.K)") "Entropy departures from the ideal gas at T, P";
+  Real CpdepL(unit = "kJ/(kmol.K)"), CpdepV(unit = "kJ/(kmol.K)") "Heat capacity departures from the ideal gas";
 
 equation
 //Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
@@ -78,9 +79,13 @@ equation
 //ideal gas - heat of vaporisation (enthalpy) and ideal gas at Psat - heat of vaporisation / T
 //(entropy), so those terms are added back here.
   if LeeKeslerDepartures then
+    CpdepL = LeeKesler.heatCapacityLK(Nc, Tc_c, Pc_c, w_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+    CpdepV = LeeKesler.heatCapacityLK(Nc, Tc_c, Pc_c, w_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
     (HdepL, SdepL) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
     (HdepV, SdepV) = LeeKesler.departureLK(Nc, Tc_c, Pc_c, w_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   else
+    CpdepL = heatCapacity(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
+    CpdepV = heatCapacity(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
     (HdepL, SdepL) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[2, i] for i in 1:Nc}, T, P, true);
     (HdepV, SdepV) = departure(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[3, i] for i in 1:Nc}, T, P, false);
   end if;
@@ -90,7 +95,10 @@ equation
   Sres_p[2] = SdepL + sum(x_pc[2, i] * (HV(C[i].HOV, C[i].Tc, T) / T + Modelica.Constants.R * log(Pvap_c[i] / P)) for i in 1:Nc);
   Hres_p[3] = HdepV;
   Sres_p[3] = SdepV;
-  Cpres_p[:] = zeros(3);
+//Heat capacity: ideal gas + departure. The liquid correlation of the stream is taken out again
+  Cpres_p[1] = 0;
+  Cpres_p[2] = CpdepL + sum(x_pc[2, i] * (VapCpId(C[i].VapCp, T) - LiqCpId(C[i].LiqCp, T, C[i].Tc, C[i].VapCp, C[i].LiqCpT)) for i in 1:Nc);
+  Cpres_p[3] = CpdepV;
   annotation(
-    Documentation(info = "<html><head></head><body><p>Common part of the cubic equation-of-state property packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong\">SoaveRedlichKwong</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>. A package that extends it sets <code>eos</code> and the binary interaction parameters <code>kij_c</code>, and <code>LeeKeslerDepartures = true</code> takes the enthalpy and entropy departures from Lee-Kesler (<a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>); the equations are in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.CubicEOS\">CubicEOS</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy and entropy of both phases are ideal gas plus the equation-of-state departure. The heat capacity is that of the ideal-gas and liquid correlations (no departure term).</p><p>Between the critical temperature of the mixture and its cricondentherm there is no bubble point but a second, upper dew point (retrograde condensation). <code>Pbubl</code> is then that upper dew pressure and <code>retrograde</code> is true, so the stream is two-phase between the two dew points. The single phase at or above it is reported as vapour. Within about 1 K of the cricondentherm the very narrow two-phase band may not be found, and the stream is then vapour.</p></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Common part of the cubic equation-of-state property packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson1978\">PengRobinson1978</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong\">SoaveRedlichKwong</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>. A package that extends it sets <code>eos</code> and the binary interaction parameters <code>kij_c</code>, and <code>LeeKeslerDepartures = true</code> takes the enthalpy, entropy and heat capacity departures from Lee-Kesler (<a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler\">PengRobinsonLeeKesler</a>); the equations are in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.CubicEOS\">CubicEOS</a>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy, entropy and heat capacity of both phases are ideal gas plus the equation-of-state departure. The heat capacity is the temperature derivative of the enthalpy, also for the liquid, so it can differ from the liquid heat capacity correlation of ChemSep, above all for polar components. DWSIM's heat capacities for Peng-Robinson and SRK are lower: its formula leaves out a part of the second derivative of a(T), and its SRK uses volume terms of Peng-Robinson.</p><p>Between the critical temperature of the mixture and its cricondentherm there is no bubble point but a second, upper dew point (retrograde condensation). <code>Pbubl</code> is then that upper dew pressure and <code>retrograde</code> is true, so the stream is two-phase between the two dew points. The single phase at or above it is reported as vapour. Within about 1 K of the cricondentherm the very narrow two-phase band may not be found, and the stream is then vapour.</p></body></html>"));
 end CubicEquationOfState;

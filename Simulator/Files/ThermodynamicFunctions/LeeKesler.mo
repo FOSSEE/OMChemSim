@@ -305,6 +305,45 @@ package LeeKesler "Lee-Kesler corresponding-states functions: Lee-Kesler-Plocker
     end if;
   end departureLKP;
 
+  function heatCapacityLKP "Lee-Kesler-Plocker heat capacity departure from the ideal gas at T, P: the temperature derivative of the enthalpy of departureLKP (zero for an absent phase)"
+    extends Modelica.Icons.Function;
+    input Integer Nc;
+    input Real Tc[Nc], Vc[Nc] "m3/mol", w[Nc], MW[Nc];
+    input Boolean H2[Nc];
+    input Real kij[Nc, Nc];
+    input Real x[Nc], T, P;
+    input Boolean liquid;
+    output Real Cp(unit = "kJ/(kmol.K)");
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real Tce[Nc], Vce[Nc], we[Nc], Tcm, Pcm, Vcm, wm, v[Nc, Nc], t[Nc, Nc], cp0, cp1, z, lnphim, h, s, dw, H[2], dT;
+    Boolean mixH2;
+  algorithm
+    Cp := 0;
+    if sum(x) > 1e-12 then
+      (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T);
+      (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, x / sum(x), 0.25);
+      cp0 := fluidCp(false, T / Tcm, max(P, 1e-60) / Pcm, liquid);
+      cp1 := fluidCp(true, T / Tcm, max(P, 1e-60) / Pcm, liquid);
+      Cp := R * (cp0 + wm / wh * (cp1 - cp0));
+      mixH2 := false;
+      for i in 1:Nc loop
+        mixH2 := mixH2 or H2[i] and x[i] > 0;
+      end for;
+      if mixH2 then
+//The effective critical constants of hydrogen depend on T as well: their part of dH/dT, by a central difference
+        dT := 1e-4 * T;
+        for k in 1:2 loop
+          (Tce, Vce, we) := effective(Nc, Tc, Vc, w, MW, H2, T + (2 * k - 3) * dT);
+          (Tcm, Pcm, Vcm, wm, v, t) := pseudoCritical(Nc, Tce, Vce, we, kij, x / sum(x), 0.25);
+          (z, lnphim, h, s, dw) := corresponding(T / Tcm, max(P, 1e-60) / Pcm, wm, liquid);
+          H[k] := R * Tcm * h;
+        end for;
+        Cp := Cp + (H[2] - H[1]) / (2 * dT);
+      end if;
+    end if;
+  end heatCapacityLKP;
+
   function departureLK "Lee-Kesler (1975) enthalpy and entropy departures (used by PR/LK; zero for an absent phase)"
     extends Modelica.Icons.Function;
     input Integer Nc;

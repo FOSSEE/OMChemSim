@@ -2087,6 +2087,55 @@
    "reason": "Deliberate mistake: a component without UNIQUAC R and Q, which the package must reject"
   },
   {
+   "name": "EOSChecks.TwoPhasePR",
+   "model": "EOSChecks.TwoPhasePR",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.TwoPhaseSRK",
+   "model": "EOSChecks.TwoPhaseSRK",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.TwoPhasePRLK",
+   "model": "EOSChecks.TwoPhasePRLK",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.TwoPhaseLKP",
+   "model": "EOSChecks.TwoPhaseLKP",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.HydrogenLKP",
+   "model": "EOSChecks.HydrogenLKP",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.CarbonTetrachlorideGS",
+   "model": "EOSChecks.CarbonTetrachlorideGS",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
+   "name": "EOSChecks.MissingDataGS",
+   "model": "EOSChecks.MissingDataGS",
+   "files": [
+    "Tests/regression/models/EOSChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

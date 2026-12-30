@@ -1,7 +1,7 @@
 {
  "test": "Examples.MaterialStream.LeeKeslerPlocker",
  "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker",
- "created": "2026-12-26T00:15:53",
+ "created": "2026-12-30T23:58:35",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -9,22 +9,22 @@
  ],
  "values": {
   "Cp_p[1]": {
-   "end": 177.969033264
+   "end": 164.047043582
   },
   "Cp_p[2]": {
-   "end": 206.936894958
+   "end": 189.672594298
   },
   "Cp_p[3]": {
-   "end": 46.6129026862
+   "end": 47.8467792525
   },
   "Cp_pc[1,1]": {
-   "end": 26.6953549896
+   "end": 24.6070565373
   },
   "Cp_pc[1,2]": {
-   "end": 44.4922583159
+   "end": 41.0117608955
   },
   "Cp_pc[1,3]": {
-   "end": 106.781419958
+   "end": 98.4282261492
   },
   "Cp_pc[2,1]": {
    "end": 29.027290903
@@ -48,10 +48,10 @@
    "end": 0.0
   },
   "Cpres_p[2]": {
-   "end": 0.0
+   "end": -17.2643006604
   },
   "Cpres_p[3]": {
-   "end": 0.0
+   "end": 1.23387656634
   },
   "F_p[1]": {
    "end": 100.0

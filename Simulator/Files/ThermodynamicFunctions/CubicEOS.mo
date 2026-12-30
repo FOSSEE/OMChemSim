@@ -322,6 +322,49 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     end if;
   end departure;
 
+  function heatCapacity "Heat capacity departure from the ideal gas at T, P: the temperature derivative of the enthalpy of departure (zero for an absent phase)"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc];
+    input Real x[Nc], T, P;
+    input Boolean liquid;
+    output Real Cp(unit = "kJ/(kmol.K)");
+  protected
+    constant Real R = Modelica.Constants.R;
+    Real u, wc, sigma, epsilon, d, Oa, Ob;
+    Real sa[Nc], da[Nc], b[Nc], y[Nc], am, dam, s2, bm, A, B, Z, D, PT, PV;
+  algorithm
+    (u, wc, sigma, epsilon, d, Oa, Ob) := constants(eos);
+    if sum(x) > 1e-12 then
+      y := x / sum(x);
+      (sa, da, b) := pureTerms(eos, Nc, Tc, Pc, w, T);
+      am := 0;
+      dam := 0;
+      s2 := 0;
+      for i in 1:Nc loop
+        for j in 1:Nc loop
+          am := am + y[i] * y[j] * (1 - kij[i, j]) * sa[i] * sa[j];
+          dam := dam + y[i] * y[j] * (1 - kij[i, j]) * sa[i] * sa[j] * da[i];
+          s2 := s2 + y[i] * y[j] * (1 - kij[i, j]) * sa[i] * da[i] * sa[j] * da[j] / 4;
+        end for;
+      end for;
+      bm := sum(y .* b);
+      A := am * max(P, 1e-60) / (R * T) ^ 2;
+      B := bm * max(P, 1e-60) / (R * T);
+      Z := compressibility(eos, A, B, liquid);
+      D := (Z + sigma * B) * (Z + epsilon * B);
+//(T/P) dP/dT at constant volume, and (RT/P^2) dP/dV at constant temperature
+      PT := 1 / (Z - B) - T * dam * max(P, 1e-60) / (R * T) ^ 2 / D;
+      PV := A * (2 * Z + u * B) / D ^ 2 - 1 / (Z - B) ^ 2;
+//sqrt(a_i) is linear in sqrt(T): T a'' = -a'/2 + 2 T sum(x_i x_j (1 - kij) sqrt(a_i)' sqrt(a_j)').
+//PV is zero at the limit of stability, where the heat capacity is infinite
+      Cp := (2 * T * s2 - dam / 2) / (d * bm) * log((Z + sigma * B) / (Z + epsilon * B)) - R * PT ^ 2 / min(PV, -1e-6 / (Z - B) ^ 2) - R;
+    else
+      Cp := 0;
+    end if;
+  end heatCapacity;
+
   function pureSaturation "Saturation pressure of a pure component at T"
     extends Modelica.Icons.Function;
     input Kind eos;

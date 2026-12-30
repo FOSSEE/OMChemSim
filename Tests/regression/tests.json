@@ -1071,6 +1071,14 @@
    "timeout": 180
   },
   {
+   "name": "Sample_Flowsheets.Cavett_Problem",
+   "model": "Cavett_Problem.Flowsheet",
+   "files": [
+    "Sample_Flowsheets/Cavett_Problem.mo"
+   ],
+   "timeout": 1200
+  },
+  {
    "name": "Sample_Flowsheets.DiethylEther_from_Ethanol",
    "model": "DiethylEther_from_Ethanol.Flowsheet",
    "files": [

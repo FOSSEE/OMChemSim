@@ -227,6 +227,6 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
   end ReboilerAlone;
 
   model ReboilerFalseSolution "The same from a start temperature on the upper dew-point branch: ends at vapour = liquid, which must be rejected"
-    extends ReboilerAlone(Tstart = 349);
+    extends ReboilerAlone(Tstart = 351);
   end ReboilerFalseSolution;
 end ColumnChecks;

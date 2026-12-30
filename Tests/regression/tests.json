@@ -183,6 +183,10 @@
    "model": "Simulator.Examples.Compressor.CompressorSimulation"
   },
   {
+   "name": "Examples.Compressor.CompressorFromDialog",
+   "model": "Simulator.Examples.Compressor.CompressorFromDialog"
+  },
+  {
    "name": "Examples.Compressor.NaturalGasCompression",
    "model": "Simulator.Examples.Compressor.NaturalGasCompression"
   },
@@ -344,6 +348,10 @@
    "model": "Simulator.Examples.Expander.ExpanderSimulation"
   },
   {
+   "name": "Examples.Expander.ExpanderFromDialog",
+   "model": "Simulator.Examples.Expander.ExpanderFromDialog"
+  },
+  {
    "name": "Examples.Flash.FlashSimulation",
    "model": "Simulator.Examples.Flash.FlashSimulation"
   },
@@ -441,6 +449,13 @@
   {
    "name": "HeatExchangerChecks.MixtureDensity",
    "model": "HeatExchangerChecks.MixtureDensity",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.DissolvedGas",
+   "model": "HeatExchangerChecks.DissolvedGas",
    "files": [
     "Tests/regression/models/HeatExchangerChecks.mo"
    ]
@@ -757,6 +772,49 @@
    "model": "Simulator.Examples.Pump.PumpSimulation"
   },
   {
+   "name": "Examples.Pump.PumpFromDialog",
+   "model": "Simulator.Examples.Pump.PumpFromDialog"
+  },
+  {
+   "name": "PressureChangerChecks.PumpSpecs",
+   "model": "PressureChangerChecks.PumpSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.CompressorSpecs",
+   "model": "PressureChangerChecks.CompressorSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.ExpanderSpecs",
+   "model": "PressureChangerChecks.ExpanderSpecs",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ]
+  },
+  {
+   "name": "PressureChangerChecks.NoPressure",
+   "model": "PressureChangerChecks.NoPressure",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no value for the outlet pressure, which the compressor must reject"
+  },
+  {
+   "name": "PressureChangerChecks.NegativePower",
+   "model": "PressureChangerChecks.NegativePower",
+   "files": [
+    "Tests/regression/models/PressureChangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: generated power entered as a negative number, which the expander must reject"
+  },
+  {
    "name": "Examples.ShortcutColumn.ShortcutSimulation",
    "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation"
   },
@@ -970,6 +1028,35 @@
   {
    "name": "Examples.Valve.ValveSimulation",
    "model": "Simulator.Examples.Valve.ValveSimulation"
+  },
+  {
+   "name": "Examples.Valve.ValveFromDialog",
+   "model": "Simulator.Examples.Valve.ValveFromDialog"
+  },
+  {
+   "name": "ValveChecks.ThreeSpecs",
+   "model": "ValveChecks.ThreeSpecs",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ]
+  },
+  {
+   "name": "ValveChecks.NoPressure",
+   "model": "ValveChecks.NoPressure",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no value for the outlet pressure, which the valve must reject"
+  },
+  {
+   "name": "ValveChecks.DropTooLarge",
+   "model": "ValveChecks.DropTooLarge",
+   "files": [
+    "Tests/regression/models/ValveChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a pressure drop larger than the inlet pressure, which the valve must reject"
   },
   {
    "name": "Examples.Valve.LPGLetdown",

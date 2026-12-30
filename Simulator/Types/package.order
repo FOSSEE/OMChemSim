@@ -1,4 +1,6 @@
 ThermalSpec
+ValveSpec
+PressureChangerSpec
 FlashSpec
 FlowBasis
 FractionBasis

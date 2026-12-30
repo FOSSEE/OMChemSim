@@ -10,6 +10,17 @@ package Types "Choices for the options of unit operations (enumerations)"
       HeatDuty "Heat added (heater) or heat removed (cooler)",
       VapourFraction "Vapour mole fraction of the outlet") "Which value fixes the outlet of a heater or cooler";
 
+  type ValveSpec = enumeration(
+      Equation "Given by an equation in the model",
+      OutletPressure "Outlet pressure",
+      PressureDrop "Pressure drop") "Which value fixes the outlet pressure of a valve";
+
+  type PressureChangerSpec = enumeration(
+      Equation "Given by an equation in the model, or through the energy stream",
+      OutletPressure "Outlet pressure",
+      PressureChange "Pressure increase (pump, compressor) or pressure drop (expander)",
+      Power "Power required (pump, compressor) or generated (expander)") "Which value fixes the outlet of a pump, compressor or expander";
+
   type FlashSpec = enumeration(
       PT "Pressure and temperature",
       PVF "Pressure and vapour mole fraction",

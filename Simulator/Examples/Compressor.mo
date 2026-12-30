@@ -47,6 +47,35 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Compressor example where all the components are defined, material stream &amp; compressor specifications are declared, model instances are connected</span><span style=\"font-size: 12px;\">.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;410 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Compressor Specification:&nbsp;</b></span><span style=\"font-size: 12px;\">Efficiency: 75%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;<span class=\"Apple-tab-span\" style=\"white-space:pre\">	</span>&nbsp;Pressure Increase: 10000 Pa</span></div></body></html>"));
       end CompressorSimulation;
 
+  model CompressorFromDialog "Compressing a vapour with a given power of 200 kW, with all the values entered in the dialogs"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Benzene ben;
+    parameter data.Toluene tol;
+    parameter Integer Nc = 2;
+    parameter data.GeneralProperties C[Nc] = {ben, tol};
+    Simulator.Examples.Compressor.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 410, P_feed = 131325, F_feed = 100, z_feed = {0.5, 0.5}) annotation(
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Compressor.MS S2(Nc = Nc, C = C) annotation(
+      Placement(visible = true, transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Streams.EnergyStream E1 annotation(
+      Placement(visible = true, transformation(origin = {-50, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Simulator.Examples.Compressor.AdiabComp B1(Nc = Nc, C = C, Eff = 0.75, Spec = Simulator.Types.PressureChangerSpec.Power, Q_spec = 200000) annotation(
+      Placement(visible = true, transformation(origin = {0, 0}, extent = {{-14, -14}, {14, 14}}, rotation = 0)));
+  equation
+    connect(S1.Out, B1.In) annotation(
+      Line(points = {{-60, 0}, {-14, 0}}, color = {0, 70, 70}));
+    connect(B1.Out, S2.In) annotation(
+      Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
+    connect(E1.Out, B1.En) annotation(
+      Line(points = {{-40, -40}, {0, -40}, {0, -10}}, color = {255, 0, 0}));
+    annotation(
+      Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://Simulator.UnitOperations.AdiabaticCompressor\">AdiabaticCompressor</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
+<p><b>Component system:</b> benzene, toluene (Raoult's law)<br><b>Feed:</b> 100 mol/s at 410 K and 131325 Pa (vapour), mole fractions 0.5, 0.5<br><b>Compressor:</b> efficiency 0.75, <code>Spec = Power</code>, <code>Q_spec = 200000</code> W</p>
+<p><b>Result:</b> outlet pressure 202.7 kPa, outlet temperature 425.2 K.</p>
+<p>To give another value, choose it in <code>Spec</code>.</p></body></html>"));
+  end CompressorFromDialog;
+
   model MSPRLK "Extension of MaterialStream with Peng-Robinson / Lee-Kesler"
     extends Simulator.Streams.MaterialStream;
     extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler;

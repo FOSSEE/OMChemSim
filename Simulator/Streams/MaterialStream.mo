@@ -5,7 +5,7 @@ model MaterialStream "Model representing Material Stream"
   extends Simulator.Files.Icons.MaterialStream;
   import Simulator.Files.*;
   //Thermodynamic package variables, bubble and dew points, phase flows and phase properties
-  extends Simulator.Files.Models.PhaseProperties(P(start = Pg), T(start = Tg), Pbubl(start = Pmin), Pdew(start = Pmax), x_pc(start = {xguess, xg, yg}), F_p(start = {Fg, Fliqg, Fvapg}), xliq(start = xliqg), xvap(start = xvapg), Cp_p(start = {Hmixg, Hliqg, Hvapg}), H_p(start = {Hmixg, Hliqg, Hvapg}));
+  extends Simulator.Files.Models.PhaseProperties(P(start = Pg), K_c(start = K_guess), T(start = Tg), Pbubl(start = Pmin), Pdew(start = Pmax), x_pc(start = {xguess, xg, yg}), F_p(start = {Fg, Fliqg, Fvapg}), xliq(start = xliqg), xvap(start = xvapg), Cp_p(start = {Hmixg, Hliqg, Hvapg}), H_p(start = {Hmixg, Hliqg, Hvapg}));
   //Feed conditions entered in the dialog
   parameter Boolean IsFeed = false "true: feed stream, with the conditions entered here. false: they come from the connected unit or from equations" annotation(
     Evaluate = true,
@@ -107,21 +107,17 @@ equation
   //Saturated streams (P within 1e-7 of the bubble or dew pressure) are taken as single-phase, so a
   //bubble-point liquid or dew-point vapour is classified the same way whatever the last-digit rounding.
   //When Pbubl is an upper dew point (retrograde), the single phase at or above it is vapour.
-  if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then
-//below bubble point region
-    xm_pc[3, :] = zeros(Nc);
-    Fm_pc[1, :] = xm_pc[1, :] .* Fm_p[1];
-    xm_pc[2, :] = xm_pc[1, :];
-  elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then
-    for i in 1:Nc loop
-      Fm_pc[:, i] = xm_pc[:, i] .* Fm_p[:];
-    end for;
-  else
-//above dew point region
-    xm_pc[2, :] = zeros(Nc);
-    Fm_pc[1, :] = xm_pc[1, :] .* Fm_p[1];
-    xm_pc[3, :] = xm_pc[1, :];
-  end if;
+//Component mass fractions. Mixture: this form also gives the composition from specified mass fractions.
+//Liquid and vapour: if-expressions, so that they are explicit (see the phase split below); 0 in an absent phase
+  for i in 1:Nc loop
+    Fm_pc[1, i] = xm_pc[1, i] * Fm_p[1];
+    xm_pc[2, i] = if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then xm_pc[1, i]
+      elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then x_pc[2, i] * C[i].MW / MW_p[2]
+      else 0;
+    xm_pc[3, i] = if Liquid_feed or P >= Pbubl * (1 - 1e-7) and not retrograde and not TwoPhase_feed and not Vapour_feed then 0
+      elseif TwoPhase_feed or P > Pdew * (1 + 1e-7) and P < Pbubl * (1 - 1e-7) and not Vapour_feed then x_pc[3, i] * C[i].MW / MW_p[3]
+      else xm_pc[1, i];
+  end for;
 //phase mass fractions (the mole fractions xliq and xvap are defined in PhaseProperties)
   assert(xvap > -1e-6 and xvap < 1 + 1e-6, "Vapour fraction of the stream is " + String(xvap) + ", outside [0, 1]: the flash has no physical solution. Check the specifications and the property package (its K-values must be consistent with its bubble- and dew-point pressures).");
   xmliq = Fm_p[2] / Fm_p[1];

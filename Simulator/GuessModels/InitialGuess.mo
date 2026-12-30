@@ -61,8 +61,9 @@ model InitialGuess
         Psatbg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tbg);
         Psatdg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tdg);
       end for;
-      Fg = Fliqg + Fvapg;
-      xguess[1] * Fg = xg[1] * Fliqg + yg[1] * Fvapg;
+//Guessed phase flows, from the guessed vapour fraction (Beta; Alpha = 1 - Beta)
+      Fliqg = Alpha * Fg;
+      Fvapg = Beta * Fg;
 //============================================================================
       Tc = C.Tc;
       for i in 1:Nc loop

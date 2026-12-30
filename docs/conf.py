@@ -95,6 +95,12 @@ todo_include_todos = True
 # html_theme = 'nature'
 # html_theme = 'alabaster'
 html_theme = 'sphinx_rtd_theme'
+html_logo = 'images/logo/omchemsim-logo-dark.svg'
+html_favicon = 'images/logo/favicon.ico'
+html_theme_options = {
+    'logo_only': True,
+    'style_nav_header_background': '#14213F',
+}
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the

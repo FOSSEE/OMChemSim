@@ -17,7 +17,14 @@ package Simulator "OpenModelica Chemical Simulator (OMChemSim)"
 
 
   annotation(
-    version = "2.1.0",
+    version = "2.1.0",Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
+  Polygon(points={{0,99},{86,49.5},{86,-49.5},{0,-99},{-86,-49.5},{-86,49.5},{0,99}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
+  Polygon(points={{0,79.5},{69,39.8},{69,-39.8},{0,-79.5},{-69,-39.8},{-69,39.8},{0,79.5}}, lineColor={11,143,134}, fillColor={255,255,255}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
+  Polygon(points={{-30,32},{-29,38.7},{-26,45},{-21.2,50.4},{-15,54.5},{-7.8,57.1},{0,58},{7.8,57.1},{15,54.5},{21.2,50.4},{26,45},{29,38.7},{30,32},{-30,32}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
+  Polygon(points={{-30,-32},{-29,-38.7},{-26,-45},{-21.2,-50.4},{-15,-54.5},{-7.8,-57.1},{0,-58},{7.8,-57.1},{15,-54.5},{21.2,-50.4},{26,-45},{29,-38.7},{30,-32},{-30,-32}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
+  Rectangle(extent={{-30,22},{30,6}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
+  Rectangle(extent={{-30,-6},{30,-22}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None)}),
+
     Documentation(info = "<html>
     <p>
     Package <b>OMChemSim (OpenModelica Chemical Simulator)</b> is a <b>standardized</b> and <b>free</b> package that is developed at FOSSEE, IIT Bombay. It provides model components for steady state chemical process simulation. Some typical examples are shown in the next figure:
@@ -29,13 +36,13 @@ package Simulator "OpenModelica Chemical Simulator (OMChemSim)"
     <li>
     <a href=\"modelica://Simulator.UsersGuide.Overview\">Overview</a> provides an overview of the OMChemSim inside the <a href=\"modelica://Simulator.UsersGuide\">User's Guide</a>.</li>
     <li><a href=\"modelica://Simulator.UsersGuide.ReleaseNotes\">Release Notes</a> summarizes the changes of new versions of this package.</li>
-    <li><a href=\"modelica:///Simulator.UsersGuide.Contact\">Contact</a> lists the contributors and contact information for OMChemSim.</li>
+    <li><a href=\"modelica://Simulator.UsersGuide.Contact\">Contact</a> lists the contributors and contact information for OMChemSim.</li>
     <li>The <strong>Examples</strong>&nbsp;packages in the various libraries, demonstrate how to use the components of the corresponding sublibrary.</li>
     </ul>
     </p>
     <p>
     <b>Licensed by FOSSEE under the 3-Clause BSD License</b>
-    <br>Copyright © 2017-2020, FOSSEE.
+    <br>Copyright © 2017-2026, FOSSEE.
     </p>
     <p>&nbsp;</p>
     <p>

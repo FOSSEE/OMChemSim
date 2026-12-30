@@ -1994,6 +1994,99 @@
    ]
   },
   {
+   "name": "ActivityChecks.FeedsNRTL",
+   "model": "ActivityChecks.FeedsNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.FeedsUNIQUAC",
+   "model": "ActivityChecks.FeedsUNIQUAC",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.HeatingNRTL",
+   "model": "ActivityChecks.HeatingNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.HeatingUNIQUAC",
+   "model": "ActivityChecks.HeatingUNIQUAC",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.ButanolNRTL",
+   "model": "ActivityChecks.ButanolNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.ButanolUNIQUAC",
+   "model": "ActivityChecks.ButanolUNIQUAC",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.ParametersNRTL",
+   "model": "ActivityChecks.ParametersNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.PoyntingNRTL",
+   "model": "ActivityChecks.PoyntingNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.PoyntingUNIQUAC",
+   "model": "ActivityChecks.PoyntingUNIQUAC",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.PoyntingWilson",
+   "model": "ActivityChecks.PoyntingWilson",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.DewPointWilson",
+   "model": "ActivityChecks.DewPointWilson",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.MissingParameters",
+   "model": "ActivityChecks.MissingParameters",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.NoUniquacData",
+   "model": "ActivityChecks.NoUniquacData",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a component without UNIQUAC R and Q, which the package must reject"
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

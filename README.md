@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo/omchemsim-logo-dark.svg">
+    <img src="docs/images/logo/omchemsim-logo-light.svg" alt="OMChemSim" width="480">
+  </picture>
+</p>
+
 [![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Ftests.json)](https://github.com/FOSSEE/OMChemSim/actions/workflows/regression.yml)
 [![Model coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Fcoverage.json)](Tests/regression/README.md)
 [![OpenModelica](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FFOSSEE%2FOMChemSim%2Fbadges%2Fopenmodelica.json)](https://openmodelica.org/)

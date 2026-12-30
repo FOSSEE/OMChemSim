@@ -24,7 +24,9 @@ GraysonStreed
 FindString
 index
 DensityRacket
+PoyntingExponent
 PoyntingCF
+MissingPairs
 SolublityParameter
 EOSConstantII
 EOSConstantIII
@@ -33,3 +35,6 @@ EOSConstants
 LiquidFugacityCoeffcient
 WilsonVolume
 gammaWilson
+gammaNRTL
+gammaUNIQUAC
+GammaPhi

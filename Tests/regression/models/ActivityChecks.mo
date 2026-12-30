@@ -1,4 +1,4 @@
-package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour feeds, heating through the dew point and NRTL parameters"
+package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points, vapour feeds, heating through the dew point, parameters and the Poynting correction"
   import Spec = Simulator.Types.FlashSpec;
   import Given = Simulator.Types.ThermalSpec;
 
@@ -140,6 +140,78 @@ package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour
     assert(abs(S1.T - 341.1195) < 0.01 and abs(S2.T - 341.1195) < 0.01, "Ethanol/benzene boils at " + String(S1.T) + " and " + String(S2.T) + " K, expected 341.1195 K as in DWSIM");
     assert(abs(S3.T - 326.4486) < 0.01, "Chloroform/methanol boils at " + String(S3.T) + " K, expected 326.4486 K as in DWSIM");
   end ParametersNRTL;
+
+  model MSNRTLPoynting
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.NRTL(Poynting = true);
+  end MSNRTLPoynting;
+
+  model MSUNIQUACPoynting
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.UNIQUAC(Poynting = true);
+  end MSUNIQUACPoynting;
+
+  model MSWilson
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.Wilson;
+  end MSWilson;
+
+  model MSWilsonPoynting
+    extends Simulator.Streams.MaterialStream;
+    extends Simulator.Files.ThermodynamicPackages.Wilson(Poynting = true);
+  end MSWilsonPoynting;
+
+  partial model PoyntingFeeds "Bubble and dew pressure at 420 K with the Poynting correction, against values calculated outside the library"
+    extends Alcohols;
+    parameter Real PB, PD "Bubble and dew point pressure, Pa";
+    MS B(Nc = Nc, C = C, IsFeed = true, FlashSpec = Spec.TVF, T_feed = 420, xvap_feed = 0, F_feed = 10, z_feed = z), D(Nc = Nc, C = C, IsFeed = true, FlashSpec = Spec.TVF, T_feed = 420, xvap_feed = 1, F_feed = 10, z_feed = z);
+    MS H(Nc = Nc, C = C, IsFeed = true, T_feed = 420, P_feed = 0.5 * (PB + PD), F_feed = 10, z_feed = z) "Between the two";
+    Real f[Nc] = {exp((P - H.Pvap_c[i]) / (Simulator.Files.ThermodynamicFunctions.LiquidDensity(C[i].LiqDen, C[i].Tc, 420) * 8.314462618 * 420)) for i in 1:Nc} "Poynting factors of H";
+    parameter Real P = 0.5 * (PB + PD);
+  equation
+    assert(abs(B.P / PB - 1) < 1e-6 and abs(D.P / PD - 1) < 1e-6, "Bubble and dew pressure " + String(B.P, significantDigits = 9) + " and " + String(D.P, significantDigits = 9) + " Pa, expected " + String(PB, significantDigits = 9) + " and " + String(PD, significantDigits = 9));
+    assert(max(abs({H.x_pc[3, i] * P / (H.x_pc[2, i] * H.gma_c[i] * H.Pvap_c[i] * f[i]) - 1 for i in 1:Nc})) < 1e-6, "The phases are not in equilibrium with the Poynting correction");
+  end PoyntingFeeds;
+
+  model PoyntingNRTL "Without the correction: 946529 and 826888 Pa"
+    extends PoyntingFeeds(redeclare model MS = MSNRTLPoynting, PB = 945815.16, PD = 827025.63);
+    extends Modelica.Icons.Example;
+  end PoyntingNRTL;
+
+  model PoyntingUNIQUAC "Without the correction: 971458 and 848119 Pa"
+    extends PoyntingFeeds(redeclare model MS = MSUNIQUACPoynting, PB = 971075.54, PD = 848498.02);
+    extends Modelica.Icons.Example;
+  end PoyntingUNIQUAC;
+
+  model PoyntingWilson "Without the correction: 931222 and 822864 Pa"
+    extends PoyntingFeeds(redeclare model MS = MSWilsonPoynting, PB = 930305.49, PD = 822871.95);
+    extends Modelica.Icons.Example;
+  end PoyntingWilson;
+
+  model DewPointWilson "Dew point of a water-rich mixture near room temperature with Wilson, which sometimes failed when it was an equation"
+    extends Alcohols(z = {0.021, 0.372, 0.607}, redeclare model MS = MSWilson);
+    extends Modelica.Icons.Example;
+    MS S(Nc = Nc, C = C, IsFeed = true, T_feed = 298.15, P_feed = 101325, F_feed = 10, z_feed = z), D(Nc = Nc, C = C, IsFeed = true, FlashSpec = Spec.TVF, T_feed = 298.15, xvap_feed = 1, F_feed = 10, z_feed = z);
+  equation
+    assert(abs(S.Pdew / 5045.8102 - 1) < 1e-6 and abs(D.P / 5045.8102 - 1) < 1e-6, "Dew point " + String(S.Pdew, significantDigits = 9) + " and " + String(D.P, significantDigits = 9) + " Pa, expected 5045.8102");
+    assert(abs(S.Pbubl / 7670.0369 - 1) < 1e-6, "Bubble point " + String(S.Pbubl, significantDigits = 9) + " Pa, expected 7670.0369");
+  end DewPointWilson;
+
+  model MissingParameters "Pairs without parameters give a warning, once for an array of components, and the simulation goes on"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    import Simulator.Files.OtherFunctions.FirstOfArray;
+    parameter data.Ethanol eth;
+    parameter data.Water wat;
+    parameter data.Ethane c2;
+    parameter data.GeneralProperties C[3] = {eth, wat, c2};
+    MSNRTL S(Nc = 3, C = C, IsFeed = true, T_feed = 350, P_feed = 101325, F_feed = 10, z_feed = {0.3, 0.3, 0.4});
+    MSNRTL S2(Nc = 2, C = {eth, wat}, IsFeed = true, T_feed = 350, P_feed = 101325, F_feed = 10, z_feed = {0.5, 0.5});
+  equation
+    assert(S.NoParameters == "Ethanol/Ethane, Water/Ethane", "Pairs without parameters: \"" + S.NoParameters + "\", expected \"Ethanol/Ethane, Water/Ethane\"");
+    assert(S2.NoParameters == "", "Ethanol/water has parameters, reported as missing: " + S2.NoParameters);
+    assert(FirstOfArray("A.S1") and FirstOfArray("A.B.tray[1]") and FirstOfArray("A.x[1,1].b") and not FirstOfArray("A.B.tray[13]") and not FirstOfArray("A.x[1,2].b") and not FirstOfArray("A.x[2].y[1]"), "FirstOfArray gives a wrong result");
+  end MissingParameters;
 
   model NoUniquacData "Deliberate mistake: a component without UNIQUAC R and Q"
     extends Modelica.Icons.Example;

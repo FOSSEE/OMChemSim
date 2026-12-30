@@ -2043,6 +2043,41 @@
    ]
   },
   {
+   "name": "ActivityChecks.PoyntingNRTL",
+   "model": "ActivityChecks.PoyntingNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.PoyntingUNIQUAC",
+   "model": "ActivityChecks.PoyntingUNIQUAC",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.PoyntingWilson",
+   "model": "ActivityChecks.PoyntingWilson",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.DewPointWilson",
+   "model": "ActivityChecks.DewPointWilson",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
+   "name": "ActivityChecks.MissingParameters",
+   "model": "ActivityChecks.MissingParameters",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
    "name": "ActivityChecks.NoUniquacData",
    "model": "ActivityChecks.NoUniquacData",
    "files": [

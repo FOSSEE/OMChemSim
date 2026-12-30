@@ -1,4 +1,4 @@
-package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour feeds and heating through the dew point"
+package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour feeds, heating through the dew point and NRTL parameters"
   import Spec = Simulator.Types.FlashSpec;
   import Given = Simulator.Types.ThermalSpec;
 
@@ -49,7 +49,7 @@ package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour
   end Feeds;
 
   model FeedsNRTL "Vapour feeds with NRTL: PVF at 1 did not solve before"
-    extends Feeds(TB = 348.4601211, TH = 350.1938669, TD = 354.0396014, PB = 107508.81, PD = 86398.113, GB = {0.9922139, 1.2331268, 1.4802247});
+    extends Feeds(TB = 348.6649944, TH = 350.4323472, TD = 354.1517614, PB = 106670.41, PD = 86021.978, GB = {0.9856064, 1.2235631, 1.4653212});
     extends Modelica.Icons.Example;
   end FeedsNRTL;
 
@@ -83,7 +83,7 @@ package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour
   end Heating;
 
   model HeatingNRTL
-    extends Heating(TDEW = 372.5936879);
+    extends Heating(TDEW = 372.7182818);
     extends Modelica.Icons.Example;
   end HeatingNRTL;
 
@@ -115,6 +115,31 @@ package ActivityChecks "NRTL and UNIQUAC packages: bubble and dew points, vapour
     extends Butanol(redeclare model MS = MSUNIQUAC, PD = 77999.2491);
     extends Modelica.Icons.Example;
   end ButanolUNIQUAC;
+
+  model ParametersNRTL "NRTL parameters of pairs that nrtl.ipd lists twice: the same set as in DWSIM, in both orders of the components"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Ethanol eth;
+    parameter data.Benzene ben;
+    parameter data.Chloroform chl;
+    parameter data.Methanol meth;
+    parameter data.GeneralProperties EB[2] = {eth, ben}, BE[2] = {ben, eth}, CM[2] = {chl, meth};
+    parameter Real AEB[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, ben.CAS});
+    parameter Real ABE[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {ben.CAS, eth.CAS});
+    parameter Real ACM[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {chl.CAS, meth.CAS});
+    parameter Real AEC[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, "0-00-0"}) "Pair that is not in the table";
+    MSNRTL S1(Nc = 2, C = EB, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.446, 0.554});
+    MSNRTL S2(Nc = 2, C = BE, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.554, 0.446});
+    MSNRTL S3(Nc = 2, C = CM, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.65, 0.35});
+  equation
+    assert(max(abs({AEB[1, 2, 1] - 516.1410, AEB[2, 1, 1] - 1065.9086, AEB[1, 2, 2] - 0.4774, AEB[2, 1, 2] - 0.4774, AEB[1, 1, 1], AEB[2, 2, 2]})) < 1e-6, "Ethanol/benzene: not the first set of nrtl.ipd");
+    assert(max(abs({ABE[2, 1, 1] - 516.1410, ABE[1, 2, 1] - 1065.9086, ABE[1, 2, 2] - 0.4774, ABE[2, 1, 2] - 0.4774})) < 1e-6, "Benzene/ethanol: not the first set of nrtl.ipd");
+    assert(max(abs({ACM[2, 1, 1] + 105.4657, ACM[1, 2, 1] - 1335.3416, ACM[1, 2, 2] - 0.2873, ACM[2, 1, 2] - 0.2873})) < 1e-6, "Chloroform/methanol: not the second set of nrtl.ipd");
+    assert(max(abs(AEC)) < 1e-12, "A pair that is not in the table must get zeros");
+//Boiling points from DWSIM with its own parameters, without the Poynting correction (the vapour pressures differ slightly)
+    assert(abs(S1.T - 341.1195) < 0.01 and abs(S2.T - 341.1195) < 0.01, "Ethanol/benzene boils at " + String(S1.T) + " and " + String(S2.T) + " K, expected 341.1195 K as in DWSIM");
+    assert(abs(S3.T - 326.4486) < 0.01, "Chloroform/methanol boils at " + String(S3.T) + " K, expected 326.4486 K as in DWSIM");
+  end ParametersNRTL;
 
   model NoUniquacData "Deliberate mistake: a component without UNIQUAC R and Q"
     extends Modelica.Icons.Example;

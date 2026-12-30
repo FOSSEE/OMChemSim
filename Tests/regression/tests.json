@@ -2036,6 +2036,13 @@
    ]
   },
   {
+   "name": "ActivityChecks.ParametersNRTL",
+   "model": "ActivityChecks.ParametersNRTL",
+   "files": [
+    "Tests/regression/models/ActivityChecks.mo"
+   ]
+  },
+  {
    "name": "ActivityChecks.NoUniquacData",
    "model": "ActivityChecks.NoUniquacData",
    "files": [

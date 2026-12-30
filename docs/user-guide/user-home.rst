@@ -5,7 +5,7 @@ User Guide
 .. toctree::
    :includehidden:
 
-   Chemsep Database <chemsep>
+   ChemSep Database <chemsep>
    Streams <streams>
    Unit Operations <unit-ops>
 

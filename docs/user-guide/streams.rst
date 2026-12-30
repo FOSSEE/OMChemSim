@@ -149,10 +149,8 @@ Leave ``IsFeed`` unticked and write the inputs in the equation section:
 
 To give the mass flow in g/s instead of the molar flow, replace the last line by an equation for ``S1.Fm_p[1]``.
 
-.. warning::
-
-   The mole fractions must add up to 1. In the equation section this is **not checked**: with other values the simulation
-   finishes without a message, but the results are wrong. In the dialog, wrong fractions stop the simulation with a message.
+The mole fractions must be between 0 and 1 and add up to 1, as in the dialog. Otherwise the simulation stops with a message.
+Values rounded to four decimals, such as three times 0.3333, are accepted, but percentages are not.
 
 If the stream is far from atmospheric pressure and the simulation does not converge, enter its approximate pressure as the
 guess ``Pg`` in the tab ``Initialization`` of the stream.

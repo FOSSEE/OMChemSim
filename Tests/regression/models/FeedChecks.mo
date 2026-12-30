@@ -163,6 +163,36 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
     Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100, z_feed = {0.33, 0.33, 0.33});
   end WrongSum;
 
+  model EquationWrongSum "Mole fractions given by an equation that add up to 0.9: must be rejected"
+    extends Base;
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+  equation
+    S1.P = 101325;
+    S1.T = 351;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.33, 0.33, 0.24};
+  end EquationWrongSum;
+
+  model EquationNegativeFraction "Negative mole fraction given by an equation, with a sum of 1: must be rejected"
+    extends Base;
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+  equation
+    S1.P = 101325;
+    S1.T = 351;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.7, 0.5, -0.2};
+  end EquationNegativeFraction;
+
+  model EquationRounded "Three times 0.3333 given by an equation: accepted"
+    extends Base;
+    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+  equation
+    S1.P = 101325;
+    S1.T = 351;
+    S1.F_p[1] = 100;
+    S1.x_pc[1, :] = {0.3333, 0.3333, 0.3333};
+  end EquationRounded;
+
   model NoComposition "Composition forgotten: must be rejected"
     extends Base;
     Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100);

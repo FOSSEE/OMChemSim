@@ -637,6 +637,31 @@
    "reason": "Deliberate mistake: the fractions of the feed add up to 0.99, which the stream must reject"
   },
   {
+   "name": "FeedChecks.EquationWrongSum",
+   "model": "FeedChecks.EquationWrongSum",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: mole fractions given by an equation that add up to 0.9, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.EquationNegativeFraction",
+   "model": "FeedChecks.EquationNegativeFraction",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: negative mole fraction given by an equation, which the stream must reject"
+  },
+  {
+   "name": "FeedChecks.EquationRounded",
+   "model": "FeedChecks.EquationRounded",
+   "files": [
+    "Tests/regression/models/FeedChecks.mo"
+   ]
+  },
+  {
    "name": "FeedChecks.NoComposition",
    "model": "FeedChecks.NoComposition",
    "files": [

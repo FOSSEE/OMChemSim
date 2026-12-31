@@ -14,11 +14,14 @@ function AbsorberProfile "Approximate flows and compositions of every tray of an
   input Real Fbot(unit = "mol/s") "Flow of the gas (bottom inlet)";
   input Real xtop[Nc] "Composition of the solvent (top inlet)";
   input Real ybot[Nc] "Composition of the gas (bottom inlet)";
+  input Real xvaptop = 0 "Vapour fraction of the top inlet";
+  input Real xvapbot = 1 "Vapour fraction of the bottom inlet";
   output Real R[Nt, 3 + 2 * Nc] "Per tray: T, liquid flow, vapour flow, liquid composition, vapour composition";
 protected
   Real K[Nt, Nc], T[Nt], F, l0[Nc], v0[Nc], L[Nt], V[Nt], l[Nt, Nc], S[Nt], g[Nt], h[Nt], den, Ln, Vn, change;
   Integer it;
 algorithm
+  assert(xvaptop < 1 - 1e-9 or xvapbot > 1e-9, "Absorption column: the top inlet is a gas and the bottom inlet a liquid. Connect the solvent to In_Top and the gas to In_Bot.");
   l0 := {max(Ftop * xtop[i], 0) for i in 1:Nc};
   v0 := {max(Fbot * ybot[i], 0) for i in 1:Nc};
   F := max(sum(l0) + sum(v0), 1e-10);

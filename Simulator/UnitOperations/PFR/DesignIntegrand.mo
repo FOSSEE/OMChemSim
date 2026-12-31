@@ -27,6 +27,7 @@ algorithm
       Rate := Rate * b_c[i] ^ DO_c[i];
     end if;
   end for;
+  assert(Rate > 0, "PFR: the reaction rate is zero at a conversion of " + String(u) + ", so the specified conversion of the base component cannot be reached. X_r must be less than 1 and possible with the other reactants in the feed.");
   y := Fo_c[Base_comp] / Rate;
   annotation(
     Documentation(info = "<html><head></head><body><p>Integrand F<sub>A0</sub>/(-r<sub>A</sub>) of the PFR design equation, as a function of the conversion u of the base component A.</p><p>The molar flows follow the stoichiometry exactly, F<sub>i</sub> = F<sub>i0</sub> + (&nu;<sub>i</sub>/|&nu;<sub>A</sub>|) F<sub>A0</sub> u, and each component's value in the rate basis is taken from them with <a href=\"modelica://Simulator.UnitOperations.PFR.RateBasisValues\">RateBasisValues</a>. The rate is -r<sub>A</sub> = k &prod; b<sub>i</sub><sup>DO<sub>i</sub></sup> in mol/(m<sup>3</sup>.s). The volumetric flow follows the molar flows, Q = Q<sub>0</sub> + &Sigma; (F<sub>i</sub> - F<sub>i0</sub>) v<sub>i</sub>, with the molar volumes v<sub>i</sub> of the components in the reacting phase: Q<sub>0</sub>/F<sub>0</sub> for every component of an ideal gas at constant temperature and pressure (the gas expands or contracts with the number of moles), MW<sub>i</sub>/(1000 &rho;<sub>i</sub>) for a liquid whose component volumes add, or zero to keep the volumetric flow constant. The mole and mass fractions need no volumetric flow.</p></body></html>"));

@@ -3,329 +3,382 @@
 Columns
 =======
 
+.. list-table::
+   :header-rows: 1
+   :widths: 24 34 42
+
+   * - Unit operation
+     - Model
+     - Use
+   * - `Shortcut Column`_
+     - ``ShortcutColumn``
+     - Quick estimate of a distillation
+   * - `Distillation Column`_
+     - ``DistillationColumn.DistCol``
+     - Distillation, stage by stage
+   * - `Absorption Column`_
+     - ``AbsorptionColumn.AbsCol``
+     - Absorption, stage by stage
+
+All three are in ``Simulator.UnitOperations``.
 
 Shortcut Column
-----------------
+---------------
 
-The **Shortcut Column** is used to calculate the minimum reflux in a distillation column by Fenske-Underwood-Gilliland (FUG) method. 
+The **Shortcut Column** estimates the size of a distillation column with the Fenske-Underwood-Gilliland method. Use it to find
+the number of stages and the feed stage before you simulate a `Distillation Column`_.
 
-The shortcut column model have following connection ports:
- * Three Material Streams: feed, distillate and bottoms
- * Two Energy Streams: condenser duty and reboiler duty
+It has three material streams, feed ``In``, distillate ``Out1`` and bottoms ``Out2``, and two energy streams, condenser ``En1`` and
+reboiler ``En2``. The energy streams only show the heat, and can be left out.
+
+Enter in the tab ``Column Specifications``:
+
+- ``LKey``: the light key, as its position in ``C``. It is the heaviest component that should go to the distillate.
+- ``HKey``: the heavy key. It is the lightest component that should go to the bottoms.
+- ``CondType``: ``Total`` (default) for a liquid distillate, or ``Partial`` for a vapour distillate
+
+The other specifications are given in the equation section:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Variable
+     - Meaning
+   * - ``x_pc[2, LKey]``
+     - Mole fraction of the light key in the bottoms
+   * - ``x_pc[3, HKey]``
+     - Mole fraction of the heavy key in the distillate
+   * - ``RR``
+     - Reflux ratio
+   * - ``Pcond``, ``Preb``
+     - Pressure of the condenser and the reboiler, Pa
+
+Both mole fractions must be smaller than in the feed. ``RR`` must be larger than the minimum reflux ratio ``RRmin``, which the column
+calculates. You can also give it relative to the minimum:
+
+.. code-block:: modelica
+
+   B1.RR = 1.3 * B1.RRmin;
 
 The results are:
- - Minumum Reflux Ratio
- - Actual Reflux Ratio
- - Total Number of Stages
- - Feed Stage
- - Condenser and Reboiler Duty
- - Liquid and Vapor flows in Rectification and Stripping section
- - Pressure and Temperature of Condenser and Reboiler
 
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-To simulate a shortcut column, following calculation parameters must be provided:
+   * - Variable
+     - Meaning
+   * - ``RRmin``
+     - Minimum reflux ratio
+   * - ``Ntmin``
+     - Minimum number of stages, at total reflux
+   * - ``Nt``
+     - Number of stages at the reflux ratio ``RR``
+   * - ``Intray``
+     - Feed stage, counted from the bottom
+   * - ``Tcond``, ``Treb``
+     - Temperature of the condenser and the reboiler, K
+   * - ``Qc``
+     - Heat removed in the condenser, W
+   * - ``Qr``
+     - Heat added in the reboiler, W
 
- - Condenser Type ``Ctype``
- - Heavy Key Component ``HKey``
- - Light Key Component ``LKey``
+.. note::
 
-Among the above variables, first one ``Ctype`` is of type parameter String. It can have either of the sting values among following:
+   ``Ntmin``, ``Nt`` and ``Intray`` include the reboiler but not the condenser. The `Distillation Column`_ includes both, and counts
+   its stages from the top. There, use ``Nt + 1`` stages and the feed stage ``Nt + 1 - Intray``, both rounded.
 
- - ``Total``: To indicate that the condenser is Total Condenser
- - ``Partial``: To indicate that the condenser is Partial Condenser
+The relative volatilities are those at the feed, and are taken as constant. The result is therefore rough for strongly non-ideal
+mixtures, and the method cannot describe an azeotrope.
 
-The other two variables are of type parameter Integer. These are to indicate high key and low key component. They can be indicated by the corresponding indices from variable C[Nc].
+.. note::
 
-During simulation, their values can specified directly under ``Column Specifications`` by double clicking on the shortcut column model instance.
-
-
-Additionally, following input for following variables must be provided:
-
- - Reflux Ratio ``RR``
- - Heavy Key Component Mole Fraction in Distillate ``x_pc[2, LKey]``
- - Light Key Component Mole Fraction in Bottoms ``x_pc[3, HKey]``
- - Condenser Pressure ``Pcond`` 
- - Reboiler Pressure ``Preb``
-
-These variables are declared of type Real.
-During simulation, value of all these variables need to be defined in the equation section.
-
+   In version 2.0.0 and earlier, the condenser type of both distillation models is the text option ``Ctype`` (``"Total"`` or
+   ``"Partial"``). It still works in later 2.x versions, but it is deprecated and will be removed in version 3.0.
 
 Simulating a Shortcut Column
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Equimolar amount of feed consisting of benzene and toluene at 100 mol/s enters a shortcut column.
-The feed stream enters at 370 K and 101325 Pa.
+Problem statement:
 
-Below listed points are the step by step explaination as to how to create and simulate this shortcut column problem.
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s at 370 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Column:** total condenser, 101325 Pa, reflux ratio 2
+- **Products:** 1 mol% toluene in the distillate, 1 mol% benzene in the bottoms
 
- 1. Create a package named ``ShortcutColumn``.
+1. Create a package named ``ShortcutColumn``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
- 2. Create a model named ``MS`` inside ``ShortcutColumn``. This is to extend ``MaterialStream`` model.
+   .. code-block:: modelica
 
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages``. ::
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
-		extends Simulator.Streams.MaterialStream;
-		extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+2. The column needs the property package too. Create a model named ``Shortcut`` in the same package:
 
- 4. Create another new model named ``Shortcut`` inside ``ShortcutColumn``. This is to extend ``ShortcutColumn`` model.
+   .. code-block:: modelica
 
- 5. Extend the model ``ShortcutColumn`` from ``UnitOperations`` package and necessary property method from ``ThermodynamicPackages``. ::
-
+      model Shortcut
         extends Simulator.UnitOperations.ShortcutColumn;
         extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-		
- 6. Create another new model named ``ShortcutSimulation`` inside ``ShortcutColumn``.
- 
- 7. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables for the compounds which are to be used from ``ChemsepDatabase``. ::
-	
-        import data = Simulator.Files.ChemsepDatabase;
-        parameter data.Benzene benz;
-        parameter data.Toluene tol;
+      end Shortcut;
 
- 8. Define variables for Number of components ``Nc`` and component array ``C``. Also assign the variables created for the compounds to the component array. ::
-	
-        parameter Integer Nc = 2;
-        parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {benz, tol};
-		
- 9. Now, create three instances of the ``MaterialStream`` model ``MS`` as we require one material stream which will go as feed and two streams that comes out as distillate and bottoms.
- To do this, open diagram view of ``ShortcutSimulation`` model, drag & drop ``MS`` thrice as shown in fig. Name the instances as ``S1``, ``S2`` and ``S3``.
-
- 10. Now, create two instances of ``EnergyStream`` model. For this, drag and drop the ``EnergyStream`` model twice available under ``Streams``. Name the instance as ``E1`` and ``E2``. 
-
-	 .. image:: ../images/sc-ms-drop.png
-	
- 11. Now, create an instance of the ``ShortcutColumn`` model ``Shortcut``. Switch to the diagram view of ``ShortcutSimulation`` model, drag & drop ``Shortcut``. A pop up will appear asking the name of the component. Enter the name as ``B1``.
-
-	 .. image:: ../images/sc-drop.png
-	
- 12. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab. 
- There are two parameter ``Nc`` and ``C`` for which the values are to be entered. 
- As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are passed here instead of the values. 
- Repeat this for the other two material streams.
-	 
-	  	.. image:: ../images/sc-in-par.png
-	  
- 13. Now double click on ``B1``. Component Parameters window opens. 
- Go to Column Specifications tab and enter the values for parameters as mentioned below:
-     
-     - ``Nc`` and ``C`` can be entered same as material stream 
-     - ``HKey`` represents the Heavy Key Component. Enter the index value of heavy key component from the array ``C[Nc]``. Toluene is the heavy key whose index value in ``C[Nc]`` is ``2``. 
-     - ``LKey`` represents the Light Key Component. Enter the index value of light key component from the array ``C[Nc]``. Benzene is the light key whose index value in ``C[Nc]`` is ``1``.
-     - ``Ctype`` represents the type of condenser. As per the problem statement, total condenser is used. So enter ``Ctype`` as ``Total``.
-
-	    .. image:: ../images/sc-par.png
-	 
- 14. Switch to text view. Following lines of code will be autogenrated ::
-	 
-        Simulator.Examples.ShortcutColumn.MS S1(Nc = Nc, C = C) annotation( ...);
-        Simulator.Examples.ShortcutColumn.MS S3(Nc = Nc, C = C) annotation( ...);
-        Simulator.Examples.ShortcutColumn.MS S2(Nc = Nc, C = C) annotation( ...);
-        Simulator.Streams.EnergyStream E1 annotation( ...);
-        Simulator.Streams.EnergyStream E2 annotation( ...);
-        Simulator.Examples.ShortcutColumn.Shortcut B1(Nc = Nc, C = C, HKey = 2, LKey = 1) annotation( ...);
-  
- 15. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/sc-connected.png
- 
-
- 16. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-		connect(B1.En1, E1.In) annotation( ...);
-		connect(E2.Out, B1.En2) annotation( ...);
-        connect(B1.Out2, S3.In) annotation( ...);
-        connect(B1.Out1, S2.In) annotation( ...);
-        connect(S1.Out, B1.In) annotation( ...);
-
- 17. Specify the pressure, temperature, component mole fractions and molar flow rate for the feed stream ::
-
-        S1.P = 101325;
-        S1.T = 370;
-        S1.x_pc[1, :] = {0.5, 0.5};
-        S1.F_p[1] = 100;
-
- 18. Now specify the variables for shortcut column as explained earlier. So specify reflux ratio, mole fraction of heavy key component in distillate, mole fraction of light key in bottoms, condenser pressure and reboiler pressure. ::
-
-        B1.Preb = 101325;
-        B1.Pcond = 101325;
-        B1.x_pc[2, B1.LKey] = 0.01;
-        B1.x_pc[3, B1.HKey] = 0.01;
-        B1.RR = 2;
-
- 19. This completes the ``ShortcutColumn`` package. Now click on ``Simulate`` button to simulate the ``ShortcutSimulation`` model. Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this package named ``ShortcutSimulation`` in the ``Simulator`` library under ``Examples`` package.
-
-Distillation Column
---------------------
-The **Distillation Column** is used to separate a mixture into fractions based on the difference in volatility of its components.
-
-The distillation column model has the following connection ports:
-
-- Material streams: any number of feed streams and two products (distillate and bottoms)
-- Two energy streams: condenser duty and reboiler duty
-
-The results are:
-
-- Molar flow rate of distillate and bottoms
-- Composition of components in distillate and bottoms
-- Condenser and reboiler duty
-- Stagewise liquid and vapor flows
-- Temperature profile
-
-To simulate a distillation column, the following calculation parameters must be provided:
-
-- Number of stages ``Nt``, including the condenser and the reboiler
-- Number of feed streams ``Ni``
-- Feed stage location ``InT_s``. Stages are counted from the top: stage 1 is the condenser and stage ``Nt`` is the reboiler
-- Condenser type ``CondType``
-
-The first three are of type Integer. ``CondType`` is chosen from a list:
-
-- ``Simulator.Types.CondenserType.Total``: total condenser, the distillate is liquid
-- ``Simulator.Types.CondenserType.Partial``: partial condenser, the distillate is vapor
-
-During simulation, their values can be specified directly under ``Column Specifications`` by double clicking on the column instance.
-
-.. note::
-   In version 2.0.0 and earlier, the condenser type is the text option ``Ctype`` (``"Total"`` or ``"Partial"``).
-   ``Ctype`` still works in later 2.x versions, but it is deprecated and will be removed in version 3.0.
-
-Additionally, the following must be specified in the equation section:
-
-- Condenser pressure ``condenser.P``
-- Reboiler pressure ``reboiler.P``
-- One top specification: the reflux ratio ``RR`` of the column, or the molar flow rate ``F_p[1]`` of the distillate stream
-- One bottoms specification: the molar flow rate ``F_p[1]`` or a component mole fraction ``x_pc[1, :]`` of the bottoms stream
-
-Simulating a Distillation Column
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Consider the following problem statement:
-
-- **Component System**: Benzene, Toluene
-- **Thermodynamics**: Raoult's Law
-- **Feed**: 100 mol/s, equimolar, at 298.15 K and 101325 Pa
-- **Column**: 4 stages with the feed on stage 3, partial condenser, condenser and reboiler at 101325 Pa
-- **Specifications**: reflux ratio of 2 and a bottoms flow rate of 50 mol/s
-
-The steps below create and simulate this column.
-
-1. Create a package named ``Distillation``.
-
-2. Create a model named ``MS`` inside ``Distillation``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
-
-   .. code-block:: modelica
-
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-
-3. Create a model named ``Condenser`` inside ``Distillation``. It extends the ``Cond`` model from the ``DistillationColumn`` package and the same property method:
-
-   .. code-block:: modelica
-
-      extends Simulator.UnitOperations.DistillationColumn.Cond;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-
-4. Create a model named ``Tray`` inside ``Distillation``, which extends ``DistTray``:
-
-   .. code-block:: modelica
-
-      extends Simulator.UnitOperations.DistillationColumn.DistTray;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-
-5. Create a model named ``Reboiler`` inside ``Distillation``, which extends ``Reb``:
-
-   .. code-block:: modelica
-
-      extends Simulator.UnitOperations.DistillationColumn.Reb;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-
-6. Create a model named ``DistColumn`` inside ``Distillation``. It extends ``DistCol`` and replaces its condenser, reboiler and trays with the models from steps 3 to 5:
-
-   .. code-block:: modelica
-
-      extends Simulator.UnitOperations.DistillationColumn.DistCol(
-        redeclare Condenser condenser(Nc = Nc, C = C),
-        redeclare Reboiler reboiler(Nc = Nc, C = C),
-        redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
-
-7. Create a model named ``DistillationSimulation_Ex1`` inside ``Distillation``. Import ``ChemsepDatabase`` and create variables for the compounds:
+3. Create another model named ``ShortcutSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
       import data = Simulator.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
-
-8. Define the number of components ``Nc`` and the component array ``C``:
-
-   .. code-block:: modelica
-
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
-9. Open the diagram view of ``DistillationSimulation_Ex1``. Drag and drop ``MS`` three times and name the instances ``S1`` (feed), ``S2`` (distillate) and ``S3`` (bottoms). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, twice and name the instances ``E1`` (condenser duty) and ``E2`` (reboiler duty).
+4. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (distillate) and ``S3``
+   (bottoms). Drag and drop ``Shortcut`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` twice, and
+   name the instances ``E1`` (condenser) and ``E2`` (reboiler). Connect them as shown:
 
-   .. image:: ../images/dist-ms-drop.png
+   .. image:: ../images/sc-connected.png
+      :alt: Shortcut column connected to its feed, products and energy streams
 
-10. Drag and drop ``DistColumn`` and name the instance ``B1``.
+5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
 
-    .. image:: ../images/dist-drop.png
+   OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
 
-11. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 8. Repeat this for ``S2`` and ``S3``.
+   .. image:: ../images/ms-general-par.png
+      :alt: Tab General in the parameter dialog of a material stream
+      :width: 600px
 
-    .. image:: ../images/dist-in-par.png
+6. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 370, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-12. Double click on ``B1`` and go to the Column Specifications tab. Enter the following values:
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab ``Column Specifications``,
+   enter ``HKey`` = 2 for toluene and ``LKey`` = 1 for benzene:
 
-    - ``Nc`` and ``C``: same as for the material streams
-    - ``Nt``, the number of stages: ``4``
-    - ``Ni``, the number of feed streams: ``1``
-    - ``InT_s``, the feed stage location: ``{3}``
-    - ``CondType``, the condenser type: ``Partial``. The screenshot is from an earlier version, which shows the text option ``Ctype`` here
+   .. image:: ../images/sc-par.png
+      :alt: Tab Column Specifications in the parameter dialog of the shortcut column
+      :width: 600px
 
-    .. image:: ../images/dist-par.png
+8. In the text view, add the other specifications to the equation section:
 
-13. Switch to text view. The following lines have been generated (annotations are left out here):
+   .. code-block:: modelica
 
-    .. code-block:: modelica
+      B1.Pcond = 101325;
+      B1.Preb = 101325;
+      B1.x_pc[2, B1.LKey] = 0.01;
+      B1.x_pc[3, B1.HKey] = 0.01;
+      B1.RR = 2;
 
-       MS S1(Nc = Nc, C = C);
-       MS S2(Nc = Nc, C = C);
-       MS S3(Nc = Nc, C = C);
-       Simulator.Streams.EnergyStream E1;
-       Simulator.Streams.EnergyStream E2;
-       DistColumn B1(
-         Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3},
-         CondType = Simulator.Types.CondenserType.Partial);
+   Apart from the annotations and a package name in front of ``MS`` and ``Shortcut``, the model should now contain:
 
-14. Switch back to diagram view and connect the streams to the column. When connecting ``S1``, choose the first element of the feed port, ``In_s[1]``.
+   .. code-block:: modelica
 
-    .. image:: ../images/dist-connected.png
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 370,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      MS S3(Nc = Nc, C = C);
+      Simulator.Streams.EnergyStream E1;
+      Simulator.Streams.EnergyStream E2;
+      Shortcut B1(Nc = Nc, C = C, HKey = 2, LKey = 1);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out1, S2.In);
+        connect(B1.Out2, S3.In);
+        connect(B1.En1, E1.In);
+        connect(E2.Out, B1.En2);
+        B1.Pcond = 101325;
+        B1.Preb = 101325;
+        B1.x_pc[2, B1.LKey] = 0.01;
+        B1.x_pc[3, B1.HKey] = 0.01;
+        B1.RR = 2;
 
-15. Switch to text view. The following lines have been generated in the ``equation`` section:
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
 
-    .. code-block:: modelica
+   .. list-table::
+      :header-rows: 1
+      :widths: 65 35
 
-       connect(S1.Out, B1.In_s[1]);
-       connect(B1.Dist, S2.In);
-       connect(B1.Bot, S3.In);
-       connect(B1.Cduty, E1.In);
-       connect(B1.Rduty, E2.In);
+      * - Result
+        - Value
+      * - Minimum reflux ratio ``B1.RRmin``
+        - 1.92
+      * - Minimum number of stages ``B1.Ntmin``
+        - 10.2
+      * - Number of stages ``B1.Nt``
+        - 31.6
+      * - Feed stage from the bottom ``B1.Intray``
+        - 15.8
+      * - Molar flow of the distillate ``S2.F_p[1]``
+        - 50.00 mol/s
+      * - Temperature of the condenser ``B1.Tcond``
+        - 353.5 K
+      * - Temperature of the reboiler ``B1.Treb``
+        - 383.1 K
+      * - Heat removed in the condenser ``B1.Qc``
+        - 4617.9 kW
+      * - Heat added in the reboiler ``B1.Qr``
+        - 2437.7 kW
 
-16. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+The library contains this case as ``Simulator.Examples.ShortcutColumn.ShortcutSimulation``, with the feed conditions as equations
+instead of in the dialog:
 
-    .. code-block:: modelica
+.. code-block:: modelica
 
-       S1.P = 101325;
-       S1.T = 298.15;
-       S1.x_pc[1, :] = {0.5, 0.5};
-       S1.F_p[1] = 100;
+   equation
+     S1.P = 101325;
+     S1.T = 370;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
 
-17. Specify the condenser and reboiler pressures, the reflux ratio and the bottoms flow rate:
+Other property packages
+~~~~~~~~~~~~~~~~~~~~~~~
+
+With another package than Raoult's law, the shortcut column also needs a state model with the same package, for example:
+
+.. code-block:: modelica
+
+   model StateWilson
+     extends Simulator.Files.Models.MixtureState;
+     extends Simulator.Files.ThermodynamicPackages.Wilson;
+   end StateWilson;
+
+   model ShortcutWilson
+     extends Simulator.UnitOperations.ShortcutColumn(
+       redeclare model State = StateWilson);
+     extends Simulator.Files.ThermodynamicPackages.Wilson;
+   end ShortcutWilson;
+
+``Simulator.Examples.ShortcutColumn.MethanolWater_Wilson`` is an example of this.
+
+Distillation Column
+-------------------
+
+The **Distillation Column** calculates the equilibrium, the material balance and the energy balance of every stage.
+
+It has one or more feeds ``In_s``, the distillate ``Dist`` and the bottoms ``Bot``, and two energy streams, condenser ``Cduty`` and
+reboiler ``Rduty``. The energy streams only show the heat, and can be left out.
+
+Enter in the tab ``Column Specifications``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Parameter
+     - Description
+   * - ``Nt``
+     - Number of stages, at least 3. Stage 1 is the condenser, stage ``Nt`` is the reboiler
+   * - ``Ni``
+     - Number of feeds (default 1)
+   * - ``InT_s``
+     - Stage of each feed, for example {3}, or {3, 4} for two feeds
+   * - ``CondType``
+     - ``Total`` (default) for a liquid distillate, ``Partial`` for a vapour distillate
+
+A stage can have one feed only. If two streams enter at the same stage, combine them in a :ref:`mixer <mixers>` first.
+
+The other specifications are given in the equation section:
+
+- The pressures of the condenser, ``condenser.P``, and the reboiler, ``reboiler.P``. The pressure of the trays lies linearly between
+  them.
+- Two more values. The usual ones are the reflux ratio ``RR`` and the molar flow of the bottoms or the distillate. Instead of one of
+  them, you can give a mole fraction in a product. Do not give the flows of both products, because each follows from the other.
+
+.. note::
+
+   The energy stream of the reboiler shows the heat *removed*, so its value is negative. In the shortcut column it is positive.
+
+Simulating a Distillation Column
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Problem statement:
+
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s at 298.15 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Column:** 4 stages, feed on stage 3, partial condenser, 101325 Pa
+- **Specifications:** reflux ratio 2, bottoms 50 mol/s
+
+1. Create a package named ``Distillation``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
+
+   .. code-block:: modelica
+
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
+
+2. The condenser, the trays and the reboiler need the property package too. Create three more models in the same package:
+
+   .. code-block:: modelica
+
+      model Condenser
+        extends Simulator.UnitOperations.DistillationColumn.Cond;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end Condenser;
+
+      model Tray
+        extends Simulator.UnitOperations.DistillationColumn.DistTray;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end Tray;
+
+      model Reboiler
+        extends Simulator.UnitOperations.DistillationColumn.Reb;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end Reboiler;
+
+3. Create a model named ``DistColumn`` in the same package. It is the column with these three models in it:
+
+   .. code-block:: modelica
+
+      model DistColumn
+        extends Simulator.UnitOperations.DistillationColumn.DistCol(
+          redeclare Condenser condenser(Nc = Nc, C = C),
+          redeclare Reboiler reboiler(Nc = Nc, C = C),
+          redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
+      end DistColumn;
+
+4. Create another model named ``DistillationSimulation`` in this package, and select the components in the text view:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Benzene benz;
+      parameter data.Toluene tol;
+      parameter Integer Nc = 2;
+      parameter data.GeneralProperties C[Nc] = {benz, tol};
+
+5. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (distillate) and ``S3``
+   (bottoms). Drag and drop ``DistColumn`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` twice, and
+   name the instances ``E1`` (condenser) and ``E2`` (reboiler).
+
+6. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
+
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+7. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 298.15, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
+
+8. Double click on ``B1``. In the tab ``Column Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Nt`` = 4, ``Ni`` = 1 and
+   ``InT_s`` = {3}, and choose ``Partial`` in ``CondType``:
+
+   .. image:: ../images/dist-par.png
+      :alt: Tab Column Specifications in the parameter dialog of the distillation column
+      :width: 600px
+
+9. Connect the streams as shown. When OMEdit asks for the index of the feed port, enter 1:
+
+   .. image:: ../images/dist-connected.png
+      :alt: Distillation column connected to its feed, products and energy streams
+
+10. In the text view, add the other specifications to the equation section:
 
     .. code-block:: modelica
 
@@ -334,42 +387,283 @@ The steps below create and simulate this column.
        B1.RR = 2;
        S3.F_p[1] = 50;
 
-18. Click on ``Simulate`` to simulate ``DistillationSimulation_Ex1``, and switch to the Plotting Perspective to view the results. You should get approximately:
+    Apart from the annotations and a package name in front of ``MS`` and ``DistColumn``, the model should now contain:
 
-    +---------------------------------------+------------------+------------------+
-    | Variable                              | Distillate, S2   | Bottoms, S3      |
-    +=======================================+==================+==================+
-    | Molar flow rate ``F_p[1]``, mol/s     | 50.0             | 50.0             |
-    +---------------------------------------+------------------+------------------+
-    | Benzene mole fraction ``x_pc[1, 1]``  | 0.794            | 0.206            |
-    +---------------------------------------+------------------+------------------+
-    | Temperature ``T``, K                  | 362.5            | 375.0            |
-    +---------------------------------------+------------------+------------------+
+    .. code-block:: modelica
 
-.. note::
-   You can also find this package named ``Distillation`` in the ``Simulator`` library under the ``Examples`` package.
-   It also has examples with a total condenser and with other numbers of stages.
+       MS S1(Nc = Nc, C = C, IsFeed = true,
+         P_feed = 101325, T_feed = 298.15,
+         F_feed = 100, z_feed = {0.5, 0.5});
+       MS S2(Nc = Nc, C = C);
+       MS S3(Nc = Nc, C = C);
+       Simulator.Streams.EnergyStream E1;
+       Simulator.Streams.EnergyStream E2;
+       DistColumn B1(Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3},
+         CondType = Simulator.Types.CondenserType.Partial);
+       equation
+         connect(S1.Out, B1.In_s[1]);
+         connect(B1.Dist, S2.In);
+         connect(B1.Bot, S3.In);
+         connect(B1.Cduty, E1.In);
+         connect(B1.Rduty, E2.In);
+         B1.condenser.P = 101325;
+         B1.reboiler.P = 101325;
+         B1.RR = 2;
+         S3.F_p[1] = 50;
 
+11. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+    .. list-table::
+       :header-rows: 1
+       :widths: 50 25 25
+
+       * - Result
+         - Distillate ``S2``
+         - Bottoms ``S3``
+       * - Molar flow ``F_p[1]``
+         - 50.00 mol/s
+         - 50.00 mol/s
+       * - Mole fraction of benzene ``x_pc[1, 1]``
+         - 0.794
+         - 0.206
+       * - Mole fraction of toluene ``x_pc[1, 2]``
+         - 0.206
+         - 0.794
+       * - Temperature ``T``
+         - 362.5 K
+         - 375.0 K
+
+    The heat removed in the condenser, ``E1.Q``, is 3264.8 kW. The value of the reboiler, ``E2.Q``, is -5966.3 kW, so 5966.3 kW are
+    added.
+
+To see the profile of the column, look at these variables of ``B1``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 22 28 25
+
+   * - Stage
+     - Temperature
+     - Liquid leaving
+     - Vapour leaving
+   * - Condenser
+     - ``condenser.T``
+     - ``condenser.Fliqout``
+     - ``condenser.Fout`` if partial
+   * - Stage *i*, tray *i* - 1
+     - ``tray[i-1].T``
+     - ``tray[i-1].Fliq_s[2]``
+     - ``tray[i-1].Fvap_s[2]``
+   * - Reboiler
+     - ``reboiler.T``
+     - ``reboiler.Fout``
+     - ``reboiler.Fvapout``
+
+The library contains this case as ``Simulator.Examples.Distillation.DistillationSimulation_Ex1``, with the feed conditions as
+equations instead of in the dialog:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 298.15;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+
+The same package has examples with a total condenser, more stages, two feeds, and with the Wilson, NRTL and Peng-Robinson packages.
+
+If the column does not solve
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The solver starts from an approximate profile, which the column calculates from the guesses in the tab ``Initialization``. The guesses
+do not change the result.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 46 30
+
+   * - Guess
+     - Meaning
+     - Default
+   * - ``Pg``
+     - Pressure, Pa
+     - 101325
+   * - ``Fg``
+     - Feed flow, mol/s
+     - 60
+   * - ``zguess``
+     - Mole fractions of the feed
+     - Equal for all components
+   * - ``RRguess``
+     - Reflux ratio
+     - 2
+   * - ``DFguess``
+     - Distillate flow divided by the feed flow
+     - 0.5
+
+- If the column is not at atmospheric pressure, always set ``Pg`` to about its pressure.
+- If you specify a mole fraction, set ``RRguess`` and ``DFguess`` near the expected values.
+- If it still fails, start with specifications that are easy to meet, such as the reflux ratio and the bottoms flow.
 
 Absorption Column
--------------------
+-----------------
 
-The **Absorption Column** is used to separate gas mixture by scrubbing through a liquid solvent.
+The **Absorption Column** brings a gas into contact with a liquid that flows down the column. It has no condenser and no reboiler. It
+can also be used as a stripper, in which a gas removes a component from the liquid.
 
-The absorption column model have following connection ports:
-Material Streams two feed streams and two products
+It has four material streams: the liquid enters at the top, ``In_Top``, and the gas at the bottom, ``In_Bot``. The gas leaves at the
+top, ``Out_Top``, and the liquid at the bottom, ``Out_Bot``.
 
-The results are:
-
- - Molar flow rate of Product streams
- - Composition of Components in Product streams
- - Stagewise Liquid and Vapor Flows
- - Temperature Profile
-
-To simulate an absorption column, the only calculation parameter which must be provided is Number of Stages ``Nt``.
-
-During simulation, its value can specified directly under ``Column Specifications`` by double clicking on the column instance.
-
+The only specification is the number of stages ``Nt`` in the tab ``Column Specifications``. It must be at least 2, and stage 1 is at the
+top. The pressure at the top is that of the liquid feed, the pressure at the bottom that of the gas feed. In between, it changes
+linearly. No heat is added or removed.
 
 Simulating an Absorption Column
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Problem statement:
+
+- **Components:** acetone, air, water
+- **Property package:** Raoult's law
+- **Liquid feed:** 30 mol/s of water at 325 K and 101325 Pa
+- **Gas feed:** 30 mol/s at 335 K and 101325 Pa, mole fractions 0.5 acetone and 0.5 air
+- **Column:** 10 stages
+
+1. Create a package named ``Absorption``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
+
+   .. code-block:: modelica
+
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
+
+2. The trays need the property package too. Create a model named ``Tray`` in the same package, and a model named ``AbsColumn`` that is
+   the column with these trays:
+
+   .. code-block:: modelica
+
+      model Tray
+        extends Simulator.UnitOperations.AbsorptionColumn.AbsTray;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end Tray;
+
+      model AbsColumn
+        extends Simulator.UnitOperations.AbsorptionColumn.AbsCol(
+          redeclare Tray tray[Nt](each Nc = Nc, each C = C));
+      end AbsColumn;
+
+3. Create another model named ``AbsorptionSimulation`` in this package, and select the components in the text view:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Acetone acet;
+      parameter data.Air air;
+      parameter data.Water wat;
+      parameter Integer Nc = 3;
+      parameter data.GeneralProperties C[Nc] = {acet, air, wat};
+
+4. Open the diagram view. Drag and drop ``MS`` four times, and name the instances ``S1`` (liquid feed), ``S2`` (gas feed), ``S3`` (gas
+   outlet) and ``S4`` (liquid outlet). Drag and drop ``AbsColumn`` and name it ``B1``. Connect them as shown, with ``S1`` and ``S3`` at
+   the top:
+
+   .. image:: ../images/abs-connected.png
+      :alt: Absorption column connected to its two feeds and two outlets
+
+5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``, ``S3`` and ``S4``.
+
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+6. In the tab ``Feed`` of ``S1`` and ``S2``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`):
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 35 35
+
+      * - Parameter
+        - Liquid ``S1``
+        - Gas ``S2``
+      * - ``P_feed``
+        - 101325
+        - 101325
+      * - ``T_feed``
+        - 325
+        - 335
+      * - ``F_feed``
+        - 30
+        - 30
+      * - ``z_feed``
+        - {0, 0, 1}
+        - {0.5, 0.5, 0}
+
+7. Double click on ``B1``. In the tab ``Column Specifications``, enter ``Nc`` and ``C`` as for the streams, and ``Nt`` = 10:
+
+   .. image:: ../images/abs-par.png
+      :alt: Tab Column Specifications in the parameter dialog of the absorption column
+      :width: 600px
+
+8. Check the text view. Apart from the annotations and a package name in front of ``MS`` and ``AbsColumn``, it should contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 325,
+        F_feed = 30, z_feed = {0, 0, 1});
+      MS S2(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 335,
+        F_feed = 30, z_feed = {0.5, 0.5, 0});
+      MS S3(Nc = Nc, C = C);
+      MS S4(Nc = Nc, C = C);
+      AbsColumn B1(Nc = Nc, C = C, Nt = 10);
+      equation
+        connect(S1.Out, B1.In_Top);
+        connect(S2.Out, B1.In_Bot);
+        connect(B1.Out_Top, S3.In);
+        connect(B1.Out_Bot, S4.In);
+
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 25 25
+
+      * - Result
+        - Gas ``S3``
+        - Liquid ``S4``
+      * - Molar flow ``F_p[1]``
+        - 25.62 mol/s
+        - 34.38 mol/s
+      * - Mole fraction of acetone ``x_pc[1, 1]``
+        - 0.080
+        - 0.376
+      * - Mole fraction of air ``x_pc[1, 2]``
+        - 0.585
+        - 0.0004
+      * - Mole fraction of water ``x_pc[1, 3]``
+        - 0.334
+        - 0.623
+      * - Temperature ``T``
+        - 346.2 K
+        - 329.9 K
+
+   The water absorbs 86 % of the acetone. The gas leaves warmer than both feeds, because the acetone condenses.
+
+The library contains this case as ``Simulator.Examples.Absorption.AbsorptionSimulation``, with the feed conditions as equations instead
+of in the dialog:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 325;
+     S1.x_pc[1, :] = {0, 0, 1};
+     S1.F_p[1] = 30;
+     S2.P = 101325;
+     S2.T = 335;
+     S2.x_pc[1, :] = {0.5, 0.5, 0};
+     S2.F_p[1] = 30;
+
+``PropaneAbsorption_PR`` in the same package is an example at 20 bar with the Peng-Robinson package.

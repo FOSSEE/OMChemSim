@@ -15,5 +15,6 @@ EquilibriumBasis
 EquilibriumConstantSpec
 SeparationSpec
 FlowArrangement
+ExchangerCalc
 TubeSideFluid
 TubeLayout

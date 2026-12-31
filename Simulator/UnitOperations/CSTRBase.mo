@@ -20,9 +20,9 @@ public
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
   //parameter Integer Nr "Number of Reactions";
   // parameter Integer BC_r[Nr] "Base component";
-  parameter Real Pdel(unit = "Pa") "Pressure Drop" annotation(
+  parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
-  parameter Real Tdef(unit = "K") "Define outlet Temperature , applicable if Define_Out_Temperature mode is chosen" annotation(
+  parameter Real Tdef(unit = "K") = 298.15 "Outlet temperature, if OperatingMode = OutletTemperature" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   //parameter Real Coef_cr[Nc, Nr] "Stochiometry";
   parameter Simulator.Types.ReactionPhase ReactingPhase = Simulator.Types.ReactionPhase.Mixture "Phase in which the reaction takes place: mixture, liquid or vapour" annotation(
@@ -32,8 +32,8 @@ public
 protected
   final parameter Simulator.Types.ReactionPhase ReactingPhase_used = if Phase == 1 then Simulator.Types.ReactionPhase.Mixture elseif Phase == 2 then Simulator.Types.ReactionPhase.Liquid elseif Phase == 3 then Simulator.Types.ReactionPhase.Vapour else ReactingPhase "ReactingPhase, or the value given by the deprecated Phase" annotation(Evaluate = true);
 public
-  parameter Real VHspace(unit = "m3") = 0 "Reactor Headspace" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
+  parameter Real VHspace(unit = "m3") = 0 "Has no effect, removed in version 3.0: the reaction volume follows from V and the volumes of the phases" annotation(
+    Dialog(tab = "Deprecated", group = "Removed in version 3.0"));
   parameter Real V(unit = "m3") "Reactor Volume" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter Real Tguess(unit = "K") = 298.15 "Guess for the outlet temperature (adiabatic or heat-duty operation)" annotation(

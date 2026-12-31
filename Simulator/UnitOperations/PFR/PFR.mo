@@ -10,7 +10,7 @@ within Simulator.UnitOperations.PFR;
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
         parameter Integer Nc "Number of components" annotation(
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-        parameter Real Zv = 1 "Compressiblity factor" annotation(
+        parameter Real Zv = 1 "Compressibility factor of the vapour" annotation(
     Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
    
 //        parameter Integer Nr "Number of reactions" annotation(
@@ -36,9 +36,9 @@ public
 protected
   final parameter Simulator.Types.KineticBasis RateBasis_used = if Basis == "Molar Concentration" then Simulator.Types.KineticBasis.MolarConcentration elseif Basis == "Mass Concentration" then Simulator.Types.KineticBasis.MassConcentration elseif Basis == "Molar Fractions" then Simulator.Types.KineticBasis.MoleFraction elseif Basis == "Mass Fractions" then Simulator.Types.KineticBasis.MassFraction elseif Basis == "Mass Fraction" then Simulator.Types.KineticBasis.MassFraction else RateBasis "RateBasis, or the value given by the deprecated Basis" annotation(Evaluate = true);
 public
-        parameter Real Tdef(unit = "K") "Outlet temperature when Mode = Define Outlet Temp" annotation(
+        parameter Real Tdef(unit = "K") = 298.15 "Outlet temperature, if OperatingMode = OutletTemperature" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
-        parameter Real Pdel(unit = "Pa")  "Pressure Drop" annotation(
+        parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
         parameter Integer Base_C = BC_r[1] "Base component";
   //=========================================================================
@@ -283,6 +283,10 @@ for i in 1:Nc loop
     k_r[i] = Simulator.Files.Models.ReactionManager.Arhenious(Nr, Af_r[i], Ef_r[i], Tin);
   end for;
 //Material Balance
+  assert(Coef_cr[Base_C, 1] < 0, "PFR: the base component (component " + String(Base_C) + ") is not a reactant, its coefficient in Coef_cr is " + String(Coef_cr[Base_C, 1]) + ". Choose a reactant in BC_r.");
+  for i in 1:Nc loop
+    assert(Fout_c[i] >= -1e-6 * Fin_p[1], "PFR: the reaction consumes more of component " + String(i) + " than the feed contains (outlet flow " + String(Fout_c[i]) + " mol/s). Lower the conversion X_r of the base component.");
+  end for;
 //Initial Number of Moles
   for i in 1:Nr loop
     for j in 1:Nc loop

@@ -19,7 +19,6 @@ package ShortcutColumn "Example of Simulating a Shortcut Column"
 
   model ShortcutSimulation "Calculation of minimum reflux and number of stages required in a fractionation column while separating a two component system"
     extends Modelica.Icons.Example;
-    //******Use Non-Linear Solver "Homotopy" for Solving this Model******\\
     //============================================================================
     //Header Files and Parameters
     import data = Simulator.Files.ChemsepDatabase;

@@ -21,6 +21,9 @@ within Simulator.Files.Models.ReactionManager;
 equation
 //Check of stoichiometric balance
   Schk_r = Stoichiometrycheck(Nr, Nc, C[:].MW, Coef_cr);
+  for i in 1:Nr loop
+    assert(Schk_r[i] > 0.5, "Reaction " + String(i) + " is not balanced: Coef_cr[:, " + String(i) + "] creates " + String(sum(C[:].MW .* Coef_cr[:, i])) + " kg of mass per kmol of reaction. Check the coefficients and their order, which is that of the components in C.", AssertionLevel.warning);
+  end for;
 //Calculation of Heat of Reaction
   Hf_c[:] = C[:].IGHF .* 1E-3;
 //=============================================================================================

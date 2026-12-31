@@ -2161,6 +2161,34 @@
    ]
   },
   {
+   "name": "WaterChecks.BenzenePR",
+   "model": "WaterChecks.BenzenePR",
+   "files": [
+    "Tests/regression/models/WaterChecks.mo"
+   ]
+  },
+  {
+   "name": "WaterChecks.BenzeneSRK",
+   "model": "WaterChecks.BenzeneSRK",
+   "files": [
+    "Tests/regression/models/WaterChecks.mo"
+   ]
+  },
+  {
+   "name": "WaterChecks.PentanePR",
+   "model": "WaterChecks.PentanePR",
+   "files": [
+    "Tests/regression/models/WaterChecks.mo"
+   ]
+  },
+  {
+   "name": "WaterChecks.PentaneSRK",
+   "model": "WaterChecks.PentaneSRK",
+   "files": [
+    "Tests/regression/models/WaterChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

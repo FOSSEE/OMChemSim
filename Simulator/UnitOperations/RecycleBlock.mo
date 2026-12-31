@@ -1,5 +1,5 @@
 within Simulator.UnitOperations;
-model RecycleBlock 
+model RecycleBlock "Obsolete: closes a recycle; connect the stream directly instead"
   extends Simulator.Files.Icons.Recycle;
 //========================================================================================
       Real Fin(start = Fg) "inlet mixture molar flow rate";
@@ -21,6 +21,8 @@ model RecycleBlock
       //=========================================================================================
       extends Simulator.GuessModels.InitialGuess;
     equation
+//OpenModelica does not show the annotation "obsolete"
+  assert(false, "RecycleBlock is obsolete and will be removed in version 3.0. It is not needed: connect the recycle stream directly.", AssertionLevel.warning);
 //connector equations
       inlet.P = Pin;
       inlet.T = Tin;
@@ -40,4 +42,6 @@ model RecycleBlock
       Tin = Tout;
 //temperature calculation
   
+  annotation(obsolete = "Obsolete, removed in version 3.0: not needed, because OpenModelica solves the recycle together with the other equations. Connect the recycle stream directly",
+    Documentation(info = "<html><head></head><body><p><b>Obsolete, removed in version 3.0.</b> Outlet pressure, temperature, flow and composition are those of the inlet.</p><p>The block is not needed: OpenModelica solves all equations of a flowsheet together, so a recycle is closed by connecting the stream directly. Give starting values in the recycle stream if the flowsheet does not solve: <code>Tguess</code>, <code>Pg</code>, <code>Fg</code> and <code>zguess</code> (tab Initialization). See the sample flowsheet <code>Sample_Flowsheets/Cavett_Problem.mo</code>, with three recycle loops.</p></body></html>"));
     end RecycleBlock;

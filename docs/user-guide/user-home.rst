@@ -8,7 +8,8 @@ the graphical editor of OpenModelica. If you have not installed OMChemSim yet, s
 A simulation always has the same steps:
 
 1. Choose the **components** from the :doc:`ChemSep Database <chemsep>`.
-2. Choose a **property package**, and combine it with the material stream (see :doc:`Streams <streams>`).
+2. Choose a **property package**, and combine it with the material stream (see :doc:`Property Packages <property-packages>`
+   and :doc:`Streams <streams>`).
 3. Add the streams and the **unit operations**, and connect them (see :doc:`Unit Operations <unit-ops>`).
 4. Enter the **feed conditions** and the **specifications** of the units.
 5. **Simulate**, and read the results.
@@ -24,4 +25,6 @@ units: K, Pa, mol/s and W.
 
    ChemSep Database <chemsep>
    Streams <streams>
+   Property Packages <property-packages>
    Unit Operations <unit-ops>
+   Binary Phase Envelopes <phase-envelopes>

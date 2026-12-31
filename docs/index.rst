@@ -24,8 +24,10 @@ Where to start
      - :doc:`Requirements & Installation <requirements>`
    * - Find a unit operation, or build a flowsheet
      - :doc:`Unit Operations <user-guide/unit-ops>`
-   * - Enter a feed, or choose a property package
+   * - Enter a feed
      - :doc:`Streams <user-guide/streams>`
+   * - Choose a property package
+     - :doc:`Property Packages <user-guide/property-packages>`
    * - Look up a component
      - :doc:`ChemSep Database <user-guide/chemsep>`
    * - Add to the library
@@ -41,7 +43,7 @@ What the library contains
   Grayson-Streed and others
 - **Unit operations:** pressure changers, mixers and splitters, heat exchangers, separators, reactors and columns
 - **Examples:** at least one for every unit operation in the User Guide, and complete flowsheets
-- **Binary phase envelopes** with seven of the property packages
+- :doc:`Binary phase envelopes <user-guide/phase-envelopes>` with seven of the property packages
 
 The source code is on `GitHub <https://github.com/FOSSEE/OMChemSim>`_. If you find a mistake or miss something, please open an
 `issue <https://github.com/FOSSEE/OMChemSim/issues>`_ there.

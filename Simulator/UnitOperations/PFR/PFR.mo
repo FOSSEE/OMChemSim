@@ -10,7 +10,7 @@ within Simulator.UnitOperations.PFR;
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
         parameter Integer Nc "Number of components" annotation(
     Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-        parameter Real Zv = 1 "Compressiblity factor" annotation(
+        parameter Real Zv = 1 "Compressibility factor of the vapour" annotation(
     Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
    
 //        parameter Integer Nr "Number of reactions" annotation(

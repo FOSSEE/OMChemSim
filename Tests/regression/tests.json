@@ -1042,6 +1042,47 @@
    ]
   },
   {
+   "name": "SplitterChecks.WrongMolarFlows",
+   "model": "SplitterChecks.WrongMolarFlows",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: outlet molar flows that add up to 110 % of the feed, which the splitter must reject"
+  },
+  {
+   "name": "SplitterChecks.WrongRatios",
+   "model": "SplitterChecks.WrongRatios",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: split ratios that add up to 0.6, which the splitter must reject"
+  },
+  {
+   "name": "SplitterChecks.NegativeFlow",
+   "model": "SplitterChecks.NegativeFlow",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a negative split ratio, which the splitter must reject"
+  },
+  {
+   "name": "SplitterChecks.RoundedRatios",
+   "model": "SplitterChecks.RoundedRatios",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ]
+  },
+  {
+   "name": "SplitterChecks.MassFlowLastFromBalance",
+   "model": "SplitterChecks.MassFlowLastFromBalance",
+   "files": [
+    "Tests/regression/models/SplitterChecks.mo"
+   ]
+  },
+  {
    "name": "SplitterChecks.MisspeltTextOption",
    "model": "SplitterChecks.MisspeltTextOption",
    "files": [

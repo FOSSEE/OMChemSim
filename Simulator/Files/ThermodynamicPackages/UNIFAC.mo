@@ -1,201 +1,71 @@
 within Simulator.Files.ThermodynamicPackages;
 
- model UNIFAC
-    //Libraries
-    import Simulator.Files.*;
-    import Simulator.Files.ThermodynamicFunctions;
-    //Stream Parameters
-    parameter Integer Nc "Number of components";
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
-    Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1); 
-    Real P(unit = "Pa", min = 0) "Pressure";
-    Real T(unit = "K") "Temperature";
-    Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
-    Real Pdew(unit = "Pa", min = 0) "dew point pressure";   
-    //Parameter Section
-    parameter Integer m = 4 "substitue of number of different group";
-    parameter Integer k = 4 "number of different group in component i";
-    //Van de wal surface area and volume constant's
-    parameter Real V_ck[Nc, k] = {{1, 1, 1, 0}, {1, 0, 1, 0}} "number of group of kind k in molecule ";
-    parameter Real R_ck[Nc, k] = {{0.9011, 0.6744, 1.6724, 0}, {0.9011, 0, 1.6724, 0}} "group volume of group k ";
-    parameter Real Q_ck[Nc, k] = {{0.848, 0.540, 1.448, 0}, {0.848, 0, 1.448, 0}} "group surface area of group k";
-    //Intreraction parameter
-    parameter Real a[m, k] = {{0, 0, 476.4, 1318}, {0, 0, 476.4, 1318}, {26.76, 26.76, 0, 472.5}, {300, 300, -195.4, 0}} "Binary  intraction parameter";
-    Real Psat[Nc] "Saturated Vapour Pressure at the input temperature";
-    //Intermediate values used to compute UNIFAC R and Q values
-    Real q[Nc] "Van der walls molecular surface area";
-    Real r[Nc] "Van der walls molecular volume";
-    Real e_kc[k, Nc] "Group Surface area fraction of comp i";
-    Real tow[m, k] "Boltzmann factors";
-    Real B_ck[Nc, k] "UNIFAC parameter ";
-    Real theta_k[k] "UNIFAC parameter";
-    Real sum_c[Nc];
-    Real S_k[k] "Unifac parameter ";
-    Real J_c[Nc] "Surface area fraction of comp i";
-    Real L_c[Nc] "Molecular volume fraction of comp i";
-    //Activity Coefficients
-    Real gmacom_c[Nc] "Combinatorial activity coefficient of comp i";
-    Real gmares_c[Nc] "Residual activity coefficient of comp i";
-    Real gma_c[Nc] " Activity coefficient";
-    Boolean retrograde "Pbubl is an upper dew point: never with this package";
-    Real K_c[Nc] "Equlibrium constant of compound i";
-    //Fugacity coefficient  at the Bubble and Dew Points
-    Real philbubl_c[Nc], phivdew_c[Nc];
-    //Activity Coefficient at the Bubble and Dew Points
-    Real gmabubl_c[Nc], gmadew_c[Nc](each start = 1.5);
-    //Excess Energy Properties
-    Real Cpres_c[3], Hres_c[3], Sres_c[3];
-    //===============================================================================
-    //Bubble Point Calculation Variables
-    Real theta_bubl[k] "UNIFAC parameter";
-    Real Sbubl_c[k] "Unifac parameter ";
-    Real Jbubl_c[Nc] "Surface area fraction of comp i";
-    Real Lbubl_c[Nc] "Molecular volume fraction of comp i";
-    Real gmacbubl_C[Nc] "Combinatorial activity coefficient of components at bubble point";
-    Real gmarbubl_C[Nc] "Residual activity coefficient of components at bubble point";
-    Real sumbubl_c[Nc];
-    //===============================================================================
-    //Dew Point Calculation Routine
-    Real theta_dew[k] "UNIFAC parameter";
-    Real Sdew_c[k] "Unifac parameter ";
-    Real Jdew_c[Nc] "Surface area fraction of comp i";
-    Real Ldew_c[Nc] "Molecular volume fraction of comp i";
-    Real gmacdew_c[Nc] "combinatorial activity coefficient of components at dew point";
-    Real gmardew_c[Nc] "residual activity coefficient of components at dew point";
-    Real sumdew_c[Nc];
-    Real xliqdew_c[Nc](each start = 0.5);
-    //?? Parameters
-    Real B[Nc, k];
-    //==============================================================================
-  equation
-    retrograde = false;
-    Cpres_c[:] = zeros(3);
-    Hres_c[:] = zeros(3);
-    Sres_c[:] = zeros(3);
-    for i in 1:Nc loop
-      Psat[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP[:], T);
-    end for;
-    for i in 1:Nc loop
-      philbubl_c[i] = 1;
-      phivdew_c[i] = 1;
-    end for;
-    for i in 1:m loop
-//tow_m_k=exp((-a_m_k)/t)
-      tow[i, :] = exp((-a[i, :]) / T);
-    end for;
-// Equlibrium constant
-    for i in 1:Nc loop
-      K_c[i] = gma_c[i] * Psat[i] / P;
-    end for;
-//surface area constant
-    for i in 1:Nc loop
-      q[i] = sum(V_ck[i, :] .* Q_ck[i, :]);
-//surface volume constant
-      r[i] = sum(V_ck[i, :] .* R_ck[i, :]);
-      e_kc[:, i] = V_ck[i, :] .* Q_ck[i, :] / q[i];
-    end for;
-    for i in 1:Nc loop
-      J_c[i] = r[i] / sum(r[:] .* x_pc[2, :]);
-      L_c[i] = q[i] / sum(q[:] .* x_pc[2, :]);
-      gmacom_c[i] = exp(1 - J_c[i] + log(J_c[i]) + (-5 * q[i] * (1 - J_c[i] / L_c[i] + log(J_c[i] / L_c[i]))));
-    end for;
-//=======================================================================================
-    for j in 1:k loop
-      theta_k[j] = sum(x_pc[2, :] .* q[:] .* e_kc[j, :]) / sum(x_pc[2, :] .* q[:]);
-    end for;
-    for i in 1:k loop
-      S_k[i] = sum(theta_k[:] .* tow[:, i]);
-    end for;
-  algorithm
-    for i in 1:Nc loop
-      for j in 1:k loop
-        for l in 1:m loop
-          B_ck[i, j] := sum(e_kc[:, i] .* tow[:, j]);
-        end for;
-      end for;
-    end for;
-    sum_c[:] := fill(0, Nc);
-    for j in 1:k loop
-      for i in 1:Nc loop
-        sum_c[i] := sum_c[i] + theta_k[j] * B_ck[i, j] / S_k[j] - e_kc[j, i] * log(B_ck[i, j] / S_k[j]);
-        gmares_c[i] := exp(q[i] * (1 - sum_c[i]));
-      end for;
-    end for;
-  equation
-// activity coefficient:
-    for i in 1:Nc loop
-      gma_c[i] = exp(log(gmares_c[i]) + log(gmacom_c[i]));
-    end for;
-//===============================================================================================
-//Bubble Point Calculation Routine
-    for i in 1:Nc loop
-      Jbubl_c[i] = r[i] / sum(r[:] .* x_pc[1, :]);
-      Lbubl_c[i] = q[i] / sum(q[:] .* x_pc[1, :]);
-      gmacbubl_C[i] = exp(1 - Jbubl_c[i] + log(Jbubl_c[i]) + (-5 * q[i] * (1 - Jbubl_c[i] / Lbubl_c[i] + log(Jbubl_c[i] / Lbubl_c[i]))));
-    end for;
-    for j in 1:k loop
-      theta_bubl[j] = sum(x_pc[1, :] .* q[:] .* e_kc[j, :]) / sum(x_pc[1, :] .* q[:]);
-    end for;
-    for i in 1:k loop
-      Sbubl_c[i] = sum(theta_bubl[:] .* tow[:, i]);
-    end for;
-  algorithm
-    sumbubl_c[:] := fill(0, Nc);
-    for j in 1:k loop
-      for i in 1:Nc loop
-        sumbubl_c[i] := sumbubl_c[i] + theta_bubl[j] * B[i, j] / Sbubl_c[j] - e_kc[j, i] * log(B[i, j] / Sbubl_c[j]);
-        gmarbubl_C[i] := exp(q[i] * (1 - sumbubl_c[i]));
-      end for;
-    end for;
-  equation
-    for i in 1:Nc loop
-      gmabubl_c[i] = exp(log(gmarbubl_C[i]) + log(gmacbubl_C[i]));
-    end for;
-//=======================================================================================================
-//Dew Point Calculation Routine
-    for i in 1:Nc loop
-      xliqdew_c[i] = x_pc[1, i] * Pdew / (gmadew_c[i] * Psat[i]);
-    end for;
-    for i in 1:Nc loop
-      Jdew_c[i] = r[i] / sum(r[:] .* xliqdew_c[:]);
-      Ldew_c[i] = q[i] / sum(q[:] .* xliqdew_c[:]);
-      gmacdew_c[i] = exp(1 - Jdew_c[i] + log(Jdew_c[i]) + (-5 * q[i] * (1 - Jdew_c[i] / Ldew_c[i] + log(Jdew_c[i] / Ldew_c[i]))));
-    end for;
-    for j in 1:k loop
-      theta_dew[j] = sum(xliqdew_c[:] .* q[:] .* e_kc[j, :]) / sum(xliqdew_c[:] .* q[:]);
-    end for;
-    for i in 1:k loop
-      Sdew_c[i] = sum(theta_dew[:] .* tow[:, i]);
-    end for;
-  algorithm
-    sumdew_c[:] := fill(0, Nc);
-    for j in 1:k loop
-      for i in 1:Nc loop
-        sumdew_c[i] := sumdew_c[i] + theta_dew[j] * B[i, j] / Sdew_c[j] - e_kc[j, i] * log(B[i, j] / Sdew_c[j]);
-        gmardew_c[i] := exp(q[i] * (1 - sumdew_c[i]));
-      end for;
-    end for;
-  equation
-    for i in 1:Nc loop
-      gmadew_c[i] = exp(log(gmardew_c[i]) + log(gmacdew_c[i]));
-    end for;
-//=================================================================================================s
-    annotation(
-      Documentation(info = "<html>
-   <p>
-  UNIFAC-Universal Functional group Model
-  </p>
-  <b>Description</b>:<br>
-  </p>
-  UNIFAC(Univeral functional group) model is a semi empherical system to determine the activity coefficient in non ideal mixtures. It makes use of the functional group present in the chemical molecule to predict the phase equlibria of the system. 
-  The activity coefficent comprises of two major contibutions named as combinatorial and residual contribution
-  Combinatorial contribution focusses on the deviation from ideality as a result of molecular shape while the residual contribution quantifies the interaction between different groups in the system.<br>
-  </p>
-  <b>Equations and References</b>:<br>
-  </p>https://wikimedia.org/api/rest_v1/media/math/render/svg/b6eb40a653fe590b5bfa137fe76342eef6a502d2
-  </p>
-  </tr>
-  </html>"),
-      experiment(StopTime = 1.0, Interval = 0.001));
-  end UNIFAC;
-
+model UNIFAC "UNIFAC activity coefficient property package"
+  //  Modified Raoult's law, K_i = gamma_i Psat_i / P, with gamma from the UNIFAC group contribution method
+  //  and an ideal vapour. One liquid phase only.
+  import Simulator.Files.ThermodynamicFunctions.*;
+  parameter Integer Nc "Number of components";
+  parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Ng "Number of different groups in the mixture";
+  parameter Real nu_cg[Nc, Ng] "Number of groups of each kind in each component";
+  parameter Real R_g[Ng] "Volume parameters of the groups";
+  parameter Real Q_g[Ng] "Surface area parameters of the groups";
+  parameter Real a_gg[Ng, Ng](each unit = "K") "Interaction parameters a_mn between the groups";
+  parameter Boolean Poynting = false "true: multiply the vapour pressures by the Poynting factors exp(V (P - Psat) / RT)" annotation(
+    Evaluate = true,
+    choices(checkBox = true));
+  final parameter Real groups[Nc + 2 + Ng, Ng] = cat(1, nu_cg, {R_g}, {Q_g}, a_gg) "All group parameters, as gammaUNIFAC needs them";
+  //====================================================================
+  //Variables shared with the material stream
+  Real x_pc[3, Nc](each unit = "1", each min = 0, each max = 1);
+  Real P(unit = "Pa", min = 0) "Pressure";
+  Real T(unit = "K") "Temperature";
+  Real Pbubl(unit = "Pa", min = 0) "Bubble point pressure";
+  Real Pdew(unit = "Pa", min = 0) "Dew point pressure";
+  Boolean retrograde "Pbubl is an upper dew point: never with this package";
+  Real K_c[Nc], gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];
+  Real philiqbubl_c[Nc], phivapdew_c[Nc], Pvap_c[Nc];
+  Real Cpres_p[3] "Residual heat capacity", Hres_p[3] "Residual enthalpy", Sres_p[3] "Residual entropy";
+  //====================================================================
+  Real cpoy_c[Nc](each unit = "1/Pa") "V / RT for the Poynting correction";
+  Real Ppoy_c[Nc](each unit = "Pa") "Vapour pressures times the Poynting factors at P";
+  Real xliqdew_c[Nc] "Liquid in equilibrium with the vapour x_pc[1, :] at its dew point";
+equation
+//Compositions are passed to functions element by element, {x_pc[1, i] for i in 1:Nc}, not as x_pc[1, :].
+//In an array of components (the trays of a column) OpenModelica 1.27 reads such a slice from the wrong
+//memory when the elements are not stored next to each other, and the result is silently wrong.
+  retrograde = false;
+  for i in 1:Nc loop
+    Pvap_c[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T);
+  end for;
+//Without liquid (x_pc[2, :] = 0) the function uses the feed composition: gma_c stays defined
+  gma_c = gammaUNIFAC(Nc, groups, {x_pc[2, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+  gmabubl_c = gammaUNIFAC(Nc, groups, {x_pc[1, i] for i in 1:Nc}, {x_pc[1, i] for i in 1:Nc}, T);
+//Dew point by a search inside a function, which needs no start values from the stream
+  (gmadew_c, xliqdew_c) = GammaPhi.dewPoint(GammaPhi.Model.UNIFAC, Nc, zeros(Nc, Nc), zeros(Nc, Nc), ones(Nc), ones(Nc), {x_pc[1, i] for i in 1:Nc}, Pvap_c, T, cpoy_c, groups);
+//Poynting correction: Pbubl and Pdew are calculated from Psat / philiqbubl_c and Psat / phivapdew_c
+  if Poynting then
+    cpoy_c = {PoyntingExponent(C[i].LiqDen, C[i].Tc, T) for i in 1:Nc};
+    Ppoy_c = Pvap_c .* PoyntingCF(Nc, cpoy_c, Pvap_c, P);
+    philiqbubl_c = 1 ./ PoyntingCF(Nc, cpoy_c, Pvap_c, GammaPhi.bubblePressure(Nc, {x_pc[1, i] for i in 1:Nc}, gmabubl_c, Pvap_c, cpoy_c));
+    phivapdew_c = 1 ./ PoyntingCF(Nc, cpoy_c, Pvap_c, GammaPhi.dewPressure(Nc, {x_pc[1, i] for i in 1:Nc}, gmadew_c, Pvap_c, cpoy_c));
+  else
+    cpoy_c = zeros(Nc);
+    Ppoy_c = Pvap_c;
+    philiqbubl_c = ones(Nc);
+    phivapdew_c = ones(Nc);
+  end if;
+//Flash at T and P inside a function: K_c depends on the feed composition, T and P only
+  K_c = GammaPhi.flash(GammaPhi.Model.UNIFAC, Nc, zeros(Nc, Nc), zeros(Nc, Nc), ones(Nc), ones(Nc), {x_pc[1, i] for i in 1:Nc}, Ppoy_c, T, P, Pbubl, gmabubl_c, Pdew, gmadew_c, groups);
+  Cpres_p = zeros(3);
+  Hres_p = zeros(3);
+  Sres_p = zeros(3);
+  annotation(
+    Documentation(info = "<html><head></head><body><p>UNIFAC group contribution method with an ideal vapour (modified Raoult's law):</p><p>K<sub>i</sub> = &gamma;<sub>i</sub> P<sub>i</sub><sup>sat</sup> / P</p><p>UNIFAC estimates the activity coefficients from the groups of atoms in the molecules, so it needs no measurements of the mixture. Use it if NRTL, Wilson and UNIQUAC have no parameters for a pair of components.</p><p>The groups are not part of the component data and must be entered: their number <b>Ng</b>, how many of them each component has (<b>nu_cg</b>, one row for each component), their volumes <b>R_g</b> and surface areas <b>Q_g</b>, and the interaction parameters <b>a_gg</b> in K. The published tables of the original UNIFAC method contain them. For example, for ethanol (CH<sub>3</sub>, CH<sub>2</sub>, OH) and water (H<sub>2</sub>O):</p><pre>extends Simulator.Files.ThermodynamicPackages.UNIFAC(
+  Ng = 4,
+  nu_cg = {{1, 1, 1, 0}, {0, 0, 0, 1}},
+  R_g = {0.9011, 0.6744, 1.0, 0.92},
+  Q_g = {0.848, 0.54, 1.2, 1.4},
+  a_gg = {{0, 0, 986.5, 1318}, {0, 0, 986.5, 1318},
+          {156.4, 156.4, 0, 353.5}, {300, 300, -229.1, 0}});</pre><p>The activity coefficients are calculated by <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.gammaUNIFAC\">gammaUNIFAC</a>, the dew point and the flash in <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.GammaPhi\">GammaPhi</a>. A split into two liquid phases is not calculated. Enthalpy, entropy and heat capacity are ideal (no residual terms). <b>Poynting</b> works as in <a href=\"modelica://Simulator.Files.ThermodynamicPackages.UNIQUAC\">UNIQUAC</a>.</p></body></html>"));
+end UNIFAC;

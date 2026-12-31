@@ -32,15 +32,21 @@ package Wilson "Binary phase envelopes (Txy, Pxy) with the Wilson activity coeff
     parameter Real A[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPWilson(Nc, C.CAS) "Interaction parameters (cal/mol)";
     parameter Real V[Nc](each unit = "m3/mol") = {Simulator.Files.ThermodynamicFunctions.WilsonVolume(C[i].LiqDen, C[i].Tc, C[i].Pc, C[i].Tb, C[i].AF, C[i].Racketparam) for i in 1:Nc} "Liquid molar volumes";
     parameter Real x1[N] = {(i - 1) / (N - 1) for i in 1:N} "Liquid mole fraction of component 1";
-    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each P = P, each T(start = 360));
+    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each P = P, T(start = {Simulator.BinaryPhaseEnvelope.Cubic.RaoultBubbleT(C, {x1[i], 1 - x1[i]}, P) for i in 1:N}));
     Real x[N, Nc] "Liquid mole fractions (bubble curve)";
     Real y[N, Nc] "Vapour mole fractions (dew curve)";
     Real T[N](each unit = "K") "Temperature";
+    Real y1[N](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Tdew)";
+    Real Tbubl[N](each unit = "K") "Bubble temperature of the liquid x1 (bubble curve: x1, Tbubl)";
+    Real Tdew[N](each unit = "K") "Dew temperature of the vapour y1, equal to the bubble temperature of x1";
   equation
     for i in 1:N loop
       x[i, :] = points[i].x;
       y[i, :] = points[i].y;
       T[i] = points[i].T;
+      y1[i] = points[i].y[1];
+      Tbubl[i] = points[i].T;
+      Tdew[i] = points[i].T;
     end for;
   end Txy;
 
@@ -56,15 +62,21 @@ package Wilson "Binary phase envelopes (Txy, Pxy) with the Wilson activity coeff
     parameter Real A[Nc, Nc] = Simulator.Files.ThermodynamicFunctions.BIPWilson(Nc, C.CAS) "Interaction parameters (cal/mol)";
     parameter Real V[Nc](each unit = "m3/mol") = {Simulator.Files.ThermodynamicFunctions.WilsonVolume(C[i].LiqDen, C[i].Tc, C[i].Pc, C[i].Tb, C[i].AF, C[i].Racketparam) for i in 1:Nc} "Liquid molar volumes";
     parameter Real x1[N] = {(i - 1) / (N - 1) for i in 1:N} "Liquid mole fraction of component 1";
-    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each T = T, each P(start = 70000));
+    BubblePoint points[N](each C = C, each A = A, each V = V, x1 = x1, each T = T, P(start = {x1[i] * Simulator.Files.ThermodynamicFunctions.Psat(C[1].VP, T) + (1 - x1[i]) * Simulator.Files.ThermodynamicFunctions.Psat(C[2].VP, T) for i in 1:N}));
     Real x[N, Nc] "Liquid mole fractions (bubble curve)";
     Real y[N, Nc] "Vapour mole fractions (dew curve)";
     Real P[N](each unit = "Pa") "Pressure";
+    Real y1[N](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Pdew)";
+    Real Pbubl[N](each unit = "Pa") "Bubble pressure of the liquid x1 (bubble curve: x1, Pbubl)";
+    Real Pdew[N](each unit = "Pa") "Dew pressure of the vapour y1, equal to the bubble pressure of x1";
   equation
     for i in 1:N loop
       x[i, :] = points[i].x;
       y[i, :] = points[i].y;
       P[i] = points[i].P;
+      y1[i] = points[i].y[1];
+      Pbubl[i] = points[i].P;
+      Pdew[i] = points[i].P;
     end for;
   end Pxy;
   annotation(

@@ -5,7 +5,8 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
   type Model = enumeration(
       NRTL "a = A_ij, b = alpha_ij; r and q are not used",
       UNIQUAC "a = a_ij; r and q as given; b is not used",
-      Wilson "a = A_ij, r = liquid molar volumes; b and q are not used") "Activity coefficient model and the meaning of its parameters";
+      Wilson "a = A_ij, r = liquid molar volumes; b and q are not used",
+      UNIFAC "groups as in gammaUNIFAC; a, b, r and q are not used") "Activity coefficient model and the meaning of its parameters";
 
   function gamma "Activity coefficients of the chosen model"
     extends Modelica.Icons.Function;
@@ -13,12 +14,15 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
     input Integer Nc;
     input Real a[Nc, Nc], b[Nc, Nc], r[Nc], q[Nc] "Parameters, see Model";
     input Real x[Nc], xfallback[Nc], T;
+    input Real groups[:, :] = zeros(0, 0) "Groups for UNIFAC, see gammaUNIFAC";
     output Real gma[Nc];
   algorithm
     if activity == Model.NRTL then
       gma := gammaNRTL(Nc, a, b, x, xfallback, T);
     elseif activity == Model.UNIQUAC then
       gma := gammaUNIQUAC(Nc, a, r, q, x, xfallback, T);
+    elseif activity == Model.UNIFAC then
+      gma := gammaUNIFAC(Nc, groups, x, xfallback, T);
     else
       gma := gammaWilson(Nc, a, r, x, xfallback, T);
     end if;
@@ -33,6 +37,7 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
     input Real Psat[Nc](each unit = "Pa") "Vapour pressures at T";
     input Real T(unit = "K");
     input Real cpoy[Nc](each unit = "1/Pa") = zeros(Nc) "V / RT for the Poynting correction; zeros: no correction";
+    input Real groups[:, :] = zeros(0, 0) "Groups for UNIFAC, see gammaUNIFAC";
     output Real gma[Nc] "Activity coefficients in the first drop of liquid";
     output Real x[Nc] "Composition of the first drop of liquid";
     output Real Pd(unit = "Pa") "Dew point pressure";
@@ -56,7 +61,7 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
         P1 := 0;
         for it in 1:1000 loop
           P0 := P1;
-          g1 := gamma(activity, Nc, a, b, r, q, x1, z, T);
+          g1 := gamma(activity, Nc, a, b, r, q, x1, z, T, groups);
           xn := z ./ (g1 .* f);
           P1 := 1 / sum(xn);
           xn := xn * P1;
@@ -134,6 +139,7 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
     input Real T(unit = "K"), P(unit = "Pa");
     input Real Pb(unit = "Pa"), gb[Nc] "Bubble point pressure and activity coefficients there";
     input Real Pd(unit = "Pa"), gd[Nc] "Dew point pressure and activity coefficients there";
+    input Real groups[:, :] = zeros(0, 0) "Groups for UNIFAC, see gammaUNIFAC";
     output Real K[Nc] "Outside the two-phase region: of the liquid, or of the first drop of liquid";
   protected
     Real f, G, Gmin, v, x[Nc], y[Nc], g[Nc], K1[Nc], Kn[Nc], e, e0, damp;
@@ -155,7 +161,7 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
         for it in 1:2000 loop
           v := RachfordRice(Nc, z, K1);
           x := z ./ (1 .+ v * (K1 .- 1));
-          g := gamma(activity, Nc, a, b, r, q, x, z, T);
+          g := gamma(activity, Nc, a, b, r, q, x, z, T, groups);
           Kn := g .* Psat / P;
           e := max(abs(Kn ./ K1 .- 1));
           if e < 1e-14 then
@@ -184,5 +190,5 @@ package GammaPhi "Dew point and flash with an activity coefficient model and an 
     end if;
   end flash;
   annotation(
-    Documentation(info = "<html><head></head><body><p>Used by the packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.NRTL\">NRTL</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.UNIQUAC\">UNIQUAC</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.Wilson\">Wilson</a>. The dew point and the flash are solved inside functions, so they need no start values from the stream.</p></body></html>"));
+    Documentation(info = "<html><head></head><body><p>Used by the packages <a href=\"modelica://Simulator.Files.ThermodynamicPackages.NRTL\">NRTL</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.UNIQUAC\">UNIQUAC</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.UNIFAC\">UNIFAC</a> and <a href=\"modelica://Simulator.Files.ThermodynamicPackages.Wilson\">Wilson</a>. The dew point and the flash are solved inside functions, so they need no start values from the stream.</p></body></html>"));
 end GammaPhi;

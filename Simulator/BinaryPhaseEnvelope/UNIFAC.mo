@@ -23,7 +23,7 @@ package UNIFAC
     parameter Real a[m, k] = {{0, 0, 476.4, 663.5}, {0, 0, 476.4, 663.5}, {26.76, 26.76, 0, 669.4}, {315.3, 315.3, -297.8, 0}} "Binary  intraction parameter";
     parameter Real V[NOC, k] = {{1, 1, 1, 0}, {1, 0, 0, 1}} "Number of group of kind k in molecule ";
     parameter Real R[NOC, k] = {{0.9011, 0.6744, 1.6724, 0.0}, {0.9011, 0, 0, 1.3013}} "Group volume of group k ";
-    parameter Real Q[NOC, k] = {{0.848, 0.540, 1.448, 0}, {0.848, 0, 0, 1.224}} "Group surface area of group k";
+    parameter Real Q[NOC, k] = {{0.848, 0.540, 1.488, 0}, {0.848, 0, 0, 1.224}} "Group surface area of group k";
     //Gas constant
     parameter Real R_gas = 1.98721;
     //Variable Section
@@ -49,6 +49,9 @@ package UNIFAC
     Real gammaBubl1[N + 1](each start = 0.5), gammaBubl2[N + 1];
     //Bubble Pressure
     Real P[N + 1](each unit = "Pa", each start = 117018);
+    Real x1[N + 1](each unit = "1") "Liquid mole fraction of component 1";
+    Real Pbubl[N + 1](each unit = "Pa") "Bubble pressure of the liquid x1 (bubble curve: x1, Pbubl)";
+    Real Pdew[N + 1](each unit = "Pa") "Dew pressure of the vapour y1, equal to the bubble pressure of x1";
     //Distribution coefficient
     Real K1[N + 1];
     //Vapour Phase Mole Fraction
@@ -125,6 +128,9 @@ package UNIFAC
       K1[i] = gammaBubl1[i] * (Psat[1] / P[i]);
       y1[i] = K1[i] * z1[i];
       y2[i] = 1 - y1[i];
+      x1[i] = z1[i];
+      Pbubl[i] = P[i];
+      Pdew[i] = P[i];
     end for;
   end Pxy;
 
@@ -151,7 +157,7 @@ package UNIFAC
     parameter Real a[m, k] = {{0, 0, 476.4, 663.5}, {0, 0, 476.4, 663.5}, {26.76, 26.76, 0, 669.4}, {315.3, 315.3, -297.8, 0}} "Binary  intraction parameter";
     parameter Real V[NOC, k] = {{1, 1, 1, 0}, {1, 0, 0, 1}} "number of group of kind k in molecule ";
     parameter Real R[NOC, k] = {{0.9011, 0.6744, 1.6724, 0.0}, {0.9011, 0, 0, 1.3013}} "group volume of group k ";
-    parameter Real Q[NOC, k] = {{0.848, 0.540, 1.448, 0}, {0.848, 0, 0, 1.224}} "group surface area of group k";
+    parameter Real Q[NOC, k] = {{0.848, 0.540, 1.488, 0}, {0.848, 0, 0, 1.224}} "group surface area of group k";
     //Gas constant
     parameter Real R_gas = 1.98721;
     //Variable Section
@@ -178,6 +184,9 @@ package UNIFAC
     Real z1[N + 1], z2[N + 1];
     //Bubble Temperature
     Real T[N + 1](each unit = "K", each start = 300);
+    Real x1[N + 1](each unit = "1") "Liquid mole fraction of component 1";
+    Real Tbubl[N + 1](each unit = "K") "Bubble temperature of the liquid x1 (bubble curve: x1, Tbubl)";
+    Real Tdew[N + 1](each unit = "K") "Dew temperature of the vapour y1, equal to the bubble temperature of x1";
     //Distribution coefficient
     Real K1[N + 1];
     //Vapour Phase Mole Fraction
@@ -260,6 +269,9 @@ package UNIFAC
       K1[i] = gammaBubl1[i] * (Psat[i, 1] / P);
       y1[i] = K1[i] * z1[i];
       y2[i] = 1 - y1[i];
+      x1[i] = z1[i];
+      Tbubl[i] = T[i];
+      Tdew[i] = T[i];
     end for;
   end Txy;
 

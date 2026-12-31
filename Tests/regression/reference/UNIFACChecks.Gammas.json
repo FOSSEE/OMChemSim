@@ -1,0 +1,27 @@
+{
+ "test": "UNIFACChecks.Gammas",
+ "model": "UNIFACChecks.Gammas",
+ "created": "2026-12-31T20:53:14",
+ "omc": "v1.27.2-cmake",
+ "msl": "4.0.0",
+ "times": [
+  "end"
+ ],
+ "values": {
+  "binary[1]": {
+   "end": 3.39194312212
+  },
+  "binary[2]": {
+   "end": 1.03569507979
+  },
+  "ternary[1]": {
+   "end": 1.27229248206
+  },
+  "ternary[2]": {
+   "end": 1.99114224487
+  },
+  "ternary[3]": {
+   "end": 1.29962810486
+  }
+ }
+}

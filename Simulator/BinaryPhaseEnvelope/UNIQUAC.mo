@@ -115,6 +115,9 @@ package UNIQUAC
     Real gammaBubl1[N + 1], gammaBubl2[N + 1];
     //Bubble Pressure
     Real P[N + 1](each unit = "Pa", each start = 776454);
+    Real x1[N + 1](each unit = "1") "Liquid mole fraction of component 1";
+    Real Pbubl[N + 1](each unit = "Pa") "Bubble pressure of the liquid x1 (bubble curve: x1, Pbubl)";
+    Real Pdew[N + 1](each unit = "Pa") "Dew pressure of the vapour y1, equal to the bubble pressure of x1";
     //Distribution coefficient
     Real K1[N + 1];
     //Vapour Phase Mole Fraction
@@ -160,6 +163,9 @@ package UNIQUAC
       K1[i] = gammaBubl1[i] * (Psat[1] / P[i]);
       y1[i] = K1[i] * z1[i];
       y2[i] = 1 - y1[i];
+      x1[i] = z1[i];
+      Pbubl[i] = P[i];
+      Pdew[i] = P[i];
     end for;
   end Pxy;
 
@@ -197,6 +203,9 @@ package UNIQUAC
     Real z1[N + 1], z2[N + 1];
     //Bubble Temperature
     Real T[N + 1](each unit = "K", each start = 300);
+    Real x1[N + 1](each unit = "1") "Liquid mole fraction of component 1";
+    Real Tbubl[N + 1](each unit = "K") "Bubble temperature of the liquid x1 (bubble curve: x1, Tbubl)";
+    Real Tdew[N + 1](each unit = "K") "Dew temperature of the vapour y1, equal to the bubble temperature of x1";
     //Distribution coefficient
     Real K1[N + 1];
     //Vapour Phase Mole Fraction
@@ -245,6 +254,9 @@ package UNIQUAC
       K1[i] = gammaBubl1[i] * (Psat[i, 1] / P);
       y1[i] = K1[i] * z1[i];
       y2[i] = 1 - y1[i];
+      x1[i] = z1[i];
+      Tbubl[i] = T[i];
+      Tdew[i] = T[i];
     end for;
 //Calculation of vapour pressures at different temperatures
     for i in 1:N + 1 loop

@@ -44,6 +44,7 @@ model InitialGuess
      
       //Flow Rate-Guess
       parameter Real Fliqg(fixed = false), Fvapg(fixed = false);
+      constant Real PaPerK(final unit = "Pa/K") = 1 "Gives both branches of the bubble and dew temperature equations the same unit";
     
       //======================================================================================
     initial equation
@@ -55,8 +56,8 @@ model InitialGuess
 //their average it is not pulled far down by a supercritical component); or their average
       Temp = if Tguess > 0 then Tguess elseif HalfVapourGuess then Simulator.GuessModels.HalfVapourTemperature(C[:].VP, xguess, Pg, Tbg, Tdg) else (Tbg + Tdg) / 2;
 //Bubble and dew temperatures at Pg. Only needed to estimate the temperature: at a high pressure they may not exist
-      0 = if Tguess > 0 then Tbg - Tguess else sum(xguess[:] .* Psatbg[:]) - Pg;
-      0 = if Tguess > 0 then Tdg - Tguess else 1 / sum(xguess[:] ./ Psatdg) - Pg;
+      0 = if Tguess > 0 then (Tbg - Tguess) * PaPerK else sum(xguess[:] .* Psatbg[:]) - Pg;
+      0 = if Tguess > 0 then (Tdg - Tguess) * PaPerK else 1 / sum(xguess[:] ./ Psatdg) - Pg;
       for i in 1:Nc loop
         Psatbg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tbg);
         Psatdg[i] = Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, Tdg);

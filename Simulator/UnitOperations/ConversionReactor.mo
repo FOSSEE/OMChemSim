@@ -38,7 +38,7 @@ public
   Real Hin(unit = "kJ/kmol",start=Htotg) "Inlet stream molar enthalpy"; 
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure"; 
   Real Tin(unit = "K", min = 0, start = Tg) "Inlet stream temperature";
-  Real xin_c[Nc](each unit = "K", each min = 0, each max = 1, start=xg) "Inlet stream component mole fraction"; 
+  Real xin_c[Nc](each unit = "1", each min = 0, each max = 1, start=xg) "Inlet stream component mole fraction"; 
  
   Real Fout(unit = "mol/s", min = 0, start = Fg) "Outlet stream molar flow rate";   
   Real Hout(unit = "kJ/kmol",start=Htotg) "Outlet stream molar enthalpy";

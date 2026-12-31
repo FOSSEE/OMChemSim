@@ -17,7 +17,9 @@ package Simulator "OpenModelica Chemical Simulator (OMChemSim)"
 
 
   annotation(
-    version = "2.1.0",Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
+    version = "2.1.0",
+    uses(Modelica(version = "4.0.0")),
+    Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
   Polygon(points={{0,99},{86,49.5},{86,-49.5},{0,-99},{-86,-49.5},{-86,49.5},{0,99}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
   Polygon(points={{0,79.5},{69,39.8},{69,-39.8},{0,-79.5},{-69,-39.8},{-69,39.8},{0,79.5}}, lineColor={11,143,134}, fillColor={255,255,255}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),
   Polygon(points={{-30,32},{-29,38.7},{-26,45},{-21.2,50.4},{-15,54.5},{-7.8,57.1},{0,58},{7.8,57.1},{15,54.5},{21.2,50.4},{26,45},{29,38.7},{30,32},{-30,32}}, lineColor={11,143,134}, fillColor={11,143,134}, fillPattern=FillPattern.Solid, pattern=LinePattern.None),

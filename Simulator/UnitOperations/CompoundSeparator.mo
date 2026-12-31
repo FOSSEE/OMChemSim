@@ -19,6 +19,8 @@ model CompoundSeparator
   
   Real Q "energy required";
   Real SepVal_c[Nc] "Separation factor value: molar flow in mol/s (Molar_Flow), mass flow in g/s (Mass_Flow) or percent of the inlet flow (the _Percent options)";
+  constant Real OneMolar(final unit = "mol/s") = 1 "Unit of SepVal_c for a molar flow";
+  constant Real OneMass(final unit = "g/s") = 1 "Unit of SepVal_c for a mass flow";
  
   Real Pout_s[2](each unit = "Pa", each min = 0, start={Pg,Pg}) "Outlet stream pressure";
   Real Tout_s[2](each unit = "K", each min = 0, start={Tg,Tg}) "Outlet stream temperature";
@@ -89,9 +91,9 @@ equation
 //Component flows of the specified outlet, and by balance those of the other one
   for i in 1:Nc loop
     if SepSpec_c_used[i] == Simulator.Types.SeparationSpec.MolarFlow then
-      Fout_sc[SepStrm, i] = SepVal_c[i];
+      Fout_sc[SepStrm, i] = SepVal_c[i] * OneMolar;
     elseif SepSpec_c_used[i] == Simulator.Types.SeparationSpec.MassFlow then
-      Fout_sc[SepStrm, i] = SepVal_c[i] / C[i].MW;
+      Fout_sc[SepStrm, i] = SepVal_c[i] * OneMass / C[i].MW;
     else
 //The percentage is the same for the molar and the mass flow of a component
       Fout_sc[SepStrm, i] = SepVal_c[i] * Fin_c[i] / 100;

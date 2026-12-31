@@ -477,7 +477,11 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1`` and of ``S2``, tick ``IsFeed`` and enter the values of the table above (see :ref:`streams`).
 
 6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
-   ``Heat Exchanger Specifications``, leave the default values.
+   ``Heat Exchanger Specifications``, leave the default values:
+
+   .. image:: ../images/hx-par.png
+      :alt: Tab Heat Exchanger Specifications in the parameter dialog of the heat exchanger
+      :width: 600px
 
 7. In the text view, add the two known values to the equation section:
 

@@ -432,6 +432,8 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc];
     input Real z[Nc], T;
     input Boolean bubble "true: bubble point (z is the liquid); false: dew point (z is the vapour)";
+    input Real P0(unit = "Pa") = 0 "Start pressure; 0: start from Wilson K-values";
+    input Real u0[Nc] = zeros(Nc) "Start composition of the incipient phase, used if P0 > 0";
     output Real Psat(unit = "Pa") "Bubble or dew pressure";
     output Real K[Nc] "K-values at the result";
     output Boolean converged;
@@ -464,6 +466,10 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         Psat := 1 / sum(z ./ W);
         u := z ./ W * Psat;
       end if;
+      if P0 > 0 then
+        Psat := P0;
+        u := u0;
+      end if;
       K := W / Psat;
       converged := false;
       extrapolated := false;
@@ -480,7 +486,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
         if max(abs(K .- 1)) < 1e-5 then
 //Trivial solution (both phases on the same root): restart lower for a bubble point, higher for a dew point
           restarts := restarts + 1;
-          if restarts > (if bubble then 15 else 60) then
+          if P0 > 0 or restarts > (if bubble then 15 else 60) then
 //No saturation point at this temperature. (In a scan of 300 mixtures from 90 K to above their critical
 //temperatures, no bubble point needed more than 6 restarts, but dew points at high pressure up to 25.)
             break;
@@ -585,6 +591,61 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     lnS := if nontrivial then log(sum(U)) else 0;
   end stationaryPoint;
 
+  function dewPoint "Dew pressure of z at T: the lowest pressure at which a liquid forms, also when that is nearly pure water or another component that does not mix with the rest"
+    extends Modelica.Icons.Function;
+    input Kind eos;
+    input Integer Nc;
+    input Real Tc[Nc], Pc[Nc], w[Nc], kij[Nc, Nc];
+    input Real z[Nc], T;
+    output Real Psat(unit = "Pa") "Dew pressure";
+    output Real K[Nc] "K-values at the result";
+    output Boolean found;
+  protected
+    Real P1, K1[Nc], x[Nc], lnV[Nc], lnL[Nc], aij[Nc, Nc], b[Nc];
+    Boolean ok, tried, known;
+  algorithm
+    (Psat, K, found) := saturation(eos, Nc, Tc, Pc, w, kij, z, T, false);
+    if Nc > 1 then
+//The search above starts from a liquid in which all components are mixed. If one of them hardly mixes
+//with the others (water with hydrocarbons), the first liquid can be that component, nearly pure, and the
+//search misses it: it finds the other liquid, at a higher pressure, or nothing at all.
+//So try the pure liquid of each component. If a dew point is known, one evaluation there tells whether
+//the pure liquid would have formed already at a lower pressure.
+      (aij, b) := pairTerms(eos, Nc, Tc, Pc, w, kij, T);
+      known := found;
+      if known then
+        lnV := lnPhiPairs(eos, Nc, aij, b, z, z, T, Psat, false);
+      end if;
+      for i in 1:Nc loop
+        tried := z[i] > 0;
+        if tried then
+          x := {if j == i then 1 else 0 for j in 1:Nc};
+          if known then
+            tried := z[i] / K[i] < 0.9;
+            if tried then
+              lnL := lnPhiPairs(eos, Nc, aij, b, x, x, T, Psat, true);
+              tried := log(z[i]) + lnV[i] > lnL[i];
+              P1 := Psat;
+            end if;
+          else
+            P1 := min(1e8, Pc[i] / z[i] * exp(5.373 * (1 + w[i]) * (1 - Tc[i] / T)));
+          end if;
+        end if;
+        if tried then
+          (P1, K1, ok) := saturation(eos, Nc, Tc, Pc, w, kij, z, T, false, P1, x);
+          if ok and P1 < (if found then Psat else 1e9) then
+            Psat := P1;
+            K := K1;
+            found := true;
+            if known then
+              lnV := lnPhiPairs(eos, Nc, aij, b, z, z, T, Psat, false);
+            end if;
+          end if;
+        end if;
+      end for;
+    end if;
+  end dewPoint;
+
   function upperBoundary "Upper pressure limit of the two-phase region of z at T: bubble point below the mixture critical temperature, upper (retrograde) dew point above it"
     extends Modelica.Icons.Function;
     input Kind eos;
@@ -605,7 +666,7 @@ package CubicEOS "Functions shared by the cubic equations of state (Peng-Robinso
     retrograde := false;
     (Psat, K, found) := saturation(eos, Nc, Tc, Pc, w, kij, z, T, true);
     if not found then
-      (Pd, Kd, dewok) := saturation(eos, Nc, Tc, Pc, w, kij, z, T, false);
+      (Pd, Kd, dewok) := dewPoint(eos, Nc, Tc, Pc, w, kij, z, T);
       if dewok and Pd > 0 and Pd < 1e10 then
 //No bubble point from successive substitution, but there is a (lower) dew point: follow the
 //two-phase region up from it until the mixture is stable against both a liquid-like and a

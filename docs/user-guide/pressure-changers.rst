@@ -1,517 +1,642 @@
 .. _pressure-changers:
 
 Pressure Changers
-==================
+=================
 
+.. list-table::
+   :header-rows: 1
+   :widths: 28 32 40
+
+   * - Unit operation
+     - Model
+     - Use
+   * - `Valve`_
+     - ``Valve``
+     - Reduces the pressure of any stream, without power
+   * - `Centrifugal Pump`_
+     - ``CentrifugalPump``
+     - Raises the pressure of a liquid
+   * - `Compressor`_
+     - ``AdiabaticCompressor``
+     - Raises the pressure of a gas
+   * - `Expander`_
+     - ``AdiabaticExpander``
+     - Generates power by expanding a gas
+
+All of them are in ``Simulator.UnitOperations``. For each one, a single value at the outlet is given, and the model calculates
+the others. The energy stream of the pump, compressor and expander only shows the power, and can be left out.
 
 Valve
-------
-A **Valve** is used to simulate the pressure manipulation process of a material stream.
+-----
 
-The valve model has two material streams connection ports as:
+A **Valve** reduces the pressure of a material stream. The enthalpy does not change, so part of a hot liquid can evaporate and
+the stream cools down.
 
- - feed stream
- - outlet stream
+It has two material streams: feed ``In`` and outlet ``Out``.
 
-One value must be given. Choose which one in ``Spec`` (tab Valve Specifications, group Outlet Specification) and enter it below it:
+Select in ``Spec`` (tab ``Valve Specifications``, group ``Outlet Specification``) which value is given, and enter it:
 
- - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
- - ``PressureDrop``: Pressure Drop ``Pdel_spec`` (Pa)
- - ``Equation`` (default): one of the variables ``Pout`` or ``Pdel`` is given in the equation section, as in the example below
+.. list-table::
+   :header-rows: 1
+   :widths: 25 55 20
+
+   * - ``Spec``
+     - Value to enter
+     - Unit
+   * - ``OutletPressure``
+     - Outlet pressure ``Pout_spec``
+     - Pa
+   * - ``PressureDrop``
+     - Pressure drop ``Pdel_spec``
+     - Pa
+   * - ``Equation``
+     - None (default): ``Pout`` or ``Pdel`` is given in the equation section
+     - –
 
 Do not give an equation as well when a value is chosen in ``Spec``.
-
-In the example ``Valve.ValveFromDialog`` all the values are entered in the dialogs.
 
 Simulating a Valve
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
- 1. Create a package named ``Valve``
- 
- 2. Create a model named ``MS`` inside ``Valve``. This is to extend ``MaterialStream`` model
- 
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
- 
-	 extends Simulator.Streams.MaterialStream;
-	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-	 
+Problem statement:
 
- 4. Create another new model named ``ValveSimulation``
-  
- 5. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables 
-    for the compounds which are to be used from ``ChemsepDatabase`` ::
-	 
-	 import data = Simulator.Files.ChemsepDatabase;
-	 parameter data.Ethanol eth;
-	 parameter data.Methanol meth;
-	 parameter data.Water wat;
-	 
- 6. Define variables for Number of components ``Nc`` and component array of size Nc ``C[Nc]``. 
-    Also assign the variables created for the compounds to the component array ::
-	 
-     parameter Integer Nc = 3;
-     parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
-    
- 7. Now, create two instances of the ``MaterialStream`` model ``MS`` as one material stream instance will 
-    act as input and the other one will act as output. To do this, open diagram view of ``ValveSimulation`` model, drag & drop ``MS`` twice. Name the instances as ``S1`` and ``S2``.
-	
-	.. image:: ../images/valve-ms-drop.png
- 
- 8. Now, Drag and drop the ``Valve`` model available under ``UnitOperations``. Name the instance as ``B1``
- 
- 	.. image:: ../images/valve-drop.png
+- **Components:** methanol, ethanol, water
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s of liquid at 365 K and 202650 Pa, mole fractions 0.33, 0.33, 0.34
+- **Specification:** outlet pressure of 101325 Pa
 
- 9. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab.
-    There are two parameters ``C and ``Nc`` for which the values are to be entered. 
-    As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are directly passed here instead of the values. Repeat this for remaining ``output`` instance as well.
-	 
-	.. image:: ../images/valve-in-par.png
+1. Create a package named ``Valve``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
- 10. Now double click on ``B1``. Component Parameters window opens. Go to Valve Specifications tab. 
-     Similar to material stream instance, there are two parameters available here ``C`` and ``Nc``. Therefore repeat the same step as material stream instances.
-	 
-	.. image:: ../images/valve-par.png
+   .. code-block:: modelica
 
- 11. Switch to text view, following lines of code will be autogenerated ::
- 
-	  MS S1(Nc = Nc, C = C) annotation( ...);
-	  MS S2(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.Valve B1(Nc = Nc, C = C) annotation( ...);
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
- 12. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/valve-connected.png
-	 
- 13. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-	  connect(B1.Out, S2.In) annotation( ...);
-	  connect(S1.Out, B1.In) annotation( ...);
+2. Create another model named ``ValveFromDialog`` in this package, and select the components in the text view:
 
- 14. Specify the pressure, temperature, component mole fractions and molar flow rate for the inlet material stream ::
+   .. code-block:: modelica
 
-	  S1.x_pc[1, :] = {0.33, 0.33, 0.34};
-	  S1.P = 202650;
-	  S1.T = 372;
-	  S1.F_p[1] = 100;
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Methanol meth;
+      parameter data.Ethanol eth;
+      parameter data.Water wat;
+      parameter Integer Nc = 3;
+      parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
 
- 15.  Now specify the one of the calculation variables for the valve as mentioned earlier. Here, pressure drop ``Pdel`` is specified :: 
+3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
+   ``Valve`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
 
-	  B1.Pdel = 101325;	
+   .. image:: ../images/valve-connected.png
+      :alt: Valve connected to its streams
 
-16. This completes the Valve package. Now click on ``Simulate`` button to simulate the ``ValveSimulation`` model. Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this package named ``Valve`` in the ``Simulator`` library under ``Examples`` package.
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
 
+   OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+   .. image:: ../images/ms-general-par.png
+      :alt: Tab General in the parameter dialog of a material stream
+      :width: 600px
+
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 202650,
+   ``T_feed`` = 365, ``F_feed`` = 100 and ``z_feed`` = {0.33, 0.33, 0.34}.
+
+6. Double click on ``B1``. In the tab ``Valve Specifications``, enter ``Nc`` and ``C`` as for the streams,
+   select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 101325:
+
+   .. image:: ../images/valve-par.png
+      :alt: Tab Valve Specifications in the parameter dialog of the valve
+      :width: 600px
+
+7. Check the text view. Apart from the annotations and a package name in front of ``MS``, it should
+   contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        T_feed = 365, P_feed = 202650,
+        F_feed = 100, z_feed = {0.33, 0.33, 0.34});
+      MS S2(Nc = Nc, C = C);
+      Simulator.UnitOperations.Valve B1(Nc = Nc, C = C,
+        Spec = Simulator.Types.ValveSpec.OutletPressure,
+        Pout_spec = 101325);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out, S2.In);
+
+8. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 20 30
+
+      * - Result
+        - Variable
+        - Value
+      * - Outlet pressure
+        - ``S2.P``
+        - 101325 Pa
+      * - Outlet temperature
+        - ``S2.T``
+        - 351.06 K
+      * - Outlet vapour fraction
+        - ``S2.xvap``
+        - 0.045
+
+This example is ``Simulator.Examples.Valve.ValveFromDialog`` in the library.
+
+**With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
+equation section. The example ``Simulator.Examples.Valve.ValveSimulation`` does this for a feed at 372 K,
+which is already partly vapour:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 202650;
+     S1.T = 372;
+     S1.x_pc[1, :] = {0.33, 0.33, 0.34};
+     S1.F_p[1] = 100;
+     B1.Pdel = 101325;
+
+The outlet is then at 352.95 K with a vapour fraction of 0.312.
+
+Another example, ``Simulator.Examples.Valve.LPGLetdown``, reduces the pressure of liquefied petroleum gas with the
+Soave-Redlich-Kwong package.
 
 Centrifugal Pump
------------------
+----------------
 
-A **Centrifugal Pump** is generally used to provide energy to a liquid material stream. The energy supplied is in form of pressure.
+A **Centrifugal Pump** raises the pressure of a liquid. The power is the hydraulic power divided by the efficiency:
 
-The centrifugal pump model have following connection ports:
+.. math::
 
- - Two Material Streams:
+   Q = \frac{F \, \Delta P}{\rho \, \mathrm{Eff}}
 
-	- feed stream
-	- outlet stream
- 
- - One Energy Stream:
-	
-	- power required
+with the molar flow :math:`F`, the pressure increase :math:`\Delta P` and the molar density :math:`\rho` of the liquid at the
+inlet. All of the power goes into the liquid, so its temperature rises slightly.
 
+It has two material streams, feed ``In`` and outlet ``Out``, and one energy stream ``En`` with the power required.
 
-To simulate a centrifugal pump, Efficiency ``Eff`` of the pump should be provided as calculation parameter. 
-The variable ``Eff`` is defined as of type parameter Real.
-During simulation, its value can specified directly under Pump Specifications by double clicking on the pump model instance.
+Enter the efficiency ``Eff`` (between 0 and 1) in the tab ``Pump Specifications``. Then select in ``Spec`` (group
+``Outlet Specification``) which value is given, and enter it:
 
-In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Pump Specifications, group Outlet Specification) and enter it below it:
+.. list-table::
+   :header-rows: 1
+   :widths: 25 55 20
 
- - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
- - ``PressureChange``: Pressure Increase ``Pdel_spec`` (Pa)
- - ``Power``: Power Required ``Q_spec`` (W)
- - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
+   * - ``Spec``
+     - Value to enter
+     - Unit
+   * - ``OutletPressure``
+     - Outlet pressure ``Pout_spec``
+     - Pa
+   * - ``PressureChange``
+     - Pressure increase ``Pdel_spec``
+     - Pa
+   * - ``Power``
+     - Power required ``Q_spec``
+     - W
+   * - ``Equation``
+     - None (default): ``Pout``, ``Pdel`` or ``Q`` is given in the equation section
+     - –
 
 Do not give an equation as well when a value is chosen in ``Spec``.
 
-In the example ``Pump.PumpFromDialog`` all the values are entered in the dialogs.
+Simulating a Centrifugal Pump
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The pump also calculates the net positive suction head available, ``NPSH``. It needs the bubble point of the
-liquid, which comes from the thermodynamic package of the model ``State``, by default Raoult's law. If the streams
-use another package, redeclare ``State`` with the same one ::
+Problem statement:
 
-	model StatePR
-	  extends Simulator.Files.Models.MixtureState;
-	  extends Simulator.Files.ThermodynamicPackages.PengRobinson;
-	end StatePR;
-	Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR);
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s of liquid at 300 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Specification:** outlet pressure of 1000000 Pa (10 bar) and an efficiency of 75 %
+
+1. Create a package named ``Pump``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
+
+   .. code-block:: modelica
+
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
+
+2. Create another model named ``PumpFromDialog`` in this package, and select the components in the text view:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Benzene ben;
+      parameter data.Toluene tol;
+      parameter Integer Nc = 2;
+      parameter data.GeneralProperties C[Nc] = {ben, tol};
+
+3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
+   ``CentrifugalPump`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from
+   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
+
+   .. image:: ../images/pump-connected.png
+      :alt: Centrifugal pump connected to its streams
+
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
+
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C`` is there, and add it
+   there if it is missing.
+
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 300, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
+
+6. Double click on ``B1``. In the tab ``Pump Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Eff`` = 0.75, select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 1000000:
+
+   .. image:: ../images/pump-par.png
+      :alt: Tab Pump Specifications in the parameter dialog of the pump
+      :width: 600px
+
+7. Check the text view. Apart from the annotations and a package name in front of ``MS``, it should
+   contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        T_feed = 300, P_feed = 101325,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      Simulator.Streams.EnergyStream E1;
+      Simulator.UnitOperations.CentrifugalPump B1(Nc = Nc, C = C, Eff = 0.75,
+        Spec = Simulator.Types.PressureChangerSpec.OutletPressure,
+        Pout_spec = 1000000);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out, S2.In);
+        connect(E1.Out, B1.En);
+
+8. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 20 30
+
+      * - Result
+        - Variable
+        - Value
+      * - Outlet temperature
+        - ``S2.T``
+        - 300.79 K
+      * - Power required
+        - ``B1.Q``
+        - 11771 W
+      * - Net positive suction head available
+        - ``B1.NPSH``
+        - 10.88 m
+
+This example is ``Simulator.Examples.Pump.PumpFromDialog`` in the library.
+
+**With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
+equation section. The example ``Simulator.Examples.Pump.PumpSimulation`` does this for a pressure
+increase of 101325 Pa:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 300;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+     B1.Pdel = 101325;
+
+The power is then 1327 W, and the outlet is at 202650 Pa and 300.09 K.
+
+Net Positive Suction Head
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The pump also calculates the net positive suction head available, ``NPSH``, in m of liquid. It needs the bubble point of the
+liquid, which comes from the property package of the model ``State``, by default Raoult's law. If the streams use another
+package, redeclare ``State`` with the same one, for example Peng-Robinson:
+
+.. code-block:: modelica
+
+   model StatePR
+     extends Simulator.Files.Models.MixtureState;
+     extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+   end StatePR;
+   Simulator.UnitOperations.CentrifugalPump B1(
+     Nc = Nc, C = C, Eff = 0.75,
+     redeclare model State = StatePR);
 
 Only ``NPSH`` depends on it, not the outlet stream or the power.
 
-Simulating a Centrifugal Pump
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
- 1. Create a package named ``Pump``
-
- 2. Create a model named ``MS`` inside ``Pump``. This is to extend ``MaterialStream`` model.
-
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
- 
-	 extends Simulator.Streams.MaterialStream;
-	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-	 
- 4. Create another new model named ``PumpSimulation``
-  
- 5. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables 
-    for the compounds which are to be used from ``ChemsepDatabase`` ::
-	 
-	 import data = Simulator.Files.ChemsepDatabase;
-	 parameter data.Benzene benz;
-  	 parameter data.Toluene tol;
-	 
- 6. Define variables for Number of components ``Nc`` and component array of size Nc ``C[Nc]``. 
-    Also assign the variables created for the compounds to the component array ::
-	 
-     parameter Integer Nc = 2;
-     parameter data.GeneralProperties C[Nc] = {benz, tol};
-    
- 7. Now, create two instances of the ``MaterialStream`` model ``MS`` as one material stream instance will act as input and the other one will act as output. 
-	To do this, open diagram view of ``PumpSimulation`` model, drag & drop ``MS`` twice. Name the instances as ``S1`` and ``S2``.
-
- 8. Now, Drag and drop the ``EnergyStream`` model available under ``Streams``. Name the instance as ``E1``. 
-	
-	.. image:: ../images/pump-ms-drop.png
- 
- 9. Now, Drag and drop the ``CentrifugalPump`` model available under ``UnitOperations``. Name the instance as ``B1``
- 
- 	.. image:: ../images/pump-drop.png
-
- 10. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab.
-     There are two parameters ``C and ``Nc`` for which the values are to be entered. 
-     As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are directly passed here instead of the values. Repeat this for remaining ``output`` instance as well.
-	 
-	.. image:: ../images/pump-in-par.png
-
- 11. Now double click on ``B1``. Component Parameters window opens. Go to Pump Specifications tab and enter the values for parameters as mentioned below:
-
-     - ``Nc`` and ``C`` can be entered same as material stream
-	 - ``Eff`` represents the efficiency of the pump. Enter the value of ``Eff`` as 0.75.
-
-		.. image:: ../images/pump-par.png
-
- 12. Switch to text view, following lines of code will be autogenerated ::
- 
-	  Simulator.Examples.Pump.MS S1(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75) annotation( ...);
-	  Simulator.Examples.Pump.MS S2(Nc = Nc, C = C) annotation( ...);
-	  Simulator.Streams.EnergyStream E1 annotation( ...);
-
- 12. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/pump-connected.png
-	 
- 13. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-	  connect(E1.Out, B1.En) annotation( ...);
-	  connect(B1.Out, S2.In) annotation( ...);
-	  connect(S1.Out, B1.In) annotation( ...);
-	  
-
- 14. Specify the pressure, temperature, component mole fractions and molar flow rate for the inlet material stream ::
-
-		S1.F_p[1] = 100;
-  		S1.x_pc[1, :] = {0.5, 0.5};
-  		S1.P = 101325;
-  		S1.T = 300;
-
- 15.  Now specify the one of the calculation variables for the pump as mentioned earlier. Here, pressure drop ``Pdel`` is specified :: 
-
-	  B1.Pdel = 101325;	
-
-16. This completes the Pump package. Now click on ``Simulate`` button to simulate the ``PumpSimulation`` model.  Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this package named ``Pump`` in the ``Simulator`` library under ``Examples`` package.
-
-
 Compressor
-------------
+----------
 
-The **Adiabatic Compressor** is generally used to provide energy to a vapor material stream. 
-The energy supplied is in form of pressure.
+An **Adiabatic Compressor** raises the pressure of a gas. The model first calculates an ideal compression at constant entropy,
+and divides its enthalpy change by the efficiency:
 
-The adiabatic compressor model have following connection ports:
+.. math::
 
- - Two Material Streams:
+   H_\mathrm{out} = H_\mathrm{in} + \frac{H_\mathrm{ideal} - H_\mathrm{in}}{\mathrm{Eff}}
 
- 	- feed stream
- 	- outlet stream
+It has two material streams, feed ``In`` and outlet ``Out``, and one energy stream ``En`` with the power required.
 
- - One Energy Stream:
+Enter the efficiency ``Eff`` (between 0 and 1) in the tab ``Compressor Specifications``. Then select in ``Spec`` (group
+``Outlet Specification``) which value is given, and enter it:
 
- 	- power required
+.. list-table::
+   :header-rows: 1
+   :widths: 25 55 20
 
+   * - ``Spec``
+     - Value to enter
+     - Unit
+   * - ``OutletPressure``
+     - Outlet pressure ``Pout_spec``
+     - Pa
+   * - ``PressureChange``
+     - Pressure increase ``Pdel_spec``
+     - Pa
+   * - ``Power``
+     - Power required ``Q_spec``
+     - W
+   * - ``Equation``
+     - None (default): ``Pout``, ``Pdel`` or ``Q`` is given in the equation section
+     - –
 
-To simulate an adiabatic compressor, Efficiency ``Eff`` of the compressor should be provided as calculation parameter. 
-The variable ``Eff`` is defined as of type parameter Real. 
-During simulation, its value can specified directly under Compressor Specifications by double clicking on the compressor model instance.
-
-In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Compressor Specifications, group Outlet Specification) and enter it below it:
-
- - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
- - ``PressureChange``: Pressure Increase ``Pdel_spec`` (Pa)
- - ``Power``: Power Required ``Q_spec`` (W)
- - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
-
-Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power needed
-for a liquid hardly depends on the pressure.
-
-In the example ``Compressor.CompressorFromDialog`` all the values are entered in the dialogs.
+Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power
+needed for a liquid hardly depends on the pressure.
 
 Simulating an Adiabatic Compressor
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Consider the following problem statement:
+Problem statement:
 
-- **Component System**: Benzene, Toluene
-- **Thermodynamics**: Raoult's Law
-- **Feed**: 100 mol/s of vapor, equimolar, at 410 K and 202650 Pa
-- **Specifications**: pressure increase of 10000 Pa and an efficiency of 75%
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s of vapour at 410 K and 131325 Pa, mole fractions 0.5, 0.5
+- **Specification:** power of 200000 W (200 kW) and an efficiency of 75 %
 
-The steps below create and simulate this compressor.
-
-1. Create a package named ``Compressor``.
-
-2. Create a model named ``MS`` inside ``Compressor``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+1. Create a package named ``Compressor``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
    .. code-block:: modelica
 
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
-3. Create a model named ``AdiabComp`` inside ``Compressor``. The compressor calculates the outlet state itself, so it also needs the property method:
+2. The compressor calculates the outlet state itself, so it needs the property package too. Create a model named ``AdiabComp`` in
+   the same package:
 
    .. code-block:: modelica
 
-      extends Simulator.UnitOperations.AdiabaticCompressor;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model AdiabComp
+        extends Simulator.UnitOperations.AdiabaticCompressor;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end AdiabComp;
 
-4. Create a model named ``CompressorSimulation`` inside ``Compressor``. Import ``ChemsepDatabase`` and create variables for the compounds:
+3. Create another model named ``CompressorFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
       import data = Simulator.Files.ChemsepDatabase;
       parameter data.Benzene ben;
       parameter data.Toluene tol;
-
-5. Define the number of components ``Nc`` and the component array ``C``:
-
-   .. code-block:: modelica
-
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {ben, tol};
 
-6. Open the diagram view of ``CompressorSimulation``. Drag and drop ``MS`` twice and name the instances ``S1`` (feed) and ``S2`` (outlet). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``E1``.
+4. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
+   ``AdiabComp`` and name it ``B1``. Drag and drop ``EnergyStream`` from
+   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
 
-   .. image:: ../images/comp-ms-drop.png
+   .. image:: ../images/comp-connected.png
+      :alt: Adiabatic compressor connected to its streams
 
-7. Drag and drop ``AdiabComp`` and name the instance ``B1``.
+5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
 
-   .. image:: ../images/comp-drop.png
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C`` is there, and add it
+   there if it is missing.
 
-8. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 5. Repeat this for ``S2``.
+6. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 131325,
+   ``T_feed`` = 410, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-   .. image:: ../images/comp-in-par.png
-
-9. Double click on ``B1`` and go to the Compressor Specifications tab. Enter ``Nc`` and ``C`` in the same way, and enter ``0.75`` for the efficiency ``Eff``.
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Compressor Specifications``, enter ``Eff`` = 0.75, select ``Power`` in ``Spec`` and enter ``Q_spec`` = 200000:
 
    .. image:: ../images/comp-par.png
+      :alt: Tab Compressor Specifications in the parameter dialog of the compressor
+      :width: 600px
 
-10. Switch to text view. The following lines have been generated (annotations are left out here):
+8. Check the text view. Apart from the annotations and a package name in front of ``MS`` and ``AdiabComp``, it should
+   contain:
 
-    .. code-block:: modelica
+   .. code-block:: modelica
 
-       MS S1(Nc = Nc, C = C);
-       MS S2(Nc = Nc, C = C);
-       Simulator.Streams.EnergyStream E1;
-       AdiabComp B1(Nc = Nc, C = C, Eff = 0.75);
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        T_feed = 410, P_feed = 131325,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      Simulator.Streams.EnergyStream E1;
+      AdiabComp B1(Nc = Nc, C = C, Eff = 0.75,
+        Spec = Simulator.Types.PressureChangerSpec.Power,
+        Q_spec = 200000);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out, S2.In);
+        connect(E1.Out, B1.En);
 
-11. Switch back to diagram view and connect the streams to the compressor.
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
 
-    .. image:: ../images/comp-connected.png
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 20 30
 
-12. Switch to text view. The following lines have been generated in the ``equation`` section:
+      * - Result
+        - Variable
+        - Value
+      * - Outlet pressure
+        - ``S2.P``
+        - 202685 Pa
+      * - Outlet temperature
+        - ``S2.T``
+        - 425.17 K
+      * - Power required
+        - ``B1.Q``
+        - 200000 W
 
-    .. code-block:: modelica
+This example is ``Simulator.Examples.Compressor.CompressorFromDialog`` in the library.
 
-       connect(S1.Out, B1.In);
-       connect(B1.Out, S2.In);
-       connect(E1.Out, B1.En);
+**With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
+equation section. The example ``Simulator.Examples.Compressor.CompressorSimulation`` does this for a feed at
+202650 Pa and a pressure increase of 10000 Pa:
 
-13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+.. code-block:: modelica
 
-    .. code-block:: modelica
+   equation
+     S1.P = 202650;
+     S1.T = 410;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+     B1.Pdel = 10000;
 
-       S1.P = 202650;
-       S1.T = 410;
-       S1.x_pc[1, :] = {0.5, 0.5};
-       S1.F_p[1] = 100;
+The power is then 21927 W, and the outlet is at 212650 Pa and 411.69 K.
 
-14. Specify the pressure increase:
-
-    .. code-block:: modelica
-
-       B1.Pdel = 10000;
-
-15. Click on ``Simulate`` to simulate ``CompressorSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
-
-    +---------------------------------------+-----------------+
-    | Variable                              | Value           |
-    +=======================================+=================+
-    | Outlet pressure ``S2.P``, Pa          | 212650          |
-    +---------------------------------------+-----------------+
-    | Outlet temperature ``S2.T``, K        | 411.69          |
-    +---------------------------------------+-----------------+
-    | Power required ``B1.Q``, W            | 21927           |
-    +---------------------------------------+-----------------+
-
-.. note::
-   You can also find this package named ``Compressor`` in the ``Simulator`` library under the ``Examples`` package.
-   It also has an example that compresses natural gas from 10 to 30 bar.
-
+Another example, ``Simulator.Examples.Compressor.NaturalGasCompression``, compresses natural gas from 10 to 30 bar with the
+Peng-Robinson / Lee-Kesler package.
 
 Expander
----------
+--------
 
-The **Adiabatic Expander** is used to extract energy from a vapor material stream by reducing its pressure.
+An **Adiabatic Expander** generates power by reducing the pressure of a gas. The model first calculates an ideal expansion at
+constant entropy, and multiplies its enthalpy change by the efficiency:
 
-The adiabatic expander model has the following connection ports:
+.. math::
 
-- Two material streams: feed and outlet stream
-- One energy stream: power generated
+   H_\mathrm{out} = H_\mathrm{in} + (H_\mathrm{ideal} - H_\mathrm{in}) \, \mathrm{Eff}
 
-To simulate an adiabatic expander, the efficiency ``Eff`` must be provided as a calculation parameter. It is of type Real. During simulation, its value can be specified directly under ``Expander Specifications`` by double clicking on the expander instance.
+It has two material streams, feed ``In`` and outlet ``Out``, and one energy stream ``En`` with the power. The power ``Q`` is
+**negative**, because it leaves the expander.
 
-In addition, one value at the outlet must be given. Choose which one in ``Spec`` (tab Expander Specifications, group Outlet Specification) and enter it below it:
+Enter the efficiency ``Eff`` (between 0 and 1) in the tab ``Expander Specifications``. Then select in ``Spec`` (group
+``Outlet Specification``) which value is given, and enter it:
 
- - ``OutletPressure``: Outlet Pressure ``Pout_spec`` (Pa)
- - ``PressureChange``: Pressure Drop ``Pdel_spec`` (Pa)
- - ``Power``: Power Generated ``Q_spec`` (W), as a positive number. The result ``Q`` is negative, because power leaves the expander
- - ``Equation`` (default): one of the variables ``Pout``, ``Pdel`` or ``Q`` is given in the equation section, as in the example below
+.. list-table::
+   :header-rows: 1
+   :widths: 25 55 20
 
-Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power needed
-for a liquid hardly depends on the pressure.
+   * - ``Spec``
+     - Value to enter
+     - Unit
+   * - ``OutletPressure``
+     - Outlet pressure ``Pout_spec``
+     - Pa
+   * - ``PressureChange``
+     - Pressure drop ``Pdel_spec``
+     - Pa
+   * - ``Power``
+     - Power generated ``Q_spec``, as a positive number
+     - W
+   * - ``Equation``
+     - None (default): ``Pout``, ``Pdel`` or ``Q`` is given in the equation section
+     - –
 
-In the example ``Expander.ExpanderFromDialog`` all the values are entered in the dialogs.
+Do not give an equation as well when a value is chosen in ``Spec``. With ``Power`` the fluid must be a gas: the power
+generated by a liquid hardly depends on the outlet pressure.
 
 Simulating an Adiabatic Expander
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Consider the following problem statement:
+Problem statement:
 
-- **Component System**: Benzene, Toluene
-- **Thermodynamics**: Raoult's Law
-- **Feed**: 100 mol/s of vapor, equimolar, at 400 K and 131325 Pa
-- **Specifications**: pressure drop of 10000 Pa and an efficiency of 75%
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s of vapour at 400 K and 131325 Pa, mole fractions 0.5, 0.5
+- **Specification:** outlet pressure of 101325 Pa and an efficiency of 75 %
 
-The steps below create and simulate this expander.
-
-1. Create a package named ``Expander``.
-
-2. Create a model named ``MS`` inside ``Expander``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+1. Create a package named ``Expander``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
    .. code-block:: modelica
 
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
-3. Create a model named ``AdiabExp`` inside ``Expander``. The expander calculates the outlet state itself, so it also needs the property method:
+2. The expander calculates the outlet state itself, so it needs the property package too. Create a model named ``AdiabExp`` in
+   the same package:
 
    .. code-block:: modelica
 
-      extends Simulator.UnitOperations.AdiabaticExpander;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model AdiabExp
+        extends Simulator.UnitOperations.AdiabaticExpander;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end AdiabExp;
 
-4. Create a model named ``ExpanderSimulation`` inside ``Expander``. Import ``ChemsepDatabase`` and create variables for the compounds:
+3. Create another model named ``ExpanderFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
       import data = Simulator.Files.ChemsepDatabase;
       parameter data.Benzene ben;
       parameter data.Toluene tol;
-
-5. Define the number of components ``Nc`` and the component array ``C``:
-
-   .. code-block:: modelica
-
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {ben, tol};
 
-6. Open the diagram view of ``ExpanderSimulation``. Drag and drop ``MS`` twice and name the instances ``S1`` (feed) and ``S2`` (outlet). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``E1``.
+4. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
+   ``AdiabExp`` and name it ``B1``. Drag and drop ``EnergyStream`` from
+   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
 
-   .. image:: ../images/exp-ms-drop.png
+   .. image:: ../images/exp-connected.png
+      :alt: Adiabatic expander connected to its streams
 
-7. Drag and drop ``AdiabExp`` and name the instance ``B1``.
+5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
 
-   .. image:: ../images/exp-drop.png
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C`` is there, and add it
+   there if it is missing.
 
-8. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 5. Repeat this for ``S2``.
+6. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 131325,
+   ``T_feed`` = 400, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-   .. image:: ../images/exp-in-par.png
-
-9. Double click on ``B1`` and go to the Expander Specifications tab. Enter ``Nc`` and ``C`` in the same way, and enter ``0.75`` for the efficiency ``Eff``.
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Expander Specifications``, enter ``Eff`` = 0.75, select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 101325:
 
    .. image:: ../images/exp-par.png
+      :alt: Tab Expander Specifications in the parameter dialog of the expander
+      :width: 600px
 
-10. Switch to text view. The following lines have been generated (annotations are left out here):
+8. Check the text view. Apart from the annotations and a package name in front of ``MS`` and ``AdiabExp``, it should
+   contain:
 
-    .. code-block:: modelica
+   .. code-block:: modelica
 
-       MS S1(Nc = Nc, C = C);
-       MS S2(Nc = Nc, C = C);
-       Simulator.Streams.EnergyStream E1;
-       AdiabExp B1(Nc = Nc, C = C, Eff = 0.75);
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        T_feed = 400, P_feed = 131325,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      Simulator.Streams.EnergyStream E1;
+      AdiabExp B1(Nc = Nc, C = C, Eff = 0.75,
+        Spec = Simulator.Types.PressureChangerSpec.OutletPressure,
+        Pout_spec = 101325);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out, S2.In);
+        connect(E1.Out, B1.En);
 
-11. Switch back to diagram view and connect the streams to the expander.
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
 
-    .. image:: ../images/exp-connected.png
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 20 30
 
-12. Switch to text view. The following lines have been generated in the ``equation`` section:
+      * - Result
+        - Variable
+        - Value
+      * - Outlet pressure
+        - ``S2.P``
+        - 101325 Pa
+      * - Outlet temperature
+        - ``S2.T``
+        - 394.90 K
+      * - Power (negative: generated)
+        - ``B1.Q``
+        - -64138 W
 
-    .. code-block:: modelica
+This example is ``Simulator.Examples.Expander.ExpanderFromDialog`` in the library.
 
-       connect(S1.Out, B1.In);
-       connect(B1.Out, S2.In);
-       connect(E1.Out, B1.En);
+**With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
+equation section. The example ``Simulator.Examples.Expander.ExpanderSimulation`` does this for a pressure
+drop of 10000 Pa:
 
-13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+.. code-block:: modelica
 
-    .. code-block:: modelica
+   equation
+     S1.P = 131325;
+     S1.T = 400;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+     B1.Pdel = 10000;
 
-       S1.P = 131325;
-       S1.T = 400;
-       S1.x_pc[1, :] = {0.5, 0.5};
-       S1.F_p[1] = 100;
-
-14. Specify the pressure drop:
-
-    .. code-block:: modelica
-
-       B1.Pdel = 10000;
-
-15. Click on ``Simulate`` to simulate ``ExpanderSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
-
-    +---------------------------------------+-----------------+
-    | Variable                              | Value           |
-    +=======================================+=================+
-    | Outlet pressure ``S2.P``, Pa          | 121325          |
-    +---------------------------------------+-----------------+
-    | Outlet temperature ``S2.T``, K        | 398.44          |
-    +---------------------------------------+-----------------+
-    | Power ``B1.Q``, W                     | -19704          |
-    +---------------------------------------+-----------------+
-
-The power is negative because the expander generates it.
-
-.. note::
-   You can also find this package named ``Expander`` in the ``Simulator`` library under the ``Examples`` package.
+The power is then -19704 W, and the outlet is at 121325 Pa and 398.44 K.

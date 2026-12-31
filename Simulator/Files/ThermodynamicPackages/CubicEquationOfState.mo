@@ -16,7 +16,7 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   //  liquid component properties. Heat capacity is ideal (Cpres_p = 0).
   //====================================================================
   import Simulator.Files.ThermodynamicFunctions.*;
-  import Simulator.Files.ThermodynamicFunctions.CubicEOS.{flashK, saturation, departure, heatCapacity, upperBoundary};
+  import Simulator.Files.ThermodynamicFunctions.CubicEOS.{flashK, dewPoint, departure, heatCapacity, upperBoundary};
   parameter Integer Nc "Number of components";
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
   parameter Simulator.Files.ThermodynamicFunctions.CubicEOS.Kind eos "Cubic equation of state";
@@ -63,7 +63,7 @@ equation
 //Pdew = 1 / sum(z phivapdew_c / (gmadew_c Psat)); with the K-values at the saturation point
 //these reproduce Pbublc and Pdewc.
   (Pbublc, Kbubl_c, bublok, retrograde) = upperBoundary(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T);
-  (Pdewc, Kdew_c, dewok) = saturation(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T, false);
+  (Pdewc, Kdew_c, dewok) = dewPoint(eos, Nc, Tc_c, Pc_c, w_c, kij_c, {x_pc[1, i] for i in 1:Nc}, T);
 //Above the mixture critical temperature there is no bubble point; the two-phase region then ends at
 //an upper dew point, which upperBoundary returns instead (retrograde = true). Without a dew point
 //either (above the cricondentherm) the fluid is treated as vapour, and Pbublc is then 1e12.

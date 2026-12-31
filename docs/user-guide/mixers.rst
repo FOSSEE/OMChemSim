@@ -1,258 +1,377 @@
 .. _mixers:
 
-Mixers
-=======
+Mixers and Splitters
+====================
 
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Unit operation
+     - Model
+     - Use
+   * - `Mixer`_
+     - ``Mixer``
+     - Mixes any number of streams into one
+   * - `Splitter`_
+     - ``Splitter``
+     - Splits one stream into any number of streams
+
+Both are in ``Simulator.UnitOperations``.
 
 Mixer
-------
+-----
 
-The **Mixer** is used to mix up to any number of material streams into one, 
-while executing all the mass and energy balances.
+A **Mixer** mixes several material streams into one. No heat is added or lost: the enthalpy of the outlet is that of all inlets
+together, and the outlet stream calculates its temperature and phases from it.
 
-The only calculation parameter for mixer is the outlet pressure calculation mode (outPress) 
-variable which is of type parameter String. It can have either of the string values among the 
-following modes:
-	
- - ``Inlet_Minimum``  Outlet pressure is taken as minimum of all inlet streams pressure
- - ``Inlet_Average``  Outlet pressure is calculated as average of all inlet streams pressure
- - ``Inlet_Maximum``  Outlet pressure is taken as maximum of all inlet streams pressure
-	
-``outPress`` has been declared of type parameter String. 
-During simulation, it can specified directly under Mixer Specifications
-by double clicking on the mixer model instance.
+It has ``NI`` inlets, ``In[1]`` to ``In[NI]``, and one outlet ``Out``. ``NI`` is 6 if it is not changed.
 
+The inlets can have different pressures. Select in ``PressureCalc`` (tab ``Mixer Specifications``) how the outlet pressure is
+calculated:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - ``PressureCalc``
+     - Outlet pressure
+   * - ``InletMinimum`` (default)
+     - Lowest inlet pressure
+   * - ``InletAverage``
+     - Average of the inlet pressures. It does not depend on the flows
+   * - ``InletMaximum``
+     - Highest inlet pressure
+
+.. note::
+
+   In version 2.0.0 and earlier, this is the text option ``outPress`` (``"Inlet_Minimum"``, ``"Inlet_Average"`` or
+   ``"Inlet_Maximum"``). It still works in later 2.x versions, but it is deprecated and will be removed in version 3.0.
 
 Simulating a Mixer
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
- 1. Create a package named ``Mixer``
- 
- 2. Create a model named ``MS`` inside ``Mixer``. This is to extend ``MaterialStream`` model
- 
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
- 
-	 extends Simulator.Streams.MaterialStream;
-	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-	 
+Problem statement:
 
- 4. Create another new model named ``MixerSimulation``
-  
- 5. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables 
-    for the compounds which are to be used from ``ChemsepDatabase`` ::
-	 
-	 import data = Simulator.Files.ChemsepDatabase;
-	 parameter data.Ethanol eth;
-	 parameter data.Methanol meth;
-	 parameter data.Water wat;
-	 
- 6. Define variables for Number of components ``Nc`` and component array ``C``. 
-    Also assign the variables created for the compounds to the component array ::
-	 
-     parameter Integer Nc = 3;
-     parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
-    
- 7. Now, create six instances of the ``MaterialStream`` model ``MS`` as we require six material streams which will 
-    go as input. To do this, open diagram view of ``MixerSimulation`` model, drag & drop ``MS`` for six times for six input streams as shown in fig. Name the instances as ``S1``, ``S2``, ``S3``, ``S4``, ``S5`` and ``S6``
-	
-	.. image:: ../images/mixer-ms-in-drop.png
-	
- 8. Similarly, create amother instance of the ``MaterialStream`` model ``MS`` which will act as the outlet stream. Name the instance as ``S7``
- 
- 	.. image:: ../images/mixer-ms-out-drop.png
- 
- 9. Now, Drag and drop the ``Mixer`` model available under ``UnitOperations``. Name the instance as ``B1``
- 
- 	.. image:: ../images/mixer-drop.png
+- **Components:** methanol, ethanol, water
+- **Property package:** Raoult's law
+- **Specification:** the outlet pressure is the average of the inlet pressures
+- **Feeds:** six streams. The fractions are in the order of the components:
 
- 10. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab. There are two parameter ``Nc`` and ``C`` for which the values are to be entered. 
-     As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are passed here instead of the values. Repeat this for remaining five input material streams and the output material stream.
-	 
-	  	.. image:: ../images/mixer-in-par.png
-	  
- 11. Now double click on ``B1``. Component Parameters window opens. Go to Mixer Specifications tab and enter the values for parameters as mentioned below:
-     
-	 - ``Nc`` and ``C`` can be entered same as material stream 
-	 - ``NI`` represents the number of input material streams. As there are six material streams going as input, enter 6 against ``NI``
-	 - ``outPress`` represents the pressure calculation mode for outlet material stream. Currently mixer support three different 
-	   calculation mode which are inlet minimum,inlet average and inlet maximum. Here inlet average will be selected. So enter ``"Inlet_Average"``
-	   
-	   .. image:: ../images/mixer-par.png
-	 
- 12. Switch to text view. Following lines of code will be autogenrated ::
-	 
-	  MS S1(Nc = Nc, C = C) annotation( ...);
-	  MS S2(Nc = Nc, C = C) annotation( ...);
-	  MS S3(Nc = Nc, C = C) annotation( ...);
-	  MS S4(Nc = Nc, C = C) annotation( ...);
-	  MS S5(Nc = Nc, C = C) annotation( ...);
-	  MS S6(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.Mixer B1(Nc = Nc, NI = 6, C = C, outPress = "Inlet_Average") annotation( ...);
-	  MS S7(Nc = Nc, C = C) annotation( ...);
-  
- 13. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/mixer-connected.png
- 
- 14. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-		connect(B1.Out, S7.In) annotation( ...);
-		connect(S6.Out, B1.In[6]) annotation( ...);
-		connect(S5.Out, B1.In[5]) annotation( ...);
-		connect(S4.Out, B1.In[4]) annotation( ...);
-		connect(S3.Out, B1.In[3]) annotation( ...);
-		connect(S2.Out, B1.In[2]) annotation( ...);
-		connect(S1.Out, B1.In[1]) annotation( ...);
+.. list-table::
+   :header-rows: 1
+   :widths: 14 20 18 20 28
 
- 15. Specify the value of pressure for all the six inlet material streams ::
+   * - Stream
+     - ``P_feed`` (Pa)
+     - ``T_feed`` (K)
+     - ``F_feed`` (mol/s)
+     - ``z_feed``
+   * - ``S1``
+     - 101325
+     - 353
+     - 100
+     - {0.25, 0.25, 0.5}
+   * - ``S2``
+     - 202650
+     - 353
+     - 100
+     - {0, 0, 1}
+   * - ``S3``
+     - 126523
+     - 353
+     - 300
+     - {0.3, 0.3, 0.4}
+   * - ``S4``
+     - 215365
+     - 353
+     - 500
+     - {0.25, 0.25, 0.5}
+   * - ``S5``
+     - 152365
+     - 353
+     - 400
+     - {0.2, 0.4, 0.4}
+   * - ``S6``
+     - 152568
+     - 353
+     - 200
+     - {0, 1, 0}
 
-	  S1.P = 101325;
-	  S2.P = 202650;
-	  S3.P = 126523;
-	  S4.P = 215365;
-	  S5.P = 152365;
-	  S6.P = 152568;
-    
- 16. Specify the value of temperature for all the six inlet material streams ::
- 
-	  S1.T = 353;
-	  S2.T = 353;
-	  S3.T = 353;
-	  S4.T = 353;
-	  S5.T = 353;
-	  S6.T = 353;
-    
- 17. Specify the value of molar flow rate for all the six inlet material streams ::
- 
-	  S1.F_p[1] = 100;
-	  S2.F_p[1] = 100;
-	  S3.F_p[1] = 300;
-	  S4.F_p[1] = 500;
-	  S5.F_p[1] = 400;
-	  S6.F_p[1] = 200;
-	  
- 18. Specify the mole fraction of components for all the six inlet material streams ::
- 
-	  S1.x_pc[1, :] = {0.25, 0.25, 0.5};
-	  S2.x_pc[1, :] = {0, 0, 1};
-	  S3.x_pc[1, :] = {0.3, 0.3, 0.4};
-	  S4.x_pc[1, :] = {0.25, 0.25, 0.5};
-	  S5.x_pc[1, :] = {0.2, 0.4, 0.4};
-	  S6.x_pc[1, :] = {0, 1, 0};
+1. Create a package named ``Mixer``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
- 19. This completes the Mixer package. Now click on ``Simulate`` button to simulate the ``MixerSimulation`` model. Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this package named ``Mixer`` in the ``Simulator`` library under ``Examples`` package.
+   .. code-block:: modelica
 
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
+2. Create another model named ``MixerSimulation`` in this package, and select the components in the text view:
 
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Methanol meth;
+      parameter data.Ethanol eth;
+      parameter data.Water wat;
+      parameter Integer Nc = 3;
+      parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
+
+3. Open the diagram view. Drag and drop ``MS`` seven times, and name the instances ``S1`` to ``S6`` (feeds) and ``S7``
+   (outlet). Drag and drop ``Mixer`` from ``Simulator.UnitOperations`` and name it ``B1``.
+
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for all other
+   streams.
+
+   OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+   .. image:: ../images/ms-general-par.png
+      :alt: Tab General in the parameter dialog of a material stream
+      :width: 600px
+
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the values of the table above (see :ref:`streams`). Do the same
+   for ``S2`` to ``S6``.
+
+6. Double click on ``B1``. In the tab ``Mixer Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``6`` in ``NI``
+   and select ``InletAverage`` in ``PressureCalc``:
+
+   .. image:: ../images/mixer-par.png
+      :alt: Tab Mixer Specifications in the parameter dialog of the mixer
+      :width: 600px
+
+7. Connect the streams as shown. All feeds go to the same port of the mixer. When OMEdit asks for the index of the port, give
+   each feed its own number from 1 to 6:
+
+   .. image:: ../images/mixer-connected.png
+      :alt: Mixer connected to six feeds and its outlet
+
+8. Check the text view. Apart from the annotations and a package name in front of ``MS``, it should contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 353,
+        F_feed = 100, z_feed = {0.25, 0.25, 0.5});
+      MS S2(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 202650, T_feed = 353,
+        F_feed = 100, z_feed = {0, 0, 1});
+      MS S3(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 126523, T_feed = 353,
+        F_feed = 300, z_feed = {0.3, 0.3, 0.4});
+      MS S4(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 215365, T_feed = 353,
+        F_feed = 500, z_feed = {0.25, 0.25, 0.5});
+      MS S5(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 152365, T_feed = 353,
+        F_feed = 400, z_feed = {0.2, 0.4, 0.4});
+      MS S6(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 152568, T_feed = 353,
+        F_feed = 200, z_feed = {0, 1, 0});
+      MS S7(Nc = Nc, C = C);
+      Simulator.UnitOperations.Mixer B1(Nc = Nc, C = C, NI = 6,
+        PressureCalc = Simulator.Types.OutletPressure.InletAverage);
+      equation
+        connect(S1.Out, B1.In[1]);
+        connect(S2.Out, B1.In[2]);
+        connect(S3.Out, B1.In[3]);
+        connect(S4.Out, B1.In[4]);
+        connect(S5.Out, B1.In[5]);
+        connect(S6.Out, B1.In[6]);
+        connect(B1.Out, S7.In);
+
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 28 32
+
+      * - Result
+        - Variable
+        - Value
+      * - Outlet pressure
+        - ``S7.P``
+        - 158466 Pa
+      * - Outlet temperature
+        - ``S7.T``
+        - 353.0 K
+      * - Outlet molar flow
+        - ``S7.F_p[1]``
+        - 1600 mol/s
+      * - Outlet mole fractions
+        - ``S7.x_pc[1, :]``
+        - 0.2, 0.375, 0.425
+      * - Outlet vapour fraction
+        - ``S7.xvap``
+        - 0
+
+The library contains this case as ``Simulator.Examples.Mixer.MixerSimulation``, with the feed conditions as equations instead of
+in the dialog. For ``S1``:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 353;
+     S1.F_p[1] = 100;
+     S1.x_pc[1, :] = {0.25, 0.25, 0.5};
+
+Leave ``IsFeed`` unticked for the streams with equations.
 
 Splitter
----------
+--------
 
-The Splitter is used to split up to a material streams into two, while executing all the 
-mass and energy balances.
+A **Splitter** splits one material stream into several. All outlets have the composition, temperature and pressure of the inlet;
+only their flows differ.
 
+It has one inlet ``In`` and ``No`` outlets, ``Out[1]`` to ``Out[No]``.
 
-The only calculation parameter for splitter is the calculation type ``CalcType`` variable 
-which is of type parameter String. It can have either of the string values among the following types:
+Select in ``SplitCalc`` (tab ``Splitter Specifications``) how the flows of the outlets are given. The values themselves are
+given in the equation section, in the variable ``SpecVal_s`` with one value for each outlet:
 
- - ``Split_Ratio`` Mass and molar flow rate of the outlet streams are to be calculated depending on the specified split ratio
- - ``Mass_Flow`` Molar flow rate of the outlet streams are to be calculated depending on the specified mass flow rates of outlet stream
- - ``Molar_Flow`` Mass flow rate of the outlet streams are to be calculated depending on the specified molar flow rate of the outlet stream
+.. list-table::
+   :header-rows: 1
+   :widths: 26 26 10 38
 
-``CalcType`` has been declared of type parameter String. 
-During simulation, it can specified directly under Splitter Specifications by double clicking 
-on the splitter model instance.
+   * - ``SplitCalc``
+     - Values in ``SpecVal_s``
+     - Unit
+     - Example for a feed of 100 mol/s
+   * - ``SplitRatio`` (default)
+     - Fraction of the inlet flow
+     - –
+     - ``B1.SpecVal_s = {0.2, 0.8};``
+   * - ``MolarFlow``
+     - Molar flow
+     - mol/s
+     - ``B1.SpecVal_s = {20, 80};``
+   * - ``MassFlow``
+     - Mass flow
+     - g/s
+     - ``B1.SpecVal_s = {1702.5, 6810};``
 
+The split ratios must add up to 1, and the molar or mass flows to the inlet flow. Otherwise the simulation stops with a message.
 
-Depending on the CalcType specified in the Splitter Specification, its value has to be specified 
-through the variable Specification Value ``SpecVal_s``. It is declared of type Real.
-During simulation, value of this variable need to be defined in the equation section.
+If the inlet flow is not known beforehand, give the values of all outlets except one, and an equation for the total. The splitter
+then calculates the last outlet:
 
+.. code-block:: modelica
+
+   equation
+     B1.SpecVal_s[1] = 20;
+     sum(B1.Fout_c) = B1.Fin;
+
+.. note::
+
+   In version 2.0.0 and earlier, ``SplitCalc`` is the text option ``CalcType`` (``"Split_Ratio"``, ``"Molar_Flow"`` or
+   ``"Mass_Flow"``). It still works in later 2.x versions, but it is deprecated and will be removed in version 3.0.
 
 Simulating a Splitter
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
- 1. Create a package named ``Splitter``
- 
- 2. Create a model named ``MS`` inside ``Splitter``. This is to extend ``MaterialStream`` model
- 
- 3. Extend the model ``MaterialStream`` and necessary property method from ``ThermodynamicPackages`` ::
- 
-	 extends Simulator.Streams.MaterialStream;
-	 extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
-	 
+Problem statement:
 
- 4. Create another new model named ``SplitterSimulation``
-  
- 5. Similar to the ``MaterialStream`` example model, import ``ChemsepDatabase`` and create variables 
-    for the compounds which are to be used from ``ChemsepDatabase`` ::
-	 
-	 import data = Simulator.Files.ChemsepDatabase;
-	 parameter data.Benzene benz;
-	 parameter data.Toluene tol;
-	 
- 6. Define variables for Number of components ``Nc`` and component array ``C``. 
-    Also assign the variables created for the compounds to the component array ::
-	 
-     parameter Integer Nc = 2;
-     parameter data.GeneralProperties C[Nc] = {benz, tol};
-    
- 7. Now, create three instances of the ``MaterialStream`` model ``MS`` as we require one material stream which will 
-    go as input and two material streams which will come as output. To do this, open diagram view of ``SplitterSimulation`` model, drag & drop ``MS`` for three times as shown in fig. Name the instances as ``S1``, ``S2`` and ``S3``
-	
-		.. image:: ../images/splitter-ms-drop.png
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s at 300 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Specification:** two outlets with 20 and 80 mol/s
 
+1. Create a package named ``Splitter``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
- 8.  Now, Drag and drop the ``Splitter`` model available under ``UnitOperations``. Name the instance as ``B1``
- 
- 	    .. image:: ../images/splitter-drop.png
+   .. code-block:: modelica
 
- 9. Now double click on ``S1``. Component Parameters window opens. Go to Stream Specifications tab. There are two parameter ``Nc`` and ``C`` for which the values are to be entered. As the value for ``Nc`` and ``C`` are already declared earlier in step 6 while defining the variables, these variables are passed here instead of the values. Repeat this for remaining two material streams.
-	 
-	  	.. image:: ../images/splitter-in-par.png
-	  
- 10. Now double click on ``B1``. Component Parameters window opens. Go to Splitter Specifications tab and enter the values for parameters as mentioned below:
-     
-	 - ``Nc`` and ``C`` can be entered same as material stream 
-	 - ``No`` represents the number of output material streams. As we have two material streams coming out, enter 2 against ``No``
-	 - ``CalcType`` represents the calculation type specification for outlet material stream. Currently splitter support three different 
-	   calculation type which are split ratio,mass flow and molar flow. Here molar flow will be selected. 
-	   So enter ``"Molar_Flow"``
-	   
-	   .. image:: ../images/splitter-par.png
-	 
- 11. Switch to text view. Following lines of code will be autogenrated ::
-	 
-	  MS S1(Nc = Nc, C = C) annotation( ...);
-	  MS S2(Nc = Nc, C = C) annotation( ...);
-	  MS S3(Nc = Nc, C = C) annotation( ...);
-	  Simulator.UnitOperations.Splitter B1(Nc = Nc, No = 2, C = C, CalcType = "Molar_Flow") annotation( ...);
-  
- 12. Now, connect the streams with unit operations. For this, switch back to Diagram view.
- 
-     .. image:: ../images/splitter-connected.png
- 
- 13. Switch to text view. Following lines of code will be autogenrated under ``equation`` section :: 
-  
-		connect(B1.Out[2], S3.In) annotation( ...);
-		connect(B1.Out[1], S2.In) annotation( ...);
-		connect(S1.Out, B1.In) annotation( ...);
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
- 14. Specify the pressure, temperature, component mole fractions and molar flow rate for the inlet material stream ::
+2. Create another model named ``SplitterSimulation`` in this package, and select the components in the text view:
 
-	  S1.P = 101325;
-  	  S1.T = 300;
-  	  S1.x_pc[1, :] = {0.5, 0.5};
-  	  S1.F_p[1] = 100;
+   .. code-block:: modelica
 
- 15. Now specify the specification value for the selected calculation type in splitter ::
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Benzene benz;
+      parameter data.Toluene tol;
+      parameter Integer Nc = 2;
+      parameter data.GeneralProperties C[Nc] = {benz, tol};
 
- 	  B1.SpecVal_s = {20, 80};
-    
- 16. This completes the Splitter package. Now click on ``Simulate`` button to simulate the ``SplitterSimulation`` model. Switch to Plotting Perspective to view the results.
- 
- .. note::
- 		 You can also find this package named ``Splitter`` in the ``Simulator`` library under ``Examples`` package.
+3. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` and ``S3`` (outlets).
+   Drag and drop ``Splitter`` from ``Simulator.UnitOperations`` and name it ``B1``.
+
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for all other
+   streams.
+
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 300, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
+
+6. Double click on ``B1``. In the tab ``Splitter Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``2`` in
+   ``No`` and select ``MolarFlow`` in ``SplitCalc``:
+
+   .. image:: ../images/splitter-par.png
+      :alt: Tab Splitter Specifications in the parameter dialog of the splitter
+      :width: 600px
+
+7. Connect the streams as shown. When OMEdit asks for the index of the outlet port, enter 1 for ``S2`` and 2 for ``S3``:
+
+   .. image:: ../images/splitter-connected.png
+      :alt: Splitter connected to its feed and two outlets
+
+8. In the text view, add the outlet flows to the equation section:
+
+   .. code-block:: modelica
+
+      B1.SpecVal_s = {20, 80};
+
+   Apart from the annotations and a package name in front of ``MS``, the model should now contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 300,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      MS S3(Nc = Nc, C = C);
+      Simulator.UnitOperations.Splitter B1(Nc = Nc, C = C, No = 2,
+        SplitCalc = Simulator.Types.SplitSpec.MolarFlow);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out[1], S2.In);
+        connect(B1.Out[2], S3.In);
+        B1.SpecVal_s = {20, 80};
+
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 30 30
+
+      * - Result
+        - ``S2``
+        - ``S3``
+      * - Molar flow ``F_p[1]``
+        - 20 mol/s
+        - 80 mol/s
+      * - Mass flow ``Fm_p[1]``
+        - 1702.5 g/s
+        - 6810.0 g/s
+      * - Temperature ``T``
+        - 300 K
+        - 300 K
+
+The library contains this case as ``Simulator.Examples.Splitter.SplitterSimulation``, with the feed conditions as equations
+instead of in the dialog:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 300;
+     S1.F_p[1] = 100;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     B1.SpecVal_s = {20, 80};

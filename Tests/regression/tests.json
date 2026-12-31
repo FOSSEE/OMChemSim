@@ -832,6 +832,61 @@
    "model": "Simulator.Examples.MaterialStream.NRTL"
   },
   {
+   "name": "Examples.MaterialStream.UNIFAC",
+   "model": "Simulator.Examples.MaterialStream.UNIFAC"
+  },
+  {
+   "name": "UNIFACChecks.Gammas",
+   "model": "UNIFACChecks.Gammas",
+   "files": [
+    "Tests/regression/models/UNIFACChecks.mo"
+   ]
+  },
+  {
+   "name": "UNIFACChecks.Feeds",
+   "model": "UNIFACChecks.Feeds",
+   "files": [
+    "Tests/regression/models/UNIFACChecks.mo"
+   ]
+  },
+  {
+   "name": "UNIFACChecks.Column",
+   "model": "UNIFACChecks.Column",
+   "files": [
+    "Tests/regression/models/UNIFACChecks.mo"
+   ]
+  },
+  {
+   "name": "UNIFACChecks.NoGroups",
+   "model": "UNIFACChecks.NoGroups",
+   "files": [
+    "Tests/regression/models/UNIFACChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: UNIFAC without the groups of the components, which cannot be calculated"
+  },
+  {
+   "name": "UNIQUACUnitChecks.Column",
+   "model": "UNIQUACUnitChecks.Column",
+   "files": [
+    "Tests/regression/models/UNIQUACUnitChecks.mo"
+   ]
+  },
+  {
+   "name": "EnvelopeChecks.Pressure10bar",
+   "model": "EnvelopeChecks.Pressure10bar",
+   "files": [
+    "Tests/regression/models/EnvelopeChecks.mo"
+   ]
+  },
+  {
+   "name": "EnvelopeChecks.AgainstStream",
+   "model": "EnvelopeChecks.AgainstStream",
+   "files": [
+    "Tests/regression/models/EnvelopeChecks.mo"
+   ]
+  },
+  {
    "name": "Examples.MaterialStream.Wilson",
    "model": "Simulator.Examples.MaterialStream.Wilson"
   },

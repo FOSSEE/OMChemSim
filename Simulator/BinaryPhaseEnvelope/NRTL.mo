@@ -70,14 +70,23 @@ package NRTL
     parameter Integer Nc = 2;
     parameter Real BIP[Nc, Nc, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(Nc, C.CAS);
     parameter data.GeneralProperties C[Nc] = {eth, wat};
-    base points[41](each P = 101325, each Nc = Nc, each C = C, each BIP = BIP, each T(start = 360));
+    parameter Real P(unit = "Pa") = 101325 "System pressure";
+    Real x1[41](each unit = "1") "Liquid mole fraction of component 1";
+    base points[41](each P = P, each Nc = Nc, each C = C, each BIP = BIP, T(start = {Simulator.BinaryPhaseEnvelope.Cubic.RaoultBubbleT(C, {(i - 1) / 40, 1 - (i - 1) / 40}, P) for i in 1:41}));
     Real x[41, Nc], y[41, Nc], T[41];
+    Real y1[41](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Tdew)";
+    Real Tbubl[41](each unit = "K") "Bubble temperature of the liquid x1 (bubble curve: x1, Tbubl)";
+    Real Tdew[41](each unit = "K") "Dew temperature of the vapour y1, equal to the bubble temperature of x1";
   equation
     points[:].x = x;
     points[:].y = y;
     points[:].T = T;
     for i in 1:41 loop
-      x[i, 1] = 0 + (i - 1) * 0.025;
+      x[i, 1] = (i - 1) * 0.025;
+      x1[i] = x[i, 1];
+      y1[i] = points[i].y[1];
+      Tbubl[i] = points[i].T;
+      Tdew[i] = points[i].T;
     end for;
   end Txy;
 
@@ -89,14 +98,23 @@ package NRTL
     parameter Integer Nc = 2;
     parameter Real BIP[Nc, Nc, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(Nc, C.CAS);
     parameter data.GeneralProperties C[Nc] = {eth, wat};
-    base points[41](each T = 350, each Nc = Nc, each C = C, each BIP = BIP, each P(start = 70000));
+    parameter Real T(unit = "K") = 350 "System temperature";
+    Real x1[41](each unit = "1") "Liquid mole fraction of component 1";
+    base points[41](each T = T, each Nc = Nc, each C = C, each BIP = BIP, P(start = {(i - 1) / 40 * Simulator.Files.ThermodynamicFunctions.Psat(C[1].VP, T) + (1 - (i - 1) / 40) * Simulator.Files.ThermodynamicFunctions.Psat(C[2].VP, T) for i in 1:41}));
     Real x[41, Nc], y[41, Nc], P[41];
+    Real y1[41](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Pdew)";
+    Real Pbubl[41](each unit = "Pa") "Bubble pressure of the liquid x1 (bubble curve: x1, Pbubl)";
+    Real Pdew[41](each unit = "Pa") "Dew pressure of the vapour y1, equal to the bubble pressure of x1";
   equation
     points[:].x = x;
     points[:].y = y;
     points[:].P = P;
     for i in 1:41 loop
-      x[i, 1] = 0 + (i - 1) * 0.025;
+      x[i, 1] = (i - 1) * 0.025;
+      x1[i] = x[i, 1];
+      y1[i] = points[i].y[1];
+      Pbubl[i] = points[i].P;
+      Pdew[i] = points[i].P;
     end for;
   end Pxy;
 end NRTL;

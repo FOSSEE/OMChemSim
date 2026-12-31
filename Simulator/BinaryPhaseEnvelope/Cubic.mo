@@ -60,11 +60,17 @@ package Cubic "Txy and Pxy diagrams of a binary mixture with a cubic equation of
     Real x[N, Nc] "Liquid mole fractions (bubble curve)";
     Real y[N, Nc] "Vapour mole fractions (dew curve)";
     Real T[N](each unit = "K") "Temperature";
+    Real y1[N](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Tdew)";
+    Real Tbubl[N](each unit = "K") "Bubble temperature of the liquid x1 (bubble curve: x1, Tbubl)";
+    Real Tdew[N](each unit = "K") "Dew temperature of the vapour y1, equal to the bubble temperature of x1";
   equation
     for i in 1:N loop
       x[i, :] = points[i].x;
       y[i, :] = points[i].y;
       T[i] = points[i].T;
+      y1[i] = points[i].y[1];
+      Tbubl[i] = points[i].T;
+      Tdew[i] = points[i].T;
     end for;
   end Txy;
 
@@ -83,11 +89,17 @@ package Cubic "Txy and Pxy diagrams of a binary mixture with a cubic equation of
     Real x[N, Nc] "Liquid mole fractions (bubble curve)";
     Real y[N, Nc] "Vapour mole fractions (dew curve)";
     Real P[N](each unit = "Pa") "Pressure";
+    Real y1[N](each unit = "1") "Vapour mole fraction of component 1 (dew curve: y1, Pdew)";
+    Real Pbubl[N](each unit = "Pa") "Bubble pressure of the liquid x1 (bubble curve: x1, Pbubl)";
+    Real Pdew[N](each unit = "Pa") "Dew pressure of the vapour y1, equal to the bubble pressure of x1";
   equation
     for i in 1:N loop
       x[i, :] = points[i].x;
       y[i, :] = points[i].y;
       P[i] = points[i].P;
+      y1[i] = points[i].y[1];
+      Pbubl[i] = points[i].P;
+      Pdew[i] = points[i].P;
     end for;
   end Pxy;
   annotation(

@@ -39,6 +39,8 @@ A stream that leaves a unit operation gets all of this from the unit operation.
    * - Chao-Seader
      - ``GraysonStreed``
 
+See :ref:`property-packages` for which one to use.
+
 Simulating a Material Stream
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

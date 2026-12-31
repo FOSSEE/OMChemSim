@@ -1,33 +1,28 @@
 Publications
 ============
 
-The OMChemSim library is a library of chemical system component models written in the Modelica language 
-that can be used for chemical process simulations, such as creating binary phase envelopes and simulating process plant flowsheets.
-OMChemSim is currently developed and maintained by Prof. Kannan M Moudgalya's research group FOSSEE at Indian Institute of Technology Bombay.
+If you use OMChemSim in your work, please cite the paper that fits your use. For flowsheets and unit operations, this is the first
+one. For the component database and the thermodynamic calculations, it is the second one.
 
-The list of publications written about OMChemSim can be found below. 
+Journal papers
+--------------
 
-.. note::
-    If you use OMChemSim in your work or research, please cite one of the following papers, according to a specific use of OMChemSim:
-	
-	
-	
-Journal Publications
----------------------
-- Rahul Jain, Priyam Nayak, Rahul A. S, Pravin Dalve, Kannan M. Moudgalya, P. R. Naren, Daniel Wagner,
-  and Peter Fritzson "`Implementation of a Property Database and Thermodynamic Calculations in OpenModelica 
-  for Chemical Process Simulation <https://doi.org/10.1021/acs.iecr.8b05147>`_",
-  *Industrial & Engineering Chemistry Research* **2019** 58 (18), 7551-7560 (DOI: 10.1021/acs.iecr.8b05147).
-- Priyam Nayak, Pravin Dalve, Rahul Anandi Sai, Rahul Jain, Kannan M. Moudgalya, P. R. Naren, Peter 
-  Fritzson, and Daniel Wagner "`Chemical Process Simulation Using OpenModelica <https://doi.org/10.1021/acs.iecr.9b00104>`_", *Industrial & Engineering Chemistry Research* **2019** 58 (26), 11164-11174 (DOI: 10.1021/acs.iecr.9b00104).
-  
-Conference Proceedings
------------------------
+- Priyam Nayak, Pravin Dalve, Rahul Anandi Sai, Rahul Jain, Kannan M. Moudgalya, P. R. Naren, Peter Fritzson and Daniel Wagner.
+  Chemical Process Simulation Using OpenModelica.
+  *Industrial & Engineering Chemistry Research* **2019**, 58 (26), 11164–11174.
+  `doi:10.1021/acs.iecr.9b00104 <https://doi.org/10.1021/acs.iecr.9b00104>`_
+- Rahul Jain, Priyam Nayak, Rahul A. S, Pravin Dalve, Kannan M. Moudgalya, P. R. Naren, Daniel Wagner and Peter Fritzson.
+  Implementation of a Property Database and Thermodynamic Calculations in OpenModelica for Chemical Process Simulation.
+  *Industrial & Engineering Chemistry Research* **2019**, 58 (18), 7551–7560.
+  `doi:10.1021/acs.iecr.8b05147 <https://doi.org/10.1021/acs.iecr.8b05147>`_
 
-- Jain, R.; Moudgalya, K. M., Fritzson, P.; and Pop, A. "`Development of a Thermodynamic Engine in OpenModelica 
-  <http://www.ep.liu.se/ecp/article.asp?issue=132&article=009&volume=>`_", *In Proceedings of the 12th International
-  Modelica Conference, Prague, Czech Republic, May 15-17, 2017*,  no. 132, pp. 89-99. Linköping University Electronic Press, 2017.
-- Moudgalya, K. M., Nemmaru, B,; Datta, K.; Nayak, P.; Jain, R.; Fritzson, P.; and Pop, A. "`Large Scale Training through Spoken 
-  Tutorials to Promote and use OpenModelica <http://www.ep.liu.se/ecp/article.asp?issue=132&article=029&volume=>`_", 
-  *In Proceedings of the 12th International Modelica Conference, Prague, Czech Republic, May 15-17, 2017*, 
-  no. 132, pp. 275-284. Linköping University Electronic Press, 2017.
+Conference papers
+-----------------
+
+- Rahul Jain, Kannan M. Moudgalya, Peter Fritzson and Adrian Pop. Development of a Thermodynamic Engine in OpenModelica.
+  *Proceedings of the 12th International Modelica Conference*, Prague, Czech Republic, May 15–17, **2017**, 89–99.
+  `doi:10.3384/ecp1713289 <https://doi.org/10.3384/ecp1713289>`_
+- Kannan M. Moudgalya, Bhargava Nemmaru, Kaushik Datta, Priyam Nayak, Rahul Jain, Peter Fritzson and Adrian Pop. Large Scale Training
+  through Spoken Tutorials to Promote and use OpenModelica.
+  *Proceedings of the 12th International Modelica Conference*, Prague, Czech Republic, May 15–17, **2017**, 275–284.
+  `doi:10.3384/ecp17132275 <https://doi.org/10.3384/ecp17132275>`_

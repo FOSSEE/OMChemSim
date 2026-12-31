@@ -77,6 +77,13 @@ Next, create the model that is simulated:
 
 6. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``.
 
+   OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
+
+   .. image:: ../images/ms-general-par.png
+      :alt: Tab General in the parameter dialog of a material stream
+      :width: 600px
+
 7. Enter the conditions, the flow and the composition of the stream, either in its dialog or as equations. Both ways are
    described below.
 

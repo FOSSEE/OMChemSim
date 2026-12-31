@@ -191,9 +191,10 @@ range, the liquid heat capacity is kept at its value at the nearest limit. ``{0,
 
 .. note::
 
-   The values are those of the ChemSep files, with three corrections: the liquid density of
-   ``TwoThreeThreeThreeTetrafluoroPropene`` (R1234yf), the critical volume of ``Diisopropylamine`` and the upper
-   temperature limit of the liquid heat capacity of ``Water``.
+   The values are those of the ChemSep files, with four corrections: the liquid density of
+   ``TwoThreeThreeThreeTetrafluoroPropene`` (R1234yf), the critical volume of ``Diisopropylamine``, the upper
+   temperature limit of the liquid heat capacity of ``Water`` and the Chao-Seader acentric factor of
+   ``Carbontetrachloride``.
 
 Temperature-Dependent Properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

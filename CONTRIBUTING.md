@@ -17,3 +17,6 @@ The [workflow for outside collaborators](https://guides.github.com/activities/fo
    * If the PR is related to a certain issue, reference it by its number like this: #22.
    * Once a pull request is opened, you can discuss and [review](https://help.github.com/articles/about-pull-request-reviews/) the potential changes with collaborators and add follow-up commits before the changes are merged into the repository.
 7. Update your branch with the requested changes. If necessary, merge the latest master into your branch and solve all merge conflicts in your branch.
+
+Before you open the pull request, please run the regression tests of the models you changed, see [`Tests/regression/README.md`](Tests/regression/README.md).
+The conventions for names, options, tests and documentation are in the [Developer Guide](https://omchemsim.readthedocs.io/en/latest/developers-guide/dev-home.html).

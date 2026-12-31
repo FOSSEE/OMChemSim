@@ -55,4 +55,25 @@ package WaterChecks "Water with hydrocarbons and gases: PR and SRK against DWSIM
     parameter data.Water c1;
     parameter data.Npentane c2;
   end PentaneSRK;
+
+  model GasSolubilityPR "CO2 and H2S dissolved in water: values calculated outside the library, and measured solubilities (IAPWS G7-04)"
+    extends Modelica.Icons.Example;
+    import Simulator.Files.ThermodynamicFunctions.BIPPR;
+    parameter data.Water w;
+    parameter data.Carbondioxide c;
+    parameter data.Hydrogensulfide h;
+    parameter Real k[3, 3] = BIPPR(3, {w.CAS, c.CAS, h.CAS});
+    parameter Real T[3] = {298.15, 320, 370}, P[3] = {1e6, 2e6, 2e6};
+    parameter Real V[3] = {0.3981818, 0.3969907, 0.4149711}, x[3] = {0.0051176, 0.0090643, 0.0100754}, xm[3] = {0.00561, 0.00662, 0.0113} "x: calculated, xm: measured";
+    MSPR S1(Nc = 2, C = {w, c}, IsFeed = true, T_feed = T[1], P_feed = P[1], F_feed = 10, z_feed = {0.6, 0.4});
+    MSPR S2(Nc = 2, C = {w, c}, IsFeed = true, T_feed = T[2], P_feed = P[2], F_feed = 10, z_feed = {0.6, 0.4});
+    MSPR S3(Nc = 2, C = {w, h}, IsFeed = true, T_feed = T[3], P_feed = P[3], F_feed = 10, z_feed = {0.6, 0.4});
+    Real xs[3] = {S1.x_pc[2, 2], S2.x_pc[2, 2], S3.x_pc[2, 2]}, Vs[3] = {S1.xvap, S2.xvap, S3.xvap};
+  equation
+    assert(k[1, 2] == (-0.12155) and k[2, 1] == (-0.12155) and k[1, 3] == 0.0394 and k[3, 1] == 0.0394, "Interaction parameters of water with CO2 and H2S");
+    for i in 1:3 loop
+      assert(abs(xs[i] / x[i] - 1) < 1e-4 and abs(Vs[i] - V[i]) < 1e-5, "Gas dissolved in water " + String(xs[i]) + ", expected " + String(x[i]));
+      assert(xs[i] / xm[i] > 0.7 and xs[i] / xm[i] < 1.5, "Gas dissolved in water " + String(xs[i]) + ", measured " + String(xm[i]));
+    end for;
+  end GasSolubilityPR;
 end WaterChecks;

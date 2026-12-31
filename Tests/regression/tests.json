@@ -2189,6 +2189,13 @@
    ]
   },
   {
+   "name": "WaterChecks.GasSolubilityPR",
+   "model": "WaterChecks.GasSolubilityPR",
+   "files": [
+    "Tests/regression/models/WaterChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

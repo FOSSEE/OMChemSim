@@ -461,6 +461,54 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.OldTextDesign",
+   "model": "HeatExchangerChecks.OldTextDesign",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.OldTextTwoValues",
+   "model": "HeatExchangerChecks.OldTextTwoValues",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.GivenEfficiency",
+   "model": "HeatExchangerChecks.GivenEfficiency",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.MisspeltCmode",
+   "model": "HeatExchangerChecks.MisspeltCmode",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate typo in the deprecated Cmode option, which the heat exchanger must reject"
+  },
+  {
+   "name": "HeatExchangerChecks.TemperatureCross",
+   "model": "HeatExchangerChecks.TemperatureCross",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: more heat than the streams can exchange, which the heat exchanger must reject"
+  },
+  {
+   "name": "HeatExchangerChecks.ColdStreamHotter",
+   "model": "HeatExchangerChecks.ColdStreamHotter",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: the hot and cold streams are swapped, which the heat exchanger must reject"
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltMode",
    "model": "HeatExchangerChecks.MisspeltMode",
    "files": [

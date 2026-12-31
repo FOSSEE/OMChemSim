@@ -108,14 +108,14 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end GasCooler;
 
   model GasInShell "Design mode with a gas on the shell side: before, the vapour heat capacity was multiplied by the liquid composition (zero), so the gas passed through without giving off any heat"
-    extends GasCooler(Fg = 600, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Design"));
+    extends GasCooler(Fg = 600, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.Design));
   equation
     assert(abs(Qh / (B1.Uf * B1.Af * LMTD * BookF(S1.T, S3.T, S2.T, S4.T, 1)) - 1) < 1e-3, "The heat does not follow from U, A, the temperatures and the factor F for one shell pass and two tube passes");
     assert(B1.he > 50 and B1.he < 0.2 * B1.hi, "The gas side should control the heat transfer: he = " + String(B1.he) + ", hi = " + String(B1.hi));
   end GasInShell;
 
   model GasInTubes "Design mode with the gas in the tubes: velocity and pressure drop from the ideal gas volume flow"
-    extends GasCooler(Fg = 800, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Design", TubeFluid = Simulator.Types.TubeSideFluid.Hot));
+    extends GasCooler(Fg = 800, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.Design, TubeFluid = Simulator.Types.TubeSideFluid.Hot));
     Real v(unit = "m/s") = Fg * 8.314 * Tm / Pg / (B1.Nts / B1.n * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
   equation
     assert(abs(B1.vt / v - 1) < 2e-3, "Velocity " + String(B1.vt) + " m/s, by hand " + String(v));
@@ -123,7 +123,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end GasInTubes;
 
   model GasUA "U and A given: effectiveness of a counter-current exchanger, eps = (1 - exp(-NTU (1 - r)))/(1 - r exp(-NTU (1 - r))), from the heat capacity flows of the streams. This mode failed for any gas before (division by zero in the unused rating equations)"
-    extends GasCooler(Fg = 100, redeclare Simulator.UnitOperations.HeatExchanger B1(Cmode = "Outlet Temperature UA"));
+    extends GasCooler(Fg = 100, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.TwoValues));
     Real Ch = Qh / (S1.T - S3.T), Cc = Qc / (S4.T - S2.T), r = Ch / Cc, NTU = 60 * 50 / Ch;
     Real eps = (1 - exp(-NTU * (1 - r))) / (1 - r * exp(-NTU * (1 - r))) "The gas has the smaller heat capacity flow";
   equation
@@ -144,7 +144,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c6, c10, wat};
     Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Outlet Temperature UA");
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
     Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1], Qc = S4.F_p[1] * S4.H_p[1] - S2.F_p[1] * S2.H_p[1];
     Real LMTD = ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
   equation
@@ -175,7 +175,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c6, c16, wat};
     Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Outlet Temperature UA");
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
     final parameter Real rhoRef(unit = "kg/m3") = (0.5 * 86.177 + 0.5 * 226.446) / (0.5 * 86.177 / 654.8 + 0.5 * 226.446 / 770.2) "Hand calculation: 734.5";
   equation
     connect(S1.Out, B1.In_Hot);
@@ -205,7 +205,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c1, c6, wat};
     Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, Cmode = "Design", TubeFluid = Simulator.Types.TubeSideFluid.Hot);
+    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, CalcMode = Simulator.Types.ExchangerCalc.Design, TubeFluid = Simulator.Types.TubeSideFluid.Hot);
     Real CpRef(unit = "kJ/(kmol.K)") "Methane as an ideal gas, n-hexane as a liquid";
   equation
     connect(S1.Out, B1.In_Hot);
@@ -237,4 +237,61 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   model MisspeltLayout "Heat exchanger with Layout = \"Rotated triangle\": was silently a rotated square layout before; must now be rejected"
     extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Layout = "Rotated triangle"));
   end MisspeltLayout;
+
+  model OldTextDesign "Shell and tube example with the deprecated text option Cmode = \"Design\" and CalcMode = TwoValues: the text option must win"
+    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(CalcMode = Simulator.Types.ExchangerCalc.TwoValues, Cmode = "Design"));
+  equation
+    assert(B1.Uf > 100 and abs(B1.F - 1) > 0.01, "Cmode = \"Design\" did not select the design calculation");
+  end OldTextDesign;
+
+  model OldTextTwoValues "First example with the deprecated Cmode in the spelling that the example had up to version 2.1, and CalcMode = Design: the text option must win"
+    extends Simulator.Examples.HeatExchanger.HXSimulation(B1(CalcMode = Simulator.Types.ExchangerCalc.Design, Cmode = "Outlet Temparature"));
+  equation
+    assert(abs(B1.A * 300 * B1.LMTD / 2700e3 - 1) < 1e-6, "The area does not follow from the heat given");
+  end OldTextTwoValues;
+
+  model MisspeltCmode "Heat exchanger with Cmode = \"design\": must be rejected"
+    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Cmode = "design"));
+  end MisspeltCmode;
+
+  partial model StyreneToluene "The streams of the first example, without the two given values"
+    extends Modelica.Icons.Example;
+    import data = Simulator.Files.ChemsepDatabase;
+    parameter data.Styrene sty;
+    parameter data.Toluene tol;
+    parameter Integer Nc = 2;
+    parameter data.GeneralProperties C[Nc] = {sty, tol};
+    parameter Real Th = 422.03889, Tc = 310.92778;
+    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = Th, P_feed = 344737.24128, F_feed = 181.46776, z_feed = {1, 0});
+    Simulator.Examples.HeatExchanger.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = Tc, P_feed = 620527.03429, F_feed = 170.93083, z_feed = {0, 1});
+    Simulator.Examples.HeatExchanger.MS S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    Simulator.UnitOperations.HeatExchanger B1(Nc = Nc, C = C);
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+  end StyreneToluene;
+
+  model GivenEfficiency "Efficiency and U given, instead of the heat and U: must give the results of the first example"
+    extends StyreneToluene;
+  equation
+    B1.U = 300;
+    B1.Eff = 75.5445442204;
+    assert(abs(B1.Qact / 2700e3 - 1) < 1e-6 and abs(B1.A / 274.7928109 - 1) < 1e-5, "Q = " + String(B1.Qact) + " W, A = " + String(B1.A) + " m2");
+  end GivenEfficiency;
+
+  model TemperatureCross "Expected to stop: 4.5 MW is more than the streams can exchange. Before, the mean temperature difference was set to 1 K without a message"
+    extends StyreneToluene;
+  equation
+    B1.U = 300;
+    B1.Qact = 4500e3;
+  end TemperatureCross;
+
+  model ColdStreamHotter "Expected to stop: the stream at In_Hot is colder than the one at In_Cold"
+    extends StyreneToluene(Th = 310, Tc = 400);
+  equation
+    B1.U = 300;
+    B1.Qact = 500e3;
+  end ColdStreamHotter;
 end HeatExchangerChecks;

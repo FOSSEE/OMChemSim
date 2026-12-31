@@ -7,7 +7,7 @@ model AbsCol "Model of an absorption column representing fractionating towers wh
     Dialog(tab = "Column Specifications", group = "Component Parameters"));
     parameter Integer Nc "Number of Components" annotation(
     Dialog(tab = "Column Specifications", group = "Component Parameters"));
-    parameter Integer Nt "Number of stages" annotation(
+    parameter Integer Nt "Number of stages (at least 2)" annotation(
     Dialog(tab = "Column Specifications", group = "Column Parameters"));
     //Guesses passed to all trays; used only for start values
     extends Simulator.GuessModels.GuessInput;
@@ -25,8 +25,9 @@ model AbsCol "Model of an absorption column representing fractionating towers wh
     replaceable Simulator.UnitOperations.AbsorptionColumn.AbsTray tray[2](each Nc = Nc, each Pg = Pg, each Fg = Fg, each Tguess = Tguess);
     parameter Real Prof[Nt, 3 + 2 * Nc](each fixed = false) "Approximate state of the trays, from which the solver starts";
   initial equation
-    Prof = Simulator.GuessModels.AbsorberProfile(Nt, Nc, C[:].Tc, C[:].Pc, C[:].AF, In_Bot.P, In_Top.T, In_Bot.T, In_Top.F, In_Bot.F, In_Top.x_pc[1, :], In_Bot.x_pc[1, :]);
+    Prof = Simulator.GuessModels.AbsorberProfile(Nt, Nc, C[:].Tc, C[:].Pc, C[:].AF, In_Bot.P, In_Top.T, In_Bot.T, In_Top.F, In_Bot.F, In_Top.x_pc[1, :], In_Bot.x_pc[1, :], In_Top.xvap, In_Bot.xvap);
   equation
+    assert(Nt >= 2, "Absorption column: the column needs at least 2 stages (Nt). For a single stage, use a mixer and a flash.");
     for i in 1:Nt loop
       tray[i].Prof = Prof[i, :];
     end for;

@@ -1130,6 +1130,92 @@
    "reason": "Starts on the upper dew-point branch, where the equations accept vapour = liquid: the reboiler's check must reject it"
   },
   {
+   "name": "ColumnInputChecks.ThreeStages",
+   "model": "ColumnInputChecks.ThreeStages",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnInputChecks.FlowAndPurity",
+   "model": "ColumnInputChecks.FlowAndPurity",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ColumnInputChecks.FeedStageTooHigh",
+   "model": "ColumnInputChecks.FeedStageTooHigh",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a feed on stage 6 of a column with 4 stages, which the distillation column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.TwoFeedsOneStage",
+   "model": "ColumnInputChecks.TwoFeedsOneStage",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: two feeds on one stage, which the distillation column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.TwoStages",
+   "model": "ColumnInputChecks.TwoStages",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a column without a tray, which the distillation column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.SideDraw",
+   "model": "ColumnInputChecks.SideDraw",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a side draw, which the distillation column does not have and must reject"
+  },
+  {
+   "name": "ColumnInputChecks.ShortcutKeysSwapped",
+   "model": "ColumnInputChecks.ShortcutKeysSwapped",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: light and heavy key swapped, which the shortcut column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.ShortcutImpossiblePurity",
+   "model": "ColumnInputChecks.ShortcutImpossiblePurity",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a bottoms product with more of the light key than the feed, which the shortcut column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.AbsorberFeedsSwapped",
+   "model": "ColumnInputChecks.AbsorberFeedsSwapped",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: gas at the top and solvent at the bottom, which the absorption column must reject"
+  },
+  {
+   "name": "ColumnInputChecks.AbsorberOneStage",
+   "model": "ColumnInputChecks.AbsorberOneStage",
+   "files": [
+    "Tests/regression/models/ColumnInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a single stage, which the absorption column must reject"
+  },
+  {
    "name": "Examples.Splitter.SplitterSimulation",
    "model": "Simulator.Examples.Splitter.SplitterSimulation"
   },

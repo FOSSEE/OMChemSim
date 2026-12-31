@@ -170,6 +170,57 @@
    ]
   },
   {
+   "name": "FlashChecks.AllLiquid",
+   "model": "FlashChecks.AllLiquid",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.AllVapour",
+   "model": "FlashChecks.AllVapour",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.CondensedAtTdef",
+   "model": "FlashChecks.CondensedAtTdef",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.GasPR",
+   "model": "FlashChecks.GasPR",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.PerfectSplit",
+   "model": "CompoundSeparatorChecks.PerfectSplit",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.AllToOneOutlet",
+   "model": "CompoundSeparatorChecks.AllToOneOutlet",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ]
+  },
+  {
+   "name": "CompoundSeparatorChecks.TooMuchPercent",
+   "model": "CompoundSeparatorChecks.TooMuchPercent",
+   "files": [
+    "Tests/regression/models/CompoundSeparatorChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: 120 % of a component, which the compound separator must reject"
+  },
+  {
    "name": "CompoundSeparatorChecks.MisspeltTextOption",
    "model": "CompoundSeparatorChecks.MisspeltTextOption",
    "files": [

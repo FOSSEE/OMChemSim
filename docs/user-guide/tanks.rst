@@ -1,247 +1,295 @@
 .. _tanks:
 
 Separators/Tanks
-=================
+================
 
+.. list-table::
+   :header-rows: 1
+   :widths: 26 26 48
+
+   * - Unit operation
+     - Model
+     - Use
+   * - `Flash Column`_
+     - ``Flash``
+     - Separates vapour and liquid in equilibrium
+   * - `Compound Separator`_
+     - ``CompoundSeparator``
+     - Splits a stream as specified for each component
+
+Both are in ``Simulator.UnitOperations``.
 
 Flash Column
--------------
-The **Flash Column** is used to separate a two-phase material stream into its vapor and liquid phases. The two phases leave in equilibrium with each other.
+------------
 
-The flash column model has the following connection ports:
+A **Flash Column** separates a stream into its vapour and its liquid. The two phases leave in equilibrium with each other.
 
-- One feed stream ``In``
-- Two outlet streams: vapor ``Out1`` and liquid ``Out2``
+It has three material streams: feed ``In``, vapour outlet ``Out1`` and liquid outlet ``Out2``.
 
-By default, the flash is operated at the temperature and pressure of the feed. To operate it at other conditions, use the following calculation parameters:
+The flash normally works at the temperature and pressure of the feed. To use other conditions, enter them in the tab
+``Flash Specifications``. The temperature and the pressure can be given independently of each other:
 
-- ``BTdef``: set to ``true`` to specify the separation temperature
-- ``Tdef``: separation temperature in K, used only if ``BTdef`` is ``true``
-- ``BPdef``: set to ``true`` to specify the separation pressure
-- ``Pdef``: separation pressure in Pa, used only if ``BPdef`` is ``true``
+.. list-table::
+   :header-rows: 1
+   :widths: 20 60 20
 
-``BTdef`` and ``BPdef`` are of type Boolean and ``Tdef`` and ``Pdef`` are of type Real. The temperature and the pressure can be specified independently of each other.
+   * - Parameter
+     - Description
+     - Default
+   * - ``BTdef``
+     - ``true``: the separation temperature is given in ``Tdef``
+     - ``false``
+   * - ``Tdef``
+     - Separation temperature, K
+     - 298.15
+   * - ``BPdef``
+     - ``true``: the separation pressure is given in ``Pdef``
+     - ``false``
+   * - ``Pdef``
+     - Separation pressure, Pa
+     - 101325
 
-During simulation, their values can be specified directly under ``Flash Specifications`` by double clicking on the flash instance.
+If the mixture is all liquid or all vapour at these conditions, everything leaves through that outlet. The other outlet then has a
+flow of 0 and shows the composition of the feed.
 
-.. note::
-   Both phases must be present at the separation temperature and pressure. If the mixture is all liquid there, the simulation stops
-   with the message "Vapour fraction of the stream is ..., outside [0, 1]". If it is all vapor, the simulation finishes,
-   but the results are ``NaN`` (not a number).
-   The bubble and dew pressures ``Pbubl`` and ``Pdew`` of the feed stream show the two-phase range at the feed temperature.
-
-The model has no energy stream, so it does not report the heat needed to reach a separation temperature or pressure that differs from the feed.
+The flash has no energy stream, so it does not report the heat needed to reach another temperature or pressure than that of the
+feed. If you need it, put a :ref:`heater or cooler <exchangers>` in front of the flash.
 
 Simulating a Flash Column
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Consider the following problem statement:
+Problem statement:
 
-- **Component System**: Benzene, Toluene
-- **Thermodynamics**: Raoult's Law
-- **Feed**: 100 mol/s, equimolar, at 368 K and 101325 Pa
-- **Flash**: operated at the temperature and pressure of the feed
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s at 368 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Flash:** at the temperature and pressure of the feed
 
-The steps below create and simulate this flash.
-
-1. Create a package named ``Flash``.
-
-2. Create a model named ``MS`` inside ``Flash``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+1. Create a package named ``Flash``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
    .. code-block:: modelica
 
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
-3. Create a model named ``FlashSep`` inside ``Flash``. The flash calculates phase equilibrium itself, so it also needs the property method:
+2. The flash calculates the phase equilibrium itself, so it needs the property package too. Create a model named ``FlashSep`` in
+   the same package:
 
    .. code-block:: modelica
 
-      extends Simulator.UnitOperations.Flash;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model FlashSep
+        extends Simulator.UnitOperations.Flash;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end FlashSep;
 
-4. Create a model named ``FlashSimulation`` inside ``Flash``. Import ``ChemsepDatabase`` and create variables for the compounds:
+3. Create another model named ``FlashSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
       import data = Simulator.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
-
-5. Define the number of components ``Nc`` and the component array ``C``:
-
-   .. code-block:: modelica
-
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
-6. Open the diagram view of ``FlashSimulation``. Drag and drop ``MS`` three times and name the instances ``S1`` (feed), ``S2`` (liquid outlet, placed lower) and ``S3`` (vapor outlet, placed higher).
+4. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (liquid) and ``S3``
+   (vapour). Drag and drop ``FlashSep`` and name it ``B1``. The upper outlet is the vapour, the lower one the liquid. Connect them
+   as shown:
 
-   .. image:: ../images/flash-ms-drop.png
+   .. image:: ../images/flash-connected.png
+      :alt: Flash column connected to its feed and two outlets
 
-7. Drag and drop ``FlashSep`` and name the instance ``B1``.
+5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
 
-   .. image:: ../images/flash-drop.png
+   OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
 
-8. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 5. Repeat this for ``S2`` and ``S3``.
+   .. image:: ../images/ms-general-par.png
+      :alt: Tab General in the parameter dialog of a material stream
+      :width: 600px
 
-   .. image:: ../images/flash-in-par.png
+6. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 368, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-9. Double click on ``B1`` and go to the Flash Specifications tab. Enter ``Nc`` and ``C`` in the same way. Leave ``BTdef`` and ``BPdef`` at ``false``, as the flash is operated at the feed conditions.
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Flash Specifications``, leave the default values:
 
    .. image:: ../images/flash-par.png
+      :alt: Tab Flash Specifications in the parameter dialog of the flash column
+      :width: 600px
 
-10. Switch to text view. The following lines have been generated (annotations are left out here):
+8. Check the text view. Apart from the annotations and a package name in front of ``MS`` and ``FlashSep``, it should contain:
 
-    .. code-block:: modelica
+   .. code-block:: modelica
 
-       MS S1(Nc = Nc, C = C);
-       MS S2(Nc = Nc, C = C);
-       MS S3(Nc = Nc, C = C);
-       FlashSep B1(Nc = Nc, C = C);
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 368,
+        F_feed = 100, z_feed = {0.5, 0.5});
+      MS S2(Nc = Nc, C = C);
+      MS S3(Nc = Nc, C = C);
+      FlashSep B1(Nc = Nc, C = C);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out1, S3.In);
+        connect(B1.Out2, S2.In);
 
-11. Switch back to diagram view and connect the streams to the flash. The upper outlet port is the vapor, ``Out1``, and the lower one is the liquid, ``Out2``.
+9. Click on **Simulate**. The results in the **Plotting** perspective should be:
 
-    .. image:: ../images/flash-connected.png
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 25 25
 
-12. Switch to text view. The following lines have been generated in the ``equation`` section:
+      * - Result
+        - Vapour ``S3``
+        - Liquid ``S2``
+      * - Molar flow ``F_p[1]``
+        - 39.69 mol/s
+        - 60.31 mol/s
+      * - Mole fraction of benzene ``x_pc[1, 1]``
+        - 0.634
+        - 0.412
+      * - Mole fraction of toluene ``x_pc[1, 2]``
+        - 0.366
+        - 0.588
 
-    .. code-block:: modelica
+   Both outlets are at 368 K and 101325 Pa.
 
-       connect(S1.Out, B1.In);
-       connect(B1.Out1, S3.In);
-       connect(B1.Out2, S2.In);
-
-13. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
-
-    .. code-block:: modelica
-
-       S1.P = 101325;
-       S1.T = 368;
-       S1.x_pc[1, :] = {0.5, 0.5};
-       S1.F_p[1] = 100;
-
-14. Click on ``Simulate`` to simulate ``FlashSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
-
-    +---------------------------------------+-----------------+-----------------+
-    | Variable                              | Vapor, S3       | Liquid, S2      |
-    +=======================================+=================+=================+
-    | Molar flow rate ``F_p[1]``, mol/s     | 39.69           | 60.31           |
-    +---------------------------------------+-----------------+-----------------+
-    | Benzene mole fraction ``x_pc[1, 1]``  | 0.634           | 0.412           |
-    +---------------------------------------+-----------------+-----------------+
-    | Toluene mole fraction ``x_pc[1, 2]``  | 0.366           | 0.588           |
-    +---------------------------------------+-----------------+-----------------+
-
-    Both outlets are at 368 K and 101325 Pa.
-
-To operate the same flash at 370 K, change its instance to:
+To operate the same flash at 370 K, select ``true`` in ``BTdef`` and enter 370 in ``Tdef``:
 
 .. code-block:: modelica
 
    FlashSep B1(Nc = Nc, C = C, BTdef = true, Tdef = 370);
 
-The vapor flow rate then rises to about 68.74 mol/s.
+The vapour flow then rises to 68.74 mol/s.
+
+The library contains the first case as ``Simulator.Examples.Flash.FlashSimulation``, with the feed conditions as equations instead
+of in the dialog:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 101325;
+     S1.T = 368;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+
+The package ``Simulator.Examples.Flash`` also has examples with the Peng-Robinson, Lee-Kesler-Plöcker and UNIQUAC packages.
+
+Compound Separator
+------------------
+
+A **Compound Separator** splits a stream into two by a material balance. For each component, you specify how much goes to one of the
+outlets; the rest goes to the other one. It does not calculate phase equilibrium, so it is useful when the result of a separation
+is known but not its details.
+
+It has three material streams, feed ``In`` and outlets ``Out1`` and ``Out2``, and one energy stream ``En`` with the heat added. The
+energy stream only shows the heat, and can be left out. Both outlets have the temperature and pressure of the feed.
+
+Enter in the tab ``Separator Specifications``:
+
+- ``SepStrm``: the outlet that the values refer to, ``1`` for ``Out1`` or ``2`` for ``Out2``
+- ``SepSpec_c``: how the value of each component is given, with one entry for each component in the order of ``C``
+
+The values themselves are given in the equation section, in the variable ``SepVal_c``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 58 12
+
+   * - ``SepSpec_c``
+     - Value in ``SepVal_c``
+     - Unit
+   * - ``MolarFlow`` (default)
+     - Molar flow in the specified outlet
+     - mol/s
+   * - ``MassFlow``
+     - Mass flow in the specified outlet
+     - g/s
+   * - ``InletMolarPercent``
+     - Part of the inlet flow of the component
+     - %
+   * - ``InletMassPercent``
+     - The same: both percentages are equal
+     - %
+
+Each value must lie between 0 and the flow of the component in the feed, or 100 for a percentage. Otherwise the simulation stops
+with a message. A component can go completely to one outlet. If everything goes to one outlet, choose that one in ``SepStrm``.
 
 .. note::
-   You can also find this package named ``Flash`` in the ``Simulator`` library under the ``Examples`` package.
-   It also has examples with the Peng-Robinson, Lee-Kesler-Plocker and UNIQUAC property methods.
 
-
-Compound Separators
----------------------
-The **Compound Separator** is used to split a material stream into two outlet streams by mass balance. You specify how much of each component goes to one of the outlets, and the rest goes to the other. It does not calculate phase equilibrium, so it is useful when the separation is known but its details are not.
-
-The compound separator model has the following connection ports:
-
-- One feed stream ``In``
-- Two outlet streams ``Out1`` and ``Out2``
-- One energy stream ``En``: heat added
-
-Both outlets leave at the temperature and pressure of the feed.
-
-To simulate a compound separator, the following calculation parameters must be provided:
-
-- Specified stream ``SepStrm``: ``1`` if the specifications are for ``Out1``, ``2`` if they are for ``Out2``
-- Separation specification ``SepSpec_c``: an array with one entry per component, in the order of ``C``
-
-``SepStrm`` is of type Integer. Each entry of ``SepSpec_c`` is chosen from ``Simulator.Types.SeparationSpec``:
-
-- ``MolarFlow``: molar flow rate of the component in the specified stream, in mol/s. This is the default
-- ``MassFlow``: mass flow rate of the component in the specified stream, in g/s
-- ``InletMolarPercent``: percentage of the inlet molar flow of the component that goes to the specified stream
-- ``InletMassPercent``: percentage of the inlet mass flow of the component that goes to the specified stream
-
-During simulation, their values can be specified directly under ``Separator Specifications`` by double clicking on the compound separator instance.
-
-.. note::
-   In version 2.0.0 and earlier, the separation specification is the text option ``SepFact_c``, with the values ``"Molar_Flow"``,
-   ``"Mass_Flow"``, ``"Inlet_Molar_Flow_Percent"`` and ``"Inlet_Mass_Flow_Percent"``.
-   It still works in later 2.x versions, but it is deprecated and will be removed in version 3.0.
-
-Additionally, the values of the specifications ``SepVal_c`` must be given in the equation section, one per component. No value may be larger than the flow of that component in the feed, or than 100 for a percentage.
+   In version 2.0.0 and earlier, ``SepSpec_c`` is the text option ``SepFact_c`` (``"Molar_Flow"``, ``"Mass_Flow"``,
+   ``"Inlet_Molar_Flow_Percent"`` or ``"Inlet_Mass_Flow_Percent"``). It still works in later 2.x versions, but it is deprecated
+   and will be removed in version 3.0.
 
 Simulating a Compound Separator
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Consider the following problem statement:
+Problem statement:
 
-- **Component System**: Benzene, Toluene
-- **Thermodynamics**: Raoult's Law
-- **Feed**: 100 mol/s, equimolar, at 298.15 K and 101325 Pa
-- **Specifications**: the first outlet stream contains 20 mol/s of Benzene and 1500 g/s of Toluene
+- **Components:** benzene, toluene
+- **Property package:** Raoult's law
+- **Feed:** 100 mol/s at 298.15 K and 101325 Pa, mole fractions 0.5, 0.5
+- **Specification:** 20 mol/s of benzene and 1500 g/s of toluene in the first outlet
 
-The steps below create and simulate this compound separator.
-
-1. Create a package named ``CompoundSeparator``.
-
-2. Create a model named ``MS`` inside ``CompoundSeparator``. It extends the ``MaterialStream`` model and the necessary property method from ``ThermodynamicPackages``:
+1. Create a package named ``CompoundSeparator``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
 
    .. code-block:: modelica
 
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
 
-3. Create a model named ``CompSepSimulation`` inside ``CompoundSeparator``. Import ``ChemsepDatabase`` and create variables for the compounds:
+2. Create another model named ``CompSepSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
       import data = Simulator.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
-
-4. Define the number of components ``Nc`` and the component array ``C``:
-
-   .. code-block:: modelica
-
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
-5. Open the diagram view of ``CompSepSimulation``. Drag and drop ``MS`` three times and name the instances ``S1`` (feed), ``S2`` (first outlet, placed higher) and ``S3`` (second outlet, placed lower). Then drag and drop the ``EnergyStream`` model, available under ``Streams``, and name the instance ``E1``.
+3. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (first outlet) and ``S3``
+   (second outlet). Drag and drop ``CompoundSeparator`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop
+   ``EnergyStream`` from ``Simulator.Streams`` and name it ``E1``. The upper outlet is ``Out1``, the lower one ``Out2``. Connect
+   them as shown:
 
-   .. image:: ../images/cs-ms-drop.png
+   .. image:: ../images/cs-connected.png
+      :alt: Compound separator connected to its streams
 
-6. Drag and drop the ``CompoundSeparator`` model, available under ``UnitOperations``. Name the instance ``B1``.
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
 
-   .. image:: ../images/cs-drop.png
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C``
+   is there, and add it there if it is missing.
 
-7. Double click on ``S1`` and go to the Stream Specifications tab. Enter ``Nc`` and ``C`` for the parameters of the same names, as they were declared in step 4. Repeat this for ``S2`` and ``S3``.
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
+   ``T_feed`` = 298.15, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-   .. image:: ../images/cs-in-par.png
-
-8. Double click on ``B1`` and go to the Separator Specifications tab. Enter the following values:
-
-   - ``Nc`` and ``C``: same as for the material streams
-   - ``SepStrm``, the specified stream: ``1``
-   - ``SepSpec_c``, the separation specifications: ``{Simulator.Types.SeparationSpec.MolarFlow, Simulator.Types.SeparationSpec.MassFlow}``. The screenshot is from an earlier version, which shows the text option ``SepFact_c`` here
+6. Double click on ``B1``. In the tab ``Separator Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``1`` in
+   ``SepStrm``, and enter ``{Simulator.Types.SeparationSpec.MolarFlow, Simulator.Types.SeparationSpec.MassFlow}`` in ``SepSpec_c``:
 
    .. image:: ../images/cs-par.png
+      :alt: Tab Separator Specifications in the parameter dialog of the compound separator
+      :width: 600px
 
-9. Switch to text view. The following lines have been generated (annotations are left out here):
+7. In the text view, add the values to the equation section, in the order of ``C``:
 
    .. code-block:: modelica
 
-      MS S1(Nc = Nc, C = C);
+      B1.SepVal_c = {20, 1500};
+
+   Apart from the annotations and a package name in front of ``MS``, the model should now contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        P_feed = 101325, T_feed = 298.15,
+        F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
       MS S3(Nc = Nc, C = C);
       Simulator.Streams.EnergyStream E1;
@@ -249,50 +297,45 @@ The steps below create and simulate this compound separator.
         Nc = Nc, C = C, SepStrm = 1,
         SepSpec_c = {Simulator.Types.SeparationSpec.MolarFlow,
                      Simulator.Types.SeparationSpec.MassFlow});
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out1, S2.In);
+        connect(B1.Out2, S3.In);
+        connect(E1.Out, B1.En);
+        B1.SepVal_c = {20, 1500};
 
-10. Switch back to diagram view and connect the streams to the compound separator. The upper outlet port is ``Out1`` and the lower one is ``Out2``.
+8. Click on **Simulate**. The results in the **Plotting** perspective should be:
 
-    .. image:: ../images/cs-connected.png
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 25 25
 
-11. Switch to text view. The following lines have been generated in the ``equation`` section:
+      * - Result
+        - ``S2``
+        - ``S3``
+      * - Molar flow ``F_p[1]``
+        - 36.28 mol/s
+        - 63.72 mol/s
+      * - Molar flow of benzene ``F_pc[1, 1]``
+        - 20.00 mol/s
+        - 30.00 mol/s
+      * - Molar flow of toluene ``F_pc[1, 2]``
+        - 16.28 mol/s
+        - 33.72 mol/s
+      * - Mole fraction of benzene ``x_pc[1, 1]``
+        - 0.551
+        - 0.471
 
-    .. code-block:: modelica
+   The heat added, ``B1.Q``, is practically zero, because all three streams are ideal liquids at the same temperature.
 
-       connect(S1.Out, B1.In);
-       connect(B1.Out1, S2.In);
-       connect(B1.Out2, S3.In);
-       connect(E1.Out, B1.En);
+The library contains this case as ``Simulator.Examples.CompoundSeparator.CompSepSimulation``, with the feed conditions as equations
+instead of in the dialog:
 
-12. Specify the pressure, temperature, component mole fractions and molar flow rate of the feed stream in the ``equation`` section:
+.. code-block:: modelica
 
-    .. code-block:: modelica
-
-       S1.P = 101325;
-       S1.T = 298.15;
-       S1.x_pc[1, :] = {0.5, 0.5};
-       S1.F_p[1] = 100;
-
-13. Specify the values of the separation specifications, in the order of ``C``. These are 20 mol/s of Benzene and 1500 g/s of Toluene:
-
-    .. code-block:: modelica
-
-       B1.SepVal_c = {20, 1500};
-
-14. Click on ``Simulate`` to simulate ``CompSepSimulation``, and switch to the Plotting Perspective to view the results. You should get approximately:
-
-    +-----------------------------------------+-----------------+-----------------+
-    | Variable                                | Out1, S2        | Out2, S3        |
-    +=========================================+=================+=================+
-    | Molar flow rate ``F_p[1]``, mol/s       | 36.28           | 63.72           |
-    +-----------------------------------------+-----------------+-----------------+
-    | Benzene flow rate ``F_pc[1, 1]``, mol/s | 20.00           | 30.00           |
-    +-----------------------------------------+-----------------+-----------------+
-    | Toluene flow rate ``F_pc[1, 2]``, mol/s | 16.28           | 33.72           |
-    +-----------------------------------------+-----------------+-----------------+
-    | Benzene mole fraction ``x_pc[1, 1]``    | 0.551           | 0.471           |
-    +-----------------------------------------+-----------------+-----------------+
-
-    The heat added ``B1.Q`` is practically zero, because all three streams are ideal liquids at the same temperature.
-
-.. note::
-   You can also find this package named ``CompoundSeparator`` in the ``Simulator`` library under the ``Examples`` package.
+   equation
+     S1.P = 101325;
+     S1.T = 298.15;
+     S1.x_pc[1, :] = {0.5, 0.5};
+     S1.F_p[1] = 100;
+     B1.SepVal_c = {20, 1500};

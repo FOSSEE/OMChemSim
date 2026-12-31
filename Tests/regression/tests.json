@@ -1514,6 +1514,70 @@
    ]
   },
   {
+   "name": "ReactorInputChecks.TwoEquilibriumReactions",
+   "model": "ReactorInputChecks.TwoEquilibriumReactions",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorInputChecks.EquilibriumProductFeed",
+   "model": "ReactorInputChecks.EquilibriumProductFeed",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorInputChecks.CSTRDefaults",
+   "model": "ReactorInputChecks.CSTRDefaults",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorInputChecks.Unbalanced",
+   "model": "ReactorInputChecks.Unbalanced",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ]
+  },
+  {
+   "name": "ReactorInputChecks.ConversionInPercent",
+   "model": "ReactorInputChecks.ConversionInPercent",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a conversion of 30 instead of 0.3, which the conversion reactor must reject"
+  },
+  {
+   "name": "ReactorInputChecks.ConversionTooHigh",
+   "model": "ReactorInputChecks.ConversionTooHigh",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a conversion that needs more acetic acid than the feed contains, which the conversion reactor must reject"
+  },
+  {
+   "name": "ReactorInputChecks.ConversionBaseIsProduct",
+   "model": "ReactorInputChecks.ConversionBaseIsProduct",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a product as the base component, which the conversion reactor must reject"
+  },
+  {
+   "name": "ReactorInputChecks.PFRFullConversion",
+   "model": "ReactorInputChecks.PFRFullConversion",
+   "files": [
+    "Tests/regression/models/ReactorInputChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: complete conversion in a first-order reaction, which the PFR must reject"
+  },
+  {
    "name": "ReactorPhaseChecks.CSTROldNumericOption",
    "model": "ReactorPhaseChecks.CSTROldNumericOption",
    "files": [

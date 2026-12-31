@@ -19,9 +19,9 @@ protected
 public
   parameter Real Kg[Nr] "Equilibrium Constant, applicable if KSpec = Constant" annotation(
     Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
-  parameter Real A[Nr,4] = fill(1,Nr,4) "Coefficient of A in equation logk =(A1 + A2*T + A3*T^2 + A4*logT)/(B1 + B2*T + B3*T^2 + B4*logT), applicable if KSpec = TemperatureFunction" annotation(
+  parameter Real A[Nr,4] = fill(1,Nr,4) "Coefficients A of ln K = (A1 + A2*T + A3*T^2 + A4*ln T)/(B1 + B2*T + B3*T^2 + B4*ln T), applicable if KSpec = TemperatureFunction" annotation(
     Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
-  parameter Real B[Nr,4] = fill(1,Nr,4) "Coefficient of B in equation logk =(A1 + A2*T + A3*T^2 + A4*logT)/(B1 + B2*T + B3*T^2 + B4*logT), applicable if KSpec = TemperatureFunction" annotation(
+  parameter Real B[Nr,4] = fill(1,Nr,4) "Coefficients B of ln K = (A1 + A2*T + A3*T^2 + A4*ln T)/(B1 + B2*T + B3*T^2 + B4*ln T), applicable if KSpec = TemperatureFunction" annotation(
     Dialog(tab = "Reactions", group = "Equilibrium Reaction Parameters"));
    Real T;
   //Stochiometry of reactions
@@ -42,6 +42,9 @@ equation
 
 //Check of stoichiometric balance
   Schk_r = Simulator.Files.Models.ReactionManager.Stoichiometrycheck(Nr, Nc, C[:].MW, Coef_cr);
+  for i in 1:Nr loop
+    assert(Schk_r[i] > 0.5, "Reaction " + String(i) + " is not balanced: Coef_cr[:, " + String(i) + "] creates " + String(sum(C[:].MW .* Coef_cr[:, i])) + " kg of mass per kmol of reaction. Check the coefficients and their order, which is that of the components in C.", AssertionLevel.warning);
+  end for;
 //Calculation of Heat of Reaction
   Hf_c[:] = C[:].IGHF .* 1E-3;
 //=============================================================================================

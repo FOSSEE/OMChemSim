@@ -267,7 +267,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter data.Oxylene xyl;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {benz, tol, xyl};
-    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8}, CondType = Simulator.Types.CondenserType.Total, Nout = 1, OutT_s = {13}, OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour}) annotation(
+    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8}, CondType = Simulator.Types.CondenserType.Total, Nout = 1, OutT_s = {13}, OutPhase = Simulator.Types.SideDrawPhase.Vapour) annotation(
       Placement(visible = true, transformation(origin = {-16, 4}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) "Feed" annotation(
       Placement(visible = true, transformation(origin = {-80, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

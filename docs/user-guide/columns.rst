@@ -374,6 +374,8 @@ Problem statement:
       :alt: Tab Column Specifications in the parameter dialog of the distillation column
       :width: 600px
 
+   Leave the group ``Side Draws`` below these fields as it is.
+
 9. Connect the streams as shown. When OMEdit asks for the index of the feed port, enter 1:
 
    .. image:: ../images/dist-connected.png
@@ -490,8 +492,16 @@ more than two products. Enter in the group ``Side Draws`` of the tab ``Column Sp
      - Number of side draws (default 0)
    * - ``OutT_s``
      - Stage of each side draw, for example {13}, or {5, 13} for two side draws
+   * - ``OutPhase``
+     - Phase of the side draws: ``Liquid`` (default) or ``Vapour``
    * - ``OutPhase_s``
-     - Phase of each side draw: ``Liquid`` (default) or ``Vapour``
+     - Only if the side draws have different phases: a list with the phase of each one
+
+.. note::
+
+   When the phases differ, type the whole list ``OutPhase_s`` with its braces, for example
+   ``{Simulator.Types.SideDrawPhase.Liquid, Simulator.Types.SideDrawPhase.Vapour}``. If you choose an entry from the drop-down of this
+   field, OMEdit enters one phase without braces, and OpenModelica reports a *non-array modification*.
 
 A side draw can leave any stage except the condenser and the reboiler. Each stage can have one. To divide it further, connect it to a
 :ref:`splitter <mixers>`.
@@ -524,7 +534,7 @@ the first side draw in ``OutT_s``. The complete model is:
    MS S4(Nc = Nc, C = C);
    DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8},
      Nout = 1, OutT_s = {13},
-     OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour});
+     OutPhase = Simulator.Types.SideDrawPhase.Vapour);
    equation
      connect(S1.Out, B1.In_s[1]);
      connect(B1.Dist, S2.In);

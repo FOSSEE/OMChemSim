@@ -46,8 +46,8 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
     assert(abs(W[1].x_pc[1, 2] - 0.51877871) < 1e-6 and abs(W[2].x_pc[1, 2] - 0.69911958) < 1e-6 and abs(W[3].x_pc[1, 2] - 0.51158939) < 1e-6, "Side draws " + String(W[1].x_pc[1, 2]) + ", " + String(W[2].x_pc[1, 2]) + ", " + String(W[3].x_pc[1, 2]) + " toluene");
   end Three;
 
-  model PartialCondenser "Vapour side draw and a partial condenser"
-    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour}, CondType = Simulator.Types.CondenserType.Partial));
+  model PartialCondenser "Vapour side draw, given by OutPhase, and a partial condenser"
+    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase = Simulator.Types.SideDrawPhase.Vapour, CondType = Simulator.Types.CondenserType.Partial));
   equation
     B1.RR = 4;
     S3.F_p[1] = 34;

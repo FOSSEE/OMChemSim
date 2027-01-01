@@ -344,7 +344,7 @@ The meaning of a positive ``Q`` depends on the unit operation:
      - Power required, so it is negative for the expander
    * - :ref:`Reactors <reactors>`
      - Heat added
-   * - :ref:`Compound separator <tanks>`
+   * - :ref:`Flash column, compound separator <tanks>`
      - Heat added
    * - :ref:`Shortcut column <columns>`
      - Heat removed in the condenser, heat added in the reboiler

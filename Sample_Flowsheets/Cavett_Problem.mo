@@ -5,15 +5,9 @@ package Cavett_Problem "Cavett's problem: four flash drums with three recycle lo
     extends Simulator.Files.ThermodynamicPackages.PengRobinson;
   end MS;
 
-  model Separator "Extension of Flash with Peng-Robinson and an energy connector for the heat duty"
+  model Separator "Extension of Flash with Peng-Robinson"
     extends Simulator.UnitOperations.Flash;
     extends Simulator.Files.ThermodynamicPackages.PengRobinson;
-    Real Q(unit = "W") "Heat duty, positive when heat is added";
-    Simulator.Files.Interfaces.enConn En annotation(
-      Placement(transformation(origin = {0, -130}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {0, -130}, extent = {{-10, -10}, {10, 10}})));
-  equation
-    Q = F_p[1] * (H_p[1] - In.H);
-    En.Q = Q;
   end Separator;
 
   model Compressor "Extension of Adiabatic Compressor with Peng-Robinson"

@@ -191,6 +191,34 @@
    ]
   },
   {
+   "name": "FlashChecks.HeatToTdef",
+   "model": "FlashChecks.HeatToTdef",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.HeatRemoved",
+   "model": "FlashChecks.HeatRemoved",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.NoHeat",
+   "model": "FlashChecks.NoHeat",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
+   "name": "FlashChecks.HeatAtPdef",
+   "model": "FlashChecks.HeatAtPdef",
+   "files": [
+    "Tests/regression/models/FlashChecks.mo"
+   ]
+  },
+  {
    "name": "FlashChecks.GasPR",
    "model": "FlashChecks.GasPR",
    "files": [

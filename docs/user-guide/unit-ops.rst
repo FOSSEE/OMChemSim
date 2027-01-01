@@ -13,6 +13,9 @@ All unit operations are in the package ``Simulator.UnitOperations``. Click on a 
    * - :ref:`Valve <pressure-changers>`
      - ``Valve``
      - Reduces the pressure of a stream
+   * - :ref:`Orifice plate <pressure-changers>`
+     - ``OrificePlate``
+     - Measures the flow
    * - :ref:`Centrifugal pump <pressure-changers>`
      - ``CentrifugalPump``
      - Raises the pressure of a liquid

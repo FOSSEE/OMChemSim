@@ -1470,6 +1470,73 @@
    "model": "Simulator.Examples.Valve.LPGLetdown"
   },
   {
+   "name": "Examples.OrificePlate.OrificeFromDialog",
+   "model": "Simulator.Examples.OrificePlate.OrificeFromDialog"
+  },
+  {
+   "name": "Examples.OrificePlate.FlowFromPressureDifference",
+   "model": "Simulator.Examples.OrificePlate.FlowFromPressureDifference"
+  },
+  {
+   "name": "Examples.OrificePlate.NaturalGas",
+   "model": "Simulator.Examples.OrificePlate.NaturalGas"
+  },
+  {
+   "name": "OrificeChecks.Coefficient",
+   "model": "OrificeChecks.Coefficient",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ]
+  },
+  {
+   "name": "OrificeChecks.CornerTaps",
+   "model": "OrificeChecks.CornerTaps",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ]
+  },
+  {
+   "name": "OrificeChecks.TwoPhases",
+   "model": "OrificeChecks.TwoPhases",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ]
+  },
+  {
+   "name": "OrificeChecks.FlowFromOutletPressure",
+   "model": "OrificeChecks.FlowFromOutletPressure",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ]
+  },
+  {
+   "name": "OrificeChecks.OrificeTooLarge",
+   "model": "OrificeChecks.OrificeTooLarge",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: an orifice larger than the pipe, which the orifice plate must reject"
+  },
+  {
+   "name": "OrificeChecks.NoSize",
+   "model": "OrificeChecks.NoSize",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: no diameters, which the orifice plate must reject"
+  },
+  {
+   "name": "OrificeChecks.OrificeTooSmall",
+   "model": "OrificeChecks.OrificeTooSmall",
+   "files": [
+    "Tests/regression/models/OrificeChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a pressure drop larger than the inlet pressure, which the orifice plate must reject"
+  },
+  {
    "name": "Sample_Flowsheets.Acetic_Acid_Esterification",
    "model": "Acetic_Acid_Esterification.Flowsheet",
    "files": [

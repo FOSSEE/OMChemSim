@@ -15,6 +15,11 @@ package Types "Choices for the options of unit operations (enumerations)"
       OutletPressure "Outlet pressure",
       PressureDrop "Pressure drop") "Which value fixes the outlet pressure of a valve";
 
+  type OrificeTaps = enumeration(
+      Corner "Corner taps: directly at the plate",
+      Flange "Flange taps: 25.4 mm (1 inch) before and behind the plate",
+      Radius "D and D/2 taps: one pipe diameter before and half a diameter behind the plate") "Position of the pressure taps of an orifice plate";
+
   type PressureChangerSpec = enumeration(
       Equation "Given by an equation in the model, or through the energy stream",
       OutletPressure "Outlet pressure",

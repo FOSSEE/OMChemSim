@@ -497,6 +497,12 @@ more than two products. Enter in the group ``Side Draws`` of the tab ``Column Sp
    * - ``OutPhase_s``
      - Only if the side draws have different phases: a list with the phase of each one
 
+For one vapour side draw from stage 13, the tab looks like this:
+
+.. image:: ../images/dist-side-draw-par.png
+   :alt: Tab Column Specifications of a distillation column with one vapour side draw from stage 13
+   :width: 600px
+
 .. note::
 
    When the phases differ, type the whole list ``OutPhase_s`` with its braces, for example

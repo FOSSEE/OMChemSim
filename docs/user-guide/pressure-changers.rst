@@ -246,8 +246,10 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``OrificePlate`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect ``S1`` to the left side of ``B1``, and the right side
-   of ``B1`` to ``S2``.
+   ``OrificePlate`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+
+   .. image:: ../images/orifice-connected.png
+      :alt: Orifice plate connected to its streams
 
 4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
 
@@ -258,7 +260,11 @@ Problem statement:
    ``T_feed`` = 298.15, ``F_feed`` = 2500 and ``z_feed`` = {1}.
 
 6. Double click on ``B1``. In the tab ``Orifice Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Dpipe`` = 0.2 and
-   ``Dori`` = 0.1, and select ``Corner`` in ``Taps``.
+   ``Dori`` = 0.1, and select ``Corner`` in ``Taps``:
+
+   .. image:: ../images/orifice-par.png
+      :alt: Tab Orifice Specifications in the parameter dialog of the orifice plate
+      :width: 600px
 
 7. Check the text view. Apart from the annotations and a package name in front of ``MS``, it should
    contain:

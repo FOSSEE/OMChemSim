@@ -21,4 +21,6 @@ algorithm
       k := i + 1;
     end if;
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>A warning inside a model appears once for each element of an array, for example for all trays of a column. With this function, only the first element gives the warning:</p><pre>assert(ok or not FirstOfArray(getInstanceName()), \"...\", AssertionLevel.warning);</pre></body></html>"));
 end FirstOfArray;

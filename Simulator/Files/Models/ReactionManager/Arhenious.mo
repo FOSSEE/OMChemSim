@@ -13,6 +13,6 @@ within Simulator.Files.Models.ReactionManager;
     algorithm
      
       kf_r := Af_r .* exp(-Ef_r/(8.314*T));
-    
-      
+      annotation(
+        Documentation(info = "<html><head></head><body><p>k = A<sub>f</sub> exp(-E<sub>f</sub> / (R T)), with E<sub>f</sub> in J/mol, T in K and R = 8.314 J/(mol.K). The unit of k is that of A<sub>f</sub>. Nr is not used.</p></body></html>"));
     end Arhenious;

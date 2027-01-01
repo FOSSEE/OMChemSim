@@ -28,4 +28,6 @@ algorithm
     end if;
   end for;
   T := (a + b) / 2;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Solves the Rachford-Rice equation for a vapour fraction of 0.5 with K<sub>i</sub> = P<sub>i</sub><sup>sat</sup> / P. It is used for start values, if the mixture contains a gas above its critical temperature: the average of the bubble and dew temperatures is then far too low.</p></body></html>"));
 end HalfVapourTemperature;

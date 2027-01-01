@@ -77,6 +77,7 @@ within Simulator.Files.ThermodynamicFunctions;
       v_c[i]  := 10^(log10(v0_c[i]) + (W_c[i] * log10(v1_c[i])));
     end if; 
      Philiq_c[i] := v_c[i] * gma_c[i];
-   end for; 
-   
+   end for;
+     annotation(
+       Documentation(info = "<html><head></head><body><p>Fugacity coefficients of the components in a liquid with the Chao-Seader equation and the Grayson-Streed coefficients, multiplied by the activity coefficients gma_c. Hydrogen and methane are recognised by their critical temperatures.</p><p>The library no longer uses it. It is kept for existing models: <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.GraysonStreed\">GraysonStreed</a> replaces it.</p></body></html>"));
    end LiquidFugacityCoeffcient;

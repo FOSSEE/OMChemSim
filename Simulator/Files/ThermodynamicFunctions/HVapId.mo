@@ -16,4 +16,6 @@ within Simulator.Files.ThermodynamicFunctions;
       Cp[i] := VapCpId(VapCp, 298.15 + i * (T - 298.15) / n);
     end for;
     Hvap := (T - 298.15) * (VapCpId(VapCp, T) / 2 + sum(Cp[:]) + VapCpId(VapCp, 298.15) / 2) / n;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Enthalpy of an ideal gas relative to the ideal gas at 298.15 K: the integral of C<sub>p</sub>dT from 298.15 K to T, calculated with 100 intervals of the trapezoidal rule. The heat of formation SH is not included; SH, HOV and Tc are not used.</p></body></html>"));
   end HVapId;

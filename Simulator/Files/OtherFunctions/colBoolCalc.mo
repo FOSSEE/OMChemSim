@@ -17,4 +17,6 @@ algorithm
   for i in 1:noOfExCons loop
     bool[exConStages[i]] := true;
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Returns for each stage whether it has a feed. Stage 1 is the condenser, and the last stage is the reboiler. The simulation stops with a message if the column has fewer than 3 stages, if a feed stage does not exist, or if two feeds enter the same stage.</p></body></html>"));
 end colBoolCalc;

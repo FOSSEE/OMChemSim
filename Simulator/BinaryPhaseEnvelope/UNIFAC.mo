@@ -1,8 +1,8 @@
 within Simulator.BinaryPhaseEnvelope;
 
-package UNIFAC
+package UNIFAC "Binary phase envelopes (Txy, Pxy) with the UNIFAC group contribution method"
     extends Modelica.Icons.ExamplesPackage;
-  model Pxy
+  model Pxy "Bubble and dew pressures at constant temperature"
   extends Modelica.Icons.Example;
     //Libraries
     import Simulator.*;
@@ -132,11 +132,13 @@ package UNIFAC
       Pbubl[i] = P[i];
       Pdew[i] = P[i];
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of methyl ethyl ketone and acetic acid at constant temperature, 375 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>comp</code>.</p></body></html>"));
   end Pxy;
 
   //====================================================================================================
 
-  model Txy
+  model Txy "Bubble and dew temperatures at constant pressure"
     extends Modelica.Icons.Example;
     //Libraries
     import Simulator.*;
@@ -273,7 +275,11 @@ package UNIFAC
       Tbubl[i] = T[i];
       Tdew[i] = T[i];
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of methyl ethyl ketone and acetic acid at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>comp</code>.</p></body></html>"));
   end Txy;
 
   //================================================================================================================
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Txy and Pxy diagrams of methyl ethyl ketone/acetic acid with the UNIFAC group contribution method and an ideal vapour. Each point is a bubble point of the liquid x1: y<sub>i</sub> = &gamma;<sub>i</sub> x<sub>i</sub> P<sub>i</sub><sup>sat</sup> / P, &Sigma;y = 1.</p><p>For other components, give <code>comp</code> and their groups:</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>Parameter</th><th>Meaning</th></tr><tr><td>k, m</td><td>Number of different groups (both the same)</td></tr><tr><td>V[NOC, k]</td><td>How many of each group a component has</td></tr><tr><td>R[NOC, k], Q[NOC, k]</td><td>Volume and surface area of each group; 0 for a group that the component does not have</td></tr><tr><td>a[m, k]</td><td>Interaction parameters between the groups, K</td></tr></table></body></html>"));
 end UNIFAC;

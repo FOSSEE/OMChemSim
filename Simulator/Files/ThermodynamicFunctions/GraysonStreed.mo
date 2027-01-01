@@ -426,4 +426,6 @@ package GraysonStreed "Grayson-Streed (Chao-Seader) functions: fugacities, bubbl
       end for;
     end if;
   end flash;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Functions of the <a href=\"modelica://Simulator.Files.ThermodynamicPackages.GraysonStreed\">GraysonStreed</a> package:</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>Function</th><th>Use</th></tr><tr><td>liquidFugacity</td><td>Fugacity coefficient of a pure liquid (Chao-Seader form with the Grayson-Streed coefficients; special ones for hydrogen and methane)</td></tr><tr><td>activity</td><td>Activity coefficients from the regular solution theory</td></tr><tr><td>vapourFugacity</td><td>Fugacity coefficients of the vapour from the Redlich-Kwong equation of state</td></tr><tr><td>dewPoint, upperBoundary</td><td>Limits of the two-phase region at a given temperature</td></tr><tr><td>flash</td><td>K-values at a given temperature and pressure</td></tr></table><p>K<sub>i</sub> = &nu;<sub>i</sub> &gamma;<sub>i</sub> / &phi;<sub>i</sub>. The other functions are parts of the searches for the bubble and dew points.</p></body></html>"));
 end GraysonStreed;

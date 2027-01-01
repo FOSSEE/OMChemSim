@@ -1,6 +1,6 @@
 within Simulator.Files.Models;
 
-model gammaNRTL
+model gammaNRTL "NRTL activity coefficients, as a model"
   //  input Simulator.Files.Chemsep_Database.General_Properties C[Nc];
   parameter Integer Nc;
   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
@@ -28,4 +28,6 @@ equation
   for i in 1:Nc loop
     log(gma_c[i]) = sum(x_c[:] .* tau[:, i] .* G[:, i]) / sum(x_c[:] .* G[:, i]) + sum(x_c[:] .* G[i, :] ./ sum1[:] .* (tau[i, :] .- sum2[:] ./ sum1[:]));
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>NRTL activity coefficients of a liquid with the parameters of <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.BIPNRTL\">BIPNRTL</a>, as a model with equations.</p><p>The library no longer uses it: the function <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.gammaNRTL\">gammaNRTL</a> replaces it.</p></body></html>"));
 end gammaNRTL;

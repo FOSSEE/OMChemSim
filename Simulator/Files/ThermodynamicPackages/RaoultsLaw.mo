@@ -1,6 +1,6 @@
 within Simulator.Files.ThermodynamicPackages;
 
-  model RaoultsLaw
+  model RaoultsLaw "Raoult's law: ideal liquid mixture and ideal gas"
     import Simulator.Files.ThermodynamicFunctions.*;
     parameter Integer Nc "Number of components";
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc];
@@ -28,4 +28,9 @@ within Simulator.Files.ThermodynamicPackages;
     Cpres_p[:] = zeros(3);
     Hres_p[:] = zeros(3);
     Sres_p[:] = zeros(3);
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Ideal liquid mixture and ideal gas:</p><p>K<sub>i</sub> = y<sub>i</sub> / x<sub>i</sub> = P<sub>i</sub><sup>sat</sup>(T) / P</p><p>All activity and fugacity coefficients are 1, and the residual heat capacity, enthalpy and entropy are 0. The vapour pressure comes from the ChemSep correlation (<a href=\"modelica://Simulator.Files.ThermodynamicFunctions.Psat\">Psat</a>).</p><p>Use it at low pressure for similar components, such as benzene and toluene. It cannot show an azeotrope. For polar or very different components use <a href=\"modelica://Simulator.Files.ThermodynamicPackages.NRTL\">NRTL</a>, <a href=\"modelica://Simulator.Files.ThermodynamicPackages.Wilson\">Wilson</a> or <a href=\"modelica://Simulator.Files.ThermodynamicPackages.UNIQUAC\">UNIQUAC</a>, and at high pressure an equation of state such as <a href=\"modelica://Simulator.Files.ThermodynamicPackages.PengRobinson\">PengRobinson</a>.</p><p>Extend it together with a stream or a unit operation:</p><pre>model MS
+  extends Simulator.Streams.MaterialStream;
+  extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+end MS;</pre></body></html>"));
   end RaoultsLaw;

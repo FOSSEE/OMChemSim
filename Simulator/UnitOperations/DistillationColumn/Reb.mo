@@ -101,5 +101,6 @@ within Simulator.UnitOperations.DistillationColumn;
     annotation(
       Diagram(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       Icon(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
-      __OpenModelica_commandLineOptions = "");
+      __OpenModelica_commandLineOptions = "",
+      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.DistillationColumn.DistCol\">distillation column</a>. The reboiler is the last stage.</p><p>The bottoms <code>Out</code> is a liquid at its bubble point, and the vapour to the column is in equilibrium with it (partial reboiler).</p><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p><b>Q</b> (W) is the heat <i>removed</i>, so it is negative. The reboiler can have a feed (<code>Bin = true</code>).</p></body></html>"));
   end Reb;

@@ -1,10 +1,10 @@
 within Simulator.BinaryPhaseEnvelope;
 
-package UNIQUAC
+package UNIQUAC "Binary phase envelopes (Txy, Pxy) with the UNIQUAC activity coefficient model"
   extends Modelica.Icons.ExamplesPackage;
   //==============================================================================================================
 
-  function Gamma
+  function Gamma "UNIQUAC activity coefficients of two components at all points of an envelope"
   extends Modelica.Icons.Function;
   input Integer Choice "Enter if choice of VLE curve is Pxy or Txy";
     //Note : Choice = 1 = P-x-y-Envelope
@@ -73,6 +73,8 @@ package UNIQUAC
 //Calculation of activity coefficients at different temperatures (T-x-y calculation routine)
 //Calculation of residual contribution term of activity coefficient
 //Calculation of combinatorial term of activity coefficient
+    annotation(
+      Documentation(info = "<html><head></head><body><p>UNIQUAC activity coefficients of both components at all N + 1 points, as the product of the combinatorial part (size and shape, from R and Q) and the residual part (interactions, from tow).</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>Choice</th><th>Interaction terms used</th></tr><tr><td>1</td><td>Pxy: tow[i, j], the same at all points</td></tr><tr><td>2</td><td>Txy: towk[point, i, j], because the temperature changes from point to point</td></tr></table></body></html>"));
   end Gamma;
 
   //================================================================================================
@@ -82,7 +84,7 @@ package UNIQUAC
   //Nature of System    : Azeotropic System
   //========================================================================================
 
-  model Pxy
+  model Pxy "Bubble and dew pressures at constant temperature"
     extends Modelica.Icons.Example;
     //Libraries
     import Simulator.*;
@@ -167,11 +169,13 @@ package UNIQUAC
       Pbubl[i] = P[i];
       Pdew[i] = P[i];
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of water and ethanol at constant temperature, 315 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>comp</code>.</p></body></html>"));
   end Pxy;
 
   //=====================================================================================================
 
-  model Txy
+  model Txy "Bubble and dew temperatures at constant pressure"
     extends Modelica.Icons.Example;
     //Libraries
     import Simulator.*;
@@ -262,9 +266,13 @@ package UNIQUAC
     for i in 1:N + 1 loop
       Psat[i, 1] = Simulator.Files.ThermodynamicFunctions.Psat(comp[1].VP, T[i]);
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of water and ethanol at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>comp</code>.</p></body></html>"));
   end Txy;
 
   //================================================================================================
   //==============================================================================================================
   //================================================================================================================
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Txy and Pxy diagrams of water/ethanol with the UNIQUAC activity coefficient model and an ideal vapour. Each point is a bubble point of the liquid x1: y<sub>i</sub> = &gamma;<sub>i</sub> x<sub>i</sub> P<sub>i</sub><sup>sat</sup> / P, &Sigma;y = 1. The interaction parameters come from <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.BIPUNIQUAC\">BIPUNIQUAC</a>, and the volume and surface area of the molecules from the component database.</p></body></html>"));
 end UNIQUAC;

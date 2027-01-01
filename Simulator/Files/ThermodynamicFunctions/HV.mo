@@ -14,4 +14,6 @@ within Simulator.Files.ThermodynamicFunctions;
     else
       Hvap := 0;
     end if;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Heat of vaporization at T. From the critical temperature on it is 0.</p><p>The coefficients come from the ChemSep database: {equation number, A, B, C, D, E}, see <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.Correlation\">Correlation</a>.</p></body></html>"));
   end HV;

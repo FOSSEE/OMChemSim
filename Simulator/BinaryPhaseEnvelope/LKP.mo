@@ -50,6 +50,8 @@ package LKP "Binary phase envelopes (Txy, Pxy) with the Lee-Kesler-Plocker corre
       Tbubl[i] = points[i].T;
       Tdew[i] = points[i].T;
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of ethane and propane at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>C</code>.</p></body></html>"));
   end Txy;
 
   model Pxy "Bubble and dew pressures of ethane/propane at constant temperature"
@@ -82,6 +84,8 @@ package LKP "Binary phase envelopes (Txy, Pxy) with the Lee-Kesler-Plocker corre
       Pbubl[i] = points[i].P;
       Pdew[i] = points[i].P;
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of ethane and propane at constant temperature, 210 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>C</code>.</p></body></html>"));
   end Pxy;
   annotation(
     Documentation(info = "<html><head></head><body><p>Txy and Pxy diagrams of ethane/propane with the Lee-Kesler-Pl&ouml;cker correlation (k<sub>ij</sub> from BIPLKP), on the same system and conditions as the <a href=\"modelica://Simulator.BinaryPhaseEnvelope.PR\">PR</a> and <a href=\"modelica://Simulator.BinaryPhaseEnvelope.SRK\">SRK</a> envelopes so the three can be compared. Each point is a bubble point of the liquid x: K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup>(x)/&phi;<sub>i</sub><sup>V</sup>(y), y = Kx, &Sigma;y = 1. PR/LK has the same envelopes as PR.</p></body></html>"));

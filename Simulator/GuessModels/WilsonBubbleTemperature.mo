@@ -27,4 +27,6 @@ algorithm
       hi := 1 / T;
     end if;
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Solves &Sigma; K<sub>i</sub> x<sub>i</sub> = 1 with K<sub>i</sub> = (P<sub>ci</sub> / P) exp(5.373 (1 + &omega;<sub>i</sub>) (1 - T<sub>ci</sub> / T)). It is a good start value for hydrocarbons and light gases at high pressure, and always finds a temperature.</p></body></html>"));
 end WilsonBubbleTemperature;

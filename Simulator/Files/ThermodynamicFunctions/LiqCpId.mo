@@ -23,4 +23,6 @@ within Simulator.Files.ThermodynamicFunctions;
     else
       Cpliq := 0;
     end if;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Heat capacity of a pure liquid.</p><ul><li>Outside the temperature range in which the coefficients were fitted (LiqCpT), the value at the end of the range is used.</li><li>From the critical temperature on, the value of the ideal gas is used.</li><li>A component without data gets 0.</li></ul><p>The coefficients come from the ChemSep database: {equation number, A, B, C, D, E}, see <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.Correlation\">Correlation</a>.</p></body></html>"));
   end LiqCpId;

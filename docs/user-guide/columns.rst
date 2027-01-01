@@ -502,6 +502,12 @@ Instead, you can give a mole fraction in one of the products.
 In this example, a column separates benzene, toluene and o-xylene. Benzene is the distillate, o-xylene the bottoms, and toluene leaves
 as a vapour below the feed:
 
+.. image:: ../images/dist-side-draw.png
+   :alt: Distillation column with the side draw S4, which leaves at the column wall
+
+The port of the side draws is on the right wall of the column, always at the same height. When OMEdit asks for its index, enter 1 for
+the first side draw in ``OutT_s``. The complete model is:
+
 .. code-block:: modelica
 
    import data = Simulator.Files.ChemsepDatabase;

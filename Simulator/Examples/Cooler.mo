@@ -103,7 +103,7 @@ package Cooler "Example of Simulating a Cooler"
     connect(B1.Out, S2.In) annotation(
       Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
     connect(B1.En, E1.In) annotation(
-      Line(points = {{0, -14}, {0, -50}, {20, -50}}, color = {255, 0, 0}));
+      Line(points = {{14, -14}, {14, -50}, {20, -50}}, color = {255, 0, 0}));
     S1.P = 2000000;
     S1.T = 600;
     S1.x_pc[1, :] = {0.5, 0.3, 0.1, 0.1};

@@ -34,7 +34,7 @@ package Absorption "Example of Simulating an Absorption Column"
     Simulator.Examples.Absorption.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-90, 42}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.AbsColumn B1(Nc = Nc, C = C, Nt = 10) annotation(
-      Placement(visible = true, transformation(origin = {-20, -6}, extent = {{-16, -16}, {16, 16}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-20, -6}, extent = {{-40, -72}, {40, 72}}, rotation = 0)));
     Simulator.Examples.Absorption.MS S3(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {52, 80}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.MS S4(Nc = Nc, C = C) annotation(
@@ -94,7 +94,7 @@ package Absorption "Example of Simulating an Absorption Column"
     Simulator.Examples.Absorption.MSPR S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-90, 42}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.AbsColumnPR B1(Nc = Nc, C = C, Nt = 5, Pg = 2000000, Tguess = 310) annotation(
-      Placement(visible = true, transformation(origin = {-20, -6}, extent = {{-16, -16}, {16, 16}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-20, -6}, extent = {{-40, -72}, {40, 72}}, rotation = 0)));
     Simulator.Examples.Absorption.MSPR S3(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {52, 80}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Absorption.MSPR S4(Nc = Nc, C = C) annotation(

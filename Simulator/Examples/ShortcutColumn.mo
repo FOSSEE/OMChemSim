@@ -39,7 +39,7 @@ package ShortcutColumn "Example of Simulating a Shortcut Column"
     Simulator.Streams.EnergyStream E2 annotation(
       Placement(visible = true, transformation(origin = {62, -60}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
     Simulator.Examples.ShortcutColumn.Shortcut B1(Nc = Nc, C = C, HKey = 2, LKey = 1) annotation(
-      Placement(visible = true, transformation(origin = {4, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {4, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
   equation
 //============================================================================
 //Connections
@@ -111,7 +111,7 @@ package ShortcutColumn "Example of Simulating a Shortcut Column"
     Simulator.Streams.EnergyStream E2 annotation(
       Placement(visible = true, transformation(origin = {62, -60}, extent = {{10, -10}, {-10, 10}}, rotation = 0)));
     Simulator.Examples.ShortcutColumn.ShortcutWilson B1(Nc = Nc, C = C, HKey = 2, LKey = 1) annotation(
-      Placement(visible = true, transformation(origin = {4, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {4, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
   equation
 //============================================================================
 //Connections

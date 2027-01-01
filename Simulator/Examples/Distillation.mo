@@ -47,7 +47,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter data.Toluene tol;
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {benz, tol};
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3}, CondType = Simulator.Types.CondenserType.Partial) annotation(
-      Placement(visible = true, transformation(origin = {-22, 8}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-22, 8}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S2(Nc = Nc, C = C) annotation(
@@ -89,7 +89,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter data.Toluene tol;
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {benz, tol};
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {7}, CondType = Simulator.Types.CondenserType.Total) annotation(
-      Placement(visible = true, transformation(origin = {-26, 6.66134e-16}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-26, 6.66134e-16}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S2(Nc = Nc, C = C) annotation(
@@ -141,7 +141,7 @@ package Distillation "Example of Simulating a Distillation Column"
     Simulator.Streams.EnergyStream E2 annotation(
       Placement(visible = true, transformation(origin = {48, -62}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Ni = 1, Nt = 22, InT_s = {10}) annotation(
-      Placement(visible = true, transformation(origin = {-24, -2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-24, -2}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
   equation
     connect(B1.Rduty, E2.In) annotation(
       Line(points = {{2, -62}, {38, -62}}, color = {255, 0, 0}));
@@ -184,7 +184,7 @@ package Distillation "Example of Simulating a Distillation Column"
     Simulator.Streams.EnergyStream E2 annotation(
       Placement(visible = true, transformation(origin = {48, -56}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 22, Ni = 1, InT_s = {10}, CondType = Simulator.Types.CondenserType.Partial) annotation(
-      Placement(visible = true, transformation(origin = {-10, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-10, 4}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
   equation
     connect(B1.Rduty, E2.In) annotation(
       Line(points = {{16, -56}, {38, -56}}, color = {255, 0, 0}));
@@ -229,7 +229,7 @@ package Distillation "Example of Simulating a Distillation Column"
     Simulator.Examples.Distillation.MS S2(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-86, -26}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 5, Ni = 2, InT_s = {3, 4}) annotation(
-      Placement(visible = true, transformation(origin = {-16, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-16, 4}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
   equation
     connect(B1.Rduty, E2.In) annotation(
       Line(points = {{10, -56}, {38, -56}, {38, -56}, {38, -56}}, color = {255, 0, 0}));
@@ -268,7 +268,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {benz, tol, xyl};
     Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8}, CondType = Simulator.Types.CondenserType.Total, Nout = 1, OutT_s = {13}, OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour}) annotation(
-      Placement(visible = true, transformation(origin = {-16, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-16, 4}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C) "Feed" annotation(
       Placement(visible = true, transformation(origin = {-80, 4}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MS S2(Nc = Nc, C = C) "Distillate: benzene" annotation(
@@ -287,7 +287,7 @@ package Distillation "Example of Simulating a Distillation Column"
     connect(B1.Dist, S2.In) annotation(
       Line(points = {{9, 34}, {36, 34}}, color = {0, 70, 70}));
     connect(B1.Out_s[1], S4.In) annotation(
-      Line(points = {{9, 4}, {36, 4}}, color = {0, 70, 70}));
+      Line(points = {{-23, 4}, {36, 4}}, color = {0, 70, 70}));
     connect(B1.Bot, S3.In) annotation(
       Line(points = {{9, -26}, {36, -26}}, color = {0, 70, 70}));
     connect(B1.Cduty, E1.In) annotation(
@@ -352,7 +352,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {meth, wat};
     Simulator.Examples.Distillation.DistColumnWilson B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {7}, CondType = Simulator.Types.CondenserType.Total) annotation(
-      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MSWilson S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MSWilson S2(Nc = Nc, C = C) annotation(
@@ -431,7 +431,7 @@ package Distillation "Example of Simulating a Distillation Column"
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {eth, wat};
     Simulator.Examples.Distillation.DistColumnNRTL B1(Nc = Nc, C = C, Nt = 15, Ni = 1, InT_s = {10}, CondType = Simulator.Types.CondenserType.Total) annotation(
-      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Examples.Distillation.MSNRTL S1(Nc = Nc, C = C) annotation(
       Placement(visible = true, transformation(origin = {-76, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.MSNRTL S2(Nc = Nc, C = C) annotation(
@@ -520,7 +520,7 @@ package Distillation "Example of Simulating a Distillation Column"
     Simulator.Examples.Distillation.MSPR S3(Nc = Nc, C = C, Pg = Pcol) annotation(
       Placement(visible = true, transformation(origin = {68, -30}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Nt = 10, Ni = 1, InT_s = {5}, CondType = Simulator.Types.CondenserType.Total, Pg = Pcol) annotation(
-      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Streams.EnergyStream E1 annotation(
       Placement(visible = true, transformation(origin = {60, 60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Streams.EnergyStream E2 annotation(
@@ -566,7 +566,7 @@ package Distillation "Example of Simulating a Distillation Column"
     Simulator.Examples.Distillation.MSPR S3(Nc = Nc, C = C, Pg = Pcol) annotation(
       Placement(visible = true, transformation(origin = {68, -30}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Nt = 15, Ni = 1, InT_s = {8}, CondType = Simulator.Types.CondenserType.Total, Pg = Pcol, Fg = 100, zguess = zfeed, DFguess = 0.4) annotation(
-      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-26, 0}, extent = {{-25, -60}, {25, 60}}, rotation = 0)));
     Simulator.Streams.EnergyStream E1 annotation(
       Placement(visible = true, transformation(origin = {60, 60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Streams.EnergyStream E2 annotation(

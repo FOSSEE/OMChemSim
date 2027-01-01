@@ -58,7 +58,7 @@ within Simulator.UnitOperations.DistillationColumn;
     Simulator.Files.Interfaces.enConn Rduty annotation(
       Placement(visible = true, transformation(origin = {252, -588}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {250, -598}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Simulator.Files.Interfaces.matConn Out_s[Nout](each Nc = Nc) annotation(
-      Placement(visible = true, transformation(origin = {250, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {250, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      Placement(visible = true, transformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-70, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     //Simulator.Files.Interfaces.enConn En[NQ](each Nc = Nc) annotation(
     //  Placement(visible = true, transformation(origin = {-34, -54}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-70, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0))); //Commented out since energy connectors don't have Nc parameters
     replaceable Simulator.UnitOperations.DistillationColumn.Cond condenser(Nc = Nc, C = C, CondType = CondType_used, Bin = Bin_t[1], Pg = Pg, Fg = Fg, UseStartProfile = UseStartProfile, StartProfile = {Prof[1, :], Prof[1, :], Prof[2, :]});

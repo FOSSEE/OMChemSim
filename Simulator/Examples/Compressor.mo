@@ -112,7 +112,7 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
     connect(B1.Out, S2.In) annotation(
       Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
     connect(E1.Out, B1.En) annotation(
-      Line(points = {{-20, -50}, {0, -50}, {0, -14}}, color = {255, 0, 0}));
+      Line(points = {{-20, -50}, {0, -50}, {0, -9}}, color = {255, 0, 0}));
     S1.P = 1000000;
     S1.T = 300;
     S1.x_pc[1, :] = {0.85, 0.1, 0.05};

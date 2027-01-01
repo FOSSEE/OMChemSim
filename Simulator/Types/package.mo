@@ -50,6 +50,10 @@ package Types "Choices for the options of unit operations (enumerations)"
       Total "Total condenser: all the overhead vapour is condensed, the distillate is liquid",
       Partial "Partial condenser: the distillate is vapour in equilibrium with the reflux") "Type of condenser of a distillation or shortcut column";
 
+  type SideDrawPhase = enumeration(
+    Liquid "Liquid leaving the stage",
+    Vapour "Vapour leaving the stage") "Side draw of a distillation column";
+
   type ReactorMode = enumeration(
       Isothermal "Isothermal: the outlet leaves at the inlet temperature",
       OutletTemperature "Outlet temperature: the outlet leaves at the given temperature Tdef",

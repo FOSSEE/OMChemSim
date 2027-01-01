@@ -67,7 +67,7 @@ package Pump "Example of Simulating a Centrifugal Pump"
     connect(S1.Out, B1.In) annotation(
       Line(points = {{-60, 0}, {-14, 0}}, color = {0, 70, 70}));
     connect(B1.Out, S2.In) annotation(
-      Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
+      Line(points = {{14, 14}, {37, 14}, {37, 0}, {60, 0}}, color = {0, 70, 70}));
     connect(E1.Out, B1.En) annotation(
       Line(points = {{-40, -40}, {0, -40}, {0, -10}}, color = {255, 0, 0}));
     annotation(

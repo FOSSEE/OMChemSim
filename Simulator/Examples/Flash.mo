@@ -40,9 +40,9 @@ package Flash "Example of Simulating a Flash Separator"
 //=====================================================================
 //Connections
     connect(B1.Out2, S2.In) annotation(
-      Line(points = {{-4, -6}, {32, -6}, {32, -16}, {46, -16}, {46, -16}}, color = {0, 70, 70}));
+      Line(points = {{-4, -2}, {32, -2}, {32, -16}, {46, -16}, {46, -16}}, color = {0, 70, 70}));
     connect(B1.Out1, S3.In) annotation(
-      Line(points = {{-4, 10}, {32, 10}, {32, 28}, {44, 28}, {44, 28}}, color = {0, 70, 70}));
+      Line(points = {{-4, 6}, {32, 6}, {32, 28}, {44, 28}, {44, 28}}, color = {0, 70, 70}));
     connect(S1.Out, B1.In) annotation(
       Line(points = {{-66, 4}, {-45, 4}, {-45, 2}, {-24, 2}}, color = {0, 70, 70}));
 //=====================================================================
@@ -90,9 +90,9 @@ package Flash "Example of Simulating a Flash Separator"
       Placement(visible = true, transformation(origin = {-14, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(B1.Out2, S2.In) annotation(
-      Line(points = {{-4, -6}, {32, -6}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
+      Line(points = {{-4, -2}, {32, -2}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
     connect(B1.Out1, S3.In) annotation(
-      Line(points = {{-4, 10}, {32, 10}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
+      Line(points = {{-4, 6}, {32, 6}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
     connect(S1.Out, B1.In) annotation(
       Line(points = {{-66, 4}, {-45, 4}, {-45, 2}, {-24, 2}}, color = {0, 70, 70}));
     S1.P = 5000000;
@@ -136,9 +136,9 @@ package Flash "Example of Simulating a Flash Separator"
       Placement(visible = true, transformation(origin = {-14, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(B1.Out2, S2.In) annotation(
-      Line(points = {{-4, -6}, {32, -6}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
+      Line(points = {{-4, -2}, {32, -2}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
     connect(B1.Out1, S3.In) annotation(
-      Line(points = {{-4, 10}, {32, 10}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
+      Line(points = {{-4, 6}, {32, 6}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
     connect(S1.Out, B1.In) annotation(
       Line(points = {{-66, 4}, {-45, 4}, {-45, 2}, {-24, 2}}, color = {0, 70, 70}));
     S1.P = 5000000;
@@ -181,9 +181,9 @@ package Flash "Example of Simulating a Flash Separator"
       Placement(visible = true, transformation(origin = {-14, 2}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(B1.Out2, S2.In) annotation(
-      Line(points = {{-4, -6}, {32, -6}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
+      Line(points = {{-4, -2}, {32, -2}, {32, -16}, {46, -16}}, color = {0, 70, 70}));
     connect(B1.Out1, S3.In) annotation(
-      Line(points = {{-4, 10}, {32, 10}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
+      Line(points = {{-4, 6}, {32, 6}, {32, 28}, {44, 28}}, color = {0, 70, 70}));
     connect(S1.Out, B1.In) annotation(
       Line(points = {{-66, 4}, {-45, 4}, {-45, 2}, {-24, 2}}, color = {0, 70, 70}));
     S1.P = 101325;

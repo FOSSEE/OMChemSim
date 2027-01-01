@@ -348,6 +348,10 @@
    "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex4"
   },
   {
+   "name": "Examples.Distillation.DistillationSimulation_Ex6",
+   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex6"
+  },
+  {
    "name": "Examples.Distillation.DistillationSimulation_Ex5",
    "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex5"
   },
@@ -1254,13 +1258,82 @@
    "reason": "Deliberate mistake: a column without a tray, which the distillation column must reject"
   },
   {
+   "name": "SideDrawChecks.Liquid",
+   "model": "SideDrawChecks.Liquid",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.Three",
+   "model": "SideDrawChecks.Three",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.PartialCondenser",
+   "model": "SideDrawChecks.PartialCondenser",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.AlmostAll",
+   "model": "SideDrawChecks.AlmostAll",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.Purity",
+   "model": "SideDrawChecks.Purity",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.PR",
+   "model": "SideDrawChecks.PR",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ]
+  },
+  {
+   "name": "SideDrawChecks.FromCondenser",
+   "model": "SideDrawChecks.FromCondenser",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a side draw from the condenser, which the column must reject"
+  },
+  {
+   "name": "SideDrawChecks.TwoFromOneStage",
+   "model": "SideDrawChecks.TwoFromOneStage",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: two side draws from one stage, which the column must reject"
+  },
+  {
+   "name": "SideDrawChecks.TooLarge",
+   "model": "SideDrawChecks.TooLarge",
+   "files": [
+    "Tests/regression/models/SideDrawChecks.mo"
+   ],
+   "expect": "fail",
+   "reason": "Deliberate mistake: a side draw larger than the liquid on its stage, which the column must reject"
+  },
+  {
    "name": "ColumnInputChecks.SideDraw",
    "model": "ColumnInputChecks.SideDraw",
    "files": [
     "Tests/regression/models/ColumnInputChecks.mo"
    ],
    "expect": "fail",
-   "reason": "Deliberate mistake: a side draw, which the distillation column does not have and must reject"
+   "reason": "Deliberate mistake: a side draw without a stage, which the distillation column must reject"
   },
   {
    "name": "ColumnInputChecks.ShortcutKeysSwapped",

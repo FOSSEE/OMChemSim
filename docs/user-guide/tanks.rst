@@ -108,6 +108,8 @@ Problem statement:
    .. image:: ../images/flash-connected.png
       :alt: Flash column connected to its feed and two outlets
 
+   The red port at the bottom is for an energy stream. It can stay free.
+
 5. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
 
    OMEdit can show the field of ``C`` empty although it is given, as in this picture. Check in the text view that ``C = C``

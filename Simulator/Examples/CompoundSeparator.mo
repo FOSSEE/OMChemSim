@@ -33,7 +33,7 @@ package CompoundSeparator "Example of Simulating a Compound Separator"
   connect(B1.Out1, S2.In) annotation(
       Line(points = {{-8, 14}, {22, 14}, {22, 18}, {54, 18}}));
   connect(B1.Out2, S3.In) annotation(
-      Line(points = {{-8, 3}, {26, 3}, {26, -20}, {56, -20}}));
+      Line(points = {{-10, 0}, {26, 0}, {26, -20}, {56, -20}}));
   connect(E1.Out, B1.En) annotation(
       Line(points = {{-30, -50}, {-20, -50}, {-20, -5}}, color = {255, 0, 0}));
     S1.P = 101325;

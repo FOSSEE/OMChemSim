@@ -31,4 +31,6 @@ if v2<v1 then
  end if;
  end if;
  end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Index of the limiting reactant of one reaction: the component with a negative stoichiometric coefficient and the smallest F / |Sc|. It is used up first.</p></body></html>"));
 end BaseCalc;

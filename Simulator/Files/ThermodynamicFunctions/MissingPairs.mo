@@ -15,4 +15,6 @@ algorithm
       end if;
     end for;
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Makes the list of names for the warning of NRTL, Wilson and UNIQUAC. A pair counts as missing if both of its interaction parameters are 0.</p></body></html>"));
 end MissingPairs;

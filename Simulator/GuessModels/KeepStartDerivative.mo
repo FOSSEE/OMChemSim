@@ -8,5 +8,6 @@ function KeepStartDerivative "Time derivative of KeepStart"
 algorithm
   dy := du;
   annotation(
-    Inline = false);
+    Inline = false,
+    Documentation(info = "<html><head></head><body><p>OpenModelica needs it to differentiate <a href=\"modelica://Simulator.GuessModels.KeepStart\">KeepStart</a>. Do not use it directly.</p></body></html>"));
 end KeepStartDerivative;

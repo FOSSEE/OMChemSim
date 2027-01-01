@@ -24,7 +24,8 @@ Flash Column
 
 A **Flash Column** separates a stream into its vapour and its liquid. The two phases leave in equilibrium with each other.
 
-It has three material streams: feed ``In``, vapour outlet ``Out1`` and liquid outlet ``Out2``.
+It has three material streams, feed ``In``, vapour outlet ``Out1`` and liquid outlet ``Out2``, and one energy stream ``En`` with the heat
+added. The energy stream only shows the heat, and can be left out.
 
 The flash normally works at the temperature and pressure of the feed. To use other conditions, enter them in the tab
 ``Flash Specifications``. The temperature and the pressure can be given independently of each other:
@@ -52,8 +53,13 @@ The flash normally works at the temperature and pressure of the feed. To use oth
 If the mixture is all liquid or all vapour at these conditions, everything leaves through that outlet. The other outlet then has a
 flow of 0 and shows the composition of the feed.
 
-The flash has no energy stream, so it does not report the heat needed to reach another temperature or pressure than that of the
-feed. If you need it, put a :ref:`heater or cooler <exchangers>` in front of the flash.
+The heat ``Q``, in W, is the enthalpy of both outlets minus that of the feed. It is negative if heat is removed, and 0 if the flash
+works at the temperature and pressure of the feed.
+
+.. note::
+
+   Version 2.1.0 and earlier have no ``En`` and ``Q``. If you added them to a flash of your own, remove them there: they are now
+   in the library.
 
 Simulating a Flash Column
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -163,7 +169,14 @@ To operate the same flash at 370 K, select ``true`` in ``BTdef`` and enter 370 i
 
    FlashSep B1(Nc = Nc, C = C, BTdef = true, Tdef = 370);
 
-The vapour flow then rises to 68.74 mol/s.
+The vapour flow then rises to 68.74 mol/s. The feed is still at 368 K, so heat is needed: ``B1.Q`` is 959895 W. To see it in a
+stream, drag and drop ``EnergyStream`` from ``Simulator.Streams``, name it ``E1`` and connect it to the lower port of the flash:
+
+.. code-block:: modelica
+
+   Simulator.Streams.EnergyStream E1;
+   equation
+     connect(B1.En, E1.In);
 
 The library contains the first case as ``Simulator.Examples.Flash.FlashSimulation``, with the feed conditions as equations instead
 of in the dialog:

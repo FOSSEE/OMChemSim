@@ -89,5 +89,6 @@ model AbsTray "Model of a tray used in absorption column"
     annotation(
       Diagram(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       Icon(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
-      __OpenModelica_commandLineOptions = "");
+      __OpenModelica_commandLineOptions = "",
+      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.AbsorptionColumn.AbsCol\">absorption column</a>. One equilibrium stage without a feed, side draw or heat duty.</p><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p>The solver iterates on the deviations from the approximate profile <code>Prof</code>, which the column calculates from its feeds (<a href=\"modelica://Simulator.GuessModels.AbsorberProfile\">AbsorberProfile</a>).</p></body></html>"));
   end AbsTray;

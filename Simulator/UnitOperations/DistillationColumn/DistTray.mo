@@ -120,5 +120,6 @@ within Simulator.UnitOperations.DistillationColumn;
     annotation(
       Diagram(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       Icon(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
-      __OpenModelica_commandLineOptions = "");
+      __OpenModelica_commandLineOptions = "",
+      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.DistillationColumn.DistCol\">distillation column</a>. One equilibrium stage between the condenser and the reboiler.</p><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p><code>Bin = true</code>: the stage has a feed. The column sets the heat removed <b>Q</b> and the side draw <code>Out</code> of every tray to 0, because it does not offer them yet.</p></body></html>"));
   end DistTray;

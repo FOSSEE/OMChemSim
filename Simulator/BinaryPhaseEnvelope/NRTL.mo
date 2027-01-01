@@ -1,8 +1,8 @@
 within Simulator.BinaryPhaseEnvelope;
 
-package NRTL
+package NRTL "Binary phase envelopes (Txy, Pxy) with the NRTL activity coefficient model"
   extends Modelica.Icons.ExamplesPackage;
-  model NRTLmodel
+  model NRTLmodel "K-values with the NRTL activity coefficients"
     import Simulator.Files.ThermodynamicFunctions.*;
     parameter Integer Nc "Number of components";
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
@@ -22,9 +22,11 @@ package NRTL
     for i in 1:Nc loop
       K[i] = gamma[i] * Psat(C[i].VP, T) / P;
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>K-values K<sub>i</sub> = &gamma;<sub>i</sub> P<sub>i</sub><sup>sat</sup> / P of a liquid x with NRTL activity coefficients.</p></body></html>"));
   end NRTLmodel;
 
-  model gammaNRTLmodel
+  model gammaNRTLmodel "NRTL activity coefficients"
     parameter Integer Nc "Number of components";
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
     Real molFrac[Nc], T(start = 300);
@@ -48,9 +50,11 @@ package NRTL
     for i in 1:Nc loop
       log(gamma[i]) = sum(molFrac[:] .* tau[:, i] .* G[:, i]) / sum(molFrac[:] .* G[:, i]) + sum(molFrac[:] .* G[i, :] ./ sum1[:] .* (tau[i, :] .- sum2[:] ./ sum1[:]));
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>NRTL activity coefficients of a liquid: ln &gamma;<sub>i</sub> = &Sigma;<sub>j</sub> x<sub>j</sub> &tau;<sub>ji</sub> G<sub>ji</sub> / &Sigma;<sub>k</sub> x<sub>k</sub> G<sub>ki</sub> + &Sigma;<sub>j</sub> x<sub>j</sub> G<sub>ij</sub> / &Sigma;<sub>k</sub> x<sub>k</sub> G<sub>kj</sub> (&tau;<sub>ij</sub> - &Sigma;<sub>m</sub> x<sub>m</sub> &tau;<sub>mj</sub> G<sub>mj</sub> / &Sigma;<sub>k</sub> x<sub>k</sub> G<sub>kj</sub>), with &tau; = A / (R T) and G = exp(-&alpha; &tau;). BIPS[:, :, 1] is A in cal/mol, and BIPS[:, :, 2] is &alpha;.</p></body></html>"));
   end gammaNRTLmodel;
 
-  model base
+  model base "Bubble point of a liquid with the NRTL model"
     parameter Integer Nc;
     parameter Real BIP[Nc, Nc, 2];
     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
@@ -60,9 +64,11 @@ package NRTL
     y[:] = K[:] .* x[:];
     sum(x[:]) = 1;
     sum(y[:]) = 1;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>One point of an envelope: the bubble point of the liquid x, y<sub>i</sub> = K<sub>i</sub> x<sub>i</sub> and &Sigma;y = 1. Give P or T and one mole fraction.</p></body></html>"));
   end base;
 
-  model Txy
+  model Txy "Bubble and dew temperatures at constant pressure"
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
@@ -88,9 +94,11 @@ package NRTL
       Tbubl[i] = points[i].T;
       Tdew[i] = points[i].T;
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of ethanol and water at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>C</code>.</p></body></html>"));
   end Txy;
 
-  model Pxy
+  model Pxy "Bubble and dew pressures at constant temperature"
     extends Modelica.Icons.Example;
     import data = Simulator.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
@@ -116,5 +124,9 @@ package NRTL
       Pbubl[i] = points[i].P;
       Pdew[i] = points[i].P;
     end for;
+    annotation(
+      Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of ethanol and water at constant temperature, 350 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>C</code>.</p></body></html>"));
   end Pxy;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Txy and Pxy diagrams of ethanol/water with the NRTL activity coefficient model and an ideal vapour. Each point is a bubble point of the liquid x: y<sub>i</sub> = &gamma;<sub>i</sub> x<sub>i</sub> P<sub>i</sub><sup>sat</sup> / P, &Sigma;y = 1. The interaction parameters come from <a href=\"modelica://Simulator.Files.ThermodynamicFunctions.BIPNRTL\">BIPNRTL</a>.</p></body></html>"));
 end NRTL;

@@ -1,6 +1,6 @@
 within Simulator.GuessModels;
 
-model InitialGuess
+model InitialGuess "Start values from guesses of pressure, flow, temperature and composition"
 
    //Inputs Required to generate Guess Values
       extends GuessInput;
@@ -145,4 +145,6 @@ model InitialGuess
       Hliqg = sum(xg .* Hcomplg);
       Hvapg = sum(yg .* Hcompvg);
     equation
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Calculates start values for temperatures, flows, compositions, vapour fraction and enthalpies with Raoult's law. The streams and unit operations extend it. The guesses are on the tab <b>Initialization</b>:</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>Parameter</th><th>Guess of</th><th>Default</th></tr><tr><td>Pg</td><td>Pressure, Pa</td><td>101325</td></tr><tr><td>Fg</td><td>Molar flow, mol/s</td><td>60</td></tr><tr><td>Tguess</td><td>Temperature, K</td><td>0: average of the bubble and dew temperatures at Pg</td></tr><tr><td>zguess</td><td>Mole fractions</td><td>Equimolar</td></tr></table><p>They do not change the solution. If a flowsheet does not solve, give values close to the expected ones, above all Pg when the pressure is far from 1 atm.</p></body></html>"));
 end InitialGuess;

@@ -23,5 +23,7 @@ function Stoichiometrycheck "Function to check the stoichiometric balance in a r
       Chk_r[i]:=0;
       end if;
     end for;
+      annotation(
+        Documentation(info = "<html><head></head><body><p>Checks the mass balance of each reaction: &Sigma; MW<sub>i</sub> Sc<sub>i,r</sub> must be between -0.1 and 0.1 kg/kmol. The result is 1 if the reaction is balanced, and 0 if it is not. Coefficients are negative for reactants and positive for products.</p></body></html>"));
     end Stoichiometrycheck;
     

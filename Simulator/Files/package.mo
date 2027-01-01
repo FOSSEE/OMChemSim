@@ -1,4 +1,6 @@
 within Simulator;
-package Files
+package Files "Component data, property packages, functions, connectors and icons"
   extends Modelica.Icons.BasesPackage;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>The parts from which the streams and unit operations are built.</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>Package</th><th>Content</th></tr><tr><td><a href=\"modelica://Simulator.Files.ChemsepDatabase\">ChemsepDatabase</a></td><td>Components and their properties</td></tr><tr><td><a href=\"modelica://Simulator.Files.ThermodynamicPackages\">ThermodynamicPackages</a></td><td>Property packages to combine with streams and unit operations</td></tr><tr><td><a href=\"modelica://Simulator.Files.ThermodynamicFunctions\">ThermodynamicFunctions</a></td><td>Functions for phase equilibrium, enthalpy, entropy, density and interaction parameters</td></tr><tr><td><a href=\"modelica://Simulator.Files.TransportProperties\">TransportProperties</a></td><td>Viscosity and thermal conductivity</td></tr><tr><td><a href=\"modelica://Simulator.Files.Models\">Models</a></td><td>Models shared by several unit operations</td></tr><tr><td><a href=\"modelica://Simulator.Files.Interfaces\">Interfaces</a></td><td>Connectors</td></tr><tr><td><a href=\"modelica://Simulator.Files.OtherFunctions\">OtherFunctions</a></td><td>Helper functions</td></tr><tr><td><a href=\"modelica://Simulator.Files.Icons\">Icons</a></td><td>Icons</td></tr></table></body></html>"));
 end Files;

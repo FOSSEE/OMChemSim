@@ -1,6 +1,6 @@
 within Simulator.Files.ThermodynamicFunctions;
 
-  function DensityRacket
+  function DensityRacket "Liquid density of the components from the Rackett equation"
   extends Modelica.Icons.Function;
   input Integer Nc;
   input Real T;
@@ -51,4 +51,6 @@ algorithm
       rho_c[i] := 0.001 * MW_c[i] / (temp[i] * 0.000001);
     end if;
   end for;
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Liquid density of each component in kg/m3 from the Rackett equation, with a correction for the pressure:</p><p>V<sup>sat</sup> = (R T<sub>c</sub> / P<sub>c</sub>) Z<sub>RA</sub><sup>1 + (1 - T<sub>r</sub>)<sup>2/7</sup></sup></p><p>V = V<sup>sat</sup> (1 - C ln((B + P) / (B + P<sup>sat</sup>)))</p><p>If a component has no Rackett parameter (RP_c = 0), Z<sub>RA</sub> = 0.29056 - 0.08775 &omega; is used. Above 0.99 of the critical temperature the saturated volume is held constant.</p><p>Pressures are in Pa, temperatures in K and molar masses in kg/kmol.</p></body></html>"));
 end DensityRacket;

@@ -21,5 +21,6 @@ within Simulator.Files.ThermodynamicFunctions;
      else
      S := Vs / V;
      end if;
-   
+     annotation(
+       Documentation(info = "<html><head></head><body><p>Solubility parameter of a mixture, averaged by volume: &Sigma; x<sub>i</sub> V<sub>i</sub> &delta;<sub>i</sub> / &Sigma; x<sub>i</sub> V<sub>i</sub>.</p><p>The library no longer uses it. It is kept for existing models.</p></body></html>"));
    end SolublityParameter;

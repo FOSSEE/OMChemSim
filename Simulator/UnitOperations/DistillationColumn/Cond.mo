@@ -122,5 +122,6 @@ within Simulator.UnitOperations.DistillationColumn;
     annotation(
       Diagram(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       Icon(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
-      __OpenModelica_commandLineOptions = "");
+      __OpenModelica_commandLineOptions = "",
+      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.DistillationColumn.DistCol\">distillation column</a>. The condenser is stage 1.</p><table border=\"1\" cellspacing=\"0\" cellpadding=\"2\"><tr><th>CondType</th><th>Distillate <code>Out</code></th></tr><tr><td>Total</td><td>Liquid at its bubble point, with the composition of the reflux</td></tr><tr><td>Partial</td><td>Vapour in equilibrium with the reflux</td></tr></table><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p><b>Q</b> (W) is the heat removed. The condenser can have a feed (<code>Bin = true</code>).</p></body></html>"));
   end Cond;

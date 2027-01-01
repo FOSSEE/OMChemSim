@@ -227,7 +227,7 @@ If your change alters results on purpose, update the references of these tests i
 request. Create references with the OpenModelica version given in :doc:`Requirements & Installation <../requirements>`.
 
 The `README of the test suite <https://github.com/FOSSEE/OMChemSim/blob/master/Tests/regression/README.md>`_ explains all options. GitHub
-runs the whole suite for every pull request.
+runs the whole suite for every pull request that changes more than the documentation.
 
 Building the documentation
 --------------------------

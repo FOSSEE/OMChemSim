@@ -17,6 +17,9 @@ Typical use
   # only list what would run
   python regression.py --list
 
+  # run part 2 of 4 (to share the suite between several machines)
+  python regression.py --shard 2/4
+
 Exit code is 0 when no test FAILs, 1 otherwise.
 
 Only the Python standard library is used (Python >= 3.8).
@@ -75,6 +78,41 @@ def omc_version(omc):
         return out.stdout.strip() or out.stderr.strip()
     except Exception as exc:  # noqa: BLE001
         return f"unknown ({exc})"
+
+
+# --------------------------------------------------------------------------- #
+# Sharing the work
+# --------------------------------------------------------------------------- #
+def weight(test, refdir):
+    """Rough cost of a test, in bytes of its reference file.
+
+    Nearly all the time goes into compiling the generated C code, which grows
+    with the number of variables, and so does the reference file. The constant
+    stands for the fixed cost of a test (and for tests without a reference).
+    """
+    p = refdir / f"{test['name']}.json"
+    return 20000 + (p.stat().st_size if p.is_file() else 0)
+
+
+def parse_shard(text):
+    m = re.fullmatch(r"(\d+)/(\d+)", text)
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        raise argparse.ArgumentTypeError(f"'{text}' is not of the form K/N with 1 <= K <= N, e.g. 2/4")
+    return int(m.group(1)), int(m.group(2))
+
+
+def select_shard(tests, shard, refdir):
+    """Tests of part K of N. Every test is in exactly one part, and the parts
+    take about the same time: the largest tests are dealt out first, each to
+    the part with the least work so far."""
+    k, n = shard
+    load = [0] * n
+    part = {}
+    for t in sorted(tests, key=lambda t: (-weight(t, refdir), t["name"])):
+        i = load.index(min(load))
+        load[i] += weight(t, refdir)
+        part[t["name"]] = i
+    return [t for t in tests if part[t["name"]] == k - 1]
 
 
 # --------------------------------------------------------------------------- #
@@ -502,7 +540,10 @@ def markdown_report(rows, env, args):
     out = ["# OMChemSim regression report", "",
            f"- Date: {_dt.datetime.now().isoformat(timespec='seconds')}",
            f"- OpenModelica: {env['omc']}", f"- MSL: {env['msl']}",
-           f"- Mode: {'update' if args.update else 'compare'}", ""]
+           f"- Mode: {'update' if args.update else 'compare'}"]
+    if args.shard:
+        out.append(f"- Part: {args.shard[0]} of {args.shard[1]}")
+    out.append("")
     counts = {}
     for r in rows:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
@@ -585,6 +626,8 @@ def main(argv=None):
     ap.add_argument("--omc", default=None, help="omc executable (default: $OPENMODELICAHOME/bin/omc or omc on PATH)")
     ap.add_argument("--msl", default=None, help="Modelica Standard Library version (default from tests.json)")
     ap.add_argument("--filter", default=None, help="regex on test name or model; run only matching tests")
+    ap.add_argument("--shard", type=parse_shard, default=None, metavar="K/N",
+                    help="split the selected tests into N parts of similar duration and run part K")
     ap.add_argument("--jobs", "-j", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     ap.add_argument("--update", action="store_true", help="write reference results instead of comparing")
     ap.add_argument("--list", action="store_true", help="list selected tests and exit")
@@ -603,6 +646,12 @@ def main(argv=None):
     if not tests:
         print("No tests selected.")
         return 1
+    if args.shard:
+        n_all = len(tests)
+        tests = select_shard(tests, args.shard, args.refdir)
+        if not tests:
+            print(f"Part {args.shard[0]} of {args.shard[1]} is empty: only {n_all} test(s) selected.")
+            return 0
     if args.list:
         for t in tests:
             print(f"{t['name']:32s} {t['model']}  [{t['expect']}]")
@@ -621,12 +670,15 @@ def main(argv=None):
 
     print(f"OpenModelica : {env['omc']}\nMSL          : {msl}\nRepository   : {repo}\n"
           f"Mode         : {'update references' if args.update else 'compare with references'}\n"
-          f"Tests        : {len(tests)} (jobs={args.jobs})\n")
+          f"Tests        : {len(tests)} (jobs={args.jobs})"
+          + (f", part {args.shard[0]} of {args.shard[1]}" if args.shard else "") + "\n")
 
     rows = []
     t_start = time.time()
     with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futs = {pool.submit(simulate, t, repo, workdir, omc, msl, args.keep, args.retries): t for t in tests}
+        # Largest first, so that the run does not end waiting for one long test.
+        queue = sorted(tests, key=lambda t: -weight(t, args.refdir))
+        futs = {pool.submit(simulate, t, repo, workdir, omc, msl, args.keep, args.retries): t for t in queue}
         for fut in cf.as_completed(futs):
             test = futs[fut]
             try:

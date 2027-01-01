@@ -15,6 +15,9 @@ entries of Simulator/UnitOperations (files and sub-packages).
 Usage:
   python Tests/regression/badges.py --junit regression-junit.xml \
       --omc-version "$(omc --version)" --out badges
+
+When the suite was run in parts (regression.py --shard), give the JUnit file of
+every part after --junit.
 """
 
 import argparse
@@ -80,7 +83,8 @@ def coverage_color(pct):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--junit", type=Path, required=True, help="JUnit XML written by regression.py --junit")
+    ap.add_argument("--junit", type=Path, required=True, nargs="+",
+                    help="JUnit XML written by regression.py --junit (one file per part)")
     ap.add_argument("--config", type=Path, default=HERE / "tests.json")
     ap.add_argument("--omc-version", default="", help='output of "omc --version"')
     ap.add_argument("--out", type=Path, required=True, help="folder for the badge JSON files")
@@ -99,12 +103,15 @@ def main(argv=None):
     write("msl.json", badge("MSL", config["defaults"]["msl"], "blue"))
 
     # Tests
-    if not args.junit.is_file():
+    missing = [p for p in args.junit if not p.is_file()]
+    if missing:
         write("tests.json", badge("Tests", "did not run", "red"))
         write("coverage.json", badge("Model coverage", "unknown", "lightgrey"))
-        print(f"No JUnit report at {args.junit}; wrote error badges.")
+        print(f"No JUnit report at {', '.join(map(str, missing))}; wrote error badges.")
         return 0
-    status = read_junit(args.junit)
+    status = {}
+    for p in args.junit:
+        status.update(read_junit(p))
     n = {s: sum(v == s for v in status.values()) for s in ("PASS", "FAIL", "XFAIL", "XPASS")}
     known = n["XFAIL"] + n["XPASS"]
     msg = f"{n['PASS']}/{n['PASS'] + n['FAIL']} passed"

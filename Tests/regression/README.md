@@ -80,7 +80,16 @@ python Tests/regression/regression.py --list
 
 Other options: `--jobs N` (parallel simulations, default up to 4), `--retries N`, `--keep`
 (keep generated C code and result files in `_build/`), `--msl VERSION`,
-`--strict-xpass` (treat `XPASS` as failure).
+`--strict-xpass` (treat `XPASS` as failure), `--shard K/N` (split the selected tests into `N`
+parts that take about the same time, and run part `K`; used on GitHub, see below).
+
+Most of the time goes into compiling the generated C code, not into the simulations. To
+compile faster, turn off the compiler's optimisation (it is `-Os` by default) for the run:
+
+```bash
+# Linux, WSL, macOS
+MAKEFLAGS="OMC_CFLAGS_OPTIMIZATION=-O0" python Tests/regression/regression.py
+```
 
 On Windows, `--jobs 2` is usually more reliable than 4, and adding
 `Tests\regression\_build` to the antivirus exclusions avoids most transient
@@ -157,9 +166,16 @@ Two GitHub Actions workflows in `.github/workflows/` use OpenModelica 1.27.2 and
 MSL 4.0.0 from conda-forge, the versions the references were made with.
 
 - **`regression.yml`** runs the whole suite on every push to `master` and on
-  every pull request (and by hand from the Actions tab). The Markdown report
-  appears in the run's summary; the reports and the `omc.log` files are
-  uploaded as a build artifact.
+  every pull request (and by hand from the Actions tab).
+  - The suite is split over four machines (`--shard`), and the C code is compiled
+    without optimisation. Each part writes its Markdown report to the run's summary
+    and uploads its reports and `omc.log` files as the artifact `regression-part-K`.
+  - The job `regression` gives the overall result: it passes only if all parts pass.
+    It also makes the data of the README badges.
+  - Pushes and pull requests that only change documentation (`docs/`, `*.md`) do not
+    start it.
+  - A new push cancels the unfinished run of the previous push to the same branch or
+    pull request. A cancelled run does not update the badges.
 - **`update-references.yml`** is run by hand (Actions → *Update regression
   references* → *Run workflow*, choose the branch, give a test filter). It
   regenerates the references of the matching tests and commits them to that

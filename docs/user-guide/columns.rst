@@ -261,7 +261,8 @@ Distillation Column
 The **Distillation Column** calculates the equilibrium, the material balance and the energy balance of every stage.
 
 It has one or more feeds ``In_s``, the distillate ``Dist`` and the bottoms ``Bot``, and two energy streams, condenser ``Cduty`` and
-reboiler ``Rduty``. The energy streams only show the heat, and can be left out.
+reboiler ``Rduty``. The energy streams only show the heat, and can be left out. The column can also have
+`side draws <#side-draws>`_ ``Out_s``.
 
 Enter in the tab ``Column Specifications``:
 
@@ -470,7 +471,104 @@ equations instead of in the dialog:
      S1.x_pc[1, :] = {0.5, 0.5};
      S1.F_p[1] = 100;
 
-The same package has examples with a total condenser, more stages, two feeds, and with the Wilson, NRTL and Peng-Robinson packages.
+The same package has examples with a total condenser, more stages, two feeds, a side draw, and with the Wilson, NRTL and
+Peng-Robinson packages.
+
+Side draws
+~~~~~~~~~~
+
+A side draw takes a part of the liquid or the vapour of a stage out of the column as another product. This way, one column can give
+more than two products. Enter in the group ``Side Draws`` of the tab ``Column Specifications``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Parameter
+     - Description
+   * - ``Nout``
+     - Number of side draws (default 0)
+   * - ``OutT_s``
+     - Stage of each side draw, for example {13}, or {5, 13} for two side draws
+   * - ``OutPhase_s``
+     - Phase of each side draw: ``Liquid`` (default) or ``Vapour``
+
+A side draw can leave any stage except the condenser and the reboiler. Each stage can have one. To divide it further, connect it to a
+:ref:`splitter <mixers>`.
+
+Connect each side draw to a material stream, and give one more value for it in the equation section. This is usually its molar flow.
+Instead, you can give a mole fraction in one of the products.
+
+In this example, a column separates benzene, toluene and o-xylene. Benzene is the distillate, o-xylene the bottoms, and toluene leaves
+as a vapour below the feed:
+
+.. code-block:: modelica
+
+   import data = Simulator.Files.ChemsepDatabase;
+   parameter data.Benzene benz;
+   parameter data.Toluene tol;
+   parameter data.Oxylene xyl;
+   parameter Integer Nc = 3;
+   parameter data.GeneralProperties C[Nc] = {benz, tol, xyl};
+   MS S1(Nc = Nc, C = C, IsFeed = true,
+     P_feed = 101325, T_feed = 298.15,
+     F_feed = 100, z_feed = {0.33, 0.34, 0.33});
+   MS S2(Nc = Nc, C = C);
+   MS S3(Nc = Nc, C = C);
+   MS S4(Nc = Nc, C = C);
+   DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8},
+     Nout = 1, OutT_s = {13},
+     OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour});
+   equation
+     connect(S1.Out, B1.In_s[1]);
+     connect(B1.Dist, S2.In);
+     connect(B1.Bot, S3.In);
+     connect(B1.Out_s[1], S4.In);
+     B1.condenser.P = 101325;
+     B1.reboiler.P = 101325;
+     B1.RR = 4;
+     S3.F_p[1] = 34;
+     S4.F_p[1] = 33;
+
+The results are:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Result
+     - Distillate ``S2``
+     - Side draw ``S4``
+     - Bottoms ``S3``
+   * - Molar flow ``F_p[1]``
+     - 33.00 mol/s
+     - 33.00 mol/s
+     - 34.00 mol/s
+   * - Mole fraction of benzene ``x_pc[1, 1]``
+     - 0.974
+     - 0.026
+     - 0.000
+   * - Mole fraction of toluene ``x_pc[1, 2]``
+     - 0.026
+     - 0.892
+     - 0.110
+   * - Mole fraction of o-xylene ``x_pc[1, 3]``
+     - 0.000
+     - 0.083
+     - 0.890
+   * - Temperature ``T``
+     - 353.8 K
+     - 387.6 K
+     - 411.9 K
+
+A side draw is usually less pure than the product of a second column: above the feed it contains light components, and below it heavy
+ones. Below the feed, a vapour draw is purer than a liquid draw from the same stage, because the heavy components prefer the liquid.
+Above the feed, a liquid draw is purer.
+
+The flow to the next stage, ``tray[i-1].Fliq_s[2]`` or ``tray[i-1].Fvap_s[2]``, does not include the side draw. If more is drawn than
+the stage has, this flow becomes negative and the simulation stops with a message. A higher reflux ratio then helps.
+
+The library contains this case as ``Simulator.Examples.Distillation.DistillationSimulation_Ex6``.
 
 If the column does not solve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -500,6 +598,9 @@ do not change the result.
    * - ``DFguess``
      - Distillate flow divided by the feed flow
      - 0.5
+   * - ``SFguess_s``
+     - Flow of each side draw divided by the feed flow
+     - 0.1 for each
 
 - If the column is not at atmospheric pressure, always set ``Pg`` to about its pressure.
 - If you specify a mole fraction, set ``RRguess`` and ``DFguess`` near the expected values.

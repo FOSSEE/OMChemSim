@@ -36,7 +36,7 @@ package ColumnInputChecks "Checks for the columns' input: specifications that mu
     extends Simulator.Examples.Distillation.DistillationSimulation_Ex1(B1(Nt = 2, InT_s = {2}));
   end TwoStages;
 
-  model SideDraw "Side draw, which the column does not have: must be rejected"
+  model SideDraw "Side draw without a stage: must be rejected"
     extends Simulator.Examples.Distillation.DistillationSimulation_Ex1(B1(Nout = 1));
   end SideDraw;
 

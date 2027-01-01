@@ -27,8 +27,7 @@ within Simulator.UnitOperations.DistillationColumn;
     Real Hvapout_c[Nc](each unit = "kJ/kmol",each start=Hvapg) "Outlet components vapor molar enthalpy";
     Real Hliqout_c[Nc](each unit = "kJ/kmol",each start=Hliqg) "Outlet components liquid molar enthalpy";
     
-    String OutType(start = "Null");
-    //L or V
+    parameter Integer SideDraw = 0 "Side draw, set by the column: 0 none, 1 liquid, 2 vapour" annotation(Evaluate = true);
     replaceable Simulator.Files.Interfaces.matConn In(Nc = Nc) if Bin annotation(
       Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     replaceable Simulator.Files.Interfaces.matConn In_Dmy(Nc = Nc, P = 0, T = 0, F = 0, x_pc = zeros(3, Nc), H = 0, S = 0, xvap = 0) if not Bin annotation(
@@ -59,8 +58,6 @@ within Simulator.UnitOperations.DistillationColumn;
     Fin = Feed.F;
     
     Out.P = P;
-    Out.T = T;
-    Out.F = Fout;
     Out.H = Hout;
     In_Liq.F = Fliq_s[1];
     In_Liq.H = Hliq_s[1];
@@ -110,16 +107,28 @@ within Simulator.UnitOperations.DistillationColumn;
     Hliq_s[2] = sum(xliq_sc[2, :] .* Hliqout_c[:]) + Hres_p[2];
     Hvap_s[2] = sum(xvap_sc[2, :] .* Hvapout_c[:]) + Hres_p[3];
 //sidedraw calculation
-    if OutType == "L" then
-      xout_c[:] = xliq_sc[2, :];
-    elseif OutType == "V" then
-      xout_c[:] = xvap_sc[2, :];
-    else
+//The product stream calculates the enthalpy Hout from T, P and the composition, as for the distillate and the bottoms.
+//KeepStart: with a plain Out.T = T the start values of the product stream would replace those of the column
+    if SideDraw == 0 then
       xout_c[:] = zeros(Nc);
+      Fout = 0;
+      Hout = 0;
+      Out.T = T;
+      Out.F = Fout;
+      Out.S = 0;
+      Out.xvap = 0;
+      Out.x_pc = zeros(3, Nc);
+    else
+      xout_c[:] = if SideDraw == 1 then xliq_sc[2, :] else xvap_sc[2, :];
+      Out.T = Simulator.GuessModels.KeepStart(T);
+      Out.F = Simulator.GuessModels.KeepStart(Fout);
+      for i in 1:Nc loop
+        Out.x_pc[1, i] = Simulator.GuessModels.KeepStart(xout_c[i]);
+      end for;
     end if;
     annotation(
       Diagram(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       Icon(coordinateSystem(extent = {{-100, -40}, {100, 40}})),
       __OpenModelica_commandLineOptions = "",
-      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.DistillationColumn.DistCol\">distillation column</a>. One equilibrium stage between the condenser and the reboiler.</p><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p><code>Bin = true</code>: the stage has a feed. The column sets the heat removed <b>Q</b> and the side draw <code>Out</code> of every tray to 0, because it does not offer them yet.</p></body></html>"));
+      Documentation(info = "<html><head></head><body><p>Part of the <a href=\"modelica://Simulator.UnitOperations.DistillationColumn.DistCol\">distillation column</a>. One equilibrium stage between the condenser and the reboiler.</p><p>The model contains the material balance of each component, the equilibrium between liquid and vapour, and the energy balance. The pressure is given by the column.</p><p><code>Bin = true</code>: the stage has a feed. The column sets the heat removed <b>Q</b> of every tray to 0, because it does not offer heat loads yet.</p><p><code>SideDraw</code> tells whether a part of the liquid (1) or of the vapour (2) leaves as the product <code>Out</code>. Its flow is <code>Fout</code>. The flows to the neighbouring stages, <code>Fliq_s[2]</code> and <code>Fvap_s[2]</code>, do not include it.</p></body></html>"));
   end DistTray;

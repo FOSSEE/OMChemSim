@@ -1,15 +1,41 @@
 name: Regression tests
 
+# Pushes and pull requests that only change documentation do not run the suite.
 on:
   push:
     branches: [master, main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+      - "LICENSE"
+      - ".readthedocs.yaml"
+      - ".github/workflows/docs.yml"
   pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+      - "LICENSE"
+      - ".readthedocs.yaml"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
+# A new push cancels the run of the previous push to the same branch or pull
+# request. Runs started by hand are in a group of their own.
+concurrency:
+  group: regression-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  regression:
+  # The suite, shared between four machines.
+  # To change the number of parts, edit "part" here and PARTS in the next job.
+  tests:
+    name: part ${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
 
@@ -28,9 +54,15 @@ jobs:
 
       - name: Run regression suite
         shell: bash -el {0}
+        env:
+          # Compile the generated C code without optimisation (default: -Os).
+          # Compiling takes most of the time; the simulations themselves are short.
+          MAKEFLAGS: OMC_CFLAGS_OPTIMIZATION=-O0
         run: |
           export OPENMODELICALIBRARY="$CONDA_PREFIX/lib/omlibrary"
+          omc --version > omc-version.txt
           python Tests/regression/regression.py \
+            --shard ${{ matrix.part }}/${{ strategy.job-total }} \
             --jobs 4 \
             --strict-xpass \
             --report regression-report.md \
@@ -44,33 +76,57 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: regression-report
+          name: regression-part-${{ matrix.part }}
           path: |
             regression-report.md
             regression-junit.xml
+            omc-version.txt
             Tests/regression/_build/**/omc.log
 
+  # Overall result: fails if any part failed, and makes the badge data from all
+  # parts together.
+  regression:
+    needs: tests
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      PARTS: 4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: regression-part-*
+          path: parts
+
       - name: Make badge data
-        if: always()
-        shell: bash -el {0}
         run: |
-          python Tests/regression/badges.py \
-            --junit regression-junit.xml \
-            --omc-version "$(omc --version 2>/dev/null)" \
+          junit=()
+          for k in $(seq "$PARTS"); do junit+=("parts/regression-part-$k/regression-junit.xml"); done
+          python3 Tests/regression/badges.py \
+            --junit "${junit[@]}" \
+            --omc-version "$(cat parts/*/omc-version.txt 2>/dev/null | head -n 1)" \
             --out badges
 
       - name: Upload badge data
-        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: badges
           path: badges/*.json
 
+      - name: Check that all parts passed
+        env:
+          RESULT: ${{ needs.tests.result }}
+        run: |
+          echo "Parts: $RESULT"
+          test "$RESULT" = success
+
   # Publishes the badge data of the default branch to the "badges" branch,
-  # which the README badges read through shields.io. Pull requests never do.
+  # which the README badges read through shields.io. Pull requests and cancelled
+  # runs never do.
   publish-badges:
     needs: regression
-    if: always() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

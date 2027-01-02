@@ -13,6 +13,9 @@ Pressure Changers
    * - `Valve`_
      - ``Valve``
      - Reduces the pressure of any stream, without power
+   * - `Orifice Plate`_
+     - ``OrificePlate``
+     - Measures the flow with a pressure difference
    * - `Centrifugal Pump`_
      - ``CentrifugalPump``
      - Raises the pressure of a liquid
@@ -23,8 +26,9 @@ Pressure Changers
      - ``AdiabaticExpander``
      - Generates power by expanding a gas
 
-All of them are in ``Simulator.UnitOperations``. For each one, a single value at the outlet is given, and the model calculates
-the others. The energy stream of the pump, compressor and expander only shows the power, and can be left out.
+All of them are in ``Simulator.UnitOperations``. For the valve, pump, compressor and expander, a
+single value at the outlet is given, and the model calculates the others. The pressure drop of the orifice plate follows from the
+flow. The energy stream of the pump, compressor and expander only shows the power, and can be left out.
 
 Valve
 -----
@@ -165,6 +169,161 @@ The outlet is then at 352.95 K with a vapour fraction of 0.312.
 
 Another example, ``Simulator.Examples.Valve.LPGLetdown``, reduces the pressure of liquefied petroleum gas with the
 Soave-Redlich-Kwong package.
+
+Orifice Plate
+-------------
+
+An **Orifice Plate** is a plate with a round hole in a pipe. It is used to measure the flow: the pressure difference between two taps,
+one on each side of the plate, depends on the flow. The model calculates this pressure difference from the flow, or the flow from a
+measured pressure difference:
+
+.. math::
+
+   \Delta P_\mathrm{tap} = \frac{1 - \beta^4}{2 \rho} \left( \frac{4 \, F_m}{\pi \, d^2 \, C_d} \right)^2
+   \qquad \beta = \frac{d}{D}
+
+with the mass flow :math:`F_m`, the density :math:`\rho` at the inlet, and the diameters :math:`d` of the orifice and :math:`D` of the
+pipe. The discharge coefficient :math:`C_d` comes from the Reader-Harris/Gallagher equation of ISO 5167-2.
+
+Behind the plate, a part of the pressure is recovered. The pressure drop of the stream, ``Pdel``, is therefore smaller than the
+pressure difference between the taps, ``Pdel_tap``. The enthalpy does not change.
+
+It has two material streams: feed ``In`` and outlet ``Out``.
+
+Enter in the tab ``Orifice Specifications``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Parameter
+     - Description
+   * - ``Dpipe``
+     - Inside diameter of the pipe, m
+   * - ``Dori``
+     - Diameter of the orifice, m
+   * - ``Taps``
+     - Position of the pressure taps: ``Corner`` (at the plate), ``Flange`` (25.4 mm before and behind it, default) or ``Radius`` (one
+       pipe diameter before and half a diameter behind it)
+   * - ``CorrFactor``
+     - Correction factor of the discharge coefficient, for example from a calibration (default 1)
+   * - ``Zvap``
+     - Compressibility factor of a vapour at the inlet (default 1, ideal gas). A liquid does not need it
+
+.. note::
+
+   - The equation is valid for an orifice of at least 12.5 mm, a pipe of 50 to 1000 mm, a diameter ratio of 0.1 to 0.75 and a Reynolds
+     number of at least 5000. Outside this range, a warning appears.
+   - The expansion of a vapour is not calculated. A warning appears if the pressure difference is more than 5 % of the inlet pressure.
+
+Simulating an Orifice Plate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Problem statement:
+
+- **Component:** water
+- **Property package:** Raoult's law
+- **Feed:** 2500 mol/s (45 kg/s) at 298.15 K and 500000 Pa
+- **Orifice plate:** orifice of 0.1 m in a pipe of 0.2 m, corner taps
+
+1. Create a package named ``Orifice``. In it, create a model named ``MS`` that combines the material stream with the property
+   package:
+
+   .. code-block:: modelica
+
+      model MS
+        extends Simulator.Streams.MaterialStream;
+        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+      end MS;
+
+2. Create another model named ``OrificeFromDialog`` in this package, and select the component in the text view:
+
+   .. code-block:: modelica
+
+      import data = Simulator.Files.ChemsepDatabase;
+      parameter data.Water wat;
+      parameter Integer Nc = 1;
+      parameter data.GeneralProperties C[Nc] = {wat};
+
+3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
+   ``OrificePlate`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+
+   .. image:: ../images/orifice-connected.png
+      :alt: Orifice plate connected to its streams
+
+4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2``.
+
+   OMEdit can show the field of ``C`` empty although it is given. Check in the text view that ``C = C`` is there, and add it
+   there if it is missing.
+
+5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 500000,
+   ``T_feed`` = 298.15, ``F_feed`` = 2500 and ``z_feed`` = {1}.
+
+6. Double click on ``B1``. In the tab ``Orifice Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Dpipe`` = 0.2 and
+   ``Dori`` = 0.1, and select ``Corner`` in ``Taps``:
+
+   .. image:: ../images/orifice-par.png
+      :alt: Tab Orifice Specifications in the parameter dialog of the orifice plate
+      :width: 600px
+
+7. Check the text view. Apart from the annotations and a package name in front of ``MS``, it should
+   contain:
+
+   .. code-block:: modelica
+
+      MS S1(Nc = Nc, C = C, IsFeed = true,
+        T_feed = 298.15, P_feed = 500000,
+        F_feed = 2500, z_feed = {1});
+      MS S2(Nc = Nc, C = C);
+      Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C,
+        Dpipe = 0.2, Dori = 0.1,
+        Taps = Simulator.Types.OrificeTaps.Corner);
+      equation
+        connect(S1.Out, B1.In);
+        connect(B1.Out, S2.In);
+
+8. Click on **Simulate**. The results in the **Plotting** perspective should be:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 20 30
+
+      * - Result
+        - Variable
+        - Value
+      * - Pressure difference between the taps
+        - ``B1.Pdel_tap``
+        - 42285 Pa
+      * - Pressure drop of the stream
+        - ``B1.Pdel``
+        - 30980 Pa
+      * - Discharge coefficient
+        - ``B1.Cd``
+        - 0.6049
+      * - Outlet pressure
+        - ``S2.P``
+        - 469020 Pa
+
+This example is ``Simulator.Examples.OrificePlate.OrificeFromDialog`` in the library.
+
+Flow from a measured pressure difference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Leave ``IsFeed`` of the feed unticked and do not give its flow. Give the measured pressure difference instead. The example
+``Simulator.Examples.OrificePlate.FlowFromPressureDifference`` does this for the same orifice with flange taps:
+
+.. code-block:: modelica
+
+   equation
+     S1.P = 500000;
+     S1.T = 298.15;
+     S1.x_pc[1, :] = {1};
+     B1.Pdel_tap = 40000;
+
+The flow ``S1.F_p[1]`` is then 2429.1 mol/s (43.76 kg/s).
+
+Another example, ``Simulator.Examples.OrificePlate.NaturalGas``, calculates the pressure difference of natural gas at 20 bar with the
+Peng-Robinson package.
 
 Centrifugal Pump
 ----------------

@@ -52,6 +52,7 @@ package Flash "Example of Simulating a Flash Separator"
     S1.x_pc[1, :] = {0.5, 0.5};
     S1.F_p[1] = 100;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Flash example where all the components are defined, material stream &amp; flash column specifications are declared, model instances are connected.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;368 K</div><div><br></div><b>Flash Column Specifications:</b>&nbsp;Flash Operated at feed temperature and pressure</div></div></body></html>"));
   end FlashSimulation;
 
@@ -100,6 +101,7 @@ package Flash "Example of Simulating a Flash Separator"
     S1.x_pc[1, :] = {0.70, 0.10, 0.07, 0.05, 0.04, 0.04};
     S1.F_p[1] = 100;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Natural gas separator</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Ethane, Propane, n-Butane, n-Pentane, n-Hexane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.70, 0.10, 0.07, 0.05, 0.04, 0.04</div><div><b>Pressure:</b>&nbsp;50 bar</div><div><b>Temperature:</b>&nbsp;260 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;flash at the feed temperature and pressure</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">At 50 bar the gas is far from ideal, so Raoult's law cannot be used. With Peng-Robinson, 68% of the feed leaves as gas (about 89% methane) and the condensate carries most of the pentane and hexane. The feed's bubble pressure at 260 K is about 119 bar.</div></body></html>"));
   end NaturalGasSeparator;
 
@@ -146,6 +148,7 @@ package Flash "Example of Simulating a Flash Separator"
     S1.x_pc[1, :] = {0.6, 0.1, 0.1, 0.2};
     S1.F_p[1] = 100;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Hydrogen separator</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Hydrogen, Methane, Propane, n-Hexane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Lee-Kesler-Pl&ouml;cker</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.6, 0.1, 0.1, 0.2</div><div><b>Pressure:</b>&nbsp;50 bar</div><div><b>Temperature:</b>&nbsp;320 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;flash at the feed temperature and pressure</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The kind of separator that follows a hydrotreater. Lee-Kesler-Pl&ouml;cker treats hydrogen with its quantum-corrected critical constants and uses the Pl&ouml;cker interaction parameters for hydrogen with the hydrocarbons. About 74% of the feed leaves as gas with 80% hydrogen; the liquid still dissolves about 2.6% hydrogen.</div></body></html>"));
   end HydrogenSeparator;
 
@@ -191,6 +194,7 @@ package Flash "Example of Simulating a Flash Separator"
     S1.x_pc[1, :] = {0.3, 0.3, 0.4};
     S1.F_p[1] = 100;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Acetone/methanol/water flash</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Acetone, Methanol, Water</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;UNIQUAC</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.3, 0.3, 0.4</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;340 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;flash at the feed temperature and pressure</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Acetone has an activity coefficient of about 2.2 in this liquid, so its volatility is far higher than Raoult's law predicts. About 46% of the feed vaporises; the vapour is 47% acetone and the liquid 58% water.</div></body></html>"));
   end AcetoneMethanolWaterFlash;
 

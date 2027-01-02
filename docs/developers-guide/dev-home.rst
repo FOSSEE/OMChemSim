@@ -179,7 +179,9 @@ To add your unit to the library:
 2. Give every parameter a description, a unit and a place in the dialog (``Dialog`` with ``tab`` and ``group``).
 3. Reject input that makes no sense with an ``assert``. Its message should name the unit, the wrong value and what to do instead.
 4. Describe the unit in its ``Documentation`` annotation.
-5. Add an example to ``OMChemSim/Examples``, and a test for it (see below).
+5. Add an example to ``OMChemSim/Examples``, and a test for it (see below). Give the example the annotation
+   ``experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5)``. OpenModelica's library tests run only models that
+   have an ``experiment`` annotation.
 6. Add the unit to the :doc:`User Guide <../user-guide/unit-ops>`.
 
 If your unit needs properties of a mixture inside it, look at ``Flash`` or ``AdiabaticCompressor``. They extend

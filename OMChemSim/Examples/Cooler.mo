@@ -40,6 +40,7 @@ package Cooler "Example of Simulating a Cooler"
     S1.F_p[1] = 100;
     B1.Q = 200000;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Cooler example where all the components are defined, material stream &amp; cooler specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://OMChemSim.UnitOperations.Cooler\" style=\"font-size: 12px;\">Cooler</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;353 K</div><div><br></div><b>Cooler Specification:</b>&nbsp;Heat removed: 2000000 W</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Efficiency: 100%</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;Pressure Drop: 0 Pa</div></body></html>"));
       end CoolerSimulation;
 
@@ -67,6 +68,7 @@ package Cooler "Example of Simulating a Cooler"
     connect(B1.En, E1.In) annotation(
       Line(points = {{10, -10}, {10, -40}, {60, -40}}, color = {255, 0, 0}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://OMChemSim.UnitOperations.Cooler\">Cooler</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> methanol, ethanol, water (Raoult's law)<br><b>Feed:</b> 100 mol/s at 400 K and 101325 Pa (vapour), mole fractions 0.33, 0.33, 0.34<br><b>Cooler:</b> no pressure drop, efficiency 1, <code>Spec = VapourFraction</code>, <code>xvapout_spec = 0</code> (bubble point)</p>
 <p><b>Result:</b> outlet temperature 350.8 K, heat removed 4.108 MW.</p>
@@ -110,6 +112,7 @@ package Cooler "Example of Simulating a Cooler"
     S1.F_p[1] = 100;
     B1.Tout = 400;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Heavy gas cooler</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Propane, n-Decane, n-Hexadecane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson (1978)</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.5, 0.3, 0.1, 0.1</div><div><b>Pressure:</b>&nbsp;20 bar</div><div><b>Temperature:</b>&nbsp;600 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;outlet temperature 400 K, no pressure drop</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">n-Hexadecane has an acentric factor above 0.491, where the 1978 alpha function of Peng-Robinson differs from the 1976 one. Cooling to 400 K condenses about 24% of the stream and removes about 4.0 MW.</div></body></html>"));
   end HeavyGasCooler;
 

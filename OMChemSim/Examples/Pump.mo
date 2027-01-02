@@ -45,6 +45,7 @@ package Pump "Example of Simulating a Centrifugal Pump"
     S1.T = 300;
     B1.Pdel = 101325;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Pump example where all the components are defined, material stream &amp; pump specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://OMChemSim.UnitOperations.CentrifugalPump\" style=\"font-size: 12px;\">CentrifugalPump</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;300 K</div></div><div><br></div><div><br></div><b>Pump Specification:</b>&nbsp;Pressure Increase: 101325 Pa</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">			</span>&nbsp; &nbsp; &nbsp; &nbsp;Efficiency: 75%</div></div></body></html>"));
       end PumpSimulation;
 
@@ -71,6 +72,7 @@ package Pump "Example of Simulating a Centrifugal Pump"
     connect(E1.Out, B1.En) annotation(
       Line(points = {{-40, -40}, {0, -40}, {0, -10}}, color = {255, 0, 0}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://OMChemSim.UnitOperations.CentrifugalPump\">CentrifugalPump</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> benzene, toluene (Raoult's law)<br><b>Feed:</b> 100 mol/s at 300 K and 101325 Pa (liquid), mole fractions 0.5, 0.5<br><b>Pump:</b> efficiency 0.75, <code>Spec = OutletPressure</code>, <code>Pout_spec = 1000000</code> Pa</p>
 <p><b>Result:</b> power 11.8 kW, outlet temperature 300.8 K.</p>

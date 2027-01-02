@@ -65,6 +65,7 @@ package ShortcutColumn "Example of Simulating a Shortcut Column"
   B1.x_pc[3, B1.HKey] = 0.01;
   B1.RR = 2;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the ShortcutColumn example where all the components are defined, material stream &amp; shortcut column specifications are declared, model instances are connected.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;370 K</div><div><br></div><b>Shortcut Column Specifications:</b> benzene mole fraction at bottoms: 0.01</div><div><span class=\"Apple-tab-span\" style=\"white-space:pre\">						</span>&nbsp; toluene mole fraction at distillate: 0.01</div><div><span class=\"Apple-tab-span\" style=\"white-space:pre\">						</span>&nbsp; Column pressure: 101325 Pa</div><div><span class=\"Apple-tab-span\" style=\"white-space:pre\">						</span>&nbsp;&nbsp;Reflux ratio: 2</div></div></body></html>"));
   end ShortcutSimulation;
 
@@ -137,6 +138,7 @@ package ShortcutColumn "Example of Simulating a Shortcut Column"
   B1.x_pc[3, B1.HKey] = 0.02;
   B1.RR = 2;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Shortcut calculation of a methanol/water column with the Wilson activity coefficient model</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methanol, Water</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Wilson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Feed:</b>&nbsp;100 mol/s with 40% methanol, 345 K, 101325 Pa</div><div style=\"font-size: 12px;\"><b>Column:</b>&nbsp;total condenser, 101325 Pa, reflux ratio 2, 2% water in the distillate and 2% methanol in the bottoms</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The minimum number of stages is 5.5, the minimum reflux ratio 0.74 and the number of stages 8.1. The condenser is at 338.0 K and the reboiler at 369.3 K. The column uses the package in three places (feed, condenser, reboiler), so its State model is redeclared with it: see ShortcutWilson.</div></body></html>"));
   end MethanolWater_Wilson;
   annotation(

@@ -34,6 +34,7 @@ package Valve "Example of Simulating a Valve"
   S1.T = 372;
   S1.F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Valve example where all the components are defined, material stream &amp; valve specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://OMChemSim.UnitOperations.Valve\" style=\"font-size: 12px;\">Valve</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div><b>Pressure:</b>&nbsp;202650 Pa</div><div><b>Temperature:</b>&nbsp;372 K</div><div><br></div><b>Valve Specification:</b>&nbsp;Pressure Drop: 101325 Pa</div><div style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;</div></body></html>"));
       end ValveSimulation;
 
@@ -57,6 +58,7 @@ package Valve "Example of Simulating a Valve"
     connect(B1.Out, S2.In) annotation(
       Line(points = {{14, 0}, {60, 0}}, color = {0, 70, 70}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet pressure of the <a href=\"modelica://OMChemSim.UnitOperations.Valve\">Valve</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> methanol, ethanol, water (Raoult's law)<br><b>Feed:</b> 100 mol/s at 365 K and 202650 Pa (liquid), mole fractions 0.33, 0.33, 0.34<br><b>Valve:</b> <code>Spec = OutletPressure</code>, <code>Pout_spec = 101325</code> Pa</p>
 <p><b>Result:</b> 4.5 % of the liquid evaporates and the stream cools to 351.1 K.</p>
@@ -95,6 +97,7 @@ package Valve "Example of Simulating a Valve"
     S1.F_p[1] = 100;
     B1.Pout = 300000;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>LPG letdown</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Propane, Isobutane, n-Butane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Soave-Redlich-Kwong</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.6, 0.15, 0.25</div><div><b>Pressure:</b>&nbsp;20 bar</div><div><b>Temperature:</b>&nbsp;300 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;outlet pressure 3 bar (isenthalpic)</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The subcooled liquid flashes across the valve: about 20% vaporises and the stream cools to about 272 K (auto-refrigeration).</div></body></html>"));
   end LPGLetdown;
 

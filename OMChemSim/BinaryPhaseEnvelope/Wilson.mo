@@ -49,6 +49,7 @@ package Wilson "Binary phase envelopes (Txy, Pxy) with the Wilson activity coeff
       Tdew[i] = points[i].T;
     end for;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of ethanol and water at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>C</code>.</p></body></html>"));
   end Txy;
 
@@ -81,6 +82,7 @@ package Wilson "Binary phase envelopes (Txy, Pxy) with the Wilson activity coeff
       Pdew[i] = points[i].P;
     end for;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of ethanol and water at constant temperature, 350 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>C</code>.</p></body></html>"));
   end Pxy;
   annotation(

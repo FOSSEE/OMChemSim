@@ -15,6 +15,7 @@ class Version_2_2 "Version 2.2.0 (in development)"
     <ul>
     <li><b>Examples</b>: every example has simulation settings (<code>experiment</code> annotation). The examples are steady state, so their results are stored at three points in time instead of about 500.</li>
     <li><b>Help pages</b>: broken links to the examples of the conversion reactor, the mixer and the shortcut column are corrected.</li>
+    <li><b>Compounds</b>: wrong ChemSep values are corrected for trifluoromethane (R23: vapour pressure), 1,1,1,3,3,3-hexafluoropropane (R236fa: acentric factor and boiling point), pentadecanal, heptadecanal and nonadecanal (vapour pressure and liquid density). Results with these compounds change.</li>
     </ul>
     </html>"));
 

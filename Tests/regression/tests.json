@@ -2716,6 +2716,13 @@
    ]
   },
   {
+   "name": "CompoundChecks.CorrectedValues",
+   "model": "CompoundChecks.CorrectedValues",
+   "files": [
+    "Tests/regression/models/CompoundChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

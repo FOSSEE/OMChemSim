@@ -4,10 +4,8 @@ model CentrifugalPump "Model of a centrifugal pump to provide energy to liquid s
   //===========================================================================
   //Header files and Parameters
   extends OMChemSim.Files.Icons.CentrifugalPump;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Pump Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Pump Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real Eff(unit = "1") "Efficiency" annotation(
     Dialog(tab = "Pump Specifications", group = "Calculation Parameters"));
   parameter OMChemSim.Types.PressureChangerSpec Spec = OMChemSim.Types.PressureChangerSpec.Equation "Which value is given; the others are calculated" annotation(

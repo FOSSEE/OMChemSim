@@ -2,8 +2,8 @@ within OMChemSim.UnitOperations.AbsorptionColumn;
 
 model AbsTray "Model of a tray used in absorption column"
     import OMChemSim.Files.*;
-    parameter Integer Nc;
-    parameter ChemsepDatabase.GeneralProperties C[Nc];
+    parameter Integer Nc(start = 2) "Number of components";
+    parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
 //The solver iterates on the deviations of the tray from an approximate profile, which AbsCol calculates from its feeds.
 //They start at "no deviation", so the guesses on the tab Initialization hardly matter.
     input Real Prof[3 + 2 * Nc] "Approximate state of the tray: row of OMChemSim.GuessModels.AbsorberProfile";

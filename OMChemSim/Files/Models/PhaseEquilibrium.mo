@@ -8,8 +8,8 @@ partial model PhaseEquilibrium "Variables shared with the thermodynamic package,
   //so with the package first all the start values (the initial guesses) are lost.
   //Start values depend on the model, so they are given in its extends clause, e.g.
   //  extends OMChemSim.Files.Models.PhaseEquilibrium(T(start = Tg), P(start = Pg), Pbubl(start = Pmin), Pdew(start = Pmax));
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   //Thermodynamic package variables
   Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
   Real gma_c[Nc], gmabubl_c[Nc](each start = 1), gmadew_c[Nc](each start = 1);

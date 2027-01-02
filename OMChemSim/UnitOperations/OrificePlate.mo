@@ -2,10 +2,8 @@ within OMChemSim.UnitOperations;
 
 model OrificePlate "Model of an orifice plate to calculate the pressure drop, or the flow from the measured pressure difference"
   extends OMChemSim.Files.Icons.OrificePlate;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Orifice Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Orifice Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real Dpipe(unit = "m") = 0 "Inside diameter of the pipe" annotation(
     Dialog(tab = "Orifice Specifications", group = "Geometry"));
   parameter Real Dori(unit = "m") = 0 "Diameter of the orifice" annotation(

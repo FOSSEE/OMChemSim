@@ -4,8 +4,8 @@ model UNIQUAC "UNIQUAC activity coefficient property package"
   //  Modified Raoult's law, K_i = gamma_i Psat_i / P, with gamma from the UNIQUAC equation
   //  and an ideal vapour. One liquid phase only.
   import OMChemSim.Files.ThermodynamicFunctions.*;
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real a[Nc, Nc] = OMChemSim.Files.ThermodynamicFunctions.BIPUNIQUAC(Nc, C.CAS) "Interaction parameters a_ij (cal/mol)";
   parameter Real R[Nc] = C.UniquacR "Deprecated, removed in version 3.0: use R_c" annotation(
     Dialog(tab = "Deprecated", group = "Removed in version 3.0"));

@@ -3,10 +3,8 @@ within OMChemSim.UnitOperations;
 model Mixer "Model of a mixer to mix multiple material streams"
   extends OMChemSim.Files.Icons.Mixer;
   import OMChemSim.Files.*;
-  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Mixer Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Mixer Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Integer NI = 6 "Number of inlet streams" annotation(
     Dialog(tab = "Mixer Specifications", group = "Calculation Parameters"));
   

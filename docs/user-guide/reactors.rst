@@ -153,8 +153,8 @@ Problem statement:
 6. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 300, ``F_feed`` = 100 and ``z_feed`` = {0, 0, 0.4, 0.6}.
 
-7. Double click on ``B1``. In the tab ``Reactor Specifications``, enter ``Nc`` and ``C`` as for the streams, and leave
-   ``OperatingMode`` at ``Isothermal``:
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Reactor Specifications``, leave ``OperatingMode`` at ``Isothermal``:
 
    .. image:: ../images/cr-par.png
       :alt: Tab Reactor Specifications in the parameter dialog of the conversion reactor
@@ -295,8 +295,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 366.5, ``F_feed`` = 27.7778 and ``z_feed`` = {0.667, 0.333, 0}.
 
-6. Double click on ``B1``. In the tab ``Reactor Specifications``, enter ``Nc`` and ``C`` as for the streams, and leave
-   ``OperatingMode`` at ``Isothermal``:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Reactor Specifications``, leave ``OperatingMode`` at ``Isothermal``:
 
    .. image:: ../images/eq-par.png
       :alt: Tab Reactor Specifications in the parameter dialog of the equilibrium reactor
@@ -461,8 +461,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 360, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5, 0, 0}.
 
-6. Double click on ``B1``. In the tab ``Reactor Specifications``, enter ``Nc`` and ``C`` as for the streams, choose
-   ``OutletTemperature`` in ``OperatingMode``, and enter ``Tdef`` = 360 and ``V`` = 10:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Reactor Specifications``, choose ``OutletTemperature`` in ``OperatingMode``, and enter ``Tdef`` = 360 and ``V`` = 10:
 
    .. image:: ../images/cstr-par.png
       :alt: Tab Reactor Specifications in the parameter dialog of the CSTR
@@ -591,7 +591,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 100000,
    ``T_feed`` = 360, ``F_feed`` = 100 and ``z_feed`` = {0.2, 0.8, 0}.
 
-6. Double click on ``B1``. In the tab ``Reactor Specifications``, enter ``Nc`` and ``C`` as for the streams, and ``Pdel`` = 90.56:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Reactor Specifications``, enter ``Pdel`` = 90.56:
 
    .. image:: ../images/pfr-par.png
       :alt: Tab Reactor Specifications in the parameter dialog of the PFR

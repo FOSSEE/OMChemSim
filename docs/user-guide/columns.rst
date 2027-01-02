@@ -367,8 +367,8 @@ Problem statement:
 7. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 298.15, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-8. Double click on ``B1``. In the tab ``Column Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Nt`` = 4, ``Ni`` = 1 and
-   ``InT_s`` = {3}, and choose ``Partial`` in ``CondType``:
+8. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Column Specifications``, enter ``Nt`` = 4, ``Ni`` = 1 and ``InT_s`` = {3}, and choose ``Partial`` in ``CondType``:
 
    .. image:: ../images/dist-par.png
       :alt: Tab Column Specifications in the parameter dialog of the distillation column
@@ -722,7 +722,8 @@ Problem statement:
         - {0, 0, 1}
         - {0.5, 0.5, 0}
 
-7. Double click on ``B1``. In the tab ``Column Specifications``, enter ``Nc`` and ``C`` as for the streams, and ``Nt`` = 10:
+7. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Column Specifications``, enter ``Nt`` = 10:
 
    .. image:: ../images/abs-par.png
       :alt: Tab Column Specifications in the parameter dialog of the absorption column

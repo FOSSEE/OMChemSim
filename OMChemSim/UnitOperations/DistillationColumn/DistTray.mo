@@ -2,8 +2,8 @@ within OMChemSim.UnitOperations.DistillationColumn;
 
   model DistTray "Model of a tray used in distillation column"
     import OMChemSim.Files.*;
-    parameter ChemsepDatabase.GeneralProperties C[Nc];
-    parameter Integer Nc "Number of components";
+    parameter Integer Nc(start = 2) "Number of components";
+    parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
     parameter Boolean Bin = true;
     parameter Boolean UseStartProfile = false "true: start from StartProfile, false: from the guesses of InitialGuess" annotation(Evaluate = true);
     parameter Real StartProfile[3, 3 + 2 * Nc] = zeros(3, 3 + 2 * Nc) "Start values of the stage above, this stage and the stage below: rows of OMChemSim.GuessModels.ColumnProfile";

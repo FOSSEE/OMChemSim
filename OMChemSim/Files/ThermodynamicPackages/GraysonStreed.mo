@@ -14,8 +14,8 @@ model GraysonStreed "Grayson-Streed (Chao-Seader) property package"
   import OMChemSim.Files.ThermodynamicFunctions.*;
   import OMChemSim.Files.ThermodynamicFunctions.LeeKesler.{departureLK, heatCapacityLK};
   import OMChemSim.Files.ThermodynamicFunctions.GraysonStreed.{activity, flash, upperBoundary, dewPoint};
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real W_c[Nc] = C.ChaoSeadAF "Acentric factor for the Chao-Seader correlation (ChemSep)";
   parameter Real SP_c[Nc] = C.ChaoSeadSP "Solubility parameter in (J/m3)^0.5 (ChemSep)";
   parameter Real V_c[Nc](each unit = "cm3/mol") = C.ChaoSeadLV * 1000 "Liquid molar volume (ChemSep, converted from m3/kmol)";

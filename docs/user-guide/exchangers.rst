@@ -129,8 +129,9 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 202650,
    ``T_feed`` = 320, ``F_feed`` = 100 and ``z_feed`` = {0.33, 0.33, 0.34}.
 
-6. Double click on ``B1``. In the tab ``Heater Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Pdel`` = 101325 and
-   ``Eff`` = 1. Select ``VapourFraction`` in ``Spec`` and enter ``xvapout_spec`` = 0.4:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Heater Specifications``, enter ``Pdel`` = 101325 and ``Eff`` = 1. Select ``VapourFraction`` in ``Spec`` and enter
+   ``xvapout_spec`` = 0.4:
 
    .. image:: ../images/heater-par.png
       :alt: Tab Heater Specifications in the parameter dialog of the heater
@@ -275,8 +276,9 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 400, ``F_feed`` = 100 and ``z_feed`` = {0.33, 0.33, 0.34}.
 
-6. Double click on ``B1``. In the tab ``Cooler Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Pdel`` = 0 and
-   ``Eff`` = 1. Select ``VapourFraction`` in ``Spec`` and enter ``xvapout_spec`` = 0:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Cooler Specifications``, enter ``Pdel`` = 0 and ``Eff`` = 1. Select ``VapourFraction`` in ``Spec`` and enter
+   ``xvapout_spec`` = 0:
 
    .. image:: ../images/cooler-par.png
       :alt: Tab Cooler Specifications in the parameter dialog of the cooler

@@ -139,11 +139,8 @@ A unit operation gets the values of its inlet stream through the connector ``In`
 
    model Pipe "Pipe with a given pressure drop, without heat loss"
      extends OMChemSim.Files.Icons.Valve;
-     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc]
-       "Component instances array" annotation(
-       Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
-     parameter Integer Nc "Number of components" annotation(
-       Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
+     parameter Integer Nc(start = 2) "Number of components";
+     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
      parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
        Dialog(tab = "Pipe Specifications", group = "Calculation Parameters"));
      OMChemSim.Files.Interfaces.matConn In(Nc = Nc) annotation(
@@ -160,6 +157,10 @@ A unit operation gets the values of its inlet stream through the connector ``In`
      Out.P = if Pdel < In.P then In.P - Pdel else In.P;
      Out.H = In.H;
    end Pipe;
+
+Do not give ``Nc`` and ``C`` a tab. They are in the tab ``General`` in all streams, units and property packages. The start value of
+``Nc`` lets OpenModelica check the unit on its own; in a flowsheet, ``Nc`` is always entered. The other parameters go in a tab with
+the name of the unit, here ``Pipe Specifications``.
 
 For every outlet, a unit must give:
 

@@ -2,10 +2,8 @@ within OMChemSim.UnitOperations.PFR;
 
 model DiscretisedPFR "Plug flow reactor solved along its length: N finite-volume cells in series, with the material and energy balances and the phase equilibrium of each cell"
   extends OMChemSim.Files.Icons.PFR;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Integer N(min = 1) = 20 "Number of cells along the reactor" annotation(
     Dialog(tab = "Reactor Specifications", group = "Discretisation"));
   parameter OMChemSim.Types.AxialScheme Scheme = OMChemSim.Types.AxialScheme.Trapezoidal "Rate used for each cell: at its outlet (upwind) or the average of its inlet and outlet (trapezoidal)" annotation(

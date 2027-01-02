@@ -2709,6 +2709,13 @@
    ]
   },
   {
+   "name": "OwnPackageChecks.StreamAndFlash",
+   "model": "OwnPackageChecks.StreamAndFlash",
+   "files": [
+    "Tests/regression/models/OwnPackageChecks.mo"
+   ]
+  },
+  {
    "name": "GraysonStreedChecks.Streams",
    "model": "GraysonStreedChecks.Streams",
    "files": [

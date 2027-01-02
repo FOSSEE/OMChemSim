@@ -2,8 +2,8 @@ within OMChemSim.Files.Models;
 
 model gammaNRTL "NRTL activity coefficients, as a model"
   //  input OMChemSim.Files.Chemsep_Database.General_Properties C[Nc];
-  parameter Integer Nc;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   Real x_c[Nc](each min = 0, each max = 1, each start = 1 / (Nc + 1)), T(min = 0, start = 273.15);
   Real gma_c[Nc](each start = 1);
   Real tau[Nc, Nc], G[Nc, Nc], alpha[Nc, Nc], A[Nc, Nc], BIPS[Nc, Nc, 2];

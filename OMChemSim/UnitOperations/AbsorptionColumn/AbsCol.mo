@@ -3,10 +3,8 @@ within OMChemSim.UnitOperations.AbsorptionColumn;
 model AbsCol "Model of an absorption column representing fractionating towers where mixture is separated in equilibrium stages"
     extends OMChemSim.Files.Icons.AbsorptionColumn;
     import data = OMChemSim.Files.ChemsepDatabase;
-    parameter data.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
-    parameter Integer Nc "Number of Components" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
+    parameter Integer Nc(start = 2) "Number of components";
+    parameter data.GeneralProperties C[Nc] "Component instances array";
     parameter Integer Nt "Number of stages (at least 2)" annotation(
     Dialog(tab = "Column Specifications", group = "Column Parameters"));
     //Guesses passed to all trays; used only for start values

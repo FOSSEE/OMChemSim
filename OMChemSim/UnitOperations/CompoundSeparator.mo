@@ -2,10 +2,8 @@ within OMChemSim.UnitOperations;
 
 model CompoundSeparator
   extends OMChemSim.Files.Icons.CompoundSeparator;
-    parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Separator Specifications", group = "Component Parameters"));
-   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Separator Specifications", group = "Component Parameters"));
+    parameter Integer Nc(start = 2) "Number of components";
+   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
     parameter Integer SepStrm(min = 1, max = 2) "Specified Stream" annotation(
     Dialog(tab = "Separator Specifications", group = "Separator Parameters"));
 

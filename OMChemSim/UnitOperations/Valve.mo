@@ -2,10 +2,8 @@ within OMChemSim.UnitOperations;
 
 model Valve "Model of a valve to regulate the pressure of a material stream"
   extends OMChemSim.Files.Icons.Valve;
-    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Valve Specifications", group = "Component Parameters"));
-    parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Valve Specifications", group = "Component Parameters"));
+    parameter Integer Nc(start = 2) "Number of components";
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   //====================================================================================
   Real Fin(unit = "mol/s", min = 0, start = Fg) "Inlet stream molar flow rate";
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure"; 

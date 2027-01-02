@@ -4,10 +4,8 @@ model AdiabaticCompressor "Model of an adiabatic compressor to provide energy to
   extends OMChemSim.Files.Icons.AdiabaticCompressor;
   
   extends OMChemSim.Files.Models.Flash;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Compressor Specifications", group = "Component Parameters"));
-  parameter Integer Nc "number of components" annotation(
-    Dialog(tab = "Compressor Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
 
 //====================================================================================
   Real Fin(unit = "mol/s", min = 0, start = Fg) "Inlet stream molar flow rate";

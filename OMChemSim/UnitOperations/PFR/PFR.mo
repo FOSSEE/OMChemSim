@@ -6,10 +6,8 @@ within OMChemSim.UnitOperations.PFR;
         extends OMChemSim.Files.Icons.PFR;
         import OMChemSim.Files.*;
         import OMChemSim.Files.ThermodynamicFunctions.*; 
-        parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-        parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+        parameter Integer Nc(start = 2) "Number of components";
+        parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
         parameter Real Zv = 1 "Compressibility factor of the vapour" annotation(
     Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
    

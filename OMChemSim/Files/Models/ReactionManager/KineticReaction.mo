@@ -4,8 +4,8 @@ within OMChemSim.Files.Models.ReactionManager;
   //===================================================================================================
   import OMChemSim.Files.*;
   import data = OMChemSim.Files.ChemsepDatabase;
-  parameter ChemsepDatabase.GeneralProperties C[Nc];
-  parameter Integer Nc;
+  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
+  parameter Integer Nc(start = 2) "Number of components";
   parameter Integer Nr "Number of reactions" annotation (Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
   parameter Integer BC_r[Nr] "Base component of reactions" annotation(Dialog(tab = "Reactions", group = "Kinetic Reaction Parameters"));
  //  parameter Integer Comp annotation(

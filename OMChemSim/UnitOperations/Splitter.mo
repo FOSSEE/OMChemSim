@@ -4,11 +4,9 @@ model Splitter "Model of a splitter to split one material stream into multiple o
   //============================================================================
   //Header Files and Parameters
   extends OMChemSim.Files.Icons.Splitter;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Splitter Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of Components" annotation(
-    Dialog(tab = "Splitter Specifications", group = "Component Parameters"));
-  parameter Integer No "Number of outlet streams" annotation(
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
+  parameter Integer No(start = 2) "Number of outlet streams" annotation(
     Dialog(tab = "Splitter Specifications", group = "Splitter Parameters"));
   parameter OMChemSim.Types.SplitSpec SplitCalc = OMChemSim.Types.SplitSpec.SplitRatio "What the specification values SpecVal_s give: split ratio, molar flow (mol/s) or mass flow (g/s) of each outlet" annotation(
     Dialog(tab = "Splitter Specifications", group = "Splitter Parameters"));

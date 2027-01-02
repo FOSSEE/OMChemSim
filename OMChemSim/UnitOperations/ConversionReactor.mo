@@ -5,10 +5,8 @@ model ConversionReactor "Model of a conversion reactor to calculate the outlet s
 //=============================================================================
   //Header Files and Parameters
   extends OMChemSim.Files.Icons.ConversionReactor;
-   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-   parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+   parameter Integer Nc(start = 2) "Number of components";
+   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter OMChemSim.Types.ReactorMode OperatingMode = OMChemSim.Types.ReactorMode.Isothermal "Thermal mode: isothermal, outlet temperature Tdef, adiabatic, or a specified heat duty" annotation(
     Dialog(tab = "Reactor Specifications", group = "Calculation Parameters"));
   parameter String CalcMode = "" "Deprecated, removed in version 3.0: use OperatingMode. If set, it overrides OperatingMode: ''Isothermal'', ''Define_Out_Temperature'', ''Adiabatic''" annotation(
@@ -23,7 +21,7 @@ public
   parameter Real X_r[Nr] = fill(0.4, Nr) "Conversion of the base component in each reaction, as a fraction of its flow in the feed" annotation(
     Dialog(tab = "Reactions", group = "Conversion Reaction Parameters"));
   //Reactor variables
-  parameter Integer Nr "Number of reactions" annotation(
+  parameter Integer Nr(start = 1) "Number of reactions" annotation(
     Dialog(tab = "Reactions", group = "Conversion Reaction Parameters"));
   parameter Integer BC_r[Nr] "Base component in the reactions" annotation(
     Dialog(tab = "Reactions", group = "Conversion Reaction Parameters"));

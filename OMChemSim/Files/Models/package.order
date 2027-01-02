@@ -7,3 +7,4 @@ PhaseProperties
 MixtureState
 MixtureStateRaoult
 OutletVapourFraction
+FlashedState

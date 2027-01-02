@@ -405,6 +405,22 @@ With ``TwoValues``, give ``U`` and ``A``, or one of these two and one of the oth
      - Heat transferred in % of the largest possible heat
      - %
 
+The largest possible heat ``Qmax`` is the smaller of two values: the heat that the hot stream gives off if it leaves at the inlet
+temperature of the cold stream, and the heat that the cold stream takes up if it leaves at the inlet temperature of the hot stream.
+Condensing and boiling are included. The heat exchanger calculates ``Qmax`` and ``Eff`` by default with Raoult's law. If the streams
+use another property package, redeclare ``State`` with the same one, for example Soave-Redlich-Kwong:
+
+.. code-block:: modelica
+
+   model StateSRK
+     extends OMChemSim.Files.Models.MixtureState;
+     extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
+   end StateSRK;
+   OMChemSim.UnitOperations.HeatExchanger B1(Nc = Nc, C = C,
+     redeclare model State = StateSRK);
+
+Without it, ``Eff`` is wrong, and so is the heat if ``Eff`` is given. The other results do not depend on ``State``.
+
 The simulation stops with a message if the temperatures of the two streams would cross, or if the stream at ``In_Hot`` is colder
 than the one at ``In_Cold``.
 

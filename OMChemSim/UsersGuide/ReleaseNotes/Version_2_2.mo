@@ -14,10 +14,12 @@ class Version_2_2 "Version 2.2.0 (in development)"
     <p><b>Results that change</b></p>
     <ul>
     <li><b>Compounds</b>: wrong ChemSep values are corrected for trifluoromethane (R23: vapour pressure), 1,1,1,3,3,3-hexafluoropropane (R236fa: acentric factor and boiling point), pentadecanal, heptadecanal and nonadecanal (vapour pressure and liquid density). Results with these compounds change.</li>
+    <li><b>Heat exchanger, efficiency</b>: the largest possible heat <code>Qmax</code> and the efficiency <code>Eff</code> include the effect of pressure in the equations of state, and a change of phase. Before, Eff could be negative or above 100 %, and the heat was wrong if Eff was given in such a case. The other results are the same.</li>
     </ul>
     <p><b>Models that need an update</b></p>
     <ul>
     <li><b>Flash</b>: if you added a heat duty <code>Q</code> or an energy port <code>En</code> to a flash of your own, remove them there. They are now in the library.</li>
+    <li><b>Heat exchanger with a package other than Raoult's law</b>: redeclare the new option <code>State</code> with the package of the streams, as in the help page of the heat exchanger. Otherwise Eff and Qmax are not reliable; the exchanger gives a warning if the streams use an equation of state. The variables <code>Hhin_p</code>, <code>Hhin_pc</code>, <code>Hcin_p</code> and <code>Hcin_pc</code> are replaced by <code>hotLimit.H_p</code> and <code>coldLimit.H_p</code>.</li>
     </ul>
     <p>Apart from these points and the new name, models made with version 2.1 work as before and give the same results.</p>
     <p><b>New</b></p>

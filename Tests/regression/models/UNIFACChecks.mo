@@ -7,27 +7,27 @@ package UNIFACChecks "UNIFAC package: activity coefficients, bubble and dew poin
     constant Real aG[4, 4] = {{0, 0, 986.5, 1318}, {0, 0, 986.5, 1318}, {156.4, 156.4, 0, 353.5}, {300, 300, -229.1, 0}};
 
     model MS
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
+      extends OMChemSim.Streams.MaterialStream;
+      extends OMChemSim.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
     end MS;
 
     model Condenser
-      extends Simulator.UnitOperations.DistillationColumn.Cond;
-      extends Simulator.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
+      extends OMChemSim.UnitOperations.DistillationColumn.Cond;
+      extends OMChemSim.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
     end Condenser;
 
     model Tray
-      extends Simulator.UnitOperations.DistillationColumn.DistTray;
-      extends Simulator.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
+      extends OMChemSim.UnitOperations.DistillationColumn.DistTray;
+      extends OMChemSim.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
     end Tray;
 
     model Reboiler
-      extends Simulator.UnitOperations.DistillationColumn.Reb;
-      extends Simulator.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
+      extends OMChemSim.UnitOperations.DistillationColumn.Reb;
+      extends OMChemSim.Files.ThermodynamicPackages.UNIFAC(Ng = 4, nu_cg = nuG, R_g = RG, Q_g = QG, a_gg = aG);
     end Reboiler;
 
     model DistColumn
-      extends Simulator.UnitOperations.DistillationColumn.DistCol(
+      extends OMChemSim.UnitOperations.DistillationColumn.DistCol(
         redeclare Condenser condenser(Nc = Nc, C = C),
         redeclare Reboiler reboiler(Nc = Nc, C = C),
         redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
@@ -35,7 +35,7 @@ package UNIFACChecks "UNIFAC package: activity coefficients, bubble and dew poin
   end Pkg;
 
   model Gammas "Activity coefficients of binary mixtures and of a mixture of three components"
-    import Simulator.Files.ThermodynamicFunctions.gammaUNIFAC;
+    import OMChemSim.Files.ThermodynamicFunctions.gammaUNIFAC;
     constant Real three[10, 5] = {{1, 1, 1, 0, 0}, {0, 0, 0, 1, 0}, {1, 0, 0, 0, 1}, {0.9011, 0.6744, 1.0, 0.92, 1.6724}, {0.848, 0.54, 1.2, 1.4, 1.488}, {0, 0, 986.5, 1318, 476.4}, {0, 0, 986.5, 1318, 476.4}, {156.4, 156.4, 0, 353.5, 84}, {300, 300, -229.1, 0, -195.4}, {26.76, 26.76, 164.5, 472.5, 0}} "Ethanol, water, acetone";
     Real binary[2] = gammaUNIFAC(2, cat(1, Pkg.nuG, {Pkg.RG}, {Pkg.QG}, Pkg.aG), {0.1, 0.9}, {0.5, 0.5}, 351);
     Real ternary[3] = gammaUNIFAC(3, three, {0.2, 0.3, 0.5}, {1 / 3, 1 / 3, 1 / 3}, 340);
@@ -45,8 +45,8 @@ package UNIFACChecks "UNIFAC package: activity coefficients, bubble and dew poin
   end Gammas;
 
   model Feeds "Bubble point, half vaporised and dew point of ethanol/water at 1 atm"
-    import data = Simulator.Files.ChemsepDatabase;
-    import Spec = Simulator.Types.FlashSpec;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import Spec = OMChemSim.Types.FlashSpec;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter Integer Nc = 2;
@@ -63,7 +63,7 @@ package UNIFACChecks "UNIFAC package: activity coefficients, bubble and dew poin
   end Feeds;
 
   model Column "Ethanol/water column, as Examples.Distillation.EthanolWater_NRTL but with UNIFAC in every stage"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter Integer Nc = 2;
@@ -85,12 +85,12 @@ package UNIFACChecks "UNIFAC package: activity coefficients, bubble and dew poin
   end Column;
 
   model NoGroups "UNIFAC without the groups of the components: must be rejected"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     model MS
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.UNIFAC;
+      extends OMChemSim.Streams.MaterialStream;
+      extends OMChemSim.Files.ThermodynamicPackages.UNIFAC;
     end MS;
     MS S1(Nc = 2, C = {eth, wat}, IsFeed = true, P_feed = 101325, T_feed = 350, F_feed = 100, z_feed = {0.5, 0.5});
   end NoGroups;

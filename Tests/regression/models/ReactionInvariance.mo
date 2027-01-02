@@ -10,7 +10,7 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
 
   model CSTR "Methanol + acetic acid esterification (CSTR Ex2): base and scaling invariance"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Aceticacid aca;
     parameter data.Methanol meth;
     parameter data.Methylacetate mea;
@@ -20,14 +20,14 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
     parameter Real rtol = 1e-6 "Relative tolerance of the invariance checks";
 
     // a: base = acetic acid (index 1), coefficients -1/-1/1/1
-    Simulator.UnitOperations.CSTR Ba(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
+    OMChemSim.UnitOperations.CSTR Ba(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = OMChemSim.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
     // b: base = methanol (index 2); equimolar feed, so the same extent
-    Simulator.UnitOperations.CSTR Bb(Af_r = {0.2}, BC_r = {2}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
+    OMChemSim.UnitOperations.CSTR Bb(Af_r = {0.2}, BC_r = {2}, C = C, Coef_cr = {{-1}, {-1}, {1}, {1}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = OMChemSim.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
     // c: the same reaction written as 2 AcOH + 2 MeOH -> 2 MeOAc + 2 H2O
-    Simulator.UnitOperations.CSTR Bc(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-2}, {-2}, {2}, {2}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
-    Simulator.Examples.CSTR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
-    Simulator.Examples.CSTR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
-    Simulator.Examples.CSTR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);
+    OMChemSim.UnitOperations.CSTR Bc(Af_r = {0.2}, BC_r = {1}, C = C, Coef_cr = {{-2}, {-2}, {2}, {2}}, DO_cr = {{1}, {0}, {0}, {0}}, Ef_r = {0}, OperatingMode = OMChemSim.Types.ReactorMode.OutletTemperature, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Vapour, Tdef = 360, V = 10);
+    OMChemSim.Examples.CSTR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
+    OMChemSim.Examples.CSTR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
+    OMChemSim.Examples.CSTR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);
     Real dQ_base "Relative duty difference, base swapped";
     Real dQ_scale "Relative duty difference, coefficients doubled";
     Real dF_base "Largest outlet flow difference / total flow, base swapped";
@@ -51,7 +51,7 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
 
   model PFR "Ethylene glycol from ethylene oxide (PFR example): base and scaling invariance"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide eth;
     parameter data.Ethyleneglycol eg;
     parameter data.Water wat;
@@ -60,15 +60,15 @@ package ReactionInvariance "Tests: reactor results must not depend on how the sa
     parameter Real rtol = 1e-6 "Relative tolerance of the invariance checks";
 
     // a: base = ethylene oxide (index 1), EO + H2O -> EG
-    Simulator.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}});
+    OMChemSim.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = OMChemSim.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}});
     // b: base = water (index 2); the same ethylene-oxide conversion is specified
-    Simulator.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}});
+    OMChemSim.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = OMChemSim.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}});
     // c: 2 EO + 2 H2O -> 2 EG
-    Simulator.UnitOperations.PFR.PFR Bc(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-2}, {-2}, {2}});
-    Simulator.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
-    Simulator.Examples.PFR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
-    Simulator.Examples.PFR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);
-    Simulator.Streams.EnergyStream Ea, Eb, Ec;
+    OMChemSim.UnitOperations.PFR.PFR Bc(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 90.56, ReactingPhase = OMChemSim.Types.ReactionPhase.Mixture, Tdef = 360, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-2}, {-2}, {2}});
+    OMChemSim.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc);
+    OMChemSim.Examples.PFR.MS Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
+    OMChemSim.Examples.PFR.MS Sc1(C = C, Nc = Nc), Sc2(C = C, Nc = Nc);
+    OMChemSim.Streams.EnergyStream Ea, Eb, Ec;
     Real dQ_base, dQ_scale, dF_base, dF_scale, dV_base, dV_scale;
   equation
     connect(Ea.Out, Ba.En); connect(Sa1.Out, Ba.In); connect(Ba.Out, Sa2.In);

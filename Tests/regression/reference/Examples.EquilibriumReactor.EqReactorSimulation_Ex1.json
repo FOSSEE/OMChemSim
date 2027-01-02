@@ -1,6 +1,6 @@
 {
  "test": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
- "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
+ "model": "OMChemSim.Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
  "created": "2026-12-26T00:14:56",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

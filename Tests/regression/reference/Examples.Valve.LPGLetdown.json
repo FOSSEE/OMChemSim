@@ -1,6 +1,6 @@
 {
  "test": "Examples.Valve.LPGLetdown",
- "model": "Simulator.Examples.Valve.LPGLetdown",
+ "model": "OMChemSim.Examples.Valve.LPGLetdown",
  "created": "2026-12-31T00:01:54",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

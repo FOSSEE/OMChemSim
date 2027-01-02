@@ -1,6 +1,6 @@
 {
  "test": "BinaryPhaseEnvelope.LKP.Txy",
- "model": "Simulator.BinaryPhaseEnvelope.LKP.Txy",
+ "model": "OMChemSim.BinaryPhaseEnvelope.LKP.Txy",
  "created": "2026-12-22T23:49:58",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

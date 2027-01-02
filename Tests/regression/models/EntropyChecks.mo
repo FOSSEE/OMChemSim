@@ -2,16 +2,16 @@ package EntropyChecks "Entropy checks: phase equilibrium consistency, liquid pre
   extends Modelica.Icons.ExamplesPackage;
 
   model MS "Material stream with Raoult's law"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end MS;
 
   model TwoPhaseGibbs "Two-phase benzene/toluene stream: each component must have the same chemical potential, H - T*S, in both phases"
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene ben;
-    parameter Simulator.Files.ChemsepDatabase.Toluene tol;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene ben;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene tol;
     parameter Integer Nc = 2;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
     MS S1(Nc = Nc, C = C);
     Real dmu[Nc] "(mu_vap - mu_liq)/(R*T)";
   equation
@@ -25,10 +25,10 @@ package EntropyChecks "Entropy checks: phase equilibrium consistency, liquid pre
 
   model LiquidPressure "The entropy of an ideal liquid does not depend on pressure"
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene ben;
-    parameter Simulator.Files.ChemsepDatabase.Toluene tol;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene ben;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene tol;
     parameter Integer Nc = 2;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
     Real dS "Entropy difference between 1 bar and 20 bar";
   equation
@@ -41,10 +41,10 @@ package EntropyChecks "Entropy checks: phase equilibrium consistency, liquid pre
 
   model VapourBelowRef "Vapour at 280 K, 2000 Pa: entropy against an exact integration (scipy quad), -R ln(P/Pref) and ideal mixing"
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene ben;
-    parameter Simulator.Files.ChemsepDatabase.Toluene tol;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene ben;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene tol;
     parameter Integer Nc = 2;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {ben, tol};
     parameter Real Sexact = 32.71493636274969 "kJ/(kmol K), from an independent calculation";
     MS S1(Nc = Nc, C = C);
     Real dS;

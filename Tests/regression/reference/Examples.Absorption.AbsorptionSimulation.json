@@ -1,6 +1,6 @@
 {
  "test": "Examples.Absorption.AbsorptionSimulation",
- "model": "Simulator.Examples.Absorption.AbsorptionSimulation",
+ "model": "OMChemSim.Examples.Absorption.AbsorptionSimulation",
  "created": "2026-12-26T01:19:01",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

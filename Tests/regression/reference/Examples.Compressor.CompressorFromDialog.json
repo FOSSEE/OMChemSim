@@ -1,6 +1,6 @@
 {
  "test": "Examples.Compressor.CompressorFromDialog",
- "model": "Simulator.Examples.Compressor.CompressorFromDialog",
+ "model": "OMChemSim.Examples.Compressor.CompressorFromDialog",
  "created": "2026-12-30T01:03:14",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.Distillation.PropaneButane_PR",
- "model": "Simulator.Examples.Distillation.PropaneButane_PR",
+ "model": "OMChemSim.Examples.Distillation.PropaneButane_PR",
  "created": "2026-12-30T23:56:20",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

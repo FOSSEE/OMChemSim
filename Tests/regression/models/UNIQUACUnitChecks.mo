@@ -1,33 +1,33 @@
 package UNIQUACUnitChecks "UNIQUAC in units with a heat duty Q, which had the same name as a parameter of the package"
   model MS
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end MS;
 
   model Condenser
-    extends Simulator.UnitOperations.DistillationColumn.Cond;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.UnitOperations.DistillationColumn.Cond;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end Condenser;
 
   model Tray
-    extends Simulator.UnitOperations.DistillationColumn.DistTray;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.UnitOperations.DistillationColumn.DistTray;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end Tray;
 
   model Reboiler
-    extends Simulator.UnitOperations.DistillationColumn.Reb;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.UnitOperations.DistillationColumn.Reb;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end Reboiler;
 
   model DistColumn
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(
       redeclare Condenser condenser(Nc = Nc, C = C),
       redeclare Reboiler reboiler(Nc = Nc, C = C),
       redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
   end DistColumn;
 
   model Column "Methanol/water column as in Examples.Distillation.MethanolWater_Wilson: the products must be close to those with Wilson"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol meth;
     parameter data.Water wat;
     parameter Integer Nc = 2;

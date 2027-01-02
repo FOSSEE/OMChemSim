@@ -1,6 +1,6 @@
 {
  "test": "Examples.Pump.PumpSimulation",
- "model": "Simulator.Examples.Pump.PumpSimulation",
+ "model": "OMChemSim.Examples.Pump.PumpSimulation",
  "created": "2026-12-28T19:37:13",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

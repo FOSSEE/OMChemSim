@@ -1,11 +1,11 @@
 package WilsonChecks "Wilson material streams against an independent Python implementation (methanol/water and methanol/ethanol/water at 1 atm, parameters from BIPWilson)"
   extends Modelica.Icons.ExamplesPackage;
   model MS "Material stream with Wilson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.Wilson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.Wilson;
   end MS;
   partial model Case
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc;
     parameter data.GeneralProperties C[Nc];
     parameter Real z[Nc] "Feed mole fractions";
@@ -24,13 +24,13 @@ package WilsonChecks "Wilson material streams against an independent Python impl
     assert(max(err) < 1e-8, "Wilson stream differs from the reference: errors " + String(err[1]) + " " + String(err[2]) + " " + String(err[3]) + " " + String(err[4]) + " " + String(err[5]) + " " + String(err[6]));
   end Case;
   partial model Binary "Methanol/water 50/50 at 1 atm"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol c1;
     parameter data.Water c2;
     extends Case(Nc = 2, C = {c1, c2}, z = {0.5, 0.5});
   end Binary;
   partial model Ternary "Methanol/ethanol/water 30/20/50 at 1 atm"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol c1;
     parameter data.Ethanol c2;
     parameter data.Water c3;
@@ -54,8 +54,8 @@ package WilsonChecks "Wilson material streams against an independent Python impl
   end TernaryTwoPhase;
   model Volumes "Liquid molar volumes: correlation at 298.15 K (methanol eq. 105, water eq. 106), at the normal boiling point for a gas (methane), Rackett without a density correlation (mesitol)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
-    import Simulator.Files.ThermodynamicFunctions.WilsonVolume;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import OMChemSim.Files.ThermodynamicFunctions.WilsonVolume;
     parameter data.Methanol c1;
     parameter data.Water c2;
     parameter data.Methane c3;

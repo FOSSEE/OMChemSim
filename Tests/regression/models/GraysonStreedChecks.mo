@@ -1,33 +1,33 @@
 package GraysonStreedChecks "Bubble and dew points and flash with Grayson-Streed against an independent Python implementation, in streams, a flash and a column"
   extends Modelica.Icons.ExamplesPackage;
-  import data = Simulator.Files.ChemsepDatabase;
+  import data = OMChemSim.Files.ChemsepDatabase;
   model MSGS "Material stream with Grayson-Streed"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end MSGS;
 
   model FlashGS "Flash with Grayson-Streed"
-    extends Simulator.UnitOperations.Flash;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.UnitOperations.Flash;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end FlashGS;
 
   model CondenserGS
-    extends Simulator.UnitOperations.DistillationColumn.Cond;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.UnitOperations.DistillationColumn.Cond;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end CondenserGS;
 
   model TrayGS
-    extends Simulator.UnitOperations.DistillationColumn.DistTray;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.UnitOperations.DistillationColumn.DistTray;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end TrayGS;
 
   model ReboilerGS
-    extends Simulator.UnitOperations.DistillationColumn.Reb;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.UnitOperations.DistillationColumn.Reb;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end ReboilerGS;
 
   model ColumnGS "Distillation column with Grayson-Streed"
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(redeclare CondenserGS condenser(Nc = Nc, C = C), redeclare ReboilerGS reboiler(Nc = Nc, C = C), redeclare TrayGS tray[Nt - 2](each Nc = Nc, each C = C));
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(redeclare CondenserGS condenser(Nc = Nc, C = C), redeclare ReboilerGS reboiler(Nc = Nc, C = C), redeclare TrayGS tray[Nt - 2](each Nc = Nc, each C = C));
   end ColumnGS;
 
   partial model Refinery "Hydrogen and hydrocarbons"
@@ -58,9 +58,9 @@ package GraysonStreedChecks "Bubble and dew points and flash with Grayson-Streed
   model GivenVapourFraction "30 % vapour at 5 bar and at 320 K, and the dew point at 5 bar"
     extends Refinery;
     parameter Real z[Nc] = {0.02, 0.05, 0.2, 0.3, 0, 0.43};
-    MSGS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 5e5, xvap_feed = 0.3, F_feed = 100, z_feed = z);
-    MSGS S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 320, xvap_feed = 0.3, F_feed = 100, z_feed = z);
-    MSGS S3(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 5e5, xvap_feed = 1, F_feed = 100, z_feed = z);
+    MSGS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 5e5, xvap_feed = 0.3, F_feed = 100, z_feed = z);
+    MSGS S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.TVF, T_feed = 320, xvap_feed = 0.3, F_feed = 100, z_feed = z);
+    MSGS S3(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 5e5, xvap_feed = 1, F_feed = 100, z_feed = z);
   equation
     assert(abs(S1.T - 389.11777) < 1e-4, "Temperature " + String(S1.T) + " instead of 389.1178");
     assert(abs(S2.P / 96367.819 - 1) < 1e-6, "Pressure " + String(S2.P) + " instead of 96367.8");
@@ -97,8 +97,8 @@ package GraysonStreedChecks "Bubble and dew points and flash with Grayson-Streed
     MSGS B(Nc = Nc, C = C, IsFeed = true, T_feed = 400.01, P_feed = 20e5, F_feed = 1, z_feed = {0, 0, 0.2, 0.3, 0, 0.5}) "The same, 0.01 K hotter";
   equation
     for p in 1:2 loop
-      Hig[p] = sum(S1.x_pc[p + 1, i] * Simulator.Files.ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, S1.T) for i in 1:Nc);
-      Cpig[p] = sum(S1.x_pc[p + 1, i] * Simulator.Files.ThermodynamicFunctions.VapCpId(C[i].VapCp, S1.T) for i in 1:Nc);
+      Hig[p] = sum(S1.x_pc[p + 1, i] * OMChemSim.Files.ThermodynamicFunctions.HVapId(C[i].SH, C[i].VapCp, C[i].HOV, C[i].Tc, S1.T) for i in 1:Nc);
+      Cpig[p] = sum(S1.x_pc[p + 1, i] * OMChemSim.Files.ThermodynamicFunctions.VapCpId(C[i].VapCp, S1.T) for i in 1:Nc);
     end for;
     assert(abs(S1.H_p[2] - Hig[1] + 35227.4367) < 0.05 and abs(S1.H_p[3] - Hig[2] + 62.8456) < 0.001, "Wrong enthalpy departure");
     assert(abs(S1.SdepL + 64.208654) < 1e-4 and abs(S1.SdepV + 0.287995) < 1e-5, "Wrong entropy departure");
@@ -128,8 +128,8 @@ package GraysonStreedChecks "Bubble and dew points and flash with Grayson-Streed
     parameter Real Pcol = 15e5;
     MSGS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 320, P_feed = Pcol, F_feed = 100, z_feed = {0.5, 0.5});
     MSGS S2(Nc = Nc, C = C, Pg = Pcol), S3(Nc = Nc, C = C, Pg = Pcol);
-    ColumnGS B1(Nc = Nc, C = C, Nt = 10, Ni = 1, InT_s = {5}, CondType = Simulator.Types.CondenserType.Total, Pg = Pcol);
-    Simulator.Streams.EnergyStream E1, E2;
+    ColumnGS B1(Nc = Nc, C = C, Nt = 10, Ni = 1, InT_s = {5}, CondType = OMChemSim.Types.CondenserType.Total, Pg = Pcol);
+    OMChemSim.Streams.EnergyStream E1, E2;
   equation
     connect(B1.Cduty, E1.In);
     connect(B1.Dist, S2.In);

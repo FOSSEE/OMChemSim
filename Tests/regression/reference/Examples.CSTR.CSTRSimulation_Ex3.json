@@ -1,6 +1,6 @@
 {
  "test": "Examples.CSTR.CSTRSimulation_Ex3",
- "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex3",
+ "model": "OMChemSim.Examples.CSTR.CSTRSimulation_Ex3",
  "created": "2026-12-26T01:19:52",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

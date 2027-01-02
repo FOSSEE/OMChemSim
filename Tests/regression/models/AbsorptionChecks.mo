@@ -2,7 +2,7 @@ package AbsorptionChecks "Absorption column checks"
   extends Modelica.Icons.ExamplesPackage;
 
   model AgainstMESH "The absorption example against an independent MESH solution (Python, scipy fsolve; exact enthalpy integrals)"
-    extends Simulator.Examples.Absorption.AbsorptionSimulation;
+    extends OMChemSim.Examples.Absorption.AbsorptionSimulation;
     Real err[5];
   equation
     err[1] = abs(S3.F_p[1] / 25.617427069961273 - 1);
@@ -15,15 +15,15 @@ package AbsorptionChecks "Absorption column checks"
 
   model PressureProfile "As the example with the gas fed 20 kPa above the top pressure: tray pressures must be linear from the first to the last tray"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc = 3;
     parameter data.Acetone acet;
     parameter data.Air air;
     parameter data.Water wat;
     parameter data.GeneralProperties C[Nc] = {acet, air, wat};
-    Simulator.Examples.Absorption.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
-    Simulator.Examples.Absorption.MS S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.Examples.Absorption.AbsColumn B1(Nc = Nc, C = C, Nt = 10);
+    OMChemSim.Examples.Absorption.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
+    OMChemSim.Examples.Absorption.MS S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.Examples.Absorption.AbsColumn B1(Nc = Nc, C = C, Nt = 10);
     Real dP[10];
   equation
     connect(B1.Out_Bot, S4.In); connect(B1.Out_Top, S3.In); connect(S2.Out, B1.In_Bot); connect(S1.Out, B1.In_Top);
@@ -36,7 +36,7 @@ package AbsorptionChecks "Absorption column checks"
   end PressureProfile;
 
   model AgainstMESH_PR "The Peng-Robinson example against an independent MESH solution (Python, own Peng-Robinson code, exact enthalpy integrals)"
-    extends Simulator.Examples.Absorption.PropaneAbsorption_PR;
+    extends OMChemSim.Examples.Absorption.PropaneAbsorption_PR;
     Real err[6];
   equation
     err[1] = abs(S3.F_p[1] / 38.205491964440 - 1);
@@ -49,7 +49,7 @@ package AbsorptionChecks "Absorption column checks"
   end AgainstMESH_PR;
 
   model DefaultGuessesPR "As the Peng-Robinson example, without any guesses"
-    extends Simulator.Examples.Absorption.PropaneAbsorption_PR(B1(Pg = 101325, Tguess = 0));
+    extends OMChemSim.Examples.Absorption.PropaneAbsorption_PR(B1(Pg = 101325, Tguess = 0));
   end DefaultGuessesPR;
 
   model BadGuessesPR "As AgainstMESH_PR with guesses far off (pressure 20 times and flow 50 times too low): the result must not depend on them"
@@ -62,14 +62,14 @@ package AbsorptionChecks "Absorption column checks"
 
   model HighPressurePR "Absorption with 15 trays at 60 bar, against an independent MESH solution"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc = 3;
     parameter data.Methane meth;
     parameter data.Propane prop;
     parameter data.Noctane oct;
     parameter data.GeneralProperties C[Nc] = {meth, prop, oct};
-    Simulator.Examples.Absorption.MSPR S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.Examples.Absorption.AbsColumnPR B1(Nc = Nc, C = C, Nt = 15, Pg = 6000000, Tguess = 310);
+    OMChemSim.Examples.Absorption.MSPR S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.Examples.Absorption.AbsColumnPR B1(Nc = Nc, C = C, Nt = 15, Pg = 6000000, Tguess = 310);
     Real err[6];
   equation
     connect(B1.Out_Bot, S4.In); connect(B1.Out_Top, S3.In); connect(S2.Out, B1.In_Bot); connect(S1.Out, B1.In_Top);

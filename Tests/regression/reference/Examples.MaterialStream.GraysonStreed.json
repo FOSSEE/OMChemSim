@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.GraysonStreed",
- "model": "Simulator.Examples.MaterialStream.GraysonStreed",
+ "model": "OMChemSim.Examples.MaterialStream.GraysonStreed",
  "created": "2026-12-29T19:40:36",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

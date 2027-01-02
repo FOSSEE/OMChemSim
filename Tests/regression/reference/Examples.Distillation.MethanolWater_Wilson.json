@@ -1,6 +1,6 @@
 {
  "test": "Examples.Distillation.MethanolWater_Wilson",
- "model": "Simulator.Examples.Distillation.MethanolWater_Wilson",
+ "model": "OMChemSim.Examples.Distillation.MethanolWater_Wilson",
  "created": "2026-12-24T01:31:44",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

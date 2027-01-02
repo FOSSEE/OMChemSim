@@ -1,29 +1,29 @@
 package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points, vapour feeds, heating through the dew point, parameters and the Poynting correction"
-  import Spec = Simulator.Types.FlashSpec;
-  import Given = Simulator.Types.ThermalSpec;
+  import Spec = OMChemSim.Types.FlashSpec;
+  import Given = OMChemSim.Types.ThermalSpec;
 
   model MSNRTL
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.NRTL;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.NRTL;
   end MSNRTL;
 
   model MSUNIQUAC
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end MSUNIQUAC;
 
   model StateNRTL
-    extends Simulator.Files.Models.MixtureState;
-    extends Simulator.Files.ThermodynamicPackages.NRTL;
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.NRTL;
   end StateNRTL;
 
   model StateUNIQUAC
-    extends Simulator.Files.Models.MixtureState;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC;
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC;
   end StateUNIQUAC;
 
   partial model Alcohols "Methanol, ethanol and water"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol meth;
     parameter data.Ethanol eth;
     parameter data.Water wat;
@@ -60,9 +60,9 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
 
   partial model Heating "Heated to the dew point by the vapour fraction, then with 95 %, 100 % and 100.1 % of that duty"
     extends Alcohols;
-    replaceable model State = StateNRTL constrainedby Simulator.Files.Models.MixtureState;
+    replaceable model State = StateNRTL constrainedby OMChemSim.Files.Models.MixtureState;
     MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, P_feed = 3e5, F_feed = 100, z_feed = z);
-    Simulator.UnitOperations.Heater V(C = C, Nc = Nc, Eff = 1, Pdel = 1e5, Spec = Given.VapourFraction, xvapout_spec = 1, redeclare model State = State), Q1(C = C, Nc = Nc, Eff = 1, Pdel = 1e5), Q2(C = C, Nc = Nc, Eff = 1, Pdel = 1e5), Q3(C = C, Nc = Nc, Eff = 1, Pdel = 1e5);
+    OMChemSim.UnitOperations.Heater V(C = C, Nc = Nc, Eff = 1, Pdel = 1e5, Spec = Given.VapourFraction, xvapout_spec = 1, redeclare model State = State), Q1(C = C, Nc = Nc, Eff = 1, Pdel = 1e5), Q2(C = C, Nc = Nc, Eff = 1, Pdel = 1e5), Q3(C = C, Nc = Nc, Eff = 1, Pdel = 1e5);
     MS SV(Nc = Nc, C = C), SQ1(Nc = Nc, C = C), SQ2(Nc = Nc, C = C), SQ3(Nc = Nc, C = C);
     parameter Real TDEW "Dew point at 2e5 Pa, K";
   equation
@@ -93,7 +93,7 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
   end HeatingUNIQUAC;
 
   partial model Butanol "Water and 1-butanol, strongly non-ideal: dew point of a vapour"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Water wat;
     parameter data.Onebutanol but;
     parameter Integer Nc = 2;
@@ -118,16 +118,16 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
 
   model ParametersNRTL "NRTL parameters of pairs that nrtl.ipd lists twice: the same set as in DWSIM, in both orders of the components"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
     parameter data.Benzene ben;
     parameter data.Chloroform chl;
     parameter data.Methanol meth;
     parameter data.GeneralProperties EB[2] = {eth, ben}, BE[2] = {ben, eth}, CM[2] = {chl, meth};
-    parameter Real AEB[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, ben.CAS});
-    parameter Real ABE[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {ben.CAS, eth.CAS});
-    parameter Real ACM[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {chl.CAS, meth.CAS});
-    parameter Real AEC[2, 2, 2] = Simulator.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, "0-00-0"}) "Pair that is not in the table";
+    parameter Real AEB[2, 2, 2] = OMChemSim.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, ben.CAS});
+    parameter Real ABE[2, 2, 2] = OMChemSim.Files.ThermodynamicFunctions.BIPNRTL(2, {ben.CAS, eth.CAS});
+    parameter Real ACM[2, 2, 2] = OMChemSim.Files.ThermodynamicFunctions.BIPNRTL(2, {chl.CAS, meth.CAS});
+    parameter Real AEC[2, 2, 2] = OMChemSim.Files.ThermodynamicFunctions.BIPNRTL(2, {eth.CAS, "0-00-0"}) "Pair that is not in the table";
     MSNRTL S1(Nc = 2, C = EB, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.446, 0.554});
     MSNRTL S2(Nc = 2, C = BE, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.554, 0.446});
     MSNRTL S3(Nc = 2, C = CM, IsFeed = true, FlashSpec = Spec.PVF, P_feed = 101325, xvap_feed = 0, F_feed = 10, z_feed = {0.65, 0.35});
@@ -142,23 +142,23 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
   end ParametersNRTL;
 
   model MSNRTLPoynting
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.NRTL(Poynting = true);
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.NRTL(Poynting = true);
   end MSNRTLPoynting;
 
   model MSUNIQUACPoynting
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.UNIQUAC(Poynting = true);
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.UNIQUAC(Poynting = true);
   end MSUNIQUACPoynting;
 
   model MSWilson
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.Wilson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.Wilson;
   end MSWilson;
 
   model MSWilsonPoynting
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.Wilson(Poynting = true);
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.Wilson(Poynting = true);
   end MSWilsonPoynting;
 
   partial model PoyntingFeeds "Bubble and dew pressure at 420 K with the Poynting correction, against values calculated outside the library"
@@ -166,7 +166,7 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
     parameter Real PB, PD "Bubble and dew point pressure, Pa";
     MS B(Nc = Nc, C = C, IsFeed = true, FlashSpec = Spec.TVF, T_feed = 420, xvap_feed = 0, F_feed = 10, z_feed = z), D(Nc = Nc, C = C, IsFeed = true, FlashSpec = Spec.TVF, T_feed = 420, xvap_feed = 1, F_feed = 10, z_feed = z);
     MS H(Nc = Nc, C = C, IsFeed = true, T_feed = 420, P_feed = 0.5 * (PB + PD), F_feed = 10, z_feed = z) "Between the two";
-    Real f[Nc] = {exp((P - H.Pvap_c[i]) / (Simulator.Files.ThermodynamicFunctions.LiquidDensity(C[i].LiqDen, C[i].Tc, 420) * 8.314462618 * 420)) for i in 1:Nc} "Poynting factors of H";
+    Real f[Nc] = {exp((P - H.Pvap_c[i]) / (OMChemSim.Files.ThermodynamicFunctions.LiquidDensity(C[i].LiqDen, C[i].Tc, 420) * 8.314462618 * 420)) for i in 1:Nc} "Poynting factors of H";
     parameter Real P = 0.5 * (PB + PD);
   equation
     assert(abs(B.P / PB - 1) < 1e-6 and abs(D.P / PD - 1) < 1e-6, "Bubble and dew pressure " + String(B.P, significantDigits = 9) + " and " + String(D.P, significantDigits = 9) + " Pa, expected " + String(PB, significantDigits = 9) + " and " + String(PD, significantDigits = 9));
@@ -199,8 +199,8 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
 
   model MissingParameters "Pairs without parameters give a warning, once for an array of components, and the simulation goes on"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
-    import Simulator.Files.OtherFunctions.FirstOfArray;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import OMChemSim.Files.OtherFunctions.FirstOfArray;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter data.Ethane c2;
@@ -215,7 +215,7 @@ package ActivityChecks "NRTL, UNIQUAC and Wilson packages: bubble and dew points
 
   model NoUniquacData "Deliberate mistake: a component without UNIQUAC R and Q"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethanol eth;
     parameter data.Air air;
     parameter data.GeneralProperties C[2] = {eth, air};

@@ -1,6 +1,6 @@
 {
  "test": "Examples.Pump.PumpFromDialog",
- "model": "Simulator.Examples.Pump.PumpFromDialog",
+ "model": "OMChemSim.Examples.Pump.PumpFromDialog",
  "created": "2026-12-30T01:03:23",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

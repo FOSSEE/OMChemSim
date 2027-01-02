@@ -20,7 +20,7 @@ Exchangers
      - ``HeatExchanger``
      - Transfers heat from a hot to a cold stream
 
-All of them are in ``Simulator.UnitOperations``.
+All of them are in ``OMChemSim.UnitOperations``.
 
 Heater
 ------
@@ -65,12 +65,12 @@ If the streams use another property package, redeclare ``State`` with the same o
 .. code-block:: modelica
 
    model StateNRTL
-     extends Simulator.Files.Models.MixtureState;
-     extends Simulator.Files.ThermodynamicPackages.NRTL;
+     extends OMChemSim.Files.Models.MixtureState;
+     extends OMChemSim.Files.ThermodynamicPackages.NRTL;
    end StateNRTL;
-   Simulator.UnitOperations.Heater B1(Nc = Nc, C = C,
+   OMChemSim.UnitOperations.Heater B1(Nc = Nc, C = C,
      Pdel = 101325, Eff = 1,
-     Spec = Simulator.Types.ThermalSpec.VapourFraction,
+     Spec = OMChemSim.Types.ThermalSpec.VapourFraction,
      xvapout_spec = 0.4,
      redeclare model State = StateNRTL);
 
@@ -95,15 +95,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``HeaterFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Methanol meth;
       parameter data.Ethanol eth;
       parameter data.Water wat;
@@ -111,7 +111,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``Heater`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` and
+   ``Heater`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``OMChemSim.Streams`` and
    name it ``E1``. Connect them as shown:
 
    .. image:: ../images/heater-connected.png
@@ -144,10 +144,10 @@ Problem statement:
         P_feed = 202650, T_feed = 320,
         F_feed = 100, z_feed = {0.33, 0.33, 0.34});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
-      Simulator.UnitOperations.Heater B1(Nc = Nc, C = C,
+      OMChemSim.Streams.EnergyStream E1;
+      OMChemSim.UnitOperations.Heater B1(Nc = Nc, C = C,
         Pdel = 101325, Eff = 1,
-        Spec = Simulator.Types.ThermalSpec.VapourFraction,
+        Spec = OMChemSim.Types.ThermalSpec.VapourFraction,
         xvapout_spec = 0.4);
       equation
         connect(S1.Out, B1.In);
@@ -173,10 +173,10 @@ Problem statement:
         - ``B1.Q``
         - 1866734 W
 
-This example is ``Simulator.Examples.Heater.HeaterFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Heater.HeaterFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Heater.HeaterSimulation`` does this for the same feed and 2 MW of
+equation section. The example ``OMChemSim.Examples.Heater.HeaterSimulation`` does this for the same feed and 2 MW of
 heat:
 
 .. code-block:: modelica
@@ -245,15 +245,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``CoolerFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Methanol meth;
       parameter data.Ethanol eth;
       parameter data.Water wat;
@@ -261,7 +261,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``Cooler`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` and
+   ``Cooler`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``OMChemSim.Streams`` and
    name it ``E1``. Connect them as shown:
 
    .. image:: ../images/cooler-connected.png
@@ -290,10 +290,10 @@ Problem statement:
         P_feed = 101325, T_feed = 400,
         F_feed = 100, z_feed = {0.33, 0.33, 0.34});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
-      Simulator.UnitOperations.Cooler B1(Nc = Nc, C = C,
+      OMChemSim.Streams.EnergyStream E1;
+      OMChemSim.UnitOperations.Cooler B1(Nc = Nc, C = C,
         Pdel = 0, Eff = 1,
-        Spec = Simulator.Types.ThermalSpec.VapourFraction,
+        Spec = OMChemSim.Types.ThermalSpec.VapourFraction,
         xvapout_spec = 0);
       equation
         connect(S1.Out, B1.In);
@@ -319,10 +319,10 @@ Problem statement:
         - ``B1.Q``
         - 4107589 W
 
-This example is ``Simulator.Examples.Cooler.CoolerFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Cooler.CoolerFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Cooler.CoolerSimulation`` does this for a feed at 353 K and
+equation section. The example ``OMChemSim.Examples.Cooler.CoolerSimulation`` does this for a feed at 353 K and
 200 kW of heat:
 
 .. code-block:: modelica
@@ -448,22 +448,22 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``HXSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Styrene sty;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {sty, tol};
 
 3. Open the diagram view. Drag and drop ``MS`` four times, and name the instances ``S1`` (hot inlet), ``S2`` (cold inlet), ``S3``
-   (hot outlet) and ``S4`` (cold outlet). Drag and drop ``HeatExchanger`` from ``Simulator.UnitOperations`` and name it ``B1``.
+   (hot outlet) and ``S4`` (cold outlet). Drag and drop ``HeatExchanger`` from ``OMChemSim.UnitOperations`` and name it ``B1``.
    The hot stream flows from left to right, and the cold stream from top to bottom. Connect them as shown:
 
    .. image:: ../images/hx-connected.png
@@ -502,8 +502,8 @@ Problem statement:
         F_feed = 170.931, z_feed = {0, 1});
       MS S3(Nc = Nc, C = C);
       MS S4(Nc = Nc, C = C);
-      Simulator.UnitOperations.HeatExchanger B1(Nc = Nc, C = C,
-        CalcMode = Simulator.Types.ExchangerCalc.TwoValues);
+      OMChemSim.UnitOperations.HeatExchanger B1(Nc = Nc, C = C,
+        CalcMode = OMChemSim.Types.ExchangerCalc.TwoValues);
       equation
         connect(S1.Out, B1.In_Hot);
         connect(B1.Out_Hot, S3.In);
@@ -537,7 +537,7 @@ Problem statement:
         - ``B1.Eff``
         - 75.5 %
 
-The library contains this case as ``Simulator.Examples.HeatExchanger.HXSimulation``, with the feed conditions as equations.
+The library contains this case as ``OMChemSim.Examples.HeatExchanger.HXSimulation``, with the feed conditions as equations.
 
 Shell and Tube Heat Exchanger
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -551,7 +551,7 @@ With ``CalcMode`` = ``Design``, the exchanger is a shell and tube exchanger with
 
 |
 
-The example ``Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation`` cools a mixture of n-nonane and n-decane with water, in an
+The example ``OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation`` cools a mixture of n-nonane and n-decane with water, in an
 exchanger with the values of the picture:
 
 .. list-table::
@@ -578,7 +578,7 @@ The fractions are in the order water, n-octane, n-nonane, n-decane. Create the m
 
 .. code-block:: modelica
 
-   import data = Simulator.Files.ChemsepDatabase;
+   import data = OMChemSim.Files.ChemsepDatabase;
    parameter data.Water wat;
    parameter data.Noctane oct;
    parameter data.Nnonane non;
@@ -593,8 +593,8 @@ The fractions are in the order water, n-octane, n-nonane, n-decane. Create the m
      F_feed = 3077.384, z_feed = {1, 0, 0, 0});
    MS S3(Nc = Nc, C = C);
    MS S4(Nc = Nc, C = C);
-   Simulator.UnitOperations.HeatExchanger B1(Nc = Nc, C = C,
-     CalcMode = Simulator.Types.ExchangerCalc.Design);
+   OMChemSim.UnitOperations.HeatExchanger B1(Nc = Nc, C = C,
+     CalcMode = OMChemSim.Types.ExchangerCalc.Design);
    equation
      connect(S1.Out, B1.In_Hot);
      connect(B1.Out_Hot, S3.In);

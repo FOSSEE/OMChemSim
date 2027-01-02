@@ -3,7 +3,7 @@
 ChemSep Database
 ================
 
-The package ``Simulator.Files.ChemsepDatabase`` contains the pure components of the ChemSep database, with their
+The package ``OMChemSim.Files.ChemsepDatabase`` contains the pure components of the ChemSep database, with their
 thermophysical properties, for direct use in Modelica models. It has **644 components**, and each of them has the same
 **40 properties**.
 
@@ -43,7 +43,7 @@ punctuation is left out:
      - 624-64-6
 
 Capital letters are not used in the same way in all names. If a component is hard to find by its name, search for its CAS
-number in the folder ``Simulator/Files/ChemsepDatabase``: every component is a separate file and contains its CAS number.
+number in the folder ``OMChemSim/Files/ChemsepDatabase``: every component is a separate file and contains its CAS number.
 
 General Properties
 ~~~~~~~~~~~~~~~~~~
@@ -204,7 +204,7 @@ The first element of a coefficient array is the number of the ChemSep equation, 
 ``VP = {101, 88.0754, -7652.06, -9.47151, 5.92809E-06, 2}``, that is equation 101 with :math:`A = 88.0754`,
 :math:`B = -7652.06` and so on.
 
-The function ``Simulator.Files.ThermodynamicFunctions.Correlation`` evaluates these equations. :math:`T` is the
+The function ``OMChemSim.Files.ThermodynamicFunctions.Correlation`` evaluates these equations. :math:`T` is the
 temperature in K, :math:`T_r = T/T_c` and :math:`t = 1 - T_r`:
 
 .. list-table::
@@ -275,7 +275,7 @@ Using Components from ChemSep Database in a Simulation
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
 
 2. Create an instance of each component, here methanol and ethanol:
 
@@ -303,13 +303,13 @@ ethanol. This complete model also calculates its vapor pressure at 351.8 K, its 
 .. code-block:: modelica
 
    model EthanolProperties
-     import data = Simulator.Files.ChemsepDatabase;
+     import data = OMChemSim.Files.ChemsepDatabase;
      parameter data.Methanol meth;
      parameter data.Ethanol eth;
      parameter Integer Nc = 2;
      parameter data.GeneralProperties C[Nc] = {meth, eth};
      Real MW(unit = "kg/kmol") = C[2].MW;
-     Real Pvap(unit = "Pa") = Simulator.Files.ThermodynamicFunctions.Correlation(C[2].VP, 351.8);
+     Real Pvap(unit = "Pa") = OMChemSim.Files.ThermodynamicFunctions.Correlation(C[2].VP, 351.8);
    end EthanolProperties;
 
 The result is ``MW = 46.07`` and ``Pvap = 101301`` Pa, which is close to atmospheric pressure, as expected.
@@ -320,4 +320,4 @@ A new unit operation model declares them without values, and receives them from 
 .. code-block:: modelica
 
    parameter Integer Nc "Number of components";
-   parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component properties";
+   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component properties";

@@ -17,7 +17,7 @@ Separators/Tanks
      - ``CompoundSeparator``
      - Splits a stream as specified for each component
 
-Both are in ``Simulator.UnitOperations``.
+Both are in ``OMChemSim.UnitOperations``.
 
 Flash Column
 ------------
@@ -77,8 +77,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The flash calculates the phase equilibrium itself, so it needs the property package too. Create a model named ``FlashSep`` in
@@ -87,15 +87,15 @@ Problem statement:
    .. code-block:: modelica
 
       model FlashSep
-        extends Simulator.UnitOperations.Flash;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.Flash;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end FlashSep;
 
 3. Create another model named ``FlashSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
@@ -172,15 +172,15 @@ To operate the same flash at 370 K, select ``true`` in ``BTdef`` and enter 370 i
    FlashSep B1(Nc = Nc, C = C, BTdef = true, Tdef = 370);
 
 The vapour flow then rises to 68.74 mol/s. The feed is still at 368 K, so heat is needed: ``B1.Q`` is 959895 W. To see it in a
-stream, drag and drop ``EnergyStream`` from ``Simulator.Streams``, name it ``E1`` and connect it to the lower port of the flash:
+stream, drag and drop ``EnergyStream`` from ``OMChemSim.Streams``, name it ``E1`` and connect it to the lower port of the flash:
 
 .. code-block:: modelica
 
-   Simulator.Streams.EnergyStream E1;
+   OMChemSim.Streams.EnergyStream E1;
    equation
      connect(B1.En, E1.In);
 
-The library contains the first case as ``Simulator.Examples.Flash.FlashSimulation``, with the feed conditions as equations instead
+The library contains the first case as ``OMChemSim.Examples.Flash.FlashSimulation``, with the feed conditions as equations instead
 of in the dialog:
 
 .. code-block:: modelica
@@ -191,7 +191,7 @@ of in the dialog:
      S1.x_pc[1, :] = {0.5, 0.5};
      S1.F_p[1] = 100;
 
-The package ``Simulator.Examples.Flash`` also has examples with the Peng-Robinson, Lee-Kesler-Plöcker and UNIQUAC packages.
+The package ``OMChemSim.Examples.Flash`` also has examples with the Peng-Robinson, Lee-Kesler-Plöcker and UNIQUAC packages.
 
 Compound Separator
 ------------------
@@ -255,23 +255,23 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``CompSepSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
 3. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (first outlet) and ``S3``
-   (second outlet). Drag and drop ``CompoundSeparator`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop
-   ``EnergyStream`` from ``Simulator.Streams`` and name it ``E1``. The upper outlet is ``Out1``, the lower one ``Out2``. Connect
+   (second outlet). Drag and drop ``CompoundSeparator`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Drag and drop
+   ``EnergyStream`` from ``OMChemSim.Streams`` and name it ``E1``. The upper outlet is ``Out1``, the lower one ``Out2``. Connect
    them as shown:
 
    .. image:: ../images/cs-connected.png
@@ -286,7 +286,7 @@ Problem statement:
    ``T_feed`` = 298.15, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
 6. Double click on ``B1``. In the tab ``Separator Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``1`` in
-   ``SepStrm``, and enter ``{Simulator.Types.SeparationSpec.MolarFlow, Simulator.Types.SeparationSpec.MassFlow}`` in ``SepSpec_c``:
+   ``SepStrm``, and enter ``{OMChemSim.Types.SeparationSpec.MolarFlow, OMChemSim.Types.SeparationSpec.MassFlow}`` in ``SepSpec_c``:
 
    .. image:: ../images/cs-par.png
       :alt: Tab Separator Specifications in the parameter dialog of the compound separator
@@ -307,11 +307,11 @@ Problem statement:
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
       MS S3(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
-      Simulator.UnitOperations.CompoundSeparator B1(
+      OMChemSim.Streams.EnergyStream E1;
+      OMChemSim.UnitOperations.CompoundSeparator B1(
         Nc = Nc, C = C, SepStrm = 1,
-        SepSpec_c = {Simulator.Types.SeparationSpec.MolarFlow,
-                     Simulator.Types.SeparationSpec.MassFlow});
+        SepSpec_c = {OMChemSim.Types.SeparationSpec.MolarFlow,
+                     OMChemSim.Types.SeparationSpec.MassFlow});
       equation
         connect(S1.Out, B1.In);
         connect(B1.Out1, S2.In);
@@ -343,7 +343,7 @@ Problem statement:
 
    The heat added, ``B1.Q``, is practically zero, because all three streams are ideal liquids at the same temperature.
 
-The library contains this case as ``Simulator.Examples.CompoundSeparator.CompSepSimulation``, with the feed conditions as equations
+The library contains this case as ``OMChemSim.Examples.CompoundSeparator.CompSepSimulation``, with the feed conditions as equations
 instead of in the dialog:
 
 .. code-block:: modelica

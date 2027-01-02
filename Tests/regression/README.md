@@ -6,7 +6,7 @@ results have not changed. Run it before and after any change to the library.
 ## What it does
 
 1. For each test in `tests.json`, it writes an OpenModelica script, loads the
-   Modelica Standard Library and `Simulator/package.mo`, and simulates the model.
+   Modelica Standard Library and `OMChemSim/package.mo`, and simulates the model.
 2. It reads the value of **every variable** at the chosen time points (by
    default only the final time; all current examples are steady state).
 3. It compares those values with `reference/<test>.json`:
@@ -107,7 +107,7 @@ folder is kept, and the error lines from the simulation's own log
 Add an entry to `tests` in `tests.json`, then create its reference:
 
 ```json
-{"name": "Examples.MyUnit.MySimulation", "model": "Simulator.Examples.MyUnit.MySimulation"}
+{"name": "Examples.MyUnit.MySimulation", "model": "OMChemSim.Examples.MyUnit.MySimulation"}
 ```
 
 ```bash

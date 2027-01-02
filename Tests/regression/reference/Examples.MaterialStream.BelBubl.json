@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.BelBubl",
- "model": "Simulator.Examples.MaterialStream.BelBubl",
+ "model": "OMChemSim.Examples.MaterialStream.BelBubl",
  "created": "2026-12-20T18:10:20",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

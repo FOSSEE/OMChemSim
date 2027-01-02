@@ -1,21 +1,21 @@
 package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
-  import Given = Simulator.Types.ThermalSpec;
+  import Given = OMChemSim.Types.ThermalSpec;
 
   partial model Feed "Methanol, ethanol and water at 320 K and 2 atm"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol meth;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
-    replaceable model MS = Simulator.Examples.Heater.MS;
+    replaceable model MS = OMChemSim.Examples.Heater.MS;
     MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 320, P_feed = 202650, F_feed = 100, z_feed = {0.33, 0.33, 0.34});
   end Feed;
 
   model FourSpecs "The same heating given in every way: by an equation, heat added, outlet temperature, temperature increase and vapour fraction"
     extends Feed;
     extends Modelica.Icons.Example;
-    Simulator.UnitOperations.Heater E(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325), Q(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.HeatDuty, Q_spec = 2e6), T(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.OutletTemperature, Tout_spec = TREF), D(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.TemperatureChange, Tdel_spec = TREF - 320), V(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = VREF);
+    OMChemSim.UnitOperations.Heater E(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325), Q(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.HeatDuty, Q_spec = 2e6), T(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.OutletTemperature, Tout_spec = TREF), D(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.TemperatureChange, Tdel_spec = TREF - 320), V(C = C, Nc = Nc, Eff = 0.9, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = VREF);
     MS SE(Nc = Nc, C = C), SQ(Nc = Nc, C = C), ST(Nc = Nc, C = C), SD(Nc = Nc, C = C), SV(Nc = Nc, C = C);
     parameter Real TREF = 353.4814547970 "Outlet temperature with 2 MW, from E";
     parameter Real VREF = 0.382709877037 "Vapour fraction with 2 MW, from E";
@@ -38,10 +38,10 @@ package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
   model BubbleDew "Heated to the bubble point (0) and to the dew point (1): Raoult's law checked by hand"
     extends Feed;
     extends Modelica.Icons.Example;
-    Simulator.UnitOperations.Heater B(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0), D(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 1);
+    OMChemSim.UnitOperations.Heater B(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0), D(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 1);
     MS SB(Nc = Nc, C = C), SD(Nc = Nc, C = C);
-    Real pb = sum(S1.z_feed[i] * Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, B.Tout) for i in 1:Nc) "Bubble point pressure";
-    Real pd = 1 / sum(S1.z_feed[i] / Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, D.Tout) for i in 1:Nc) "Dew point pressure";
+    Real pb = sum(S1.z_feed[i] * OMChemSim.Files.ThermodynamicFunctions.Psat(C[i].VP, B.Tout) for i in 1:Nc) "Bubble point pressure";
+    Real pd = 1 / sum(S1.z_feed[i] / OMChemSim.Files.ThermodynamicFunctions.Psat(C[i].VP, D.Tout) for i in 1:Nc) "Dew point pressure";
   equation
     connect(S1.Out, B.In);
     connect(S1.Out, D.In);
@@ -51,19 +51,19 @@ package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
   end BubbleDew;
 
   model MSNRTL
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.NRTL;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.NRTL;
   end MSNRTL;
 
   model StateNRTL
-    extends Simulator.Files.Models.MixtureState;
-    extends Simulator.Files.ThermodynamicPackages.NRTL;
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.NRTL;
   end StateNRTL;
 
   model VapourFractionNRTL "Vapour fraction with the NRTL package, also in the State model of the heater"
     extends Feed(redeclare model MS = MSNRTL);
     extends Modelica.Icons.Example;
-    Simulator.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0.4, redeclare model State = StateNRTL);
+    OMChemSim.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0.4, redeclare model State = StateNRTL);
     MS S2(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
@@ -72,7 +72,7 @@ package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
 
   model WrongState "Expected to stop: NRTL in the streams, Raoult's law in the heater"
     extends Feed(redeclare model MS = MSNRTL);
-    Simulator.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0.4);
+    OMChemSim.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.VapourFraction, xvapout_spec = 0.4);
     MS S2(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
@@ -81,7 +81,7 @@ package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
 
   model NoTemperature "Expected to stop: the outlet temperature was not entered"
     extends Feed;
-    Simulator.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.OutletTemperature);
+    OMChemSim.UnitOperations.Heater B1(C = C, Nc = Nc, Eff = 1, Pdel = 101325, Spec = Given.OutletTemperature);
     MS S2(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
@@ -90,11 +90,11 @@ package HeaterChecks "Heater with the outlet given in the dialog (Spec)"
 
   model Water "Water heated to its boiling point, and to saturated steam at 1 atm"
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Water wat;
+    parameter OMChemSim.Files.ChemsepDatabase.Water wat;
     parameter Integer Nc = 1;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {wat};
-    Simulator.Examples.Heater.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, P_feed = 101325, F_feed = 100, z_feed = {1}), SB(Nc = Nc, C = C), SD(Nc = Nc, C = C);
-    Simulator.UnitOperations.Heater B(C = C, Nc = Nc, Eff = 1, Pdel = 0, Spec = Given.VapourFraction, xvapout_spec = 0), D(C = C, Nc = Nc, Eff = 1, Pdel = 0, Spec = Given.VapourFraction, xvapout_spec = 1);
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {wat};
+    OMChemSim.Examples.Heater.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, P_feed = 101325, F_feed = 100, z_feed = {1}), SB(Nc = Nc, C = C), SD(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.Heater B(C = C, Nc = Nc, Eff = 1, Pdel = 0, Spec = Given.VapourFraction, xvapout_spec = 0), D(C = C, Nc = Nc, Eff = 1, Pdel = 0, Spec = Given.VapourFraction, xvapout_spec = 1);
     Real Hvap(unit = "kJ/kmol") = (D.Q - B.Q) / 100 "Heat of vaporization";
   equation
     connect(S1.Out, B.In);

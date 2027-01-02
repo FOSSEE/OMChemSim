@@ -1,17 +1,17 @@
 package HydrogenChecks "Streams with hydrogen, many of which are in two phases at any pressure above the dew point, against an independent Python implementation"
   extends Modelica.Icons.ExamplesPackage;
-  import data = Simulator.Files.ChemsepDatabase;
+  import data = OMChemSim.Files.ChemsepDatabase;
   model MSPR "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
   model MSSRK "Material stream with Soave-Redlich-Kwong"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
   end MSSRK;
   model MSLKP "Material stream with Lee-Kesler-Plocker"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker;
   end MSLKP;
 
   partial model Base
@@ -58,7 +58,7 @@ package HydrogenChecks "Streams with hydrogen, many of which are in two phases a
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {h2, c1, c3, c6};
     parameter Real z[Nc] = {0.5, 0.1, 0.1, 0.3};
-    MSLKP S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 320, xvap_feed = 0.65, F_feed = 100, z_feed = z);
+    MSLKP S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.TVF, T_feed = 320, xvap_feed = 0.65, F_feed = 100, z_feed = z);
     MSLKP S2(Nc = Nc, C = C, Pg = 50e5, Tguess = 320) "The same stream from its temperature and pressure";
   equation
     S2.T = S1.T;

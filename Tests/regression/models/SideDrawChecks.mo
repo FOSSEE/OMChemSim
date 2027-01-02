@@ -1,7 +1,7 @@
 package SideDrawChecks "Side draws of the distillation column. The reference values in the checks come from an independent column model (bubble-point method in Python, Raoult's law and the same ChemSep correlations)"
   partial model Base "Benzene/toluene/o-xylene, 12 stages, feed on stage 6"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Benzene benz;
     parameter data.Toluene tol;
     parameter data.Oxylene xyl;
@@ -9,9 +9,9 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
     parameter data.GeneralProperties C[Nc] = {benz, tol, xyl};
     parameter Integer Nd "Number of side draws";
     parameter Real z[Nc] = {0.33, 0.34, 0.33};
-    Simulator.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {6}, Nout = Nd);
-    Simulator.Examples.Distillation.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 298.15, F_feed = 100, z_feed = z);
-    Simulator.Examples.Distillation.MS S2(Nc = Nc, C = C) "Distillate", S3(Nc = Nc, C = C) "Bottoms", W[Nd](each Nc = Nc, each C = C) "Side draws";
+    OMChemSim.Examples.Distillation.DistColumn B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {6}, Nout = Nd);
+    OMChemSim.Examples.Distillation.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 298.15, F_feed = 100, z_feed = z);
+    OMChemSim.Examples.Distillation.MS S2(Nc = Nc, C = C) "Distillate", S3(Nc = Nc, C = C) "Bottoms", W[Nd](each Nc = Nc, each C = C) "Side draws";
   equation
     connect(S1.Out, B1.In_s[1]);
     connect(B1.Dist, S2.In);
@@ -36,7 +36,7 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
   end Liquid;
 
   model Three "Liquid, vapour and liquid side draws"
-    extends Base(Nd = 3, B1(OutT_s = {3, 7, 10}, OutPhase_s = {Simulator.Types.SideDrawPhase.Liquid, Simulator.Types.SideDrawPhase.Vapour, Simulator.Types.SideDrawPhase.Liquid}));
+    extends Base(Nd = 3, B1(OutT_s = {3, 7, 10}, OutPhase_s = {OMChemSim.Types.SideDrawPhase.Liquid, OMChemSim.Types.SideDrawPhase.Vapour, OMChemSim.Types.SideDrawPhase.Liquid}));
   equation
     B1.RR = 4;
     S3.F_p[1] = 30;
@@ -47,7 +47,7 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
   end Three;
 
   model PartialCondenser "Vapour side draw, given by OutPhase, and a partial condenser"
-    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase = Simulator.Types.SideDrawPhase.Vapour, CondType = Simulator.Types.CondenserType.Partial));
+    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase = OMChemSim.Types.SideDrawPhase.Vapour, CondType = OMChemSim.Types.CondenserType.Partial));
   equation
     B1.RR = 4;
     S3.F_p[1] = 34;
@@ -65,7 +65,7 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
   end AlmostAll;
 
   model Purity "Mole fraction in the side draw given; its flow is calculated"
-    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase_s = {Simulator.Types.SideDrawPhase.Vapour}));
+    extends Base(Nd = 1, B1(OutT_s = {8}, OutPhase_s = {OMChemSim.Types.SideDrawPhase.Vapour}));
   equation
     B1.RR = 4;
     S3.F_p[1] = 34;
@@ -74,14 +74,14 @@ package SideDrawChecks "Side draws of the distillation column. The reference val
 
   model PR "Two side draws from a propane/isobutane/butane column at 15 bar (Peng-Robinson)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Propane c3;
     parameter data.Isobutane ic4;
     parameter data.Nbutane nc4;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c3, ic4, nc4};
-    Simulator.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {6}, Nout = 2, OutT_s = {4, 9}, OutPhase_s = {Simulator.Types.SideDrawPhase.Liquid, Simulator.Types.SideDrawPhase.Vapour}, Pg = 1.5e6);
-    Simulator.Examples.Distillation.MSPR S1(Nc = Nc, C = C, IsFeed = true, P_feed = 1.5e6, T_feed = 320, F_feed = 100, z_feed = {0.3, 0.4, 0.3}), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), W[2](each Nc = Nc, each C = C);
+    OMChemSim.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Nt = 12, Ni = 1, InT_s = {6}, Nout = 2, OutT_s = {4, 9}, OutPhase_s = {OMChemSim.Types.SideDrawPhase.Liquid, OMChemSim.Types.SideDrawPhase.Vapour}, Pg = 1.5e6);
+    OMChemSim.Examples.Distillation.MSPR S1(Nc = Nc, C = C, IsFeed = true, P_feed = 1.5e6, T_feed = 320, F_feed = 100, z_feed = {0.3, 0.4, 0.3}), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), W[2](each Nc = Nc, each C = C);
   equation
     connect(S1.Out, B1.In_s[1]);
     connect(B1.Dist, S2.In);

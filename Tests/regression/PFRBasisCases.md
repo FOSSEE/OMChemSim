@@ -10,7 +10,7 @@ compound with 0.5.
 
 ## Running them in OMChemSim
 
-In OMEdit, load the library (`Simulator/package.mo`) and then `Tests/regression/models/PFRBasisChecks.mo`,
+In OMEdit, load the library (`OMChemSim/package.mo`) and then `Tests/regression/models/PFRBasisChecks.mo`,
 open a case (for example `PFRBasisChecks.LiquidMassFrac`) and simulate. The reactor volume is `B.V`;
 `Vsimpson` and `Vclosed` hold the two checks, and the simulation stops with an assertion if either
 differs from `B.V` by more than 1e-6 (relative). From the command line:

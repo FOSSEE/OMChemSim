@@ -1,19 +1,19 @@
 package RetrogradeChecks "Two-phase region above the mixture critical temperature (retrograde condensation) and just below it, against an independent Python implementation (methane/ethane/propane/n-butane)"
   extends Modelica.Icons.ExamplesPackage;
   model MSSRK "Material stream with Soave-Redlich-Kwong"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
   end MSSRK;
   model MSPR "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
   model MSLKP "Material stream with Lee-Kesler-Plocker"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker;
   end MSLKP;
   partial model Case
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     replaceable model MS = MSSRK;
     parameter data.Methane c1;
     parameter data.Ethane c2;
@@ -58,7 +58,7 @@ package RetrogradeChecks "Two-phase region above the mixture critical temperatur
   end NearCriticalBubble;
   model GasLetdown "Natural gas throttled from 100 bar, 300 K to 20 bar (SRK): cools into the retrograde region, almost all vapour with a little condensate"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -66,7 +66,7 @@ package RetrogradeChecks "Two-phase region above the mixture critical temperatur
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
     MSSRK S1(Nc = Nc, C = C), S2(Nc = Nc, C = C, Tguess = 260, Pg = 2000000, zguess = {0.85, 0.08, 0.05, 0.02});
-    Simulator.UnitOperations.Valve B1(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.Valve B1(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In);
     S1.T = 300; S1.P = 10000000; S1.x_pc[1, :] = {0.85, 0.08, 0.05, 0.02}; S1.F_p[1] = 100;

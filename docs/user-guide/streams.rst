@@ -3,7 +3,7 @@
 Streams
 =======
 
-The package ``Simulator.Streams`` contains two models:
+The package ``OMChemSim.Streams`` contains two models:
 
 - ``MaterialStream``: the material that enters, leaves or flows between the unit operations
 - ``EnergyStream``: the heat or power that a unit operation needs or releases
@@ -20,7 +20,7 @@ stream needs three inputs:
 
 A stream that leaves a unit operation gets all of this from the unit operation.
 
-``MaterialStream`` is always combined with one of the property packages in ``Simulator.Files.ThermodynamicPackages``:
+``MaterialStream`` is always combined with one of the property packages in ``OMChemSim.Files.ThermodynamicPackages``:
 
 .. list-table::
    :header-rows: 1
@@ -57,8 +57,8 @@ streams:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 Next, create the model that is simulated:
@@ -69,7 +69,7 @@ Next, create the model that is simulated:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
@@ -91,7 +91,7 @@ Next, create the model that is simulated:
 
 8. Click on **Simulate**, and see the results of ``S1`` in the **Plotting** perspective.
 
-The complete example is ``Simulator.Examples.CompositeMS``.
+The complete example is ``OMChemSim.Examples.CompositeMS``.
 
 Entering the Feed Conditions in the Dialog
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -140,7 +140,7 @@ need not be given.
    Do not tick ``IsFeed`` for a stream whose inlet is connected to a unit operation, and do not give equations for the
    same stream as well: the model would have more equations than unknowns.
 
-The examples ``FeedFromDialog`` and ``FeedVapourFraction`` in ``Simulator.Examples.MaterialStream`` show the different ways
+The examples ``FeedFromDialog`` and ``FeedVapourFraction`` in ``OMChemSim.Examples.MaterialStream`` show the different ways
 to enter the flow and the conditions.
 
 Entering the Feed Conditions as Equations
@@ -299,13 +299,13 @@ ethanol and water at 101325 Pa and 351 K:
 .. code-block:: modelica
 
    model TPflash
-     import data = Simulator.Files.ChemsepDatabase;
+     import data = OMChemSim.Files.ChemsepDatabase;
      parameter data.Methanol meth;
      parameter data.Ethanol eth;
      parameter data.Water wat;
-     extends Simulator.Streams.MaterialStream(
+     extends OMChemSim.Streams.MaterialStream(
        Nc = 3, C = {meth, eth, wat});
-     extends Simulator.Files.ThermodynamicPackages.RaoultsLaw(
+     extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw(
        Nc = 3, C = {meth, eth, wat});
    equation
      P = 101325;
@@ -315,7 +315,7 @@ ethanol and water at 101325 Pa and 351 K:
    end TPflash;
 
 The result is a vapour fraction ``xvap`` of 0.036 and an enthalpy ``H_p[1]`` of -34459 kJ/kmol. The package
-``Simulator.Examples.MaterialStream`` contains this example, one for each of the other flash specifications (``PVFflash``,
+``OMChemSim.Examples.MaterialStream`` contains this example, one for each of the other flash specifications (``PVFflash``,
 ``TVFflash``, ``PHflash``, ``PSflash``), and examples with other property packages.
 
 Energy Stream
@@ -326,7 +326,7 @@ An **Energy Stream** shows the heat or power of a unit operation in its variable
 
 .. code-block:: modelica
 
-   Simulator.Streams.EnergyStream E1;
+   OMChemSim.Streams.EnergyStream E1;
 
 The meaning of a positive ``Q`` depends on the unit operation:
 

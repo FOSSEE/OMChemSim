@@ -1,6 +1,6 @@
 {
  "test": "Examples.Expander.ExpanderFromDialog",
- "model": "Simulator.Examples.Expander.ExpanderFromDialog",
+ "model": "OMChemSim.Examples.Expander.ExpanderFromDialog",
  "created": "2026-12-30T01:03:14",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

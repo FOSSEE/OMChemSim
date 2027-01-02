@@ -1,6 +1,6 @@
 {
  "test": "Examples.Compressor.NaturalGasCompression",
- "model": "Simulator.Examples.Compressor.NaturalGasCompression",
+ "model": "OMChemSim.Examples.Compressor.NaturalGasCompression",
  "created": "2026-12-30T23:54:49",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,14 +1,14 @@
 package PumpChecks "Centrifugal pump: energy balance, power and NPSH"
   model Water "Water at 298.15 K and 1 atm pumped by 10 bar with an efficiency of 0.75. NPSH, power and temperature rise against hand calculations from steam-table values (997.05 kg/m3, vapour pressure 3169 Pa, 75.3 J/(mol K)); all the shaft power must reach the liquid. The second pump is given the power of the first and must find its pressure increase"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Water w;
     parameter Integer Nc = 1;
     parameter data.GeneralProperties C[Nc] = {w};
     parameter Real F = 100, T = 298.15, P = 101325, dP = 1e6, Eff = 0.75;
-    Simulator.Examples.Pump.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc), S3(C = C, Nc = Nc), S4(C = C, Nc = Nc);
-    Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = Eff), B2(C = C, Nc = Nc, Eff = Eff);
-    Simulator.Streams.EnergyStream E1, E2;
+    OMChemSim.Examples.Pump.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc), S3(C = C, Nc = Nc), S4(C = C, Nc = Nc);
+    OMChemSim.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = Eff), B2(C = C, Nc = Nc, Eff = Eff);
+    OMChemSim.Streams.EnergyStream E1, E2;
     final parameter Real NPSH(unit = "m") = (P - 3169) / (997.05 * 9.80665) "Hand calculation: 10.04 m";
     final parameter Real W(unit = "W") = F * 18.015e-3 / 997.05 * dP / Eff "Hand calculation: volumetric flow x pressure increase / efficiency";
   equation
@@ -36,28 +36,28 @@ package PumpChecks "Centrifugal pump: energy balance, power and NPSH"
   end Water;
 
   model MSPR "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
 
   model StatePR "Peng-Robinson for the pump"
-    extends Simulator.Files.Models.MixtureState;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end StatePR;
 
   model MSW "Material stream with Wilson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.Wilson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.Wilson;
   end MSW;
 
   model StateWilson "Wilson for the pump"
-    extends Simulator.Files.Models.MixtureState;
-    extends Simulator.Files.ThermodynamicPackages.Wilson;
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.Wilson;
   end StateWilson;
 
   model DissolvedGas "Propane and n-hexane with 5 mol% dissolved methane at 300 K and 30 bar. NPSH with Peng-Robinson: bubble point against an independent calculation in Python, and equal to that of the stream. With Raoult's law (B2) the NPSH is negative although the liquid is far from boiling"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Propane c3;
     parameter data.Nhexane c6;
@@ -65,8 +65,8 @@ package PumpChecks "Centrifugal pump: energy balance, power and NPSH"
     parameter data.GeneralProperties C[Nc] = {c1, c3, c6};
     constant Real PbRef(unit = "Pa") = 1294616.4054394353 "Python";
     MSPR S1(C = C, Nc = Nc, Pg = 30e5), S2(C = C, Nc = Nc, Pg = 60e5), S3(C = C, Nc = Nc, Pg = 60e5);
-    Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR), B2(C = C, Nc = Nc, Eff = 0.75);
-    Simulator.Streams.EnergyStream E1, E2;
+    OMChemSim.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR), B2(C = C, Nc = Nc, Eff = 0.75);
+    OMChemSim.Streams.EnergyStream E1, E2;
   equation
     connect(E1.Out, B1.En);
     connect(S1.Out, B1.In);
@@ -89,15 +89,15 @@ package PumpChecks "Centrifugal pump: energy balance, power and NPSH"
 
   model NonIdeal "Methanol/water at 330 K and 1 atm with Wilson: bubble point against an independent calculation in Python; with Raoult's law it would be 26 % lower"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol c1;
     parameter data.Water c2;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {c1, c2};
     constant Real PbRef(unit = "Pa") = 38826.57541732511 "Python";
     MSW S1(C = C, Nc = Nc), S2(C = C, Nc = Nc, Pg = 1e6);
-    Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StateWilson);
-    Simulator.Streams.EnergyStream E1;
+    OMChemSim.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StateWilson);
+    OMChemSim.Streams.EnergyStream E1;
   equation
     connect(E1.Out, B1.En);
     connect(S1.Out, B1.In);
@@ -112,13 +112,13 @@ package PumpChecks "Centrifugal pump: energy balance, power and NPSH"
 
   model NoBubblePoint "Methane at 300 K and 100 bar, a dense gas without a bubble point: the vapour pressure counts as 0"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter Integer Nc = 1;
     parameter data.GeneralProperties C[Nc] = {c1};
     MSPR S1(C = C, Nc = Nc, Pg = 1e7), S2(C = C, Nc = Nc, Pg = 1.5e7);
-    Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR);
-    Simulator.Streams.EnergyStream E1;
+    OMChemSim.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75, redeclare model State = StatePR);
+    OMChemSim.Streams.EnergyStream E1;
   equation
     connect(E1.Out, B1.En);
     connect(S1.Out, B1.In);

@@ -3,16 +3,16 @@ package PFRChecks "PFR checks against closed-form design equations, with the cha
 
   model LiquidFirstOrder "Liquid feed, Phase = Mixture, first order in EO: V = Q0/k*((1 + eps)*ln(1/(1 - X)) - eps*X), eps from the component volumes"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide eth;
     parameter data.Ethyleneglycol eg;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Mixture, Tdef = 300, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {1e-4}, Ef_r = {0});
-    Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
-    Simulator.Streams.EnergyStream E;
+    OMChemSim.UnitOperations.PFR.PFR B(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Mixture, Tdef = 300, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {1e-4}, Ef_r = {0});
+    OMChemSim.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
+    OMChemSim.Streams.EnergyStream E;
     Real Vexact(unit = "m3") "Closed-form reactor volume";
     Real eps "Fractional change in volumetric flow at complete conversion of EO";
     Real dV "Relative error of the volume";
@@ -34,16 +34,16 @@ package PFRChecks "PFR checks against closed-form design equations, with the cha
 
   model LiquidSecondOrder "Liquid feed, Phase = Liquid, first order in EO and in water: closed-form A + B design equation"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide eth;
     parameter data.Ethyleneglycol eg;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
-    Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
-    Simulator.Streams.EnergyStream E;
+    OMChemSim.UnitOperations.PFR.PFR B(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    OMChemSim.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
+    OMChemSim.Streams.EnergyStream E;
     Real theta "C_B0/C_A0";
     Real Vexact(unit = "m3") "Closed-form reactor volume";
     Real eps "Fractional change in volumetric flow at complete conversion of EO";
@@ -63,17 +63,17 @@ package PFRChecks "PFR checks against closed-form design equations, with the cha
 
   model SecondOrderWaterBase "As LiquidSecondOrder, with water as the base component and the same EO conversion"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide eth;
     parameter data.Ethyleneglycol eg;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
-    Simulator.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
-    Simulator.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc), Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
-    Simulator.Streams.EnergyStream Ea, Eb;
+    OMChemSim.UnitOperations.PFR.PFR Ba(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    OMChemSim.UnitOperations.PFR.PFR Bb(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Liquid, Tdef = 300, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {2}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {1}, {0}}, Af_r = {1e-8}, Ef_r = {0});
+    OMChemSim.Examples.PFR.MS Sa1(C = C, Nc = Nc), Sa2(C = C, Nc = Nc), Sb1(C = C, Nc = Nc), Sb2(C = C, Nc = Nc);
+    OMChemSim.Streams.EnergyStream Ea, Eb;
     Real dV, dQ, dF;
   equation
     connect(Ea.Out, Ba.En); connect(Sa1.Out, Ba.In); connect(Ba.Out, Sa2.In);
@@ -92,16 +92,16 @@ package PFRChecks "PFR checks against closed-form design equations, with the cha
 
   model VapourFirstOrder "Vapour feed, Phase = Vapour, first order in EO: the ideal gas contracts as the moles decrease (eps = y_A0*sum(nu)/|nu_A|)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide eth;
     parameter data.Ethyleneglycol eg;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
     parameter Real rtol = 1e-6 "Relative tolerance of the checks";
-    Simulator.UnitOperations.PFR.PFR B(C = C, OperatingMode = Simulator.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = Simulator.Types.ReactionPhase.Vapour, Tdef = 450, RateBasis = Simulator.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.05}, Ef_r = {0});
-    Simulator.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
-    Simulator.Streams.EnergyStream E;
+    OMChemSim.UnitOperations.PFR.PFR B(C = C, OperatingMode = OMChemSim.Types.ReactorMode.Isothermal, Nc = Nc, Nr = 1, Pdel = 0, ReactingPhase = OMChemSim.Types.ReactionPhase.Vapour, Tdef = 450, RateBasis = OMChemSim.Types.KineticBasis.MolarConcentration, BC_r = {1}, Coef_cr = {{-1}, {-1}, {1}}, DO_cr = {{1}, {0}, {0}}, Af_r = {0.05}, Ef_r = {0});
+    OMChemSim.Examples.PFR.MS S1(C = C, Nc = Nc), S2(C = C, Nc = Nc);
+    OMChemSim.Streams.EnergyStream E;
     Real Vexact(unit = "m3") "Closed-form reactor volume";
     Real eps "Fractional change in volumetric flow at complete conversion of EO";
     Real dV "Relative error of the volume";

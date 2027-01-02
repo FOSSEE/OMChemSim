@@ -9,8 +9,8 @@ Writes one shields.io "endpoint" JSON file per badge:
   msl.json           Modelica Standard Library version (from tests.json)
 
 A unit operation counts as covered when the source file of a passing test
-refers to it as Simulator.UnitOperations.<Name>. All unit operations are the
-entries of Simulator/UnitOperations (files and sub-packages).
+refers to it as OMChemSim.UnitOperations.<Name>. All unit operations are the
+entries of OMChemSim/UnitOperations (files and sub-packages).
 
 Usage:
   python Tests/regression/badges.py --junit regression-junit.xml \
@@ -29,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-UNITOP_RE = re.compile(r"Simulator\.UnitOperations\.([A-Za-z_]\w*)")
+UNITOP_RE = re.compile(r"OMChemSim\.UnitOperations\.([A-Za-z_]\w*)")
 
 
 def badge(label, message, color):
@@ -66,7 +66,7 @@ def source_files(test):
 
 def all_unit_operations():
     names = set()
-    for p in (REPO / "Simulator" / "UnitOperations").iterdir():
+    for p in (REPO / "OMChemSim" / "UnitOperations").iterdir():
         if p.is_dir():
             names.add(p.name)
         elif p.suffix == ".mo" and p.stem != "package":

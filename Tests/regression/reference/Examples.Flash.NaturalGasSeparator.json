@@ -1,6 +1,6 @@
 {
  "test": "Examples.Flash.NaturalGasSeparator",
- "model": "Simulator.Examples.Flash.NaturalGasSeparator",
+ "model": "OMChemSim.Examples.Flash.NaturalGasSeparator",
  "created": "2026-12-30T23:56:50",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

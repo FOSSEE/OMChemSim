@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.NRTL",
- "model": "Simulator.Examples.MaterialStream.NRTL",
+ "model": "OMChemSim.Examples.MaterialStream.NRTL",
  "created": "2026-12-30T17:23:54",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

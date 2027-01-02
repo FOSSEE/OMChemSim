@@ -20,7 +20,7 @@ Columns
      - ``AbsorptionColumn.AbsCol``
      - Absorption, stage by stage
 
-All three are in ``Simulator.UnitOperations``.
+All three are in ``OMChemSim.UnitOperations``.
 
 Shortcut Column
 ---------------
@@ -114,8 +114,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The column needs the property package too. Create a model named ``Shortcut`` in the same package:
@@ -123,22 +123,22 @@ Problem statement:
    .. code-block:: modelica
 
       model Shortcut
-        extends Simulator.UnitOperations.ShortcutColumn;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.ShortcutColumn;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end Shortcut;
 
 3. Create another model named ``ShortcutSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
 4. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (distillate) and ``S3``
-   (bottoms). Drag and drop ``Shortcut`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` twice, and
+   (bottoms). Drag and drop ``Shortcut`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``OMChemSim.Streams`` twice, and
    name the instances ``E1`` (condenser) and ``E2`` (reboiler). Connect them as shown:
 
    .. image:: ../images/sc-connected.png
@@ -182,8 +182,8 @@ Problem statement:
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
       MS S3(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
-      Simulator.Streams.EnergyStream E2;
+      OMChemSim.Streams.EnergyStream E1;
+      OMChemSim.Streams.EnergyStream E2;
       Shortcut B1(Nc = Nc, C = C, HKey = 2, LKey = 1);
       equation
         connect(S1.Out, B1.In);
@@ -224,7 +224,7 @@ Problem statement:
       * - Heat added in the reboiler ``B1.Qr``
         - 2437.7 kW
 
-The library contains this case as ``Simulator.Examples.ShortcutColumn.ShortcutSimulation``, with the feed conditions as equations
+The library contains this case as ``OMChemSim.Examples.ShortcutColumn.ShortcutSimulation``, with the feed conditions as equations
 instead of in the dialog:
 
 .. code-block:: modelica
@@ -243,17 +243,17 @@ With another package than Raoult's law, the shortcut column also needs a state m
 .. code-block:: modelica
 
    model StateWilson
-     extends Simulator.Files.Models.MixtureState;
-     extends Simulator.Files.ThermodynamicPackages.Wilson;
+     extends OMChemSim.Files.Models.MixtureState;
+     extends OMChemSim.Files.ThermodynamicPackages.Wilson;
    end StateWilson;
 
    model ShortcutWilson
-     extends Simulator.UnitOperations.ShortcutColumn(
+     extends OMChemSim.UnitOperations.ShortcutColumn(
        redeclare model State = StateWilson);
-     extends Simulator.Files.ThermodynamicPackages.Wilson;
+     extends OMChemSim.Files.ThermodynamicPackages.Wilson;
    end ShortcutWilson;
 
-``Simulator.Examples.ShortcutColumn.MethanolWater_Wilson`` is an example of this.
+``OMChemSim.Examples.ShortcutColumn.MethanolWater_Wilson`` is an example of this.
 
 Distillation Column
 -------------------
@@ -311,8 +311,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The condenser, the trays and the reboiler need the property package too. Create three more models in the same package:
@@ -320,18 +320,18 @@ Problem statement:
    .. code-block:: modelica
 
       model Condenser
-        extends Simulator.UnitOperations.DistillationColumn.Cond;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.DistillationColumn.Cond;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end Condenser;
 
       model Tray
-        extends Simulator.UnitOperations.DistillationColumn.DistTray;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.DistillationColumn.DistTray;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end Tray;
 
       model Reboiler
-        extends Simulator.UnitOperations.DistillationColumn.Reb;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.DistillationColumn.Reb;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end Reboiler;
 
 3. Create a model named ``DistColumn`` in the same package. It is the column with these three models in it:
@@ -339,7 +339,7 @@ Problem statement:
    .. code-block:: modelica
 
       model DistColumn
-        extends Simulator.UnitOperations.DistillationColumn.DistCol(
+        extends OMChemSim.UnitOperations.DistillationColumn.DistCol(
           redeclare Condenser condenser(Nc = Nc, C = C),
           redeclare Reboiler reboiler(Nc = Nc, C = C),
           redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
@@ -349,14 +349,14 @@ Problem statement:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
 5. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` (distillate) and ``S3``
-   (bottoms). Drag and drop ``DistColumn`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` twice, and
+   (bottoms). Drag and drop ``DistColumn`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``OMChemSim.Streams`` twice, and
    name the instances ``E1`` (condenser) and ``E2`` (reboiler).
 
 6. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for ``S2`` and ``S3``.
@@ -399,10 +399,10 @@ Problem statement:
          F_feed = 100, z_feed = {0.5, 0.5});
        MS S2(Nc = Nc, C = C);
        MS S3(Nc = Nc, C = C);
-       Simulator.Streams.EnergyStream E1;
-       Simulator.Streams.EnergyStream E2;
+       OMChemSim.Streams.EnergyStream E1;
+       OMChemSim.Streams.EnergyStream E2;
        DistColumn B1(Nc = Nc, C = C, Nt = 4, Ni = 1, InT_s = {3},
-         CondType = Simulator.Types.CondenserType.Partial);
+         CondType = OMChemSim.Types.CondenserType.Partial);
        equation
          connect(S1.Out, B1.In_s[1]);
          connect(B1.Dist, S2.In);
@@ -462,7 +462,7 @@ To see the profile of the column, look at these variables of ``B1``:
      - ``reboiler.Fout``
      - ``reboiler.Fvapout``
 
-The library contains this case as ``Simulator.Examples.Distillation.DistillationSimulation_Ex1``, with the feed conditions as
+The library contains this case as ``OMChemSim.Examples.Distillation.DistillationSimulation_Ex1``, with the feed conditions as
 equations instead of in the dialog:
 
 .. code-block:: modelica
@@ -506,7 +506,7 @@ For one vapour side draw from stage 13, the tab looks like this:
 .. note::
 
    When the phases differ, type the whole list ``OutPhase_s`` with its braces, for example
-   ``{Simulator.Types.SideDrawPhase.Liquid, Simulator.Types.SideDrawPhase.Vapour}``. If you choose an entry from the drop-down of this
+   ``{OMChemSim.Types.SideDrawPhase.Liquid, OMChemSim.Types.SideDrawPhase.Vapour}``. If you choose an entry from the drop-down of this
    field, OMEdit enters one phase without braces, and OpenModelica reports a *non-array modification*.
 
 A side draw can leave any stage except the condenser and the reboiler. Each stage can have one. To divide it further, connect it to a
@@ -526,7 +526,7 @@ the first side draw in ``OutT_s``. The complete model is:
 
 .. code-block:: modelica
 
-   import data = Simulator.Files.ChemsepDatabase;
+   import data = OMChemSim.Files.ChemsepDatabase;
    parameter data.Benzene benz;
    parameter data.Toluene tol;
    parameter data.Oxylene xyl;
@@ -540,7 +540,7 @@ the first side draw in ``OutT_s``. The complete model is:
    MS S4(Nc = Nc, C = C);
    DistColumn B1(Nc = Nc, C = C, Nt = 20, Ni = 1, InT_s = {8},
      Nout = 1, OutT_s = {13},
-     OutPhase = Simulator.Types.SideDrawPhase.Vapour);
+     OutPhase = OMChemSim.Types.SideDrawPhase.Vapour);
    equation
      connect(S1.Out, B1.In_s[1]);
      connect(B1.Dist, S2.In);
@@ -590,7 +590,7 @@ Above the feed, a liquid draw is purer.
 The flow to the next stage, ``tray[i-1].Fliq_s[2]`` or ``tray[i-1].Fvap_s[2]``, does not include the side draw. If more is drawn than
 the stage has, this flow becomes negative and the simulation stops with a message. A higher reflux ratio then helps.
 
-The library contains this case as ``Simulator.Examples.Distillation.DistillationSimulation_Ex6``.
+The library contains this case as ``OMChemSim.Examples.Distillation.DistillationSimulation_Ex6``.
 
 If the column does not solve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -658,8 +658,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The trays need the property package too. Create a model named ``Tray`` in the same package, and a model named ``AbsColumn`` that is
@@ -668,12 +668,12 @@ Problem statement:
    .. code-block:: modelica
 
       model Tray
-        extends Simulator.UnitOperations.AbsorptionColumn.AbsTray;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.AbsorptionColumn.AbsTray;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end Tray;
 
       model AbsColumn
-        extends Simulator.UnitOperations.AbsorptionColumn.AbsCol(
+        extends OMChemSim.UnitOperations.AbsorptionColumn.AbsCol(
           redeclare Tray tray[Nt](each Nc = Nc, each C = C));
       end AbsColumn;
 
@@ -681,7 +681,7 @@ Problem statement:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Acetone acet;
       parameter data.Air air;
       parameter data.Water wat;
@@ -774,7 +774,7 @@ Problem statement:
 
    The water absorbs 86 % of the acetone. The gas leaves warmer than both feeds, because the acetone condenses.
 
-The library contains this case as ``Simulator.Examples.Absorption.AbsorptionSimulation``, with the feed conditions as equations instead
+The library contains this case as ``OMChemSim.Examples.Absorption.AbsorptionSimulation``, with the feed conditions as equations instead
 of in the dialog:
 
 .. code-block:: modelica

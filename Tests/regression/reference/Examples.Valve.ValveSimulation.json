@@ -1,6 +1,6 @@
 {
  "test": "Examples.Valve.ValveSimulation",
- "model": "Simulator.Examples.Valve.ValveSimulation",
+ "model": "OMChemSim.Examples.Valve.ValveSimulation",
  "created": "2026-12-20T18:11:35",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

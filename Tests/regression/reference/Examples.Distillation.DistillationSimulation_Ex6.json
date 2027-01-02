@@ -1,6 +1,6 @@
 {
  "test": "Examples.Distillation.DistillationSimulation_Ex6",
- "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex6",
+ "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex6",
  "created": "2027-01-01T19:59:08",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

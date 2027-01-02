@@ -1,9 +1,9 @@
 package FeedChecks "Feed conditions entered in the dialog of the material stream (IsFeed)"
-  import data = Simulator.Files.ChemsepDatabase;
+  import data = OMChemSim.Files.ChemsepDatabase;
 
   model MSPR "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
 
   partial model Base "Methanol, ethanol, water"
@@ -18,13 +18,13 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model SameAsEquations "All six ways to enter flow and composition against the same stream given by equations"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S0(Nc = Nc, C = C) "Equations";
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, F_feed = 100, z_feed = x);
-    Simulator.Examples.CompositeMS.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.Mass, Fm_feed = 100 * sum(x .* C.MW), z_feed = x);
-    Simulator.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, F_feed = 100, FractionSpec = Simulator.Types.FractionBasis.Mass, z_feed = w);
-    Simulator.Examples.CompositeMS.MS S4(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.Mass, Fm_feed = 100 * sum(x .* C.MW), FractionSpec = Simulator.Types.FractionBasis.Mass, z_feed = w);
-    Simulator.Examples.CompositeMS.MS S5(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.ComponentMolar, Fc_feed = 100 * x);
-    Simulator.Examples.CompositeMS.MS S6(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = Simulator.Types.FlowBasis.ComponentMass, Fmc_feed = 100 * x .* C.MW);
+    OMChemSim.Examples.CompositeMS.MS S0(Nc = Nc, C = C) "Equations";
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, F_feed = 100, z_feed = x);
+    OMChemSim.Examples.CompositeMS.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = OMChemSim.Types.FlowBasis.Mass, Fm_feed = 100 * sum(x .* C.MW), z_feed = x);
+    OMChemSim.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, F_feed = 100, FractionSpec = OMChemSim.Types.FractionBasis.Mass, z_feed = w);
+    OMChemSim.Examples.CompositeMS.MS S4(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = OMChemSim.Types.FlowBasis.Mass, Fm_feed = 100 * sum(x .* C.MW), FractionSpec = OMChemSim.Types.FractionBasis.Mass, z_feed = w);
+    OMChemSim.Examples.CompositeMS.MS S5(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMolar, Fc_feed = 100 * x);
+    OMChemSim.Examples.CompositeMS.MS S6(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMass, Fmc_feed = 100 * x .* C.MW);
   protected
     Real a[6, 5] = {{S1.F_p[1], S1.xvap, S1.H_p[1], S1.S_p[1], S1.x_pc[3, 1]}, {S2.F_p[1], S2.xvap, S2.H_p[1], S2.S_p[1], S2.x_pc[3, 1]}, {S3.F_p[1], S3.xvap, S3.H_p[1], S3.S_p[1], S3.x_pc[3, 1]}, {S4.F_p[1], S4.xvap, S4.H_p[1], S4.S_p[1], S4.x_pc[3, 1]}, {S5.F_p[1], S5.xvap, S5.H_p[1], S5.S_p[1], S5.x_pc[3, 1]}, {S6.F_p[1], S6.xvap, S6.H_p[1], S6.S_p[1], S6.x_pc[3, 1]}};
     Real b[5] = {S0.F_p[1], S0.xvap, S0.H_p[1], S0.S_p[1], S0.x_pc[3, 1]};
@@ -78,7 +78,7 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model RoundedFractions "Three times 0.3333: accepted, and adjusted to add up to 1 exactly"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, F_feed = 100, z_feed = {0.3333, 0.3333, 0.3333});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, F_feed = 100, z_feed = {0.3333, 0.3333, 0.3333});
   equation
     assert(max(abs(S1.x_pc[1, :] - fill(1 / 3, 3))) < 1e-12, "Not adjusted");
   end RoundedFractions;
@@ -92,8 +92,8 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c3, c4, c6};
     parameter Real v[3] = {0, 0.3, 1}, Tref[3], Pref[3];
-    MS S1[3](each Nc = Nc, each C = C, each IsFeed = true, each FlashSpec = Simulator.Types.FlashSpec.PVF, each P_feed = 5e5, xvap_feed = v, each F_feed = 100, each z_feed = {0.3, 0.3, 0.4});
-    MS S2[3](each Nc = Nc, each C = C, each IsFeed = true, each FlashSpec = Simulator.Types.FlashSpec.TVF, each T_feed = 350, xvap_feed = v, each F_feed = 100, each z_feed = {0.3, 0.3, 0.4});
+    MS S1[3](each Nc = Nc, each C = C, each IsFeed = true, each FlashSpec = OMChemSim.Types.FlashSpec.PVF, each P_feed = 5e5, xvap_feed = v, each F_feed = 100, each z_feed = {0.3, 0.3, 0.4});
+    MS S2[3](each Nc = Nc, each C = C, each IsFeed = true, each FlashSpec = OMChemSim.Types.FlashSpec.TVF, each T_feed = 350, xvap_feed = v, each F_feed = 100, each z_feed = {0.3, 0.3, 0.4});
     MS S3(Nc = Nc, C = C, Pg = 5e5, Tguess = Tref[2]) "Temperature and pressure of S1[2]: the same stream";
   equation
     S3.T = S1[2].T;
@@ -109,7 +109,7 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
   end Hydrocarbons;
 
   model VapourFractionRaoult
-    extends Hydrocarbons(redeclare model MS = Simulator.Examples.CompositeMS.MS, Tref = {309.859804, 326.795004, 370.665797}, Pref = {1218015.487, 853661.7866, 286160.4084});
+    extends Hydrocarbons(redeclare model MS = OMChemSim.Examples.CompositeMS.MS, Tref = {309.859804, 326.795004, 370.665797}, Pref = {1218015.487, 853661.7866, 286160.4084});
   end VapourFractionRaoult;
 
   model VapourFractionPR
@@ -120,10 +120,10 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
     extends Modelica.Icons.Example;
     parameter data.Water wat;
     parameter data.GeneralProperties C[1] = {wat};
-    Simulator.Examples.CompositeMS.MS S1(Nc = 1, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
-    MSPR S2(Nc = 1, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
-    Simulator.Examples.CompositeMS.MS S3(Nc = 1, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 400, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
-    Simulator.Examples.CompositeMS.MS S4(Nc = 1, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 1, F_feed = 1, z_feed = {1});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = 1, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
+    MSPR S2(Nc = 1, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
+    OMChemSim.Examples.CompositeMS.MS S3(Nc = 1, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.TVF, T_feed = 400, xvap_feed = 0.9, F_feed = 1, z_feed = {1});
+    OMChemSim.Examples.CompositeMS.MS S4(Nc = 1, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 101325, xvap_feed = 1, F_feed = 1, z_feed = {1});
   equation
     assert(abs(S1.T - 373.124) < 0.05 and abs(S2.T - 373.124) < 2 and abs(S3.P / 245769 - 1) < 0.005, "Not at the boiling point (steam tables: 373.12 K, 245.8 kPa)");
     assert(S1.xvap == 0.9 and S2.xvap == 0.9 and S3.xvap == 0.9 and S4.xvap == 1, "Wrong vapour fraction");
@@ -139,8 +139,8 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
     parameter Real z[Nc] = {0.8, 0.1, 0.06, 0.04};
-    MSPR S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 75e5, xvap_feed = 1, F_feed = 100, z_feed = z);
-    MSPR S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, P_feed = 75e5, xvap_feed = 0.9, F_feed = 100, z_feed = z);
+    MSPR S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 75e5, xvap_feed = 1, F_feed = 100, z_feed = z);
+    MSPR S2(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, P_feed = 75e5, xvap_feed = 0.9, F_feed = 100, z_feed = z);
   equation
     assert(S1.retrograde and abs(S1.Pbubl / 75e5 - 1) < 1e-6 and S1.xvap == 1, "Not the upper dew point");
     assert(S2.T < S1.T and S2.Pbubl > 75e5 and S2.Pdew < 75e5, "Not in two phases");
@@ -148,24 +148,24 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model WrongVapourFraction "Vapour fraction of 1.2: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.PVF, xvap_feed = 1.2, F_feed = 100, z_feed = x);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.PVF, xvap_feed = 1.2, F_feed = 100, z_feed = x);
   end WrongVapourFraction;
 
   model AboveCritical "Methane and ethane with a vapour fraction of 0.5 at 400 K, above the critical temperature: must be rejected"
     extends Modelica.Icons.Example;
     parameter data.Methane c1;
     parameter data.Ethane c2;
-    MSPR S1(Nc = 2, C = {c1, c2}, IsFeed = true, FlashSpec = Simulator.Types.FlashSpec.TVF, T_feed = 400, xvap_feed = 0.5, F_feed = 100, z_feed = {0.5, 0.5});
+    MSPR S1(Nc = 2, C = {c1, c2}, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.TVF, T_feed = 400, xvap_feed = 0.5, F_feed = 100, z_feed = {0.5, 0.5});
   end AboveCritical;
 
   model WrongSum "Fractions that add up to 0.99: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100, z_feed = {0.33, 0.33, 0.33});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100, z_feed = {0.33, 0.33, 0.33});
   end WrongSum;
 
   model EquationWrongSum "Mole fractions given by an equation that add up to 0.9: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
   equation
     S1.P = 101325;
     S1.T = 351;
@@ -175,7 +175,7 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model EquationNegativeFraction "Negative mole fraction given by an equation, with a sum of 1: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
   equation
     S1.P = 101325;
     S1.T = 351;
@@ -185,7 +185,7 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model EquationRounded "Three times 0.3333 given by an equation: accepted"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C);
   equation
     S1.P = 101325;
     S1.T = 351;
@@ -195,28 +195,28 @@ package FeedChecks "Feed conditions entered in the dialog of the material stream
 
   model NoComposition "Composition forgotten: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, F_feed = 100);
   end NoComposition;
 
   model WrongFlow "Mass flow entered while the molar flow is selected: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, Fm_feed = 100, z_feed = x);
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, Fm_feed = 100, z_feed = x);
   end WrongFlow;
 
   model OneComponentAbsent "Component flows, with none of the first component"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 360, FlowSpec = Simulator.Types.FlowBasis.ComponentMass, Fmc_feed = {0, 2000, 1000});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 360, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMass, Fmc_feed = {0, 2000, 1000});
   equation
     assert(S1.x_pc[1, 1] == 0 and abs(S1.Fm_p[1] / 3000 - 1) < 1e-9, "Wrong composition or mass flow");
   end OneComponentAbsent;
 
   model NoComponentFlows "Component mass flows entered while the molar flows are selected: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, FlowSpec = Simulator.Types.FlowBasis.ComponentMolar, Fmc_feed = {1000, 1000, 1000});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMolar, Fmc_feed = {1000, 1000, 1000});
   end NoComponentFlows;
 
   model NegativeFlow "Negative flow of a component: must be rejected"
     extends Base;
-    Simulator.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, FlowSpec = Simulator.Types.FlowBasis.ComponentMolar, Fc_feed = {33, -1, 34});
+    OMChemSim.Examples.CompositeMS.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 351, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMolar, Fc_feed = {33, -1, 34});
   end NegativeFlow;
 end FeedChecks;

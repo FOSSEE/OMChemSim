@@ -1,6 +1,6 @@
 {
  "test": "Examples.Valve.ValveFromDialog",
- "model": "Simulator.Examples.Valve.ValveFromDialog",
+ "model": "OMChemSim.Examples.Valve.ValveFromDialog",
  "created": "2026-12-30T00:32:16",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.LeeKeslerPlocker",
- "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker",
+ "model": "OMChemSim.Examples.MaterialStream.LeeKeslerPlocker",
  "created": "2026-12-30T23:58:35",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

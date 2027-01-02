@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.FeedVapourFraction",
- "model": "Simulator.Examples.MaterialStream.FeedVapourFraction",
+ "model": "OMChemSim.Examples.MaterialStream.FeedVapourFraction",
  "created": "2026-12-29T01:54:53",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

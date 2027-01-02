@@ -1,23 +1,23 @@
 package Cavett_Problem "Cavett's problem: four flash drums with three recycle loops"
 
   model MS "Extension of Material Stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MS;
 
   model Separator "Extension of Flash with Peng-Robinson"
-    extends Simulator.UnitOperations.Flash;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.UnitOperations.Flash;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end Separator;
 
   model Compressor "Extension of Adiabatic Compressor with Peng-Robinson"
-    extends Simulator.UnitOperations.AdiabaticCompressor;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.UnitOperations.AdiabaticCompressor;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end Compressor;
 
   model Flowsheet "Cavett's problem: four flash drums with three recycle loops"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     //=====================================================================
     //Compounds
     parameter data.Ndecane nC10;
@@ -79,9 +79,9 @@ package Cavett_Problem "Cavett's problem: four flash drums with three recycle lo
     //Unit operations
     //The last unit of each recycle loop (VALV_000, COMP_001, COMP_002) is given its outlet pressure, not a
     //pressure change: with pressure changes only, the pressure level of the loops would not be fixed
-    Simulator.UnitOperations.Mixer MIST_000(Nc = Nc, C = C, NI = 3, PressureCalc = Simulator.Types.OutletPressure.InletMinimum, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    OMChemSim.UnitOperations.Mixer MIST_000(Nc = Nc, C = C, NI = 3, PressureCalc = OMChemSim.Types.OutletPressure.InletMinimum, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {49, 66}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.UnitOperations.Mixer MIST_001(Nc = Nc, C = C, NI = 2, PressureCalc = Simulator.Types.OutletPressure.InletMinimum, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    OMChemSim.UnitOperations.Mixer MIST_001(Nc = Nc, C = C, NI = 2, PressureCalc = OMChemSim.Types.OutletPressure.InletMinimum, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {49, -54}, extent = {{10, -10}, {-10, 10}})));
     Separator SEP_000(Nc = Nc, C = C, BTdef = true, Tdef = 322.03, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {169, 66}, extent = {{-10, -20}, {10, 20}})));
@@ -91,33 +91,33 @@ package Cavett_Problem "Cavett's problem: four flash drums with three recycle lo
     Placement(transformation(origin = {-171, -54}, extent = {{10, -20}, {-10, 20}})));
     Separator SEP_003(Nc = Nc, C = C, BTdef = true, Tdef = 302.6, Pg = 190000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {-47, -150}, extent = {{-10, -20}, {10, 20}})));
-    Compressor COMP_000(Nc = Nc, C = C, Eff = 0.75, Spec = Simulator.Types.PressureChangerSpec.PressureChange, Pdel_spec = 3654222.8, Pg = 5620000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    Compressor COMP_000(Nc = Nc, C = C, Eff = 0.75, Spec = OMChemSim.Types.PressureChangerSpec.PressureChange, Pdel_spec = 3654222.8, Pg = 5620000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {169, 185}, extent = {{10, -10}, {-10, 10}})));
-    Compressor COMP_001(Nc = Nc, C = C, Eff = 0.75, Spec = Simulator.Types.PressureChangerSpec.OutletPressure, Pout_spec = S2.P_feed, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    Compressor COMP_001(Nc = Nc, C = C, Eff = 0.75, Spec = OMChemSim.Types.PressureChangerSpec.OutletPressure, Pout_spec = S2.P_feed, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {-167, 42}, extent = {{-10, -10}, {10, 10}})));
-    Compressor COMP_002(Nc = Nc, C = C, Eff = 0.75, Spec = Simulator.Types.PressureChangerSpec.OutletPressure, Pout_spec = S2.P_feed - VALV_001.Pdel_spec, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    Compressor COMP_002(Nc = Nc, C = C, Eff = 0.75, Spec = OMChemSim.Types.PressureChangerSpec.OutletPressure, Pout_spec = S2.P_feed - VALV_001.Pdel_spec, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {169, -142}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.UnitOperations.Valve VALV_000(Nc = Nc, C = C, Spec = Simulator.Types.ValveSpec.OutletPressure, Pout_spec = S2.P_feed, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    OMChemSim.UnitOperations.Valve VALV_000(Nc = Nc, C = C, Spec = OMChemSim.Types.ValveSpec.OutletPressure, Pout_spec = S2.P_feed, Pg = 1960000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {-167, 114}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.UnitOperations.Valve VALV_001(Nc = Nc, C = C, Spec = Simulator.Types.ValveSpec.PressureDrop, Pdel_spec = 1523741.96, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    OMChemSim.UnitOperations.Valve VALV_001(Nc = Nc, C = C, Spec = OMChemSim.Types.ValveSpec.PressureDrop, Pdel_spec = 1523741.96, Pg = 440000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {241, -30}, extent = {{10, -10}, {-10, 10}})));
-    Simulator.UnitOperations.Valve VALV_002(Nc = Nc, C = C, Spec = Simulator.Types.ValveSpec.PressureDrop, Pdel_spec = 248211.36, Pg = 190000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
+    OMChemSim.UnitOperations.Valve VALV_002(Nc = Nc, C = C, Spec = OMChemSim.Types.ValveSpec.PressureDrop, Pdel_spec = 248211.36, Pg = 190000, Tguess = S2.T_feed, Fg = S2.F_feed, zguess = S2.z_feed) annotation(
     Placement(transformation(origin = {-167, -150}, extent = {{-10, -10}, {10, 10}})));
     //=====================================================================
     //Energy streams
-    Simulator.Streams.EnergyStream E1 "Power of COMP_000" annotation(
+    OMChemSim.Streams.EnergyStream E1 "Power of COMP_000" annotation(
     Placement(transformation(origin = {97, 138}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream E2 "Power of COMP_001" annotation(
+    OMChemSim.Streams.EnergyStream E2 "Power of COMP_001" annotation(
     Placement(transformation(origin = {-215, -6}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream E3 "Power of COMP_002" annotation(
+    OMChemSim.Streams.EnergyStream E3 "Power of COMP_002" annotation(
     Placement(transformation(origin = {130, -197}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream ESTR_003 "Heat duty of SEP_000" annotation(
+    OMChemSim.Streams.EnergyStream ESTR_003 "Heat duty of SEP_000" annotation(
     Placement(transformation(origin = {97, 18}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream ESTR_004 "Heat duty of SEP_003" annotation(
+    OMChemSim.Streams.EnergyStream ESTR_004 "Heat duty of SEP_003" annotation(
     Placement(transformation(origin = {-95, -198}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream ESTR_005 "Heat duty of SEP_001" annotation(
+    OMChemSim.Streams.EnergyStream ESTR_005 "Heat duty of SEP_001" annotation(
     Placement(transformation(origin = {-215, 146}, extent = {{-10, -10}, {10, 10}})));
-    Simulator.Streams.EnergyStream ESTR_006 "Heat duty of SEP_002" annotation(
+    OMChemSim.Streams.EnergyStream ESTR_006 "Heat duty of SEP_002" annotation(
     Placement(transformation(origin = {-219, -109}, extent = {{-10, -10}, {10, 10}})));
   equation
     //=====================================================================

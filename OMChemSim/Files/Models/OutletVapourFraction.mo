@@ -1,7 +1,7 @@
 within OMChemSim.Files.Models;
 
 model OutletVapourFraction "Temperature at which the outlet of a unit has a given vapour mole fraction"
-  parameter Integer Nc "Number of components";
+  parameter Integer Nc(start = 2) "Number of components";
   parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real v(unit = "1") "Vapour mole fraction: 0 bubble point, 1 dew point";
   parameter Real Pg(unit = "Pa") = 101325 "Pressure guess";

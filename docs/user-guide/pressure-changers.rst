@@ -108,8 +108,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 202650,
    ``T_feed`` = 365, ``F_feed`` = 100 and ``z_feed`` = {0.33, 0.33, 0.34}.
 
-6. Double click on ``B1``. In the tab ``Valve Specifications``, enter ``Nc`` and ``C`` as for the streams,
-   select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 101325:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Valve Specifications``, select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 101325:
 
    .. image:: ../images/valve-par.png
       :alt: Tab Valve Specifications in the parameter dialog of the valve
@@ -259,8 +259,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 500000,
    ``T_feed`` = 298.15, ``F_feed`` = 2500 and ``z_feed`` = {1}.
 
-6. Double click on ``B1``. In the tab ``Orifice Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Dpipe`` = 0.2 and
-   ``Dori`` = 0.1, and select ``Corner`` in ``Taps``:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Orifice Specifications``, enter ``Dpipe`` = 0.2 and ``Dori`` = 0.1, and select ``Corner`` in ``Taps``:
 
    .. image:: ../images/orifice-par.png
       :alt: Tab Orifice Specifications in the parameter dialog of the orifice plate
@@ -409,7 +409,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 300, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-6. Double click on ``B1``. In the tab ``Pump Specifications``, enter ``Nc`` and ``C`` as for the streams, ``Eff`` = 0.75, select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 1000000:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Pump Specifications``, enter ``Eff`` = 0.75, select ``OutletPressure`` in ``Spec`` and enter ``Pout_spec`` = 1000000:
 
    .. image:: ../images/pump-par.png
       :alt: Tab Pump Specifications in the parameter dialog of the pump

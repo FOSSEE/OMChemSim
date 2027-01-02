@@ -5,10 +5,8 @@ model AdiabaticExpander "Model of an adiabatic expander to extract energy from a
   //Header Files and Parameters
   extends OMChemSim.Files.Icons.AdiabaticExpander;
   extends OMChemSim.Files.Models.Flash;
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Expander Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Expander Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real Eff(unit = "1") "Expander efficiency" annotation(
     Dialog(tab = "Expander Specifications", group = "Calculation Parameters"));
   parameter OMChemSim.Types.PressureChangerSpec Spec = OMChemSim.Types.PressureChangerSpec.Equation "Which value is given; the others are calculated" annotation(

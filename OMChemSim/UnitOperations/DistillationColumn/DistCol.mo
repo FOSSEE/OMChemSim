@@ -2,10 +2,8 @@ within OMChemSim.UnitOperations.DistillationColumn;
 
   model DistCol "Model of a distillation column representing fractionating towers where mixture is separated in equilibrium stages"
     extends OMChemSim.Files.Icons.DistillationColumn;
-     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
-    parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
+    parameter Integer Nc(start = 2) "Number of components";
+     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
     import data = OMChemSim.Files.ChemsepDatabase;
     parameter Boolean Bin_t[Nt] = OMChemSim.Files.OtherFunctions.colBoolCalc(Nt, Ni, InT_s) "Not a setting, calculated from InT_s: stages that have a feed" annotation(
     Dialog(tab = "Deprecated", group = "Removed in version 3.0"));

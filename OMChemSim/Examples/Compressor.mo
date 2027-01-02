@@ -44,6 +44,7 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
     S1.F_p[1] = 100;
     B1.Pdel = 10000;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Compressor example where all the components are defined, material stream &amp; compressor specifications are declared, model instances are connected</span><span style=\"font-size: 12px;\">.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;410 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Compressor Specification:&nbsp;</b></span><span style=\"font-size: 12px;\">Efficiency: 75%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;<span class=\"Apple-tab-span\" style=\"white-space:pre\">	</span>&nbsp;Pressure Increase: 10000 Pa</span></div></body></html>"));
       end CompressorSimulation;
 
@@ -70,6 +71,7 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
     connect(E1.Out, B1.En) annotation(
       Line(points = {{-40, -40}, {0, -40}, {0, -10}}, color = {255, 0, 0}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://OMChemSim.UnitOperations.AdiabaticCompressor\">AdiabaticCompressor</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> benzene, toluene (Raoult's law)<br><b>Feed:</b> 100 mol/s at 410 K and 131325 Pa (vapour), mole fractions 0.5, 0.5<br><b>Compressor:</b> efficiency 0.75, <code>Spec = Power</code>, <code>Q_spec = 200000</code> W</p>
 <p><b>Result:</b> outlet pressure 202.7 kPa, outlet temperature 425.2 K.</p>
@@ -119,6 +121,7 @@ package Compressor "Example of Simulating an Adiabatic Compressor"
     S1.F_p[1] = 100;
     B1.Pdel = 2000000;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Natural gas compression</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Ethane, Propane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson / Lee-Kesler</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fractions:</b>&nbsp;0.85, 0.1, 0.05</div><div><b>Pressure:</b>&nbsp;10 bar</div><div><b>Temperature:</b>&nbsp;300 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Specification:</b>&nbsp;pressure increase 20 bar, efficiency 75%</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">Peng-Robinson / Lee-Kesler takes phase equilibrium from Peng-Robinson and enthalpy and entropy from Lee-Kesler, which is the usual choice for compressor calculations on light hydrocarbon gases. The gas leaves at about 398 K and the compressor takes about 400 kW.</div></body></html>"));
   end NaturalGasCompression;
 

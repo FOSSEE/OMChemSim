@@ -4,8 +4,8 @@ model UNIFAC "UNIFAC activity coefficient property package"
   //  Modified Raoult's law, K_i = gamma_i Psat_i / P, with gamma from the UNIFAC group contribution method
   //  and an ideal vapour. One liquid phase only.
   import OMChemSim.Files.ThermodynamicFunctions.*;
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Integer Ng "Number of different groups in the mixture";
   parameter Real nu_cg[Nc, Ng] "Number of groups of each kind in each component";
   parameter Real R_g[Ng] "Volume parameters of the groups";

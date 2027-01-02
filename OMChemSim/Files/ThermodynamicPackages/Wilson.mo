@@ -5,8 +5,8 @@ model Wilson "Wilson activity coefficient property package"
   //  and an ideal vapour. Liquid molar volumes are fixed at 298.15 K (see WilsonVolume).
   //  The Wilson equation cannot predict two liquid phases.
   import OMChemSim.Files.ThermodynamicFunctions.*;
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real A_cc[Nc, Nc] = OMChemSim.Files.ThermodynamicFunctions.BIPWilson(Nc, C.CAS) "Interaction parameters A_ij (cal/mol)";
   parameter Real V_c[Nc](each unit = "m3/mol") = {OMChemSim.Files.ThermodynamicFunctions.WilsonVolume(C[i].LiqDen, C[i].Tc, C[i].Pc, C[i].Tb, C[i].AF, C[i].Racketparam) for i in 1:Nc} "Liquid molar volumes";
   parameter Boolean Poynting = false "true: multiply the vapour pressures by the Poynting factors exp(V (P - Psat) / RT)" annotation(

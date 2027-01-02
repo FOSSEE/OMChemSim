@@ -17,8 +17,8 @@ partial model CubicEquationOfState "Property package for a cubic equation of sta
   //====================================================================
   import OMChemSim.Files.ThermodynamicFunctions.*;
   import OMChemSim.Files.ThermodynamicFunctions.CubicEOS.{flashK, dewPoint, departure, heatCapacity, upperBoundary};
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter OMChemSim.Files.ThermodynamicFunctions.CubicEOS.Kind eos "Cubic equation of state";
   parameter Real kij_c[Nc, Nc] "Binary interaction parameters";
   parameter Real Tc_c[Nc](each unit = "K") = C.Tc;

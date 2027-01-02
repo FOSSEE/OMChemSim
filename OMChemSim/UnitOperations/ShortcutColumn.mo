@@ -7,10 +7,8 @@ model ShortcutColumn "Model of a shortcut column to calculate minimum reflux in 
   extends OMChemSim.Files.Icons.DistillationColumn;
   extends GuessModels.InitialGuess;
   import data = OMChemSim.Files.ChemsepDatabase;
-  parameter data.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Column Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter data.GeneralProperties C[Nc] "Component instances array";
   parameter Integer HKey "Heavy key: position of the component in C" annotation(
     Dialog(tab = "Column Specifications", group = "Calculation Parameters"));
   parameter Integer LKey "Light key: position of the component in C" annotation(

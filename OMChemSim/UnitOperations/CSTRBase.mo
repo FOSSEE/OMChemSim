@@ -4,8 +4,7 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
   //===============================================================================
   //Header Files and Parameters
   import data = OMChemSim.Files.ChemsepDatabase;
-  parameter data.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  parameter data.GeneralProperties C[Nc] "Component instances array";
   import OMChemSim.Files.*;
   import OMChemSim.Files.ThermodynamicFunctions.*;
   extends OMChemSim.Files.Icons.CSTR;
@@ -16,8 +15,7 @@ partial model CSTRBase "Continuous stirred tank reactor without a thermodynamic 
 protected
   final parameter OMChemSim.Types.ReactorMode OperatingMode_used = if Mode == "Isothermal" then OMChemSim.Types.ReactorMode.Isothermal elseif Mode == "Define_Out_Temperature" then OMChemSim.Types.ReactorMode.OutletTemperature elseif Mode == "Adiabatic" then OMChemSim.Types.ReactorMode.Adiabatic else OperatingMode "OperatingMode, or the value given by the deprecated Mode" annotation(Evaluate = true);
 public
-  parameter Integer Nc "Number of Components" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
   //parameter Integer Nr "Number of Reactions";
   // parameter Integer BC_r[Nr] "Base component";
   parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(

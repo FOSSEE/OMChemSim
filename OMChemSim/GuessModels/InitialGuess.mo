@@ -4,8 +4,8 @@ model InitialGuess "Start values from guesses of pressure, flow, temperature and
 
    //Inputs Required to generate Guess Values
       extends GuessInput;
-      parameter Integer Nc "Number of components";
-      parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+      parameter Integer Nc(start = 2) "Number of components";
+      parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
       parameter Boolean HalfVapourGuess = false "Guess the temperature at which the mixture is half vaporised and a vapour fraction of 0.5 (for mixtures with a supercritical gas, where the default guess temperature is far too low)" annotation(Evaluate = true);
       parameter Real zguess[Nc] = fill(1 / Nc, Nc) "Composition guess (mole fractions), used only for start values; default equimolar" annotation(Dialog(tab = "Initialization"));
       parameter Real Tguess(unit = "K") = 0 "Temperature guess, used only for start values; 0 (default): estimated from the bubble and dew temperatures at Pg" annotation(Dialog(tab = "Initialization"));

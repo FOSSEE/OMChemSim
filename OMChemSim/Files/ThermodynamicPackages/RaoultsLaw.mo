@@ -2,8 +2,8 @@ within OMChemSim.Files.ThermodynamicPackages;
 
   model RaoultsLaw "Raoult's law: ideal liquid mixture and ideal gas"
     import OMChemSim.Files.ThermodynamicFunctions.*;
-    parameter Integer Nc "Number of components";
-    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+    parameter Integer Nc(start = 2) "Number of components";
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
     Boolean retrograde "Pbubl is an upper dew point: never with this package";
     Real K_c[Nc](each min = 0), Cpres_p[3], Hres_p[3], Sres_p[3];
     Real gma_c[Nc], gmabubl_c[Nc], gmadew_c[Nc];

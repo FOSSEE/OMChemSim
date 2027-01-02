@@ -59,6 +59,7 @@ package Absorption "Example of Simulating an Absorption Column"
     S2.F_p[1] = 30;
     S2.x_pc[1, :] = {0.5, 0.5, 0};
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><!--StartFragment--><span style=\"font-size: 12px;\">This is an executable model to simualate the Absorption Column example where all the components are defined, material stream &amp; column specifications are declared, model instances are connected.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Feed Stream 1 (Solvent)</b></div><div><b>Molar Flow Rate:</b>&nbsp;30 mol/s</div><div><b>Mole Fraction (Water):</b>&nbsp;1</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;325 K</div><div><br></div><div><div><b>Feed Stream 2 (Gas Mixture)</b></div><div><b>Molar Flow Rate:</b>&nbsp;30 mol/s</div><div><b>Mole Fraction (Air):</b>&nbsp;0.5</div><div><b>Mole Fraction (Acetone):</b>&nbsp;0.5</div><div><b>Pressure:</b>&nbsp;101325 Pa</div><div><b>Temperature:</b>&nbsp;335 K</div></div><div><br></div></div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Column Specification: </b>No of stages: 10</span></div><!--EndFragment--></body></html>"));
       end AbsorptionSimulation;
 
@@ -119,6 +120,7 @@ package Absorption "Example of Simulating an Absorption Column"
     S2.F_p[1] = 50;
     S2.x_pc[1, :] = {0.8, 0.2, 0};
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><div style=\"font-size: 12px;\"><b>Absorption of propane from natural gas in n-octane at 20 bar with the Peng-Robinson equation of state</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Component System:</b>&nbsp;Methane, Propane, n-Octane</div><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Peng-Robinson</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b><u>Material Stream Information</u></b></div><div style=\"font-size: 12px;\"><b>Solvent (S1, top):</b>&nbsp;30 mol/s of n-octane, 300 K, 2000000 Pa</div><div style=\"font-size: 12px;\"><b>Gas (S2, bottom):</b>&nbsp;50 mol/s with 80% methane and 20% propane, 310 K, 2000000 Pa</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Column:</b>&nbsp;5 trays</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Starting values:</b>&nbsp;the pressure guess Pg and the temperature guess Tguess of the column are set together, to the column pressure and about the temperature of the feeds.</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">The gas leaves with 3.0% propane (38.2 mol/s), so 89% of the propane is absorbed. The trays are at 306.1 K (top) to 318.0 K (bottom).</div></body></html>"));
       end PropaneAbsorption_PR;
   annotation(

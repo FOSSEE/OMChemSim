@@ -3,10 +3,10 @@ within OMChemSim.Files.Models.ReactionManager;
   model ConversionReaction "Model of a conversion reaction used in conversion reactor"
   //===================================================================================================
   import OMChemSim.Files.*;
-  parameter ChemsepDatabase.GeneralProperties C[Nc];
-  parameter Integer Nc;
+  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
+  parameter Integer Nc(start = 2) "Number of components";
   //Number of Reactions involved in the process
-  parameter Integer Nr "Number of reactions" annotation(
+  parameter Integer Nr(start = 1) "Number of reactions" annotation(
     Dialog(tab = "Reactions", group = "Conversion Reaction Parameters"));
   parameter Integer BC_r[Nr] "Base component in the reactions" annotation(
     Dialog(tab = "Reactions", group = "Conversion Reaction Parameters"));

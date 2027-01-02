@@ -170,6 +170,7 @@ package UNIQUAC "Binary phase envelopes (Txy, Pxy) with the UNIQUAC activity coe
       Pdew[i] = P[i];
     end for;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Bubble and dew pressures of water and ethanol at constant temperature, 315 K by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Pbubl</code> over <code>x1</code> and <code>Pdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>T</code> or <code>comp</code>.</p></body></html>"));
   end Pxy;
 
@@ -267,6 +268,7 @@ package UNIQUAC "Binary phase envelopes (Txy, Pxy) with the UNIQUAC activity coe
       Psat[i, 1] = OMChemSim.Files.ThermodynamicFunctions.Psat(comp[1].VP, T[i]);
     end for;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Bubble and dew temperatures of water and ethanol at constant pressure, 101325 Pa by default.</p><p>To plot it in OMEdit, open a <b>New Array Parametric Plot Window</b>. Plot <code>Tbubl</code> over <code>x1</code> and <code>Tdew</code> over <code>y1</code>.</p><p>For other conditions or components, extend this model and give <code>P</code> or <code>comp</code>.</p></body></html>"));
   end Txy;
 

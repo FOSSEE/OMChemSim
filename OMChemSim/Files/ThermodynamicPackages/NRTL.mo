@@ -4,8 +4,8 @@ model NRTL "NRTL activity coefficient property package"
   //  Modified Raoult's law, K_i = gamma_i Psat_i / P, with gamma from the NRTL equation
   //  and an ideal vapour. One liquid phase only.
   import OMChemSim.Files.ThermodynamicFunctions.*;
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real BIPS[Nc, Nc, 2] = OMChemSim.Files.ThermodynamicFunctions.BIPNRTL(Nc, C.CAS) "Interaction parameters: A_ij (cal/mol) and alpha_ij";
   parameter Real A_cc[Nc, Nc] = BIPS[:, :, 1];
   parameter Real alpha_cc[Nc, Nc] = BIPS[:, :, 2];

@@ -39,6 +39,7 @@ package Heater "Example of Simulating a Heater"
     S1.F_p[1] = 100;
     B1.Q = 2000000;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the Heater example where all the components are defined, material stream &amp; heater specifications are declared, model instances are connected.&nbsp;</span><a href=\"modelica://OMChemSim.UnitOperations.Heater\" style=\"font-size: 12px;\">Heater</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b>&nbsp;0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;202650 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;320 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Heater Specification:</b> Heat added: 2000000 W</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space:pre\">				</span>&nbsp;Efficiency: 100%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space:pre\">				</span>&nbsp;Pressure Drop: 101325 Pa</span></div></body></html>"));
       end HeaterSimulation;
 
@@ -66,6 +67,7 @@ package Heater "Example of Simulating a Heater"
     connect(E1.Out, B1.En) annotation(
       Line(points = {{-60, -40}, {-10, -40}, {-10, -10}}, color = {255, 0, 0}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://OMChemSim.UnitOperations.Heater\">Heater</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> methanol, ethanol, water (Raoult's law)<br><b>Feed:</b> 100 mol/s at 320 K and 202650 Pa, mole fractions 0.33, 0.33, 0.34<br><b>Heater:</b> pressure drop 101325 Pa, efficiency 1, <code>Spec = VapourFraction</code>, <code>xvapout_spec = 0.4</code></p>
 <p><b>Result:</b> outlet temperature 353.6 K, heat added 1.867 MW.</p>

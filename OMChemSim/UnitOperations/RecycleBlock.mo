@@ -11,8 +11,8 @@ model RecycleBlock "Obsolete: closes a recycle; connect the stream directly inst
       //========================================================================================
       Real xin_c[Nc](each min = 0, each max = 1, start = xguess) "mixture mole fraction";
       Real xout_c[Nc](each min = 0, each max = 1, start = xguess);
-      parameter Integer Nc "number of components";
-      parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+      parameter Integer Nc(start = 2) "Number of components";
+      parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
       //========================================================================================
       OMChemSim.Files.Interfaces.matConn inlet(Nc = Nc) annotation(
         Placement(visible = true, transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));

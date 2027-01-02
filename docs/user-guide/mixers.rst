@@ -135,8 +135,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the values of the table above (see :ref:`streams`). Do the same
    for ``S2`` to ``S6``.
 
-6. Double click on ``B1``. In the tab ``Mixer Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``6`` in ``NI``
-   and select ``InletAverage`` in ``PressureCalc``:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Mixer Specifications``, enter ``6`` in ``NI`` and select ``InletAverage`` in ``PressureCalc``:
 
    .. image:: ../images/mixer-par.png
       :alt: Tab Mixer Specifications in the parameter dialog of the mixer
@@ -310,8 +310,8 @@ Problem statement:
 5. Open the tab ``Feed`` of ``S1``, tick ``IsFeed`` and enter the feed conditions (see :ref:`streams`): ``P_feed`` = 101325,
    ``T_feed`` = 300, ``F_feed`` = 100 and ``z_feed`` = {0.5, 0.5}.
 
-6. Double click on ``B1``. In the tab ``Splitter Specifications``, enter ``Nc`` and ``C`` as for the streams, enter ``2`` in
-   ``No`` and select ``MolarFlow`` in ``SplitCalc``:
+6. Double click on ``B1``. Enter ``Nc`` and ``C`` in the tab ``General``, as for the streams. In the tab
+   ``Splitter Specifications``, enter ``2`` in ``No`` and select ``MolarFlow`` in ``SplitCalc``:
 
    .. image:: ../images/splitter-par.png
       :alt: Tab Splitter Specifications in the parameter dialog of the splitter

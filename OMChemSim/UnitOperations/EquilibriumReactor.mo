@@ -8,10 +8,8 @@ extends OMChemSim.Files.Icons.EquilibriumReactor;
   //The reaction basis included are PartialPressure, Activity and MoleFraction
   //The base component need not be specified and is directly calculated from an external function
   //==========================================================================================================
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Reactor Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   //======================================================================================
   //Connector Variables
   Real Pin(unit = "Pa", min = 0, start = Pg) "Inlet stream pressure";

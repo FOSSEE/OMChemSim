@@ -11,6 +11,11 @@ class Version_2_2 "Version 2.2.0 (in development)"
     <li><b>Models that are not updated yet</b>: open <code>OMChemSim/package.mo</code> first and then the file <code>Simulator.mo</code> next to the folder <code>OMChemSim</code>. The old name then works as before. It is deprecated and will be removed in version 3.0.</li>
     <li><b>Models stored inside the library</b> (first line <code>within Simulator;</code>) must be changed to <code>within OMChemSim;</code>. The old name does not work there.</li>
     </ul>
+    <p><b>Other changes</b></p>
+    <ul>
+    <li><b>Examples</b>: every example has simulation settings (<code>experiment</code> annotation). The examples are steady state, so their results are stored at three points in time instead of about 500.</li>
+    <li><b>Help pages</b>: broken links to the examples of the conversion reactor, the mixer and the shortcut column are corrected.</li>
+    </ul>
     </html>"));
 
 end Version_2_2;

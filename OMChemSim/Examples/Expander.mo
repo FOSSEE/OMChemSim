@@ -52,6 +52,7 @@ package Expander "Example of Simulating an Adiabatic Expander"
     S1.F_p[1] = 100;
     B1.Pdel = 10000;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><!--StartFragment--><span style=\"font-size: 12px;\">This is an executable model to simualate the Expander example where all the components are defined, material stream &amp; expander specifications are declared, model instances are connected</span><span style=\"font-size: 12px;\">.</span><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Benzene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Toluene):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;131325 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;400 K</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Expander Specification:&nbsp;</b></span><span style=\"font-size: 12px;\">Efficiency: 75%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp; &nbsp; &nbsp;Pressure Drop: 10000 Pa</span></div><!--EndFragment--></body></html>"));
       end ExpanderSimulation;
 
@@ -78,6 +79,7 @@ package Expander "Example of Simulating an Adiabatic Expander"
     connect(E1.Out, B1.En) annotation(
       Line(points = {{-40, -40}, {0, -40}, {0, -10}}, color = {255, 0, 0}));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>The feed is given in the tab <b>Feed</b> of S1 and the outlet of the <a href=\"modelica://OMChemSim.UnitOperations.AdiabaticExpander\">AdiabaticExpander</a> in its group <b>Outlet Specification</b>, so the model has no equations besides the connections.</p>
 <p><b>Component system:</b> benzene, toluene (Raoult's law)<br><b>Feed:</b> 100 mol/s at 400 K and 131325 Pa (vapour), mole fractions 0.5, 0.5<br><b>Expander:</b> efficiency 0.75, <code>Spec = OutletPressure</code>, <code>Pout_spec = 101325</code> Pa</p>
 <p><b>Result:</b> power generated 64.1 kW (the result Q is negative), outlet temperature 394.9 K.</p>

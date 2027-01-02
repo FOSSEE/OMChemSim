@@ -17,6 +17,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 Pa</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;351 K</div></div></div></body></html>"));
       end TPflash;
 
@@ -35,6 +36,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     OMChemSim.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, T_feed = 351, P_feed = 101325, FlowSpec = OMChemSim.Types.FlowBasis.ComponentMolar, Fc_feed = {33, 33, 34}) "The same stream in molar flows of the components" annotation(
       Placement(visible = true, transformation(origin = {0, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose conditions are entered in the dialog of the stream, tab <b>Feed</b>, instead of the equation section. S1 is the stream of <a href=\"modelica://OMChemSim.Examples.MaterialStream.TPflash\">TPflash</a>; S2 is the same stream given by its mass flow and mass fractions (rounded), and S3 by the molar flow of each component.</p></body></html>"));
   end FeedFromDialog;
 
@@ -53,6 +55,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     OMChemSim.Examples.CompositeMS.MS S3(Nc = Nc, C = C, IsFeed = true, FlashSpec = OMChemSim.Types.FlashSpec.TVF, T_feed = 351, xvap_feed = 1, F_feed = 100, z_feed = {0.33, 0.33, 0.34}) "Saturated vapour at 351 K" annotation(
       Placement(visible = true, transformation(origin = {0, -40}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Executable model with three feed streams whose vapour mole fraction <code>xvap_feed</code> is given in the dialog, tab <b>Feed</b>. With <code>FlashSpec = PVF</code> the pressure is given and the temperature is calculated (S1: bubble point, S2: 50 % vapour); with <code>FlashSpec = TVF</code> the temperature is given and the pressure is calculated (S3: dew point).</p></body></html>"));
   end FeedVapourFraction;
 
@@ -70,6 +73,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 31.346262;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TVF flash. In other words, Temperature and Vapor Phase Mole Fraction conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;31.346262 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Vapor Phase Mole Fraction:</b> 0.036257</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;351 K</div></div></div></body></html>"));
       end TVFflash;
 
@@ -87,6 +91,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using PVF flash. In other words, Pressure and Vapor Phase Mole Fraction conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Vapor Phase Mole Fraction:</b> 0.036257</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 K</div></div></div></body></html>"));
       end PVFflash;
 
@@ -104,6 +109,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 31.346262;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using PH flash. In other words, Pressure and Enthalpy conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;31.346262 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div></div></div><div style=\"font-size: 12px;\"><b>Pressure:</b> 101325 Pa</div><div style=\"font-size: 12px;\"><b>Enthalpy:</b> -34452 kJ/kmol</div></body></html>"));
       end PHflash;
 
@@ -121,6 +127,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 31.346262;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using PS flash. In other words, Pressure and Entropy conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;31.346262 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Pressure:</b>&nbsp;101325 Pa</div><div style=\"font-size: 12px;\"><b>Entropy:</b>&nbsp;-84.39 kJ/[kmol.K]</div></div></div></body></html>"));
       end PSflash;
 
@@ -138,6 +145,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.33, 0.33, 0.34};
     F_p[1] = 31.346262;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Methane, Ethane, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Raoult's Law</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash. In other words, Temperature and Vapor Phase Mole Fraction conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;31.346262 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Methane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethane):</b>&nbsp;0.33</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.34</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;320 K</div></div></div><div style=\"font-size: 12px;\"><b>Pressure:</b> 202650 Pa</div></body></html>"));
       end BelBubl;
 
@@ -154,6 +162,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     P = 101325;
     T = 354;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Ethanol, Water</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;UNIQUAC</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash and UNIQUAC property package. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;50 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Water):</b> 0.5</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;354 K</div></div></div><div style=\"font-size: 12px;\"><b>Pressure:</b> 101325 Pa</div></body></html>"));
       end UNIQUAC;
 
@@ -170,6 +179,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     P = 101325;
     T = 330;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Ethanol, 1-Hexane</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;NRTL</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\">This material stream is simulated using TP flash and NRTL property package. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components.</div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div style=\"font-size: 12px;\"><b>Mole Fraction (Ethanol):</b>&nbsp;0.5</div><div style=\"font-size: 12px;\"><b>Mole Fraction (1-Hexane):</b> 0.5</div><div style=\"font-size: 12px;\"><b>Temperature:</b>&nbsp;330 K</div></div></div><div style=\"font-size: 12px;\"><b>Pressure:</b> 101325 Pa</div></body></html>"));
       end NRTL;
 
@@ -185,6 +195,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
       Q_g = {0.848, 0.54, 1.2, 1.4},
       a_gg = {{0, 0, 986.5, 1318}, {0, 0, 986.5, 1318}, {156.4, 156.4, 0, 353.5}, {300, 300, -229.1, 0}});
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>Executable standalone model of a stream of 50 mol/s of ethanol and water in equal molar amounts, half vaporised at 101325 Pa, with the UNIFAC property package. It shows how the groups of the components are entered.</p></body></html>"));
   end UNIFAC;
 
@@ -200,6 +211,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.5, 0.5};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of methanol and water at 1 atm and 350 K with the Wilson activity coefficient model, when temperature, pressure, composition and flow are known. The equimolar liquid boils at 346.1 K and the vapour condenses at 357.8 K.</span></body></html>"));
   end Wilson;
 
@@ -221,6 +233,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.4, 0.2, 0.3, 0.1};
     F_p[1] = 50;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simualate the Material Stream example where all the components are defined, material stream specifications are declared.&nbsp;</span><a href=\"modelica://OMChemSim.Streams.MaterialStream\" style=\"font-size: 12px;\">MaterialStream</a><span style=\"font-size: 12px;\">&nbsp;model from the Streams package has been instantiated here.</span><div><br></div><div><b style=\"font-size: 12px;\">Component System:</b><span style=\"font-size: 12px;\">&nbsp;Ethylene, Acetylene, 1,1-Dichloroethane, Propadiene</span><div style=\"font-size: 12px;\"><b>Thermodynamics:</b>&nbsp;Grayson Streed</div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><div>This material stream is simulated using TP flash and Grayson-Streed property package. In other words, Temperature and Pressure conditions are defined along with molar flow rate and mole fraction of the components. Grayson-Streed parameters are also defined here.</div><div><br></div><div><div><b>Material Stream Information</b></div><div><br></div><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Ethylene):</b>&nbsp;0.4</div><div><b>Mole Fraction (Acetylene):</b>&nbsp;0.3</div><div><b>Mole Fraction (1,1-Dichloroethane):</b>&nbsp;0.2</div><div><b>Mole Fraction (Propadiene):</b>&nbsp;0.1</div><div><b>Temperature:</b>&nbsp;210.246 K</div></div></div><div><b>Pressure:</b>&nbsp;101325 Pa</div></div></div></body></html>"));
       end GraysonStreed;
 
@@ -238,6 +251,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Peng-Robinson equation of state when temperature, pressure, composition and flow are known.</span></body></html>"));
   end PengRobinson;
 
@@ -255,6 +269,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with the Soave-Redlich-Kwong equation of state when temperature, pressure, composition and flow are known. The stream is the same as in the PengRobinson example, so the two equations can be compared.</span></body></html>"));
   end SoaveRedlichKwong;
 
@@ -272,6 +287,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.1, 0.2, 0.3, 0.4};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of light hydrocarbons with Peng-Robinson phase equilibrium and Lee-Kesler enthalpy and entropy, when temperature, pressure, composition and flow are known. The stream is the same as in the PengRobinson example: the phase split is identical, the enthalpies differ.</span></body></html>"));
   end PengRobinsonLeeKesler;
 
@@ -288,6 +304,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.15, 0.25, 0.6};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of hydrogen, propane and n-hexane at 30 bar and 350 K with the Lee-Kesler-Plocker correlation, when temperature, pressure, composition and flow are known. Hydrogen uses its effective (quantum-corrected) critical constants.</span></body></html>"));
   end LeeKeslerPlocker;
 
@@ -305,6 +322,7 @@ package MaterialStream "Examples of Simulating Material Stream using Different M
     x_pc[1, :] = {0.2, 0.2, 0.3, 0.3};
     F_p[1] = 100;
   annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable standalone model to simulate a two-phase material stream of methane, propane, n-decane and n-hexadecane with the Peng-Robinson (1978) equation of state when temperature, pressure, composition and flow are known. n-Hexadecane has an acentric factor above 0.491, so the 1978 alpha function gives different results from the 1976 one.</span></body></html>"));
   end PengRobinson1978;
   annotation(

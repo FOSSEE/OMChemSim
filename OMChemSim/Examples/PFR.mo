@@ -47,6 +47,7 @@ package PFR "Example of Simulating a PFR"
     S1.T = 360;
     S1.F_p[1] = 100;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><span style=\"font-size: 12px;\">This is an executable model to simualate the PFR example where all the components are defined, material stream, plug flow reactor &amp; kinetic reaction specifications are declared, model instances are connected</span><span style=\"font-size: 12px;\">.&nbsp;</span><a href=\"modelica://OMChemSim.UnitOperations.PFR.PFR\" style=\"font-size: 12px;\">PFR</a><span style=\"font-size: 12px;\">&nbsp;model from the UnitOperations package has been instantiated here.</span><div><div><span style=\"font-size: 12px;\"><br></span></div><div><div style=\"font-size: 12px;\"><b>Material Stream Information</b></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><div><b>Molar Flow Rate:</b>&nbsp;100 mol/s</div><div><b>Mole Fraction (Ethylene Oxide):</b>&nbsp;0.2</div><div><b>Mole Fraction (Water):</b>&nbsp;0.8</div><div><b>Mole Fraction (Ethylene Glycol):</b>&nbsp;0</div><div><b>Pressure:</b>&nbsp;100000 Pa</div><div><b>Temperature:</b>&nbsp;360 K</div></div><div style=\"font-size: 12px;\"><br></div><div style=\"font-size: 12px;\"><b>Reaction</b></div><div style=\"font-size: 12px;\">Ethylene Oxide + Water ----&gt; Ethylene Glycol</div><div style=\"font-size: 12px;\"><br></div><span style=\"font-size: 12px;\"><b>Compressor Specification: </b>Conversion of Ethylene Oxide: 9.91%</span></div><div><span style=\"font-size: 12px;\"><span class=\"Apple-tab-span\" style=\"white-space: pre;\">				</span>&nbsp;<span class=\"Apple-tab-span\" style=\"white-space: pre;\">	</span>&nbsp;Operation Mode: isothermal</span></div></div></body></html>"));
       end PFRSimulation;
   model DiscretisedPFRSimulation "Adiabatic production of ethylene glycol from ethylene oxide and water in a PFR solved along its length (20 cells): the volume is given, the conversion and the temperature profile are calculated"
@@ -80,6 +81,7 @@ package PFR "Example of Simulating a PFR"
 //Reactor volume (rating); specify B1.X instead to calculate the volume for a given conversion
     B1.V = 0.3;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>This is an executable model to simulate the adiabatic production of ethylene glycol from ethylene oxide and water in a <a href=\"modelica://OMChemSim.UnitOperations.PFR.DiscretisedPFR\">discretised PFR</a>, solved along its length with 20 cells and the trapezoidal scheme.</p>
 <p>The reaction is first order in ethylene oxide, with k = 167 exp(-30000/(R T)) 1/s (about 1e-3 1/s at 300 K), and strongly exothermic: in the adiabatic reactor the temperature rises along the length and the rate with it. The feed is a liquid at 300 K and 20 bar, 100 mol/s with 20 % ethylene oxide, and the reactor volume is 0.3 m<sup>3</sup>: the conversion is about 0.28 and the outlet leaves at about 365 K.</p>
 <p>The temperature profile is <b>B1.T_z</b> (face 1 is the inlet), the conversion along the reactor <b>B1.X_z</b> and the outlet conversion <b>B1.X</b>. Replacing <i>B1.V = 0.3</i> by <i>B1.X = 0.5</i> calculates the volume for that conversion instead.</p></body></html>"));
@@ -115,6 +117,7 @@ package PFR "Example of Simulating a PFR"
 //Reactor volume (rating)
     B1.V = 0.3;
     annotation(
+      experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5),
       Documentation(info = "<html><head></head><body><p>This is an executable model of an adiabatic liquid-phase reactor that boils, in a <a href=\"modelica://OMChemSim.UnitOperations.PFR.DiscretisedPFR\">discretised PFR</a> with 20 cells and phase equilibrium in each of them (Raoult's law).</p>
 <p>The feed is a liquid at 300 K and 1 atm, 100 mol/s with 20 % ethylene oxide; the reaction with water to ethylene glycol is first order in ethylene oxide in the liquid, with k = 5e5 exp(-50000/(R T)) 1/s, and strongly exothermic. Along the reactor the liquid heats up until it reaches its bubble point (about 332 K); from there the stream boils, the vapour takes most of the volume, and the reaction, which runs only in the liquid, slows down, so the temperature levels off.</p>
 <p>See <b>B1.T_z</b> (temperature), <b>B1.S_z[:].xvap</b> (vapour fraction at the cell outlets), <b>B1.eps_z</b> (liquid share of the volume) and <b>B1.X_z</b> (conversion) along the reactor.</p></body></html>"));

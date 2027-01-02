@@ -139,11 +139,8 @@ A unit operation gets the values of its inlet stream through the connector ``In`
 
    model Pipe "Pipe with a given pressure drop, without heat loss"
      extends OMChemSim.Files.Icons.Valve;
-     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc]
-       "Component instances array" annotation(
-       Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
-     parameter Integer Nc "Number of components" annotation(
-       Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
+     parameter Integer Nc(start = 2) "Number of components";
+     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
      parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
        Dialog(tab = "Pipe Specifications", group = "Calculation Parameters"));
      OMChemSim.Files.Interfaces.matConn In(Nc = Nc) annotation(
@@ -160,6 +157,10 @@ A unit operation gets the values of its inlet stream through the connector ``In`
      Out.P = if Pdel < In.P then In.P - Pdel else In.P;
      Out.H = In.H;
    end Pipe;
+
+Do not give ``Nc`` and ``C`` a tab. They are in the tab ``General`` in all streams, units and property packages. The start value of
+``Nc`` lets OpenModelica check the unit on its own; in a flowsheet, ``Nc`` is always entered. The other parameters go in a tab with
+the name of the unit, here ``Pipe Specifications``.
 
 For every outlet, a unit must give:
 
@@ -178,7 +179,9 @@ To add your unit to the library:
 2. Give every parameter a description, a unit and a place in the dialog (``Dialog`` with ``tab`` and ``group``).
 3. Reject input that makes no sense with an ``assert``. Its message should name the unit, the wrong value and what to do instead.
 4. Describe the unit in its ``Documentation`` annotation.
-5. Add an example to ``OMChemSim/Examples``, and a test for it (see below).
+5. Add an example to ``OMChemSim/Examples``, and a test for it (see below). Give the example the annotation
+   ``experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-06, Interval = 0.5)``. OpenModelica's library tests run only models that
+   have an ``experiment`` annotation.
 6. Add the unit to the :doc:`User Guide <../user-guide/unit-ops>`.
 
 If your unit needs properties of a mixture inside it, look at ``Flash`` or ``AdiabaticCompressor``. They extend

@@ -9,8 +9,8 @@ model LeeKeslerPlocker "Lee-Kesler-Plocker property package"
   //====================================================================
   import OMChemSim.Files.ThermodynamicFunctions.*;
   import OMChemSim.Files.ThermodynamicFunctions.LeeKesler.{flashKLKP, saturationLKP, departureLKP, heatCapacityLKP, upperBoundaryLKP};
-  parameter Integer Nc "Number of components";
-  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc];
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Real kij_c[Nc, Nc] = OMChemSim.Files.ThermodynamicFunctions.BIPLKP(Nc, C.CAS) "Binary interaction parameters (1 = none)";
   parameter Real Tc_c[Nc](each unit = "K") = C.Tc;
   parameter Real Pc_c[Nc](each unit = "Pa") = C.Pc;

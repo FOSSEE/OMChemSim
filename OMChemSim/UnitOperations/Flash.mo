@@ -7,10 +7,8 @@ model Flash "Model of a flash column to separate vapor and liquid phases from a 
   //Thermodynamic package variables, bubble and dew points, phase split and phase properties
   extends OMChemSim.Files.Models.Flash;
   import OMChemSim.Files.*;
-  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array" annotation(
-    Dialog(tab = "Flash Specifications", group = "Component Parameters"));
-  parameter Integer Nc "Number of components" annotation(
-    Dialog(tab = "Flash Specifications", group = "Component Parameters"));
+  parameter Integer Nc(start = 2) "Number of components";
+  parameter ChemsepDatabase.GeneralProperties C[Nc] "Component instances array";
   parameter Boolean BTdef = false "True if flash is operated at temperature other than feed temp else false" annotation(
     Dialog(tab = "Flash Specifications", group = "Calculation Parameters"));
   parameter Boolean BPdef = false "True if flash is operated at pressure other than feed pressure else false" annotation(

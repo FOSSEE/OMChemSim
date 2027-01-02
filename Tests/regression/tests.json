@@ -565,6 +565,27 @@
    ]
   },
   {
+   "name": "HeatExchangerChecks.EfficiencySRK",
+   "model": "HeatExchangerChecks.EfficiencySRK",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.GivenEfficiencySRK",
+   "model": "HeatExchangerChecks.GivenEfficiencySRK",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
+   "name": "HeatExchangerChecks.EfficiencyPhaseChange",
+   "model": "HeatExchangerChecks.EfficiencyPhaseChange",
+   "files": [
+    "Tests/regression/models/HeatExchangerChecks.mo"
+   ]
+  },
+  {
    "name": "HeatExchangerChecks.MisspeltCmode",
    "model": "HeatExchangerChecks.MisspeltCmode",
    "files": [

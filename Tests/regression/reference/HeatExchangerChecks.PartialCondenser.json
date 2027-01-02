@@ -1,7 +1,7 @@
 {
  "test": "HeatExchangerChecks.PartialCondenser",
  "model": "HeatExchangerChecks.PartialCondenser",
- "created": "2026-12-25T15:47:28",
+ "created": "2027-01-02T17:13:01",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
  "times": [
@@ -123,7 +123,7 @@
    "end": 1.0
   },
   "B1.Eff": {
-   "end": 108.666462726
+   "end": 46.9292351362
   },
   "B1.Effc": {
    "end": 0.0982990284276
@@ -164,35 +164,11 @@
   "B1.Gsh": {
    "end": 27.9319415827
   },
-  "B1.Hcin": {
+  "B1.Hcid": {
    "end": -43838.3890776
   },
-  "B1.Hcin_p[1]": {
-   "end": -32434.8173061
-  },
-  "B1.Hcin_p[2]": {
-   "end": 0.0
-  },
-  "B1.Hcin_p[3]": {
-   "end": -32434.8173061
-  },
-  "B1.Hcin_pc[1,1]": {
-   "end": 3566.06929346
-  },
-  "B1.Hcin_pc[1,2]": {
-   "end": -527.566419194
-  },
-  "B1.Hcin_pc[1,3]": {
-   "end": -32434.8173061
-  },
-  "B1.Hcin_pc[2,1]": {
-   "end": 24111.1584766
-  },
-  "B1.Hcin_pc[2,2]": {
-   "end": 39519.3431331
-  },
-  "B1.Hcin_pc[2,3]": {
-   "end": 4825.44605508
+  "B1.Hcin": {
+   "end": -43838.3890776
   },
   "B1.Hcout": {
    "end": -42809.0415649
@@ -203,35 +179,11 @@
   "B1.Hdi": {
    "end": 0.25
   },
-  "B1.Hhin": {
+  "B1.Hhid": {
    "end": 28733.6138735
   },
-  "B1.Hhin_p[1]": {
-   "end": -0.0
-  },
-  "B1.Hhin_p[2]": {
-   "end": 315.991171662
-  },
-  "B1.Hhin_p[3]": {
-   "end": 315.991171662
-  },
-  "B1.Hhin_pc[1,1]": {
-   "end": -31183.3376885
-  },
-  "B1.Hhin_pc[1,2]": {
-   "end": -50800.5215042
-  },
-  "B1.Hhin_pc[1,3]": {
-   "end": -43838.3890776
-  },
-  "B1.Hhin_pc[2,1]": {
-   "end": 265.387418483
-  },
-  "B1.Hhin_pc[2,2]": {
-   "end": 434.066595747
-  },
-  "B1.Hhin_pc[2,3]": {
-   "end": 62.0581237678
+  "B1.Hhin": {
+   "end": 28733.6138735
   },
   "B1.Hhout": {
    "end": -2146.81150743
@@ -495,13 +447,13 @@
    "end": 1544021.26905
   },
   "B1.Qmax": {
-   "end": 1420881.13509
+   "end": 3290105.33534
   },
   "B1.Qmaxc": {
-   "end": 17105357.6572
+   "end": 72995752.699
   },
   "B1.Qmaxh": {
-   "end": 1420881.13509
+   "end": 3290105.33534
   },
   "B1.R": {
    "end": 4.16422427535
@@ -590,6 +542,150 @@
   "B1.b1": {
    "end": 5.43237632655
   },
+  "B1.coldLimit.H_p[1]": {
+   "end": 4825.44605508
+  },
+  "B1.coldLimit.H_p[2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.H_p[3]": {
+   "end": 4825.44605508
+  },
+  "B1.coldLimit.eq.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Hres_p[1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Hres_p[2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Hres_p[3]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.K_c[1]": {
+   "end": 2.06620275861
+  },
+  "B1.coldLimit.eq.K_c[2]": {
+   "end": 0.170057830097
+  },
+  "B1.coldLimit.eq.K_c[3]": {
+   "end": 1.4643476492
+  },
+  "B1.coldLimit.eq.P": {
+   "end": 500000.0
+  },
+  "B1.coldLimit.eq.Pbubl": {
+   "end": 732173.824601
+  },
+  "B1.coldLimit.eq.Pdew": {
+   "end": 732173.824601
+  },
+  "B1.coldLimit.eq.Pvap_c[1]": {
+   "end": 1033101.3793
+  },
+  "B1.coldLimit.eq.Pvap_c[2]": {
+   "end": 85028.9150484
+  },
+  "B1.coldLimit.eq.Pvap_c[3]": {
+   "end": 732173.824601
+  },
+  "B1.coldLimit.eq.Sres_p[1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Sres_p[2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.Sres_p[3]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.T": {
+   "end": 440.0
+  },
+  "B1.coldLimit.eq.gma_c[1]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gma_c[2]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gma_c[3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmabubl_c[3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.gmadew_c[3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.philiqbubl_c[3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.phivapdew_c[3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.retrograde": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[1,1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[1,2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[1,3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.eq.x_pc[2,1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[2,2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[2,3]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "B1.coldLimit.eq.x_pc[3,3]": {
+   "end": 1.0
+  },
+  "B1.coldLimit.xvap": {
+   "end": 1.0
+  },
   "B1.couttT": {
    "end": 313.76186398
   },
@@ -616,6 +712,150 @@
   },
   "B1.hi": {
    "end": 4753.63041167
+  },
+  "B1.hotLimit.H_p[1]": {
+   "end": -37068.4928332
+  },
+  "B1.hotLimit.H_p[2]": {
+   "end": -37068.4928332
+  },
+  "B1.hotLimit.H_p[3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Cpres_p[1]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Cpres_p[2]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Cpres_p[3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Hres_p[1]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Hres_p[2]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Hres_p[3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.K_c[1]": {
+   "end": 0.143264234545
+  },
+  "B1.hotLimit.eq.K_c[2]": {
+   "end": 0.00132756677824
+  },
+  "B1.hotLimit.eq.K_c[3]": {
+   "end": 0.0236070287025
+  },
+  "B1.hotLimit.eq.P": {
+   "end": 150000.0
+  },
+  "B1.hotLimit.eq.Pbubl": {
+   "end": 15102.4851322
+  },
+  "B1.hotLimit.eq.Pdew": {
+   "end": 649.734838156
+  },
+  "B1.hotLimit.eq.Pvap_c[1]": {
+   "end": 21489.6351817
+  },
+  "B1.hotLimit.eq.Pvap_c[2]": {
+   "end": 199.135016736
+  },
+  "B1.hotLimit.eq.Pvap_c[3]": {
+   "end": 3541.05430537
+  },
+  "B1.hotLimit.eq.Sres_p[1]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Sres_p[2]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.Sres_p[3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.T": {
+   "end": 300.0
+  },
+  "B1.hotLimit.eq.gma_c[1]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gma_c[2]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gma_c[3]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmabubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmabubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmabubl_c[3]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmadew_c[1]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmadew_c[2]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.gmadew_c[3]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.philiqbubl_c[1]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.philiqbubl_c[2]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.philiqbubl_c[3]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.phivapdew_c[1]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.phivapdew_c[2]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.phivapdew_c[3]": {
+   "end": 1.0
+  },
+  "B1.hotLimit.eq.retrograde": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.x_pc[1,1]": {
+   "end": 0.7
+  },
+  "B1.hotLimit.eq.x_pc[1,2]": {
+   "end": 0.3
+  },
+  "B1.hotLimit.eq.x_pc[1,3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.x_pc[2,1]": {
+   "end": 0.7
+  },
+  "B1.hotLimit.eq.x_pc[2,2]": {
+   "end": 0.3
+  },
+  "B1.hotLimit.eq.x_pc[2,3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.x_pc[3,1]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.x_pc[3,2]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.eq.x_pc[3,3]": {
+   "end": 0.0
+  },
+  "B1.hotLimit.xvap": {
+   "end": 0.0
   },
   "B1.jh": {
    "end": 250.15393774
@@ -1350,13 +1590,13 @@
    "end": 0.0
   },
   "S1.xm_pc[2,1]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S1.xm_pc[2,2]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S1.xm_pc[2,3]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S1.xm_pc[3,1]": {
    "end": 0.585616098575
@@ -1365,7 +1605,7 @@
    "end": 0.414383901425
   },
   "S1.xm_pc[3,3]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S1.xmliq": {
    "end": 0.0
@@ -1800,22 +2040,22 @@
    "end": 1.0
   },
   "S2.xm_pc[2,1]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S2.xm_pc[2,2]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S2.xm_pc[2,3]": {
    "end": 1.0
   },
   "S2.xm_pc[3,1]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S2.xm_pc[3,2]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S2.xm_pc[3,3]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S2.xmliq": {
    "end": 1.0
@@ -2700,22 +2940,22 @@
    "end": 1.0
   },
   "S4.xm_pc[2,1]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S4.xm_pc[2,2]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S4.xm_pc[2,3]": {
    "end": 1.0
   },
   "S4.xm_pc[3,1]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S4.xm_pc[3,2]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S4.xm_pc[3,3]": {
-   "end": -0.0
+   "end": 0.0
   },
   "S4.xmliq": {
    "end": 1.0

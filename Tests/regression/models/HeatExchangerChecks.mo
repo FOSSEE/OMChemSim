@@ -281,6 +281,82 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     assert(abs(B1.Qact / 2700e3 - 1) < 1e-6 and abs(B1.A / 274.7928109 - 1) < 1e-5, "Q = " + String(B1.Qact) + " W, A = " + String(B1.A) + " m2");
   end GivenEfficiency;
 
+  model MSSRK "Material stream with Soave-Redlich-Kwong"
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
+  end MSSRK;
+
+  model StateSRK "Soave-Redlich-Kwong for the heat exchanger"
+    extends OMChemSim.Files.Models.MixtureState;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
+  end StateSRK;
+
+  partial model MethaneRegenerators "The two regenerators of a Claude cycle for methane at 60.8 bar, with the streams of a DWSIM flowsheet. In R2 the hot stream would condense at the inlet temperature of the cold one"
+    extends Modelica.Icons.Example;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    parameter data.Methane met;
+    parameter Integer Nc = 1;
+    parameter data.GeneralProperties C[Nc] = {met};
+    parameter Real Ph = 6079500, Pc = 101325, Eff_DWSIM[2] = {50.0834, 91.6557}, Q_DWSIM[2] = {3074.105, 42695.027};
+    MSSRK H1(Nc = Nc, C = C, IsFeed = true, T_feed = 300, P_feed = Ph, F_feed = 8.89119, z_feed = {1}), H2(Nc = Nc, C = C, IsFeed = true, T_feed = 292.0113, P_feed = Ph, F_feed = 6.66839, z_feed = {1});
+    MSSRK C1(Nc = Nc, C = C, IsFeed = true, T_feed = 278.1004, P_feed = Pc, F_feed = 7.87273, z_feed = {1}), C2(Nc = Nc, C = C, IsFeed = true, T_feed = 118.757, P_feed = Pc, F_feed = 7.87273, z_feed = {1});
+    MSSRK H1out(Nc = Nc, C = C, Pg = Ph, Tguess = 290), H2out(Nc = Nc, C = C, Pg = Ph, Tguess = 200), C1out(Nc = Nc, C = C, Tguess = 290), C2out(Nc = Nc, C = C, Tguess = 280);
+    OMChemSim.UnitOperations.HeatExchanger R1(Nc = Nc, C = C, redeclare model State = StateSRK), R2(Nc = Nc, C = C, redeclare model State = StateSRK);
+  equation
+    connect(H1.Out, R1.In_Hot);
+    connect(R1.Out_Hot, H1out.In);
+    connect(C1.Out, R1.In_Cold);
+    connect(R1.Out_Cold, C1out.In);
+    connect(H2.Out, R2.In_Hot);
+    connect(R2.Out_Hot, H2out.In);
+    connect(C2.Out, R2.In_Cold);
+    connect(R2.Out_Cold, C2out.In);
+    R1.A = 5;
+    R2.A = 10;
+  end MethaneRegenerators;
+
+  model EfficiencySRK "Efficiency with an equation of state against DWSIM: -149 % instead of 50 % for R1 before, because the residual enthalpy was left out"
+    extends MethaneRegenerators;
+  equation
+    R1.U = 50;
+    R2.Thout = 198.5;
+    assert(abs(R1.Eff / Eff_DWSIM[1] - 1) < 2e-3 and abs(R2.Eff / Eff_DWSIM[2] - 1) < 2e-3, "Efficiencies " + String(R1.Eff) + " and " + String(R2.Eff) + " %, DWSIM " + String(Eff_DWSIM[1]) + " and " + String(Eff_DWSIM[2]) + " %");
+  end EfficiencySRK;
+
+  model GivenEfficiencySRK "Efficiency given with an equation of state: the heat must be that of DWSIM"
+    extends MethaneRegenerators;
+  equation
+    R1.Eff = Eff_DWSIM[1];
+    R2.Eff = Eff_DWSIM[2];
+    assert(abs(R1.Qact / Q_DWSIM[1] - 1) < 2e-3 and abs(R2.Qact / Q_DWSIM[2] - 1) < 2e-3, "Heat " + String(R1.Qact) + " and " + String(R2.Qact) + " W, DWSIM " + String(Q_DWSIM[1]) + " and " + String(Q_DWSIM[2]) + " W");
+  end GivenEfficiencySRK;
+
+  model EfficiencyPhaseChange "Propane/n-butane/n-hexane that condenses partly and the same mixture that evaporates partly, with pressure drops: Qmax from material streams at the limiting conditions. Before, a change of phase was not included"
+    extends Modelica.Icons.Example;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    parameter data.Propane c3;
+    parameter data.Nbutane c4;
+    parameter data.Nhexane c6;
+    parameter Integer Nc = 3;
+    parameter data.GeneralProperties C[Nc] = {c3, c4, c6};
+    parameter Real z[Nc] = {0.4, 0.35, 0.25};
+    MSSRK S1(Nc = Nc, C = C, IsFeed = true, T_feed = 400, P_feed = 12e5, F_feed = 50, z_feed = z), S2(Nc = Nc, C = C, IsFeed = true, T_feed = 320, P_feed = 7e5, F_feed = 80, z_feed = z);
+    MSSRK S3(Nc = Nc, C = C, Pg = 11e5, Tguess = 360), S4(Nc = Nc, C = C, Pg = 6e5, Tguess = 340);
+    MSSRK L1(Nc = Nc, C = C, IsFeed = true, T_feed = 320, P_feed = 11e5, F_feed = 50, z_feed = z) "Hot stream at the cold inlet temperature", L2(Nc = Nc, C = C, IsFeed = true, T_feed = 400, P_feed = 6e5, F_feed = 80, z_feed = z) "Cold stream at the hot inlet temperature";
+    OMChemSim.UnitOperations.HeatExchanger B1(Nc = Nc, C = C, Pdelh = 1e5, Pdelc = 1e5, redeclare model State = StateSRK);
+    Real Qh = 50 * (S1.H_p[1] - L1.H_p[1]), Qc = 80 * (L2.H_p[1] - S2.H_p[1]);
+  equation
+    connect(S1.Out, B1.In_Hot);
+    connect(B1.Out_Hot, S3.In);
+    connect(S2.Out, B1.In_Cold);
+    connect(B1.Out_Cold, S4.In);
+    B1.U = 500;
+    B1.A = 20;
+    assert(abs(B1.Qmaxh / Qh - 1) < 1e-6 and abs(B1.Qmaxc / Qc - 1) < 1e-6, "Qmaxh = " + String(B1.Qmaxh) + ", Qmaxc = " + String(B1.Qmaxc) + " W; from streams " + String(Qh) + " and " + String(Qc) + " W");
+    assert(abs(B1.hotLimit.xvap - L1.xvap) < 1e-6 and S3.xvap > 0.01 and S3.xvap < 0.99, "The hot stream should condense partly: vapour fraction " + String(S3.xvap));
+    assert(B1.Eff > 0 and B1.Eff < 100, "Efficiency " + String(B1.Eff) + " %");
+  end EfficiencyPhaseChange;
+
   model TemperatureCross "Expected to stop: 4.5 MW is more than the streams can exchange. Before, the mean temperature difference was set to 1 K without a message"
     extends StyreneToluene;
   equation

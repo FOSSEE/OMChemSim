@@ -1,12 +1,12 @@
 package PRChecks "Peng-Robinson material streams against an independent Python implementation (methane/ethane/propane/n-butane, BIPs from BIPPR)"
   extends Modelica.Icons.ExamplesPackage;
   model MS "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MS;
   partial model Case
-    import data = Simulator.Files.ChemsepDatabase;
-    import TF = Simulator.Files.ThermodynamicFunctions;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import TF = OMChemSim.Files.ThermodynamicFunctions;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -20,13 +20,13 @@ package PRChecks "Peng-Robinson material streams against an independent Python i
     Real HdepV, SdepL, SdepV;
     Real SigL[Nc], SigV[Nc];
     function Sig "Ideal-gas partial molar entropy at T, P and mole fraction y (the vapour output of SId)"
-      input Simulator.Files.ChemsepDatabase.GeneralProperties c;
+      input OMChemSim.Files.ChemsepDatabase.GeneralProperties c;
       input Real T, P, y;
       output Real s;
     protected
       Real d;
     algorithm
-      (d, s) := Simulator.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
+      (d, s) := OMChemSim.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
     end Sig;
     Real err[8] "Relative or absolute errors against the reference";
   equation
@@ -67,7 +67,7 @@ package PRChecks "Peng-Robinson material streams against an independent Python i
   end TwoPhaseHot;
   model PHInversion "Two streams: the second has the first one's enthalpy at the same pressure, so it must come back at 340 K"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -83,14 +83,14 @@ package PRChecks "Peng-Robinson material streams against an independent Python i
 
   model ValveExpansion "Liquid at 280 K, 40 bar throttled to 15 bar: isenthalpic flash into the two-phase region (cools)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
     parameter data.Nbutane c4;
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
-    Simulator.UnitOperations.Valve B1(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.Valve B1(Nc = Nc, C = C);
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C, T(start = 270));
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In);

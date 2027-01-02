@@ -13,7 +13,7 @@ Structure of the library
    :header-rows: 1
    :widths: 38 62
 
-   * - Package in ``Simulator``
+   * - Package in ``OMChemSim``
      - Contents
    * - ``Files.ChemsepDatabase``
      - Pure components
@@ -138,17 +138,17 @@ A unit operation gets the values of its inlet stream through the connector ``In`
 .. code-block:: modelica
 
    model Pipe "Pipe with a given pressure drop, without heat loss"
-     extends Simulator.Files.Icons.Valve;
-     parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc]
+     extends OMChemSim.Files.Icons.Valve;
+     parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc]
        "Component instances array" annotation(
        Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
      parameter Integer Nc "Number of components" annotation(
        Dialog(tab = "Pipe Specifications", group = "Component Parameters"));
      parameter Real Pdel(unit = "Pa") = 0 "Pressure drop" annotation(
        Dialog(tab = "Pipe Specifications", group = "Calculation Parameters"));
-     Simulator.Files.Interfaces.matConn In(Nc = Nc) annotation(
+     OMChemSim.Files.Interfaces.matConn In(Nc = Nc) annotation(
        Placement(transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}})));
-     Simulator.Files.Interfaces.matConn Out(Nc = Nc) annotation(
+     OMChemSim.Files.Interfaces.matConn Out(Nc = Nc) annotation(
        Placement(transformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}})));
    equation
      assert(Pdel < In.P, "Pipe: the pressure drop Pdel = " + String(Pdel)
@@ -173,23 +173,23 @@ unit has an energy balance, and the temperature if it is known.
 
 To add your unit to the library:
 
-1. Save it in ``Simulator/UnitOperations``, with ``within Simulator.UnitOperations;`` as its first line, and add its name to
+1. Save it in ``OMChemSim/UnitOperations``, with ``within OMChemSim.UnitOperations;`` as its first line, and add its name to
    ``package.order`` in the same folder.
 2. Give every parameter a description, a unit and a place in the dialog (``Dialog`` with ``tab`` and ``group``).
 3. Reject input that makes no sense with an ``assert``. Its message should name the unit, the wrong value and what to do instead.
 4. Describe the unit in its ``Documentation`` annotation.
-5. Add an example to ``Simulator/Examples``, and a test for it (see below).
+5. Add an example to ``OMChemSim/Examples``, and a test for it (see below).
 6. Add the unit to the :doc:`User Guide <../user-guide/unit-ops>`.
 
 If your unit needs properties of a mixture inside it, look at ``Flash`` or ``AdiabaticCompressor``. They extend
-``Simulator.Files.Models.PhaseEquilibrium`` or ``PhaseProperties``, and the user combines them with a property package. For values that
-help the solver, extend ``Simulator.GuessModels.InitialGuess``, as most units do.
+``OMChemSim.Files.Models.PhaseEquilibrium`` or ``PhaseProperties``, and the user combines them with a property package. For values that
+help the solver, extend ``OMChemSim.GuessModels.InitialGuess``, as most units do.
 
 Options and compatibility
 -------------------------
 
-- An option with several choices is an **enumeration** in ``Simulator.Types``, not a text. OMEdit then shows a drop-down list, and a
-  spelling mistake is not possible. Add a new enumeration to ``package.order`` in ``Simulator/Types`` as well.
+- An option with several choices is an **enumeration** in ``OMChemSim.Types``, not a text. OMEdit then shows a drop-down list, and a
+  spelling mistake is not possible. Add a new enumeration to ``package.order`` in ``OMChemSim/Types`` as well.
 - Models of users must keep working within the versions 2.x. If you rename or replace a parameter, keep the old one until version
   3.0: move it to the tab ``Deprecated``, group ``Removed in version 3.0``, and say in its description what to use instead.
 - New parameters need a default value that gives the same result as before.
@@ -215,7 +215,7 @@ To add a test for an example:
    .. code-block:: json
 
       {"name": "Examples.Pipe.PipeSimulation",
-       "model": "Simulator.Examples.Pipe.PipeSimulation"}
+       "model": "OMChemSim.Examples.Pipe.PipeSimulation"}
 
 2. Check the results of the example, for example by hand or with DWSIM. Then store them as the reference:
 

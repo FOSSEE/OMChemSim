@@ -1,7 +1,7 @@
 {
  "_comment": "Regression tests for OMChemSim. Each test simulates 'model' and compares all variables at 'times' with reference/<name>.json. Fields in a test override 'defaults'. expect='fail' marks a known failure (reported as XFAIL; XPASS if it starts to work).",
  "defaults": {
-  "library": "Simulator/package.mo",
+  "library": "OMChemSim/package.mo",
   "msl": "4.0.0",
   "stopTime": 1.0,
   "numberOfIntervals": 2,
@@ -24,67 +24,67 @@
  "tests": [
   {
    "name": "BinaryPhaseEnvelope.NRTL.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.NRTL.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.NRTL.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.NRTL.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.NRTL.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.NRTL.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.Wilson.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.Wilson.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.Wilson.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.Wilson.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.Wilson.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.Wilson.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.PR.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.PR.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.PR.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.PR.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.PR.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.PR.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.SRK.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.SRK.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.SRK.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.SRK.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.SRK.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.SRK.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.LKP.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.LKP.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.LKP.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.LKP.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.LKP.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.LKP.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.UNIFAC.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.UNIFAC.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.UNIFAC.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.UNIFAC.Txy"
   },
   {
    "name": "BinaryPhaseEnvelope.UNIQUAC.Pxy",
-   "model": "Simulator.BinaryPhaseEnvelope.UNIQUAC.Pxy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.UNIQUAC.Pxy"
   },
   {
    "name": "BinaryPhaseEnvelope.UNIQUAC.Txy",
-   "model": "Simulator.BinaryPhaseEnvelope.UNIQUAC.Txy"
+   "model": "OMChemSim.BinaryPhaseEnvelope.UNIQUAC.Txy"
   },
   {
    "name": "Examples.Absorption.AbsorptionSimulation",
-   "model": "Simulator.Examples.Absorption.AbsorptionSimulation"
+   "model": "OMChemSim.Examples.Absorption.AbsorptionSimulation"
   },
   {
    "name": "Examples.Absorption.PropaneAbsorption_PR",
-   "model": "Simulator.Examples.Absorption.PropaneAbsorption_PR"
+   "model": "OMChemSim.Examples.Absorption.PropaneAbsorption_PR"
   },
   {
    "name": "AbsorptionChecks.AgainstMESH",
@@ -137,23 +137,23 @@
   },
   {
    "name": "Examples.CSTR.CSTRSimulation_Ex1",
-   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex1"
+   "model": "OMChemSim.Examples.CSTR.CSTRSimulation_Ex1"
   },
   {
    "name": "Examples.CSTR.CSTRSimulation_Ex2",
-   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex2"
+   "model": "OMChemSim.Examples.CSTR.CSTRSimulation_Ex2"
   },
   {
    "name": "Examples.CSTR.CSTRSimulation_Ex3",
-   "model": "Simulator.Examples.CSTR.CSTRSimulation_Ex3"
+   "model": "OMChemSim.Examples.CSTR.CSTRSimulation_Ex3"
   },
   {
    "name": "Examples.CompositeMS.MatStreamSimulation",
-   "model": "Simulator.Examples.CompositeMS.MatStreamSimulation"
+   "model": "OMChemSim.Examples.CompositeMS.MatStreamSimulation"
   },
   {
    "name": "Examples.CompoundSeparator.CompSepSimulation",
-   "model": "Simulator.Examples.CompoundSeparator.CompSepSimulation"
+   "model": "OMChemSim.Examples.CompoundSeparator.CompSepSimulation"
   },
   {
    "name": "CompoundSeparatorChecks.OldTextOptions",
@@ -259,27 +259,27 @@
   },
   {
    "name": "Examples.Compressor.CompressorSimulation",
-   "model": "Simulator.Examples.Compressor.CompressorSimulation"
+   "model": "OMChemSim.Examples.Compressor.CompressorSimulation"
   },
   {
    "name": "Examples.Compressor.CompressorFromDialog",
-   "model": "Simulator.Examples.Compressor.CompressorFromDialog"
+   "model": "OMChemSim.Examples.Compressor.CompressorFromDialog"
   },
   {
    "name": "Examples.Compressor.NaturalGasCompression",
-   "model": "Simulator.Examples.Compressor.NaturalGasCompression"
+   "model": "OMChemSim.Examples.Compressor.NaturalGasCompression"
   },
   {
    "name": "Examples.ConversionReactor.ConvReactSimulation",
-   "model": "Simulator.Examples.ConversionReactor.ConvReactSimulation"
+   "model": "OMChemSim.Examples.ConversionReactor.ConvReactSimulation"
   },
   {
    "name": "Examples.Cooler.CoolerSimulation",
-   "model": "Simulator.Examples.Cooler.CoolerSimulation"
+   "model": "OMChemSim.Examples.Cooler.CoolerSimulation"
   },
   {
    "name": "Examples.Cooler.CoolerFromDialog",
-   "model": "Simulator.Examples.Cooler.CoolerFromDialog"
+   "model": "OMChemSim.Examples.Cooler.CoolerFromDialog"
   },
   {
    "name": "CoolerChecks.FourSpecs",
@@ -329,55 +329,55 @@
   },
   {
    "name": "Examples.Cooler.HeavyGasCooler",
-   "model": "Simulator.Examples.Cooler.HeavyGasCooler"
+   "model": "OMChemSim.Examples.Cooler.HeavyGasCooler"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex1",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex1"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex1"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex2",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex2"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex2"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex3",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex3"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex3"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex4",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex4"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex4"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex6",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex6"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex6"
   },
   {
    "name": "Examples.Distillation.DistillationSimulation_Ex5",
-   "model": "Simulator.Examples.Distillation.DistillationSimulation_Ex5"
+   "model": "OMChemSim.Examples.Distillation.DistillationSimulation_Ex5"
   },
   {
    "name": "Examples.Distillation.MethanolWater_Wilson",
-   "model": "Simulator.Examples.Distillation.MethanolWater_Wilson"
+   "model": "OMChemSim.Examples.Distillation.MethanolWater_Wilson"
   },
   {
    "name": "Examples.Distillation.EthanolWater_NRTL",
-   "model": "Simulator.Examples.Distillation.EthanolWater_NRTL"
+   "model": "OMChemSim.Examples.Distillation.EthanolWater_NRTL"
   },
   {
    "name": "Examples.Distillation.PropaneButane_PR",
-   "model": "Simulator.Examples.Distillation.PropaneButane_PR"
+   "model": "OMChemSim.Examples.Distillation.PropaneButane_PR"
   },
   {
    "name": "Examples.Distillation.LightHydrocarbons_PR",
-   "model": "Simulator.Examples.Distillation.LightHydrocarbons_PR"
+   "model": "OMChemSim.Examples.Distillation.LightHydrocarbons_PR"
   },
   {
    "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex1",
-   "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1"
+   "model": "OMChemSim.Examples.EquilibriumReactor.EqReactorSimulation_Ex1"
   },
   {
    "name": "Examples.EquilibriumReactor.EqReactorSimulation_Ex2",
-   "model": "Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex2"
+   "model": "OMChemSim.Examples.EquilibriumReactor.EqReactorSimulation_Ex2"
   },
   {
    "name": "EquilibriumChecks.LiquidActivity",
@@ -428,35 +428,35 @@
   },
   {
    "name": "Examples.Expander.ExpanderSimulation",
-   "model": "Simulator.Examples.Expander.ExpanderSimulation"
+   "model": "OMChemSim.Examples.Expander.ExpanderSimulation"
   },
   {
    "name": "Examples.Expander.ExpanderFromDialog",
-   "model": "Simulator.Examples.Expander.ExpanderFromDialog"
+   "model": "OMChemSim.Examples.Expander.ExpanderFromDialog"
   },
   {
    "name": "Examples.Flash.FlashSimulation",
-   "model": "Simulator.Examples.Flash.FlashSimulation"
+   "model": "OMChemSim.Examples.Flash.FlashSimulation"
   },
   {
    "name": "Examples.Flash.NaturalGasSeparator",
-   "model": "Simulator.Examples.Flash.NaturalGasSeparator"
+   "model": "OMChemSim.Examples.Flash.NaturalGasSeparator"
   },
   {
    "name": "Examples.Flash.HydrogenSeparator",
-   "model": "Simulator.Examples.Flash.HydrogenSeparator"
+   "model": "OMChemSim.Examples.Flash.HydrogenSeparator"
   },
   {
    "name": "Examples.Flash.AcetoneMethanolWaterFlash",
-   "model": "Simulator.Examples.Flash.AcetoneMethanolWaterFlash"
+   "model": "OMChemSim.Examples.Flash.AcetoneMethanolWaterFlash"
   },
   {
    "name": "Examples.HeatExchanger.HXSimulation",
-   "model": "Simulator.Examples.HeatExchanger.HXSimulation"
+   "model": "OMChemSim.Examples.HeatExchanger.HXSimulation"
   },
   {
    "name": "Examples.HeatExchanger.ShellnTubeHXSimulation",
-   "model": "Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation"
+   "model": "OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation"
   },
   {
    "name": "HeatExchangerChecks.TriangleLayout",
@@ -620,11 +620,11 @@
   },
   {
    "name": "Examples.Heater.HeaterSimulation",
-   "model": "Simulator.Examples.Heater.HeaterSimulation"
+   "model": "OMChemSim.Examples.Heater.HeaterSimulation"
   },
   {
    "name": "Examples.Heater.HeaterFromDialog",
-   "model": "Simulator.Examples.Heater.HeaterFromDialog"
+   "model": "OMChemSim.Examples.Heater.HeaterFromDialog"
   },
   {
    "name": "HeaterChecks.FourSpecs",
@@ -674,15 +674,15 @@
   },
   {
    "name": "Examples.MaterialStream.TPflash",
-   "model": "Simulator.Examples.MaterialStream.TPflash"
+   "model": "OMChemSim.Examples.MaterialStream.TPflash"
   },
   {
    "name": "Examples.MaterialStream.FeedFromDialog",
-   "model": "Simulator.Examples.MaterialStream.FeedFromDialog"
+   "model": "OMChemSim.Examples.MaterialStream.FeedFromDialog"
   },
   {
    "name": "Examples.MaterialStream.FeedVapourFraction",
-   "model": "Simulator.Examples.MaterialStream.FeedVapourFraction"
+   "model": "OMChemSim.Examples.MaterialStream.FeedVapourFraction"
   },
   {
    "name": "FeedChecks.SameAsEquations",
@@ -837,35 +837,35 @@
   },
   {
    "name": "Examples.MaterialStream.TVFflash",
-   "model": "Simulator.Examples.MaterialStream.TVFflash"
+   "model": "OMChemSim.Examples.MaterialStream.TVFflash"
   },
   {
    "name": "Examples.MaterialStream.PVFflash",
-   "model": "Simulator.Examples.MaterialStream.PVFflash"
+   "model": "OMChemSim.Examples.MaterialStream.PVFflash"
   },
   {
    "name": "Examples.MaterialStream.PHflash",
-   "model": "Simulator.Examples.MaterialStream.PHflash"
+   "model": "OMChemSim.Examples.MaterialStream.PHflash"
   },
   {
    "name": "Examples.MaterialStream.PSflash",
-   "model": "Simulator.Examples.MaterialStream.PSflash"
+   "model": "OMChemSim.Examples.MaterialStream.PSflash"
   },
   {
    "name": "Examples.MaterialStream.BelBubl",
-   "model": "Simulator.Examples.MaterialStream.BelBubl"
+   "model": "OMChemSim.Examples.MaterialStream.BelBubl"
   },
   {
    "name": "Examples.MaterialStream.UNIQUAC",
-   "model": "Simulator.Examples.MaterialStream.UNIQUAC"
+   "model": "OMChemSim.Examples.MaterialStream.UNIQUAC"
   },
   {
    "name": "Examples.MaterialStream.NRTL",
-   "model": "Simulator.Examples.MaterialStream.NRTL"
+   "model": "OMChemSim.Examples.MaterialStream.NRTL"
   },
   {
    "name": "Examples.MaterialStream.UNIFAC",
-   "model": "Simulator.Examples.MaterialStream.UNIFAC"
+   "model": "OMChemSim.Examples.MaterialStream.UNIFAC"
   },
   {
    "name": "UNIFACChecks.Gammas",
@@ -920,35 +920,35 @@
   },
   {
    "name": "Examples.MaterialStream.Wilson",
-   "model": "Simulator.Examples.MaterialStream.Wilson"
+   "model": "OMChemSim.Examples.MaterialStream.Wilson"
   },
   {
    "name": "Examples.MaterialStream.GraysonStreed",
-   "model": "Simulator.Examples.MaterialStream.GraysonStreed"
+   "model": "OMChemSim.Examples.MaterialStream.GraysonStreed"
   },
   {
    "name": "Examples.MaterialStream.PengRobinson",
-   "model": "Simulator.Examples.MaterialStream.PengRobinson"
+   "model": "OMChemSim.Examples.MaterialStream.PengRobinson"
   },
   {
    "name": "Examples.MaterialStream.SoaveRedlichKwong",
-   "model": "Simulator.Examples.MaterialStream.SoaveRedlichKwong"
+   "model": "OMChemSim.Examples.MaterialStream.SoaveRedlichKwong"
   },
   {
    "name": "Examples.MaterialStream.PengRobinsonLeeKesler",
-   "model": "Simulator.Examples.MaterialStream.PengRobinsonLeeKesler"
+   "model": "OMChemSim.Examples.MaterialStream.PengRobinsonLeeKesler"
   },
   {
    "name": "Examples.MaterialStream.LeeKeslerPlocker",
-   "model": "Simulator.Examples.MaterialStream.LeeKeslerPlocker"
+   "model": "OMChemSim.Examples.MaterialStream.LeeKeslerPlocker"
   },
   {
    "name": "Examples.MaterialStream.PengRobinson1978",
-   "model": "Simulator.Examples.MaterialStream.PengRobinson1978"
+   "model": "OMChemSim.Examples.MaterialStream.PengRobinson1978"
   },
   {
    "name": "Examples.Mixer.MixerSimulation",
-   "model": "Simulator.Examples.Mixer.MixerSimulation"
+   "model": "OMChemSim.Examples.Mixer.MixerSimulation"
   },
   {
    "name": "MixerChecks.OldTextOption",
@@ -968,23 +968,23 @@
   },
   {
    "name": "Examples.PFR.PFRSimulation",
-   "model": "Simulator.Examples.PFR.PFRSimulation"
+   "model": "OMChemSim.Examples.PFR.PFRSimulation"
   },
   {
    "name": "Examples.PFR.DiscretisedPFRSimulation",
-   "model": "Simulator.Examples.PFR.DiscretisedPFRSimulation"
+   "model": "OMChemSim.Examples.PFR.DiscretisedPFRSimulation"
   },
   {
    "name": "Examples.PFR.DiscretisedPFRBoiling",
-   "model": "Simulator.Examples.PFR.DiscretisedPFRBoiling"
+   "model": "OMChemSim.Examples.PFR.DiscretisedPFRBoiling"
   },
   {
    "name": "Examples.Pump.PumpSimulation",
-   "model": "Simulator.Examples.Pump.PumpSimulation"
+   "model": "OMChemSim.Examples.Pump.PumpSimulation"
   },
   {
    "name": "Examples.Pump.PumpFromDialog",
-   "model": "Simulator.Examples.Pump.PumpFromDialog"
+   "model": "OMChemSim.Examples.Pump.PumpFromDialog"
   },
   {
    "name": "PressureChangerChecks.PumpSpecs",
@@ -1027,11 +1027,11 @@
   },
   {
    "name": "Examples.ShortcutColumn.ShortcutSimulation",
-   "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation"
+   "model": "OMChemSim.Examples.ShortcutColumn.ShortcutSimulation"
   },
   {
    "name": "Examples.ShortcutColumn.MethanolWater_Wilson",
-   "model": "Simulator.Examples.ShortcutColumn.MethanolWater_Wilson"
+   "model": "OMChemSim.Examples.ShortcutColumn.MethanolWater_Wilson"
   },
   {
    "name": "ShortcutChecks.Partial",
@@ -1373,7 +1373,7 @@
   },
   {
    "name": "Examples.Splitter.SplitterSimulation",
-   "model": "Simulator.Examples.Splitter.SplitterSimulation"
+   "model": "OMChemSim.Examples.Splitter.SplitterSimulation"
   },
   {
    "name": "SplitterChecks.OldTextOption",
@@ -1434,11 +1434,11 @@
   },
   {
    "name": "Examples.Valve.ValveSimulation",
-   "model": "Simulator.Examples.Valve.ValveSimulation"
+   "model": "OMChemSim.Examples.Valve.ValveSimulation"
   },
   {
    "name": "Examples.Valve.ValveFromDialog",
-   "model": "Simulator.Examples.Valve.ValveFromDialog"
+   "model": "OMChemSim.Examples.Valve.ValveFromDialog"
   },
   {
    "name": "ValveChecks.ThreeSpecs",
@@ -1467,19 +1467,19 @@
   },
   {
    "name": "Examples.Valve.LPGLetdown",
-   "model": "Simulator.Examples.Valve.LPGLetdown"
+   "model": "OMChemSim.Examples.Valve.LPGLetdown"
   },
   {
    "name": "Examples.OrificePlate.OrificeFromDialog",
-   "model": "Simulator.Examples.OrificePlate.OrificeFromDialog"
+   "model": "OMChemSim.Examples.OrificePlate.OrificeFromDialog"
   },
   {
    "name": "Examples.OrificePlate.FlowFromPressureDifference",
-   "model": "Simulator.Examples.OrificePlate.FlowFromPressureDifference"
+   "model": "OMChemSim.Examples.OrificePlate.FlowFromPressureDifference"
   },
   {
    "name": "Examples.OrificePlate.NaturalGas",
-   "model": "Simulator.Examples.OrificePlate.NaturalGas"
+   "model": "OMChemSim.Examples.OrificePlate.NaturalGas"
   },
   {
    "name": "OrificeChecks.Coefficient",
@@ -2881,6 +2881,22 @@
    "model": "GuessChecks.HighPressurePH",
    "files": [
     "Tests/regression/models/GuessChecks.mo"
+   ]
+  },
+  {
+   "name": "OldNameChecks.HeaterOldName",
+   "model": "OldNameChecks.HeaterOldName",
+   "files": [
+    "Simulator.mo",
+    "Tests/regression/models/OldNameChecks.mo"
+   ]
+  },
+  {
+   "name": "OldNameChecks.ExampleOldName",
+   "model": "OldNameChecks.ExampleOldName",
+   "files": [
+    "Simulator.mo",
+    "Tests/regression/models/OldNameChecks.mo"
    ]
   }
  ]

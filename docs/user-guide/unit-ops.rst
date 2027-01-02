@@ -1,7 +1,7 @@
 Unit Operations
 ===============
 
-All unit operations are in the package ``Simulator.UnitOperations``. Click on a unit for its description and a complete example:
+All unit operations are in the package ``OMChemSim.UnitOperations``. Click on a unit for its description and a complete example:
 
 .. list-table::
    :header-rows: 1
@@ -87,17 +87,17 @@ The outlet stream of one unit is the inlet stream of the next. For example, to h
 
    package HeatAndFlash
      model MS
-       extends Simulator.Streams.MaterialStream;
-       extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+       extends OMChemSim.Streams.MaterialStream;
+       extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
      end MS;
 
      model FlashSep
-       extends Simulator.UnitOperations.Flash;
-       extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+       extends OMChemSim.UnitOperations.Flash;
+       extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
      end FlashSep;
 
      model Flowsheet
-       import data = Simulator.Files.ChemsepDatabase;
+       import data = OMChemSim.Files.ChemsepDatabase;
        parameter data.Benzene benz;
        parameter data.Toluene tol;
        parameter Integer Nc = 2;
@@ -108,9 +108,9 @@ The outlet stream of one unit is the inlet stream of the next. For example, to h
        MS Hot(Nc = Nc, C = C);
        MS Vapour(Nc = Nc, C = C);
        MS Liquid(Nc = Nc, C = C);
-       Simulator.UnitOperations.Heater Heat(Nc = Nc, C = C,
+       OMChemSim.UnitOperations.Heater Heat(Nc = Nc, C = C,
          Pdel = 0, Eff = 1,
-         Spec = Simulator.Types.ThermalSpec.OutletTemperature,
+         Spec = OMChemSim.Types.ThermalSpec.OutletTemperature,
          Tout_spec = 368);
        FlashSep Drum(Nc = Nc, C = C);
      equation

@@ -1,6 +1,6 @@
 {
  "test": "Examples.CompositeMS.MatStreamSimulation",
- "model": "Simulator.Examples.CompositeMS.MatStreamSimulation",
+ "model": "OMChemSim.Examples.CompositeMS.MatStreamSimulation",
  "created": "2026-12-20T18:06:51",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.TPflash",
- "model": "Simulator.Examples.MaterialStream.TPflash",
+ "model": "OMChemSim.Examples.MaterialStream.TPflash",
  "created": "2026-12-20T18:10:01",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

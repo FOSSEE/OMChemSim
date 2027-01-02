@@ -1,6 +1,6 @@
 {
  "test": "Examples.Mixer.MixerSimulation",
- "model": "Simulator.Examples.Mixer.MixerSimulation",
+ "model": "OMChemSim.Examples.Mixer.MixerSimulation",
  "created": "2026-12-20T18:10:50",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

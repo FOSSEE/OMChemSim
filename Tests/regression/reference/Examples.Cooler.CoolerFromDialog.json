@@ -1,6 +1,6 @@
 {
  "test": "Examples.Cooler.CoolerFromDialog",
- "model": "Simulator.Examples.Cooler.CoolerFromDialog",
+ "model": "OMChemSim.Examples.Cooler.CoolerFromDialog",
  "created": "2026-12-30T00:05:25",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

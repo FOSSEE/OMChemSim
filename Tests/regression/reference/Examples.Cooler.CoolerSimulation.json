@@ -1,6 +1,6 @@
 {
  "test": "Examples.Cooler.CoolerSimulation",
- "model": "Simulator.Examples.Cooler.CoolerSimulation",
+ "model": "OMChemSim.Examples.Cooler.CoolerSimulation",
  "created": "2026-12-20T18:07:36",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

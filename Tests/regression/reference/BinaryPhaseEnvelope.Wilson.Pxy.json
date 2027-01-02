@@ -1,6 +1,6 @@
 {
  "test": "BinaryPhaseEnvelope.Wilson.Pxy",
- "model": "Simulator.BinaryPhaseEnvelope.Wilson.Pxy",
+ "model": "OMChemSim.BinaryPhaseEnvelope.Wilson.Pxy",
  "created": "2026-12-22T21:49:33",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

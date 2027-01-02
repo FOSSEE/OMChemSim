@@ -1,6 +1,6 @@
 {
  "test": "Examples.Expander.ExpanderSimulation",
- "model": "Simulator.Examples.Expander.ExpanderSimulation",
+ "model": "OMChemSim.Examples.Expander.ExpanderSimulation",
  "created": "2026-12-20T18:09:30",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

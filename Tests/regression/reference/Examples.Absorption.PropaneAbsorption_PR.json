@@ -1,6 +1,6 @@
 {
  "test": "Examples.Absorption.PropaneAbsorption_PR",
- "model": "Simulator.Examples.Absorption.PropaneAbsorption_PR",
+ "model": "OMChemSim.Examples.Absorption.PropaneAbsorption_PR",
  "created": "2026-12-30T23:53:51",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

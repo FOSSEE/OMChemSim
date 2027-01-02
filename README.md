@@ -37,17 +37,20 @@ It is developed and maintained by Prof. Kannan M. Moudgalya's research group at 
    ```bash
    git clone https://github.com/FOSSEE/OMChemSim.git
    ```
-2. Open OMEdit and load the library: **File → Open Model/Library File(s)** → `Simulator/package.mo`.
-3. In the Libraries Browser, open an example, for example `Simulator.Examples.Flash.FlashSimulation`, and click **Simulate**.
+2. Open OMEdit and load the library: **File → Open Model/Library File(s)** → `OMChemSim/package.mo`.
+3. In the Libraries Browser, open an example, for example `OMChemSim.Examples.Flash.FlashSimulation`, and click **Simulate**.
 
-To build your own flowsheet, start from one of the models in `Simulator/Examples` and follow the [User Guide](https://omchemsim.readthedocs.io/en/latest/).
+Up to version 2.1 the library was called `Simulator`. To update an older model, replace `Simulator.` with `OMChemSim.` in it. To use it unchanged, load `OMChemSim/package.mo` and then `Simulator.mo`. The old name will be removed in version 3.0.
+
+To build your own flowsheet, start from one of the models in `OMChemSim/Examples` and follow the [User Guide](https://omchemsim.readthedocs.io/en/latest/).
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `Simulator/` | The Modelica library (open `package.mo`) |
-| `Simulator/Examples/` | One example simulation per unit operation |
+| `OMChemSim/` | The Modelica library (open `package.mo`) |
+| `OMChemSim/Examples/` | One example simulation per unit operation |
+| `Simulator.mo` | The old name of the library, for models made with version 2.1 or earlier (deprecated) |
 | `Sample_Flowsheets/` | Complete process flowsheets |
 | `Tests/regression/` | Regression test suite |
 | `docs/` | Source of the documentation on Read the Docs |

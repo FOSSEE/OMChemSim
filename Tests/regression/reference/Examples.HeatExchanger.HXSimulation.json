@@ -1,6 +1,6 @@
 {
  "test": "Examples.HeatExchanger.HXSimulation",
- "model": "Simulator.Examples.HeatExchanger.HXSimulation",
+ "model": "OMChemSim.Examples.HeatExchanger.HXSimulation",
  "created": "2026-12-26T01:21:09",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

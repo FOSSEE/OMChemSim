@@ -26,7 +26,7 @@ Pressure Changers
      - ``AdiabaticExpander``
      - Generates power by expanding a gas
 
-All of them are in ``Simulator.UnitOperations``. For the valve, pump, compressor and expander, a
+All of them are in ``OMChemSim.UnitOperations``. For the valve, pump, compressor and expander, a
 single value at the outlet is given, and the model calculates the others. The pressure drop of the orifice plate follows from the
 flow. The energy stream of the pump, compressor and expander only shows the power, and can be left out.
 
@@ -75,15 +75,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``ValveFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Methanol meth;
       parameter data.Ethanol eth;
       parameter data.Water wat;
@@ -91,7 +91,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``Valve`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+   ``Valve`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Connect them as shown:
 
    .. image:: ../images/valve-connected.png
       :alt: Valve connected to its streams
@@ -124,8 +124,8 @@ Problem statement:
         T_feed = 365, P_feed = 202650,
         F_feed = 100, z_feed = {0.33, 0.33, 0.34});
       MS S2(Nc = Nc, C = C);
-      Simulator.UnitOperations.Valve B1(Nc = Nc, C = C,
-        Spec = Simulator.Types.ValveSpec.OutletPressure,
+      OMChemSim.UnitOperations.Valve B1(Nc = Nc, C = C,
+        Spec = OMChemSim.Types.ValveSpec.OutletPressure,
         Pout_spec = 101325);
       equation
         connect(S1.Out, B1.In);
@@ -150,10 +150,10 @@ Problem statement:
         - ``S2.xvap``
         - 0.045
 
-This example is ``Simulator.Examples.Valve.ValveFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Valve.ValveFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Valve.ValveSimulation`` does this for a feed at 372 K,
+equation section. The example ``OMChemSim.Examples.Valve.ValveSimulation`` does this for a feed at 372 K,
 which is already partly vapour:
 
 .. code-block:: modelica
@@ -167,7 +167,7 @@ which is already partly vapour:
 
 The outlet is then at 352.95 K with a vapour fraction of 0.312.
 
-Another example, ``Simulator.Examples.Valve.LPGLetdown``, reduces the pressure of liquefied petroleum gas with the
+Another example, ``OMChemSim.Examples.Valve.LPGLetdown``, reduces the pressure of liquefied petroleum gas with the
 Soave-Redlich-Kwong package.
 
 Orifice Plate
@@ -232,21 +232,21 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``OrificeFromDialog`` in this package, and select the component in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Water wat;
       parameter Integer Nc = 1;
       parameter data.GeneralProperties C[Nc] = {wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``OrificePlate`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+   ``OrificePlate`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Connect them as shown:
 
    .. image:: ../images/orifice-connected.png
       :alt: Orifice plate connected to its streams
@@ -275,9 +275,9 @@ Problem statement:
         T_feed = 298.15, P_feed = 500000,
         F_feed = 2500, z_feed = {1});
       MS S2(Nc = Nc, C = C);
-      Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C,
+      OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C,
         Dpipe = 0.2, Dori = 0.1,
-        Taps = Simulator.Types.OrificeTaps.Corner);
+        Taps = OMChemSim.Types.OrificeTaps.Corner);
       equation
         connect(S1.Out, B1.In);
         connect(B1.Out, S2.In);
@@ -304,13 +304,13 @@ Problem statement:
         - ``S2.P``
         - 469020 Pa
 
-This example is ``Simulator.Examples.OrificePlate.OrificeFromDialog`` in the library.
+This example is ``OMChemSim.Examples.OrificePlate.OrificeFromDialog`` in the library.
 
 Flow from a measured pressure difference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Leave ``IsFeed`` of the feed unticked and do not give its flow. Give the measured pressure difference instead. The example
-``Simulator.Examples.OrificePlate.FlowFromPressureDifference`` does this for the same orifice with flange taps:
+``OMChemSim.Examples.OrificePlate.FlowFromPressureDifference`` does this for the same orifice with flange taps:
 
 .. code-block:: modelica
 
@@ -322,7 +322,7 @@ Leave ``IsFeed`` of the feed unticked and do not give its flow. Give the measure
 
 The flow ``S1.F_p[1]`` is then 2429.1 mol/s (43.76 kg/s).
 
-Another example, ``Simulator.Examples.OrificePlate.NaturalGas``, calculates the pressure difference of natural gas at 20 bar with the
+Another example, ``OMChemSim.Examples.OrificePlate.NaturalGas``, calculates the pressure difference of natural gas at 20 bar with the
 Peng-Robinson package.
 
 Centrifugal Pump
@@ -380,23 +380,23 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``PumpFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene ben;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {ben, tol};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``CentrifugalPump`` from ``Simulator.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from
-   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
+   ``CentrifugalPump`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Drag and drop ``EnergyStream`` from
+   ``OMChemSim.Streams`` and name it ``E1``. Connect them as shown:
 
    .. image:: ../images/pump-connected.png
       :alt: Centrifugal pump connected to its streams
@@ -424,9 +424,9 @@ Problem statement:
         T_feed = 300, P_feed = 101325,
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
-      Simulator.UnitOperations.CentrifugalPump B1(Nc = Nc, C = C, Eff = 0.75,
-        Spec = Simulator.Types.PressureChangerSpec.OutletPressure,
+      OMChemSim.Streams.EnergyStream E1;
+      OMChemSim.UnitOperations.CentrifugalPump B1(Nc = Nc, C = C, Eff = 0.75,
+        Spec = OMChemSim.Types.PressureChangerSpec.OutletPressure,
         Pout_spec = 1000000);
       equation
         connect(S1.Out, B1.In);
@@ -452,10 +452,10 @@ Problem statement:
         - ``B1.NPSH``
         - 10.88 m
 
-This example is ``Simulator.Examples.Pump.PumpFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Pump.PumpFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Pump.PumpSimulation`` does this for a pressure
+equation section. The example ``OMChemSim.Examples.Pump.PumpSimulation`` does this for a pressure
 increase of 101325 Pa:
 
 .. code-block:: modelica
@@ -479,10 +479,10 @@ package, redeclare ``State`` with the same one, for example Peng-Robinson:
 .. code-block:: modelica
 
    model StatePR
-     extends Simulator.Files.Models.MixtureState;
-     extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+     extends OMChemSim.Files.Models.MixtureState;
+     extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
    end StatePR;
-   Simulator.UnitOperations.CentrifugalPump B1(
+   OMChemSim.UnitOperations.CentrifugalPump B1(
      Nc = Nc, C = C, Eff = 0.75,
      redeclare model State = StatePR);
 
@@ -542,8 +542,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The compressor calculates the outlet state itself, so it needs the property package too. Create a model named ``AdiabComp`` in
@@ -552,15 +552,15 @@ Problem statement:
    .. code-block:: modelica
 
       model AdiabComp
-        extends Simulator.UnitOperations.AdiabaticCompressor;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.AdiabaticCompressor;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end AdiabComp;
 
 3. Create another model named ``CompressorFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene ben;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
@@ -568,7 +568,7 @@ Problem statement:
 
 4. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
    ``AdiabComp`` and name it ``B1``. Drag and drop ``EnergyStream`` from
-   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
+   ``OMChemSim.Streams`` and name it ``E1``. Connect them as shown:
 
    .. image:: ../images/comp-connected.png
       :alt: Adiabatic compressor connected to its streams
@@ -597,9 +597,9 @@ Problem statement:
         T_feed = 410, P_feed = 131325,
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
+      OMChemSim.Streams.EnergyStream E1;
       AdiabComp B1(Nc = Nc, C = C, Eff = 0.75,
-        Spec = Simulator.Types.PressureChangerSpec.Power,
+        Spec = OMChemSim.Types.PressureChangerSpec.Power,
         Q_spec = 200000);
       equation
         connect(S1.Out, B1.In);
@@ -625,10 +625,10 @@ Problem statement:
         - ``B1.Q``
         - 200000 W
 
-This example is ``Simulator.Examples.Compressor.CompressorFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Compressor.CompressorFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Compressor.CompressorSimulation`` does this for a feed at
+equation section. The example ``OMChemSim.Examples.Compressor.CompressorSimulation`` does this for a feed at
 202650 Pa and a pressure increase of 10000 Pa:
 
 .. code-block:: modelica
@@ -642,7 +642,7 @@ equation section. The example ``Simulator.Examples.Compressor.CompressorSimulati
 
 The power is then 21927 W, and the outlet is at 212650 Pa and 411.69 K.
 
-Another example, ``Simulator.Examples.Compressor.NaturalGasCompression``, compresses natural gas from 10 to 30 bar with the
+Another example, ``OMChemSim.Examples.Compressor.NaturalGasCompression``, compresses natural gas from 10 to 30 bar with the
 Peng-Robinson / Lee-Kesler package.
 
 Expander
@@ -700,8 +700,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. The expander calculates the outlet state itself, so it needs the property package too. Create a model named ``AdiabExp`` in
@@ -710,15 +710,15 @@ Problem statement:
    .. code-block:: modelica
 
       model AdiabExp
-        extends Simulator.UnitOperations.AdiabaticExpander;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.UnitOperations.AdiabaticExpander;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end AdiabExp;
 
 3. Create another model named ``ExpanderFromDialog`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene ben;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
@@ -726,7 +726,7 @@ Problem statement:
 
 4. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
    ``AdiabExp`` and name it ``B1``. Drag and drop ``EnergyStream`` from
-   ``Simulator.Streams`` and name it ``E1``. Connect them as shown:
+   ``OMChemSim.Streams`` and name it ``E1``. Connect them as shown:
 
    .. image:: ../images/exp-connected.png
       :alt: Adiabatic expander connected to its streams
@@ -755,9 +755,9 @@ Problem statement:
         T_feed = 400, P_feed = 131325,
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream E1;
+      OMChemSim.Streams.EnergyStream E1;
       AdiabExp B1(Nc = Nc, C = C, Eff = 0.75,
-        Spec = Simulator.Types.PressureChangerSpec.OutletPressure,
+        Spec = OMChemSim.Types.PressureChangerSpec.OutletPressure,
         Pout_spec = 101325);
       equation
         connect(S1.Out, B1.In);
@@ -783,10 +783,10 @@ Problem statement:
         - ``B1.Q``
         - -64138 W
 
-This example is ``Simulator.Examples.Expander.ExpanderFromDialog`` in the library.
+This example is ``OMChemSim.Examples.Expander.ExpanderFromDialog`` in the library.
 
 **With equations instead of the dialog:** leave ``IsFeed`` unticked and ``Spec`` at ``Equation``, and write the values in the
-equation section. The example ``Simulator.Examples.Expander.ExpanderSimulation`` does this for a pressure
+equation section. The example ``OMChemSim.Examples.Expander.ExpanderSimulation`` does this for a pressure
 drop of 10000 Pa:
 
 .. code-block:: modelica

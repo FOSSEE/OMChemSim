@@ -1,6 +1,6 @@
 {
  "test": "BinaryPhaseEnvelope.NRTL.Pxy",
- "model": "Simulator.BinaryPhaseEnvelope.NRTL.Pxy",
+ "model": "OMChemSim.BinaryPhaseEnvelope.NRTL.Pxy",
  "created": "2026-12-31T21:11:08",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

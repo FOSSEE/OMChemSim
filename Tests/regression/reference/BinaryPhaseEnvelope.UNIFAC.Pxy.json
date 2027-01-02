@@ -1,6 +1,6 @@
 {
  "test": "BinaryPhaseEnvelope.UNIFAC.Pxy",
- "model": "Simulator.BinaryPhaseEnvelope.UNIFAC.Pxy",
+ "model": "OMChemSim.BinaryPhaseEnvelope.UNIFAC.Pxy",
  "created": "2026-12-31T20:53:01",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

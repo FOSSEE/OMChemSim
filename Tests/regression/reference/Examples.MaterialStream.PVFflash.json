@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.PVFflash",
- "model": "Simulator.Examples.MaterialStream.PVFflash",
+ "model": "OMChemSim.Examples.MaterialStream.PVFflash",
  "created": "2026-12-20T18:10:08",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

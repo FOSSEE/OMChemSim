@@ -1,36 +1,36 @@
 package EOSChecks "PR, SRK and LKP against DWSIM, heat capacity departures of the equations of state, and Chao-Seader data"
-  import data = Simulator.Files.ChemsepDatabase;
-  import Spec = Simulator.Types.FlashSpec;
+  import data = OMChemSim.Files.ChemsepDatabase;
+  import Spec = OMChemSim.Types.FlashSpec;
 
   model MSPR
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
 
   model MSSRK "With DWSIM's interaction parameters for methane, ethane and propane, which are from another table than BIPSRK"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong(kij_c = [0, -0.0089, 0.018; -0.0089, 0, -0.0022; 0.018, -0.0022, 0]);
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong(kij_c = [0, -0.0089, 0.018; -0.0089, 0, -0.0022; 0.018, -0.0022, 0]);
   end MSSRK;
 
   model MSPRLK
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
   end MSPRLK;
 
   model MSLKP
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker;
   end MSLKP;
 
   model MSGS
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.GraysonStreed;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.GraysonStreed;
   end MSGS;
 
   function idealCp "Ideal gas heat capacity of a mixture"
     input Integer Nc;
     input Real VapCp[Nc, 6], x[Nc], T;
-    output Real Cp = sum({x[i] * Simulator.Files.ThermodynamicFunctions.VapCpId(VapCp[i], T) for i in 1:Nc});
+    output Real Cp = sum({x[i] * OMChemSim.Files.ThermodynamicFunctions.VapCpId(VapCp[i], T) for i in 1:Nc});
   end idealCp;
 
   partial model TwoPhase "Two-phase stream: vapour fraction and compositions from DWSIM, heat capacity departures from the numerical derivative of the enthalpy calculated outside the library"

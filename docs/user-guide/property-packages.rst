@@ -6,14 +6,14 @@ Property Packages
 A property package calculates the phase equilibrium of a mixture, and its enthalpy and entropy. The choice of the package often has
 the largest influence on the results of a flowsheet.
 
-The packages are in ``Simulator.Files.ThermodynamicPackages``. A package is always combined with another model, for example with the
+The packages are in ``OMChemSim.Files.ThermodynamicPackages``. A package is always combined with another model, for example with the
 material stream:
 
 .. code-block:: modelica
 
    model MS
-     extends Simulator.Streams.MaterialStream;
-     extends Simulator.Files.ThermodynamicPackages.NRTL;
+     extends OMChemSim.Streams.MaterialStream;
+     extends OMChemSim.Files.ThermodynamicPackages.NRTL;
    end MS;
 
 Use the same package for all streams and units of a flowsheet. The page of each :doc:`unit operation <unit-ops>` tells whether the
@@ -201,8 +201,8 @@ the order of ``C``:
 .. code-block:: modelica
 
    model MS
-     extends Simulator.Streams.MaterialStream;
-     extends Simulator.Files.ThermodynamicPackages.NRTL(
+     extends OMChemSim.Streams.MaterialStream;
+     extends OMChemSim.Files.ThermodynamicPackages.NRTL(
        A_cc = {{0, -58}, {1242, 0}},
        alpha_cc = {{0, 0.294}, {0.294, 0}});
    end MS;
@@ -239,8 +239,8 @@ These groups are not in the component database, so you must enter them. For etha
 .. code-block:: modelica
 
    model MS
-     extends Simulator.Streams.MaterialStream;
-     extends Simulator.Files.ThermodynamicPackages.UNIFAC(
+     extends OMChemSim.Streams.MaterialStream;
+     extends OMChemSim.Files.ThermodynamicPackages.UNIFAC(
        Ng = 4,
        nu_cg = {{1, 1, 1, 0}, {0, 0, 0, 1}},
        R_g = {0.9011, 0.6744, 1.0, 0.92},
@@ -265,10 +265,10 @@ These groups are not in the component database, so you must enter them. For etha
      - Interaction parameters between the groups, K
 
 The volumes, surface areas and interaction parameters are in the published tables of the original UNIFAC method. The example is
-``Simulator.Examples.MaterialStream.UNIFAC``.
+``OMChemSim.Examples.MaterialStream.UNIFAC``.
 
 Examples
 --------
 
-``Simulator.Examples.MaterialStream`` has an example of a stream for every package. For units with other packages than Raoult's law, see
-``Simulator.Examples.Distillation``, ``Flash``, ``ShortcutColumn`` and ``Absorption``.
+``OMChemSim.Examples.MaterialStream`` has an example of a stream for every package. For units with other packages than Raoult's law, see
+``OMChemSim.Examples.Distillation``, ``Flash``, ``ShortcutColumn`` and ``Absorption``.

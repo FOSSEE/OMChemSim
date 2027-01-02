@@ -1,6 +1,6 @@
 package ReactorInputChecks "Checks for the reactors' input: several equilibrium reactions, feeds without reactants, defaults, and mistakes that must be rejected"
   model TwoEquilibriumReactions "Methanol synthesis and water-gas shift together, adiabatic: both equilibrium constants and the energy balance over both reactions must hold"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Hydrogen hyd;
     parameter data.Carbonmonoxide com;
     parameter data.Methanol meth;
@@ -8,9 +8,9 @@ package ReactorInputChecks "Checks for the reactors' input: several equilibrium 
     parameter data.Carbondioxide co2;
     parameter Integer Nc = 5;
     parameter data.GeneralProperties C[Nc] = {hyd, com, meth, wat, co2};
-    Simulator.Examples.EquilibriumReactor.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 500, F_feed = 100, z_feed = {0.4, 0.2, 0, 0.4, 0});
-    Simulator.Examples.EquilibriumReactor.MS S2(Nc = Nc, C = C);
-    Simulator.UnitOperations.EquilibriumReactor B1(Nc = Nc, C = C, Nr = 2, Coef_cr = {{-2, 1}, {-1, -1}, {1, 0}, {0, -1}, {0, 1}}, Kg = {0.5, 2}, OperatingMode = Simulator.Types.ReactorMode.Adiabatic);
+    OMChemSim.Examples.EquilibriumReactor.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 500, F_feed = 100, z_feed = {0.4, 0.2, 0, 0.4, 0});
+    OMChemSim.Examples.EquilibriumReactor.MS S2(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.EquilibriumReactor B1(Nc = Nc, C = C, Nr = 2, Coef_cr = {{-2, 1}, {-1, -1}, {1, 0}, {0, -1}, {0, 1}}, Kg = {0.5, 2}, OperatingMode = OMChemSim.Types.ReactorMode.Adiabatic);
     Real Hin "Inlet enthalpy flow with the elements as reference, W";
     Real Hout "Outlet enthalpy flow with the elements as reference, W";
   equation
@@ -24,18 +24,18 @@ package ReactorInputChecks "Checks for the reactors' input: several equilibrium 
   end TwoEquilibriumReactions;
 
   model EquilibriumProductFeed "Pure methanol as feed, same elements as 100 mol/s of a stoichiometric feed: the reaction must run backwards to the same outlet as from the reactants"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Hydrogen hyd;
     parameter data.Carbonmonoxide com;
     parameter data.Methanol meth;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {hyd, com, meth};
-    Simulator.Examples.EquilibriumReactor.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 366.5, F_feed = 100 / 3, z_feed = {0, 0, 1});
-    Simulator.Examples.EquilibriumReactor.MS S2(Nc = Nc, C = C);
-    Simulator.UnitOperations.EquilibriumReactor B1(Nc = Nc, C = C, Nr = 1, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5});
-    Simulator.Examples.EquilibriumReactor.MS S3(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 366.5, F_feed = 100, z_feed = {2 / 3, 1 / 3, 0});
-    Simulator.Examples.EquilibriumReactor.MS S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.EquilibriumReactor B2(Nc = Nc, C = C, Nr = 1, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5});
+    OMChemSim.Examples.EquilibriumReactor.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 366.5, F_feed = 100 / 3, z_feed = {0, 0, 1});
+    OMChemSim.Examples.EquilibriumReactor.MS S2(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.EquilibriumReactor B1(Nc = Nc, C = C, Nr = 1, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5});
+    OMChemSim.Examples.EquilibriumReactor.MS S3(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 366.5, F_feed = 100, z_feed = {2 / 3, 1 / 3, 0});
+    OMChemSim.Examples.EquilibriumReactor.MS S4(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.EquilibriumReactor B2(Nc = Nc, C = C, Nr = 1, Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5});
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -46,15 +46,15 @@ package ReactorInputChecks "Checks for the reactors' input: several equilibrium 
   end EquilibriumProductFeed;
 
   model CSTRDefaults "Isothermal CSTR without Tdef and Pdel: outlet at the temperature and pressure of the feed"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide e;
     parameter data.Water w;
     parameter data.Ethyleneglycol eg;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {e, w, eg};
-    Simulator.Examples.CSTR.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 320, F_feed = 100, z_feed = {0.4, 0.6, 0});
-    Simulator.Examples.CSTR.MS S2(Nc = Nc, C = C);
-    Simulator.UnitOperations.CSTR B1(Nc = Nc, C = C, V = 1);
+    OMChemSim.Examples.CSTR.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 101325, T_feed = 320, F_feed = 100, z_feed = {0.4, 0.6, 0});
+    OMChemSim.Examples.CSTR.MS S2(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.CSTR B1(Nc = Nc, C = C, V = 1);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -62,33 +62,33 @@ package ReactorInputChecks "Checks for the reactors' input: several equilibrium 
   end CSTRDefaults;
 
   model ConversionInPercent "Conversion of 30 instead of 0.3: must be rejected"
-    extends Simulator.Examples.ConversionReactor.ConvReactSimulation(B1(X_r = {30}));
+    extends OMChemSim.Examples.ConversionReactor.ConvReactSimulation(B1(X_r = {30}));
   end ConversionInPercent;
 
   model ConversionTooHigh "90 % conversion of ethanol, of which only 2/3 can react with the acetic acid in the feed: must be rejected"
-    extends Simulator.Examples.ConversionReactor.ConvReactSimulation(B1(BC_r = {4}, X_r = {0.9}));
+    extends OMChemSim.Examples.ConversionReactor.ConvReactSimulation(B1(BC_r = {4}, X_r = {0.9}));
   end ConversionTooHigh;
 
   model ConversionBaseIsProduct "Ethyl acetate, a product, as base component: ran without any reaction before; must now be rejected"
-    extends Simulator.Examples.ConversionReactor.ConvReactSimulation(B1(BC_r = {1}));
+    extends OMChemSim.Examples.ConversionReactor.ConvReactSimulation(B1(BC_r = {1}));
   end ConversionBaseIsProduct;
 
   model Unbalanced "Two moles of ethanol instead of one: the stoichiometry check must notice (the reactor warns and continues)"
-    extends Simulator.Examples.ConversionReactor.ConvReactSimulation(B1(Coef_cr = {{1}, {1}, {-1}, {-2}}));
+    extends OMChemSim.Examples.ConversionReactor.ConvReactSimulation(B1(Coef_cr = {{1}, {1}, {-1}, {-2}}));
   equation
     assert(B1.Schk_r[1] < 0.5, "The unbalanced reaction was not noticed");
   end Unbalanced;
 
   model PFRFullConversion "PFR with 100 % conversion in a first-order reaction, which needs an infinite volume: must be rejected"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethyleneoxide e;
     parameter data.Water w;
     parameter data.Ethyleneglycol eg;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {e, w, eg};
-    Simulator.Examples.PFR.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 100000, T_feed = 300, F_feed = 100, z_feed = {0.2, 0.8, 0});
-    Simulator.Examples.PFR.MS S2(Nc = Nc, C = C);
-    Simulator.UnitOperations.PFR.PFR B1(Nc = Nc, C = C);
+    OMChemSim.Examples.PFR.MS S1(Nc = Nc, C = C, IsFeed = true, P_feed = 100000, T_feed = 300, F_feed = 100, z_feed = {0.2, 0.8, 0});
+    OMChemSim.Examples.PFR.MS S2(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.PFR.PFR B1(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);

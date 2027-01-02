@@ -1,6 +1,6 @@
 {
  "test": "Examples.Flash.FlashSimulation",
- "model": "Simulator.Examples.Flash.FlashSimulation",
+ "model": "OMChemSim.Examples.Flash.FlashSimulation",
  "created": "2026-12-20T18:09:41",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

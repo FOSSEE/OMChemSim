@@ -1,6 +1,6 @@
 {
  "test": "Examples.Distillation.LightHydrocarbons_PR",
- "model": "Simulator.Examples.Distillation.LightHydrocarbons_PR",
+ "model": "OMChemSim.Examples.Distillation.LightHydrocarbons_PR",
  "created": "2026-12-30T23:57:11",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,15 +1,15 @@
 package FlashChecks "Flash unit: feeds with only one phase at the separation conditions. Before, the outlet of the absent phase had mole fractions of 0 and its stream stopped with a division by zero. Also the heat duty"
   partial model BenzeneToluene "Equimolar benzene/toluene, 100 mol/s at 368 K and 1 atm (two-phase)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Benzene benz;
     parameter data.Toluene tol;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {benz, tol};
     parameter Real Tf = 368 "Feed temperature";
-    Simulator.Examples.Flash.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = Tf, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5});
-    Simulator.Examples.Flash.MS S2(Nc = Nc, C = C) "Liquid", S3(Nc = Nc, C = C) "Vapour";
-    Simulator.Examples.Flash.FlashSep B1(Nc = Nc, C = C);
+    OMChemSim.Examples.Flash.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = Tf, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5});
+    OMChemSim.Examples.Flash.MS S2(Nc = Nc, C = C) "Liquid", S3(Nc = Nc, C = C) "Vapour";
+    OMChemSim.Examples.Flash.FlashSep B1(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out1, S3.In);
@@ -38,15 +38,15 @@ package FlashChecks "Flash unit: feeds with only one phase at the separation con
   end CondensedAtTdef;
 
   model GasPR "Natural gas separator (Peng-Robinson) operated at 400 K: only gas"
-    extends Simulator.Examples.Flash.NaturalGasSeparator(B1(BTdef = true, Tdef = 400));
+    extends OMChemSim.Examples.Flash.NaturalGasSeparator(B1(BTdef = true, Tdef = 400));
   equation
     assert(abs(S3.F_p[1] - 100) < 1e-6 and S3.xvap > 1 - 1e-9, "Vapour " + String(S3.F_p[1]) + " mol/s");
   end GasPR;
   model HeatToTdef "Separation temperature of 380 K: the heat duty is that of a heater to the same temperature"
     extends BenzeneToluene(B1(BTdef = true, Tdef = 380));
-    Simulator.UnitOperations.Heater H1(Nc = Nc, C = C, Pdel = 0, Eff = 1, Spec = Simulator.Types.ThermalSpec.OutletTemperature, Tout_spec = 380);
-    Simulator.Examples.Flash.MS S4(Nc = Nc, C = C, IsFeed = true, T_feed = Tf, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5}), S5(Nc = Nc, C = C);
-    Simulator.Streams.EnergyStream E1;
+    OMChemSim.UnitOperations.Heater H1(Nc = Nc, C = C, Pdel = 0, Eff = 1, Spec = OMChemSim.Types.ThermalSpec.OutletTemperature, Tout_spec = 380);
+    OMChemSim.Examples.Flash.MS S4(Nc = Nc, C = C, IsFeed = true, T_feed = Tf, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5}), S5(Nc = Nc, C = C);
+    OMChemSim.Streams.EnergyStream E1;
   equation
     connect(S4.Out, H1.In);
     connect(H1.Out, S5.In);
@@ -67,7 +67,7 @@ package FlashChecks "Flash unit: feeds with only one phase at the separation con
   end NoHeat;
 
   model HeatAtPdef "Natural gas separator (Peng-Robinson) at 20 bar instead of 50 bar and the temperature of the feed: the gas needs heat to expand at constant temperature"
-    extends Simulator.Examples.Flash.NaturalGasSeparator(B1(BPdef = true, Pdef = 2e6));
+    extends OMChemSim.Examples.Flash.NaturalGasSeparator(B1(BPdef = true, Pdef = 2e6));
   equation
     assert(B1.Q > 0 and abs(B1.Q / (S2.F_p[1] * S2.H_p[1] + S3.F_p[1] * S3.H_p[1] - S1.F_p[1] * S1.H_p[1]) - 1) < 1e-9, "Heat duty " + String(B1.Q) + " W");
   end HeatAtPdef;

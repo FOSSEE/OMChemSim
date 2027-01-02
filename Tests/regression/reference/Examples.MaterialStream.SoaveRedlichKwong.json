@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.SoaveRedlichKwong",
- "model": "Simulator.Examples.MaterialStream.SoaveRedlichKwong",
+ "model": "OMChemSim.Examples.MaterialStream.SoaveRedlichKwong",
  "created": "2026-12-30T23:58:25",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

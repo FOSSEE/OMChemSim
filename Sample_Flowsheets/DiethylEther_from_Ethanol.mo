@@ -1,34 +1,34 @@
 package DiethylEther_from_Ethanol
 
 model ms
-  extends Simulator.Streams.MaterialStream;
-  extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+  extends OMChemSim.Streams.MaterialStream;
+  extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
 end ms;
 
 model CR
-  extends Simulator.UnitOperations.ConversionReactor;
-  extends Simulator.Files.Models.ReactionManager.ConversionReaction;
+  extends OMChemSim.UnitOperations.ConversionReactor;
+  extends OMChemSim.Files.Models.ReactionManager.ConversionReaction;
 end CR;
 
 package rigDist
   model Condenser
-    extends Simulator.UnitOperations.DistillationColumn.Cond;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.UnitOperations.DistillationColumn.Cond;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end Condenser;
 
   model Tray
-    extends Simulator.UnitOperations.DistillationColumn.DistTray;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.UnitOperations.DistillationColumn.DistTray;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end Tray;
 
   model Reboiler
-    extends Simulator.UnitOperations.DistillationColumn.Reb;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.UnitOperations.DistillationColumn.Reb;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end Reboiler;
 
   model DistColumn
     
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(
       redeclare Condenser condenser(Nc = Nc, C = C),
       redeclare Reboiler reboiler(Nc = Nc, C = C),
       redeclare Tray tray[Nt - 2](each Nc = Nc, each C = C));
@@ -39,19 +39,19 @@ end rigDist;
 
   model Flowsheet
   
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Diethylether dieth;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {dieth, eth, wat};
-  Simulator.UnitOperations.Mixer MIX_01(C = C, NI = 2, Nc = Nc, PressureCalc = Simulator.Types.OutletPressure.InletAverage)  annotation(
+  OMChemSim.UnitOperations.Mixer MIX_01(C = C, NI = 2, Nc = Nc, PressureCalc = OMChemSim.Types.OutletPressure.InletAverage)  annotation(
       Placement(visible = true, transformation(origin = {-48, 48}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-  DiethylEther_from_Ethanol.CR REACT_01(BC_r = {2}, C = C, OperatingMode = Simulator.Types.ReactorMode.OutletTemperature, Coef_cr = {{1}, {-2}, {1}}, Nc = Nc, Nr = 1, Tdef = 298.15, X_r = {0.5})  annotation(
+  DiethylEther_from_Ethanol.CR REACT_01(BC_r = {2}, C = C, OperatingMode = OMChemSim.Types.ReactorMode.OutletTemperature, Coef_cr = {{1}, {-2}, {1}}, Nc = Nc, Nr = 1, Tdef = 298.15, X_r = {0.5})  annotation(
       Placement(visible = true, transformation(origin = {38, 50}, extent = {{-10, -20}, {10, 20}}, rotation = 0)));
-  DiethylEther_from_Ethanol.rigDist.DistColumn DC_01(C = C, CondType = Simulator.Types.CondenserType.Total, InT_s = {4}, Nc = Nc, Ni = 1, Nt = 8)  annotation(
+  DiethylEther_from_Ethanol.rigDist.DistColumn DC_01(C = C, CondType = OMChemSim.Types.CondenserType.Total, InT_s = {4}, Nc = Nc, Ni = 1, Nt = 8)  annotation(
       Placement(transformation(origin = {74, -40}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
-  DiethylEther_from_Ethanol.rigDist.DistColumn DC_02(C = C, CondType = Simulator.Types.CondenserType.Total, InT_s = {7}, Nc = Nc, Ni = 1, Nt = 10)  annotation(
+  DiethylEther_from_Ethanol.rigDist.DistColumn DC_02(C = C, CondType = OMChemSim.Types.CondenserType.Total, InT_s = {7}, Nc = Nc, Ni = 1, Nt = 10)  annotation(
       Placement(transformation(origin = {-76, -38}, extent = {{25, -60}, {-25, 60}}, rotation = -0)));
   ms S_01(C = C, Nc = Nc)  annotation(
       Placement(visible = true, transformation(origin = {-84, 66}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
@@ -69,15 +69,15 @@ end rigDist;
       Placement(transformation(origin = {-130, -8}, extent = {{10, -10}, {-10, 10}})));
   DiethylEther_from_Ethanol.ms S_08(C = C, Nc = Nc)  annotation(
       Placement(transformation(origin = {-132, -68}, extent = {{10, -10}, {-10, 10}})));
-  Simulator.Streams.EnergyStream E_01 annotation(
+  OMChemSim.Streams.EnergyStream E_01 annotation(
       Placement(transformation(origin = {10, 14}, extent = {{10, -10}, {-10, 10}})));
-  Simulator.Streams.EnergyStream E_02 annotation(
+  OMChemSim.Streams.EnergyStream E_02 annotation(
       Placement(transformation(origin = {12, -100}, extent = {{-10, -10}, {10, 10}})));
-  Simulator.Streams.EnergyStream E_03 annotation(
+  OMChemSim.Streams.EnergyStream E_03 annotation(
       Placement(visible = true, transformation(origin = {10, 28}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-  Simulator.Streams.EnergyStream E_04 annotation(
+  OMChemSim.Streams.EnergyStream E_04 annotation(
       Placement(transformation(origin = {-146, 22}, extent = {{10, -10}, {-10, 10}})));
-  Simulator.Streams.EnergyStream E_05 annotation(
+  OMChemSim.Streams.EnergyStream E_05 annotation(
       Placement(transformation(origin = {-142, -98}, extent = {{-10, -10}, {10, 10}})));
   equation
     connect(S_06.Out, DC_02.In_s[1]) annotation(

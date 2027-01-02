@@ -1,5 +1,5 @@
 package OrificeChecks "Orifice plate. The reference values in the checks come from the Python package fluids 1.3.1 (ISO 5167-2)"
-  import Simulator.Types.OrificeTaps;
+  import OMChemSim.Types.OrificeTaps;
 
   model Coefficient "Discharge coefficient for small, medium and large pipes, all tap positions and three Reynolds numbers"
     extends Modelica.Icons.Example;
@@ -11,7 +11,7 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
     for t in 1:3 loop
       for i in 1:3 loop
         for j in 1:3 loop
-          Cd[t, i, j] = Simulator.Files.OtherFunctions.OrificeCoefficient(Re[j], beta[i], D[i], Taps[t]);
+          Cd[t, i, j] = OMChemSim.Files.OtherFunctions.OrificeCoefficient(Re[j], beta[i], D[i], Taps[t]);
           assert(abs(Cd[t, i, j] - ref[t, i, j]) < 2e-8, "Discharge coefficient " + String(Cd[t, i, j]) + " instead of " + String(ref[t, i, j]));
         end for;
       end for;
@@ -19,17 +19,17 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
   end Coefficient;
 
   partial model Water "Water at 298.15 K and 5 bar"
-    parameter Simulator.Files.ChemsepDatabase.Water wat;
+    parameter OMChemSim.Files.ChemsepDatabase.Water wat;
     parameter Integer Nc = 1;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {wat};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {wat};
     parameter Real F = 2500 "Molar flow, mol/s";
-    Simulator.Examples.OrificePlate.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 298.15, P_feed = 500000, F_feed = F, z_feed = {1}), S2(Nc = Nc, C = C);
+    OMChemSim.Examples.OrificePlate.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 298.15, P_feed = 500000, F_feed = F, z_feed = {1}), S2(Nc = Nc, C = C);
   end Water;
 
   model CornerTaps "Pressure difference and pressure drop, compared with the reference"
     extends Modelica.Icons.Example;
     extends Water;
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1, Taps = OrificeTaps.Corner);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1, Taps = OrificeTaps.Corner);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -37,13 +37,13 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
   end CornerTaps;
 
   partial model Alcohols "Methanol, ethanol and water at 2 atm: two phases at 372 K, with the flow not given"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol meth;
     parameter data.Ethanol eth;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
-    Simulator.Examples.OrificePlate.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
+    OMChemSim.Examples.OrificePlate.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C);
   equation
     S1.P = 202650;
     S1.x_pc[1, :] = {0.33, 0.33, 0.34};
@@ -52,9 +52,9 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
   model TwoPhases "Inlet in two phases: the density and the viscosity combine both"
     extends Modelica.Icons.Example;
     extends Alcohols;
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
-    Simulator.Examples.OrificePlate.MS L(Nc = Nc, C = C), G(Nc = Nc, C = C), L2(Nc = Nc, C = C), G2(Nc = Nc, C = C);
-    Simulator.UnitOperations.OrificePlate BL(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1), BG(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
+    OMChemSim.Examples.OrificePlate.MS L(Nc = Nc, C = C), G(Nc = Nc, C = C), L2(Nc = Nc, C = C), G2(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.OrificePlate BL(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1), BG(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
     Real vmix "Volume of the liquid and the vapour, calculated from both phases alone";
   equation
     connect(S1.Out, B1.In);
@@ -82,7 +82,7 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
   model FlowFromOutletPressure "The flow follows from the pressure behind the plate"
     extends Modelica.Icons.Example;
     extends Alcohols;
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.1, Dori = 0.05);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.1, Dori = 0.05);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -92,7 +92,7 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
 
   model OrificeTooLarge "Expected to stop: orifice larger than the pipe"
     extends Water;
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.1, Dori = 0.2);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.1, Dori = 0.2);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -100,7 +100,7 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
 
   model NoSize "Expected to stop: the diameters were not entered"
     extends Water;
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);
@@ -108,7 +108,7 @@ package OrificeChecks "Orifice plate. The reference values in the checks come fr
 
   model OrificeTooSmall "Expected to stop: the pressure drop is larger than the inlet pressure"
     extends Water(F = 12000);
-    Simulator.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
+    OMChemSim.UnitOperations.OrificePlate B1(Nc = Nc, C = C, Dpipe = 0.2, Dori = 0.1);
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out, S2.In);

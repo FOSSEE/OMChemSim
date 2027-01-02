@@ -1,12 +1,12 @@
 package PRLKChecks "Peng-Robinson / Lee-Kesler material streams: Peng-Robinson phase split, Lee-Kesler departures against an independent Python implementation (methane/ethane/propane/n-butane)"
   extends Modelica.Icons.ExamplesPackage;
   model MS "Material stream with Peng-Robinson / Lee-Kesler"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinsonLeeKesler;
   end MS;
   partial model Case
-    import data = Simulator.Files.ChemsepDatabase;
-    import TF = Simulator.Files.ThermodynamicFunctions;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import TF = OMChemSim.Files.ThermodynamicFunctions;
     parameter Integer Nc;
     parameter data.GeneralProperties C[Nc];
     parameter Real z[Nc] "Feed mole fractions";
@@ -17,13 +17,13 @@ package PRLKChecks "Peng-Robinson / Lee-Kesler material streams: Peng-Robinson p
     Real HdepV, SdepL, SdepV;
     Real SigL[Nc], SigV[Nc];
     function Sig "Ideal-gas partial molar entropy at T, P and mole fraction y (the vapour output of SId)"
-      input Simulator.Files.ChemsepDatabase.GeneralProperties c;
+      input OMChemSim.Files.ChemsepDatabase.GeneralProperties c;
       input Real T, P, y;
       output Real s;
     protected
       Real d;
     algorithm
-      (d, s) := Simulator.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
+      (d, s) := OMChemSim.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
     end Sig;
     Real err[7] "Relative or absolute errors against the reference";
   equation
@@ -46,7 +46,7 @@ package PRLKChecks "Peng-Robinson / Lee-Kesler material streams: Peng-Robinson p
     assert(max(err) < 1e-8, "Peng-Robinson / Lee-Kesler stream differs from the reference: errors " + String(err[1]) + " " + String(err[2]) + " " + String(err[3]) + " " + String(err[4]) + " " + String(err[5]) + " " + String(err[6]) + " " + String(err[7]));
   end Case;
   partial model Light "Methane/ethane/propane/n-butane 10/20/30/40"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -71,7 +71,7 @@ package PRLKChecks "Peng-Robinson / Lee-Kesler material streams: Peng-Robinson p
   end TwoPhaseHot;
   model PHInversion "Two streams: the second has the first one's enthalpy at the same pressure, so it must come back at 340 K"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -87,14 +87,14 @@ package PRLKChecks "Peng-Robinson / Lee-Kesler material streams: Peng-Robinson p
 
   model ValveExpansion "Liquid at 280 K, 40 bar throttled to 15 bar: isenthalpic flash into the two-phase region (cools)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
     parameter data.Nbutane c4;
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
-    Simulator.UnitOperations.Valve B1(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.Valve B1(Nc = Nc, C = C);
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C, Tguess = 275, Pg = 1500000, zguess = {0.1, 0.2, 0.3, 0.4});
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In);

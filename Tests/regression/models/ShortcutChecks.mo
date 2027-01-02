@@ -1,22 +1,22 @@
 package ShortcutChecks "ShortcutColumn cases beyond the example: partial condenser, liquid and vapour feeds, non-key components"
   extends Modelica.Icons.ExamplesPackage;
   model MS "Material stream with Raoult's law"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end MS;
   model SC "Shortcut column with Raoult's law"
-    extends Simulator.UnitOperations.ShortcutColumn;
-    extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+    extends OMChemSim.UnitOperations.ShortcutColumn;
+    extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
   end SC;
   model Partial
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene c1;
-    parameter Simulator.Files.ChemsepDatabase.Toluene c2;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene c1;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene c2;
     parameter Integer Nc = 2;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Partial);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = OMChemSim.Types.CondenserType.Partial);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -32,13 +32,13 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
   end Partial;
   model LiquidFeed
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene c1;
-    parameter Simulator.Files.ChemsepDatabase.Toluene c2;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene c1;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene c2;
     parameter Integer Nc = 2;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Total);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = OMChemSim.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -53,14 +53,14 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
   end LiquidFeed;
   model HeavyNonKey
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Benzene c1;
-    parameter Simulator.Files.ChemsepDatabase.Toluene c2;
-    parameter Simulator.Files.ChemsepDatabase.Oxylene c3;
+    parameter OMChemSim.Files.ChemsepDatabase.Benzene c1;
+    parameter OMChemSim.Files.ChemsepDatabase.Toluene c2;
+    parameter OMChemSim.Files.ChemsepDatabase.Oxylene c3;
     parameter Integer Nc = 3;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = Simulator.Types.CondenserType.Total);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SC B1(Nc = Nc, C = C, HKey = 2, LKey = 1, CondType = OMChemSim.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -75,14 +75,14 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
   end HeavyNonKey;
   model LightNonKey
     extends Modelica.Icons.Example;
-    parameter Simulator.Files.ChemsepDatabase.Nhexane c1;
-    parameter Simulator.Files.ChemsepDatabase.Nheptane c2;
-    parameter Simulator.Files.ChemsepDatabase.Noctane c3;
+    parameter OMChemSim.Files.ChemsepDatabase.Nhexane c1;
+    parameter OMChemSim.Files.ChemsepDatabase.Nheptane c2;
+    parameter OMChemSim.Files.ChemsepDatabase.Noctane c3;
     parameter Integer Nc = 3;
-    parameter Simulator.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
+    parameter OMChemSim.Files.ChemsepDatabase.GeneralProperties C[Nc] = {c1, c2, c3};
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    Simulator.Streams.EnergyStream E1, E2;
-    SC B1(Nc = Nc, C = C, HKey = 3, LKey = 2, CondType = Simulator.Types.CondenserType.Total);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SC B1(Nc = Nc, C = C, HKey = 3, LKey = 2, CondType = OMChemSim.Types.CondenserType.Total);
     Real dEc "Condenser energy balance residual, relative";
     Real dEt "Overall energy balance residual, relative";
   equation
@@ -97,14 +97,14 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
   end LightNonKey;
 
 //Activity-coefficient and equation-of-state packages, against an independent Fenske-Underwood-Gilliland calculation in Python
-  model MSW extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.Wilson; end MSW;
-  model StateW extends Simulator.Files.Models.MixtureState; extends Simulator.Files.ThermodynamicPackages.Wilson; end StateW;
-  model SCW extends Simulator.UnitOperations.ShortcutColumn(redeclare model State = StateW); extends Simulator.Files.ThermodynamicPackages.Wilson; end SCW;
-  model MSPR extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.PengRobinson; end MSPR;
-  model StatePR extends Simulator.Files.Models.MixtureState; extends Simulator.Files.ThermodynamicPackages.PengRobinson; end StatePR;
-  model SCPR extends Simulator.UnitOperations.ShortcutColumn(redeclare model State = StatePR); extends Simulator.Files.ThermodynamicPackages.PengRobinson; end SCPR;
+  model MSW extends OMChemSim.Streams.MaterialStream; extends OMChemSim.Files.ThermodynamicPackages.Wilson; end MSW;
+  model StateW extends OMChemSim.Files.Models.MixtureState; extends OMChemSim.Files.ThermodynamicPackages.Wilson; end StateW;
+  model SCW extends OMChemSim.UnitOperations.ShortcutColumn(redeclare model State = StateW); extends OMChemSim.Files.ThermodynamicPackages.Wilson; end SCW;
+  model MSPR extends OMChemSim.Streams.MaterialStream; extends OMChemSim.Files.ThermodynamicPackages.PengRobinson; end MSPR;
+  model StatePR extends OMChemSim.Files.Models.MixtureState; extends OMChemSim.Files.ThermodynamicPackages.PengRobinson; end StatePR;
+  model SCPR extends OMChemSim.UnitOperations.ShortcutColumn(redeclare model State = StatePR); extends OMChemSim.Files.ThermodynamicPackages.PengRobinson; end SCPR;
   model WilsonTotal "The Wilson example against Python; before, both ends used the activity coefficients of the bottoms: condenser at 316.4 instead of 338.0 K"
-    extends Simulator.Examples.ShortcutColumn.MethanolWater_Wilson;
+    extends OMChemSim.Examples.ShortcutColumn.MethanolWater_Wilson;
     Real err[6];
   equation
     err = {abs(B1.Tcond - 338.043969356) / 300, abs(B1.Treb - 369.341366487) / 300, abs(B1.Ntmin / 5.476394666 - 1), abs(B1.RRmin / 0.735685350 - 1), abs(B1.Nt / 8.127090921 - 1), abs(B1.Qc / 4221026.1 - 1)};
@@ -113,14 +113,14 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
 
   model WilsonPartial "Methanol/water with Wilson, two-phase feed, partial condenser"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol c1;
     parameter data.Water c2;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {c1, c2};
     MSW S1(Nc = Nc, C = C, Pg = 101325), S2(Nc = Nc, C = C, Pg = 101325), S3(Nc = Nc, C = C, Pg = 101325);
-    Simulator.Streams.EnergyStream E1, E2;
-    SCW B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = Simulator.Types.CondenserType.Partial, Pg = 101325);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SCW B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = OMChemSim.Types.CondenserType.Partial, Pg = 101325);
     Real err[6];
   equation
     connect(B1.En1, E1.In); connect(E2.Out, B1.En2);
@@ -134,7 +134,7 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
 
   model PartialPR "Four light hydrocarbons at 16 bar with Peng-Robinson, two-phase feed, partial condenser"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Ethane c1;
     parameter data.Propane c2;
     parameter data.Nbutane c3;
@@ -142,8 +142,8 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
     MSPR S1(Nc = Nc, C = C, Pg = 1600000), S2(Nc = Nc, C = C, Pg = 1600000), S3(Nc = Nc, C = C, Pg = 1600000);
-    Simulator.Streams.EnergyStream E1, E2;
-    SCPR B1(Nc = Nc, C = C, LKey = 2, HKey = 3, CondType = Simulator.Types.CondenserType.Partial, Pg = 1600000);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SCPR B1(Nc = Nc, C = C, LKey = 2, HKey = 3, CondType = OMChemSim.Types.CondenserType.Partial, Pg = 1600000);
     Real err[6];
   equation
     connect(B1.En1, E1.In); connect(E2.Out, B1.En2);
@@ -155,18 +155,18 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
     assert(max(err) < 1e-6, "Shortcut column differs from the Python calculation: " + String(max(err)));
   end PartialPR;
 
-  model SCWithoutState extends Simulator.UnitOperations.ShortcutColumn; extends Simulator.Files.ThermodynamicPackages.Wilson; end SCWithoutState;
+  model SCWithoutState extends OMChemSim.UnitOperations.ShortcutColumn; extends OMChemSim.Files.ThermodynamicPackages.Wilson; end SCWithoutState;
 
   model MissingState "Column with the Wilson package but without a State model for it: must be rejected"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methanol c1;
     parameter data.Water c2;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {c1, c2};
     MSW S1(Nc = Nc, C = C, Pg = 101325), S2(Nc = Nc, C = C, Pg = 101325), S3(Nc = Nc, C = C, Pg = 101325);
-    Simulator.Streams.EnergyStream E1, E2;
-    SCWithoutState B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = Simulator.Types.CondenserType.Total, Pg = 101325);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SCWithoutState B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = OMChemSim.Types.CondenserType.Total, Pg = 101325);
   equation
     connect(B1.En1, E1.In); connect(E2.Out, B1.En2);
     connect(B1.Out2, S3.In); connect(B1.Out1, S2.In); connect(S1.Out, B1.In);
@@ -177,14 +177,14 @@ package ShortcutChecks "ShortcutColumn cases beyond the example: partial condens
 
   model FeedWithoutKValues "Propane/n-butane feed at 400 K, too hot for a liquid at any pressure: the package gives equal K-values, must be rejected"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Propane c1;
     parameter data.Nbutane c2;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {c1, c2};
     MSPR S1(Nc = Nc, C = C, Pg = 1500000), S2(Nc = Nc, C = C, Pg = 1500000), S3(Nc = Nc, C = C, Pg = 1500000);
-    Simulator.Streams.EnergyStream E1, E2;
-    SCPR B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = Simulator.Types.CondenserType.Total, Pg = 1500000);
+    OMChemSim.Streams.EnergyStream E1, E2;
+    SCPR B1(Nc = Nc, C = C, LKey = 1, HKey = 2, CondType = OMChemSim.Types.CondenserType.Total, Pg = 1500000);
   equation
     connect(B1.En1, E1.In); connect(E2.Out, B1.En2);
     connect(B1.Out2, S3.In); connect(B1.Out1, S2.In); connect(S1.Out, B1.In);

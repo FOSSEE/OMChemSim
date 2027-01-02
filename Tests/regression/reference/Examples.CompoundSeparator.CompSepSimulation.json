@@ -1,6 +1,6 @@
 {
  "test": "Examples.CompoundSeparator.CompSepSimulation",
- "model": "Simulator.Examples.CompoundSeparator.CompSepSimulation",
+ "model": "OMChemSim.Examples.CompoundSeparator.CompSepSimulation",
  "created": "2026-12-20T18:07:00",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.UNIFAC",
- "model": "Simulator.Examples.MaterialStream.UNIFAC",
+ "model": "OMChemSim.Examples.MaterialStream.UNIFAC",
  "created": "2026-12-31T20:53:10",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

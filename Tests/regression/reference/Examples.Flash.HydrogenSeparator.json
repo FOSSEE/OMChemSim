@@ -1,6 +1,6 @@
 {
  "test": "Examples.Flash.HydrogenSeparator",
- "model": "Simulator.Examples.Flash.HydrogenSeparator",
+ "model": "OMChemSim.Examples.Flash.HydrogenSeparator",
  "created": "2026-12-30T23:57:16",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

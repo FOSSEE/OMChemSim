@@ -1,12 +1,12 @@
 package LKPChecks "Lee-Kesler-Plocker material streams against an independent Python implementation (methane/ethane/propane/n-butane and hydrogen/propane/n-hexane, k_ij from BIPLKP)"
   extends Modelica.Icons.ExamplesPackage;
   model MS "Material stream with Lee-Kesler-Plocker"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker;
   end MS;
   partial model Case
-    import data = Simulator.Files.ChemsepDatabase;
-    import TF = Simulator.Files.ThermodynamicFunctions;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import TF = OMChemSim.Files.ThermodynamicFunctions;
     parameter Integer Nc;
     parameter data.GeneralProperties C[Nc];
     parameter Real z[Nc] "Feed mole fractions";
@@ -17,13 +17,13 @@ package LKPChecks "Lee-Kesler-Plocker material streams against an independent Py
     Real HdepV, SdepL, SdepV;
     Real SigL[Nc], SigV[Nc];
     function Sig "Ideal-gas partial molar entropy at T, P and mole fraction y (the vapour output of SId)"
-      input Simulator.Files.ChemsepDatabase.GeneralProperties c;
+      input OMChemSim.Files.ChemsepDatabase.GeneralProperties c;
       input Real T, P, y;
       output Real s;
     protected
       Real d;
     algorithm
-      (d, s) := Simulator.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
+      (d, s) := OMChemSim.Files.ThermodynamicFunctions.SId(c.VapCp, c.HOV, c.Tb, c.Tc, T, P, 0, y, c.VP);
     end Sig;
     Real err[7] "Relative or absolute errors against the reference";
   equation
@@ -46,7 +46,7 @@ package LKPChecks "Lee-Kesler-Plocker material streams against an independent Py
     assert(max(err) < 1e-8, "Lee-Kesler-Plocker stream differs from the reference: errors " + String(err[1]) + " " + String(err[2]) + " " + String(err[3]) + " " + String(err[4]) + " " + String(err[5]) + " " + String(err[6]) + " " + String(err[7]));
   end Case;
   partial model Light "Methane/ethane/propane/n-butane 10/20/30/40"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -70,7 +70,7 @@ package LKPChecks "Lee-Kesler-Plocker material streams against an independent Py
     extends Light(Tset = 340.0, Pset = 2500000.0, Pbref = 4467773.5278967405, Pdref = 1617604.9153967944, xvref = 0.47134751166553657, xref = {0.028001851693959506, 0.1267617116274445, 0.30269850302972356, 0.5425379336488725}, yref = {0.1807514611098031, 0.2821423735805824, 0.2969734212950429, 0.24013274401457158}, HdLref = -16057.115057232582, SdLref = -41.927875360597206, HdVref = -2128.434356009061, SdVref = -4.5567683128220935);
   end TwoPhaseHot;
   partial model HydrogenSystem "Hydrogen/propane/n-hexane 15/25/60 (effective hydrogen constants)"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Hydrogen c1;
     parameter data.Propane c2;
     parameter data.Nhexane c3;
@@ -82,7 +82,7 @@ package LKPChecks "Lee-Kesler-Plocker material streams against an independent Py
   end Hydrogen;
   model PHInversion "Two streams: the second has the first one's enthalpy at the same pressure, so it must come back at 340 K"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
@@ -98,14 +98,14 @@ package LKPChecks "Lee-Kesler-Plocker material streams against an independent Py
 
   model ValveExpansion "Liquid at 280 K, 40 bar throttled to 15 bar: isenthalpic flash into the two-phase region (cools)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Ethane c2;
     parameter data.Propane c3;
     parameter data.Nbutane c4;
     parameter Integer Nc = 4;
     parameter data.GeneralProperties C[Nc] = {c1, c2, c3, c4};
-    Simulator.UnitOperations.Valve B1(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.Valve B1(Nc = Nc, C = C);
     MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C, Tguess = 275, Pg = 1500000, zguess = {0.1, 0.2, 0.3, 0.4});
   equation
     connect(S1.Out, B1.In); connect(B1.Out, S2.In);

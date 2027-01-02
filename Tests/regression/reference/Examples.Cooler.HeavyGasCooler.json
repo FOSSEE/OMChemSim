@@ -1,6 +1,6 @@
 {
  "test": "Examples.Cooler.HeavyGasCooler",
- "model": "Simulator.Examples.Cooler.HeavyGasCooler",
+ "model": "OMChemSim.Examples.Cooler.HeavyGasCooler",
  "created": "2026-12-30T23:55:40",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

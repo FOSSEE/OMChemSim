@@ -1,17 +1,17 @@
 package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   model TriangleLayout "Shell and tube example with a triangular tube layout: the triangle correlations must be used (pitch factor Cx = 1.154; before the fix a triangular layout silently fell through to the rotated-square ones, Cx = 1.414)"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubePattern = Simulator.Types.TubeLayout.Triangle));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubePattern = OMChemSim.Types.TubeLayout.Triangle));
   equation
     assert(abs(B1.Cx - 1.154) < 1e-12, "Triangular layout uses Cx = " + String(B1.Cx) + ", expected 1.154");
   end TriangleLayout;
   model OldTextOptions "Shell and tube example with FlowDirection = CoCurrent, TubeFluid = Hot and TubePattern = RotatedSquare but the deprecated Mode = \"CounterCurrent\", Case = \"Cold in Tube\" and Layout = \"Triangle\": the text options must win, giving exactly the results of TriangleLayout"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(FlowDirection = Simulator.Types.FlowArrangement.CoCurrent, TubeFluid = Simulator.Types.TubeSideFluid.Hot, TubePattern = Simulator.Types.TubeLayout.RotatedSquare, Mode = "CounterCurrent", Case = "Cold in Tube", Layout = "Triangle"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(FlowDirection = OMChemSim.Types.FlowArrangement.CoCurrent, TubeFluid = OMChemSim.Types.TubeSideFluid.Hot, TubePattern = OMChemSim.Types.TubeLayout.RotatedSquare, Mode = "CounterCurrent", Case = "Cold in Tube", Layout = "Triangle"));
   equation
     assert(abs(B1.Cx - 1.154) < 1e-12, "Layout = \"Triangle\" did not select the triangular layout: Cx = " + String(B1.Cx));
   end OldTextOptions;
 
   model HotInTubes "Shell and tube example with the hot fluid in the tubes: the tube-side pressure drop must be friction factor x length / diameter x passes x dynamic pressure, with the velocity from the stream's flow (before the fix the dynamic pressure divided instead: 0.09 Pa)"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubeFluid = Simulator.Types.TubeSideFluid.Hot));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(TubeFluid = OMChemSim.Types.TubeSideFluid.Hot));
     Real Fm(unit = "kg/s") = S1.F_p[1] * sum(S1.x_pc[1, :] .* C.MW) * 1e-3 "Hot stream";
     Real v(unit = "m/s") = Fm / B1.rho_h / (B1.Nts / B1.n * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
     Real dP(unit = "Pa") = B1.f * B1.L / (B1.Di * 1e-3) * B1.n * B1.rho_h * v ^ 2 / 2;
@@ -32,7 +32,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
 
   model MeanDT "ShellTubeMeanDT against a numerical integration of the exchanger's differential equations (one shell pass, two tube passes), the textbook factor F (several shells) and the limits of one tube pass"
     extends Modelica.Icons.Example;
-    import Simulator.Files.OtherFunctions.ShellTubeMeanDT;
+    import OMChemSim.Files.OtherFunctions.ShellTubeMeanDT;
     //Cold fluid: heat capacity flow 1, UA = NTU, inlet difference 1: NTU x mean difference = relative temperature rise P
     final parameter Real NTU[4] = {0.5, 1, 2, 3}, R[4] = {0.5, 1, 0.3, 0.6};
     final parameter Real Pnum[4] = {0.35691162, 0.46267099, 0.75774717, 0.70449268} "By numerical integration";
@@ -50,7 +50,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end MeanDT;
 
   partial model Rated "Shell and tube example: heat and correction factor recalculated from the streams"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation;
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation;
     parameter Boolean co = false "Co-current, one tube pass";
     Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1] "Heat given off by the hot stream";
     Real LMTD = if co then ((S1.T - S2.T) - (S3.T - S4.T)) / log((S1.T - S2.T) / (S3.T - S4.T)) else ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
@@ -66,22 +66,22 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end TwoShells;
 
   model OneTubePassCoCurrent "Shell and tube example with one tube pass and co-current flow: no correction factor"
-    extends Rated(co = true, B1(n = 1, FlowDirection = Simulator.Types.FlowArrangement.CoCurrent));
+    extends Rated(co = true, B1(n = 1, FlowDirection = OMChemSim.Types.FlowArrangement.CoCurrent));
   equation
     assert(abs(B1.F - 1) < 1e-3, "F = " + String(B1.F));
   end OneTubePassCoCurrent;
 
   partial model GasCooler "Nitrogen with 20 mol% carbon dioxide at 420 K and 20 bar cooled by water at 300 K"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Nitrogen n2;
     parameter data.Carbondioxide co2;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {n2, co2, wat};
     parameter Real Fg = 300, Fw = 1000, Tg = 420, Tw = 300, Pg = 20e5, Pw = 5e5;
-    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    replaceable Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
+    OMChemSim.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    replaceable OMChemSim.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
     Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1] "Heat given off by the gas", Qc = S4.F_p[1] * S4.H_p[1] - S2.F_p[1] * S2.H_p[1] "Heat taken up by the water";
     Real Tm = (S1.T + S3.T) / 2 "Mean gas temperature";
     Real LMTD = ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
@@ -108,14 +108,14 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end GasCooler;
 
   model GasInShell "Design mode with a gas on the shell side: before, the vapour heat capacity was multiplied by the liquid composition (zero), so the gas passed through without giving off any heat"
-    extends GasCooler(Fg = 600, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.Design));
+    extends GasCooler(Fg = 600, redeclare OMChemSim.UnitOperations.HeatExchanger B1(CalcMode = OMChemSim.Types.ExchangerCalc.Design));
   equation
     assert(abs(Qh / (B1.Uf * B1.Af * LMTD * BookF(S1.T, S3.T, S2.T, S4.T, 1)) - 1) < 1e-3, "The heat does not follow from U, A, the temperatures and the factor F for one shell pass and two tube passes");
     assert(B1.he > 50 and B1.he < 0.2 * B1.hi, "The gas side should control the heat transfer: he = " + String(B1.he) + ", hi = " + String(B1.hi));
   end GasInShell;
 
   model GasInTubes "Design mode with the gas in the tubes: velocity and pressure drop from the ideal gas volume flow"
-    extends GasCooler(Fg = 800, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.Design, TubeFluid = Simulator.Types.TubeSideFluid.Hot));
+    extends GasCooler(Fg = 800, redeclare OMChemSim.UnitOperations.HeatExchanger B1(CalcMode = OMChemSim.Types.ExchangerCalc.Design, TubeFluid = OMChemSim.Types.TubeSideFluid.Hot));
     Real v(unit = "m/s") = Fg * 8.314 * Tm / Pg / (B1.Nts / B1.n * Modelica.Constants.pi / 4 * (B1.Di * 1e-3) ^ 2) "Velocity in the tubes of one pass";
   equation
     assert(abs(B1.vt / v - 1) < 2e-3, "Velocity " + String(B1.vt) + " m/s, by hand " + String(v));
@@ -123,7 +123,7 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
   end GasInTubes;
 
   model GasUA "U and A given: effectiveness of a counter-current exchanger, eps = (1 - exp(-NTU (1 - r)))/(1 - r exp(-NTU (1 - r))), from the heat capacity flows of the streams. This mode failed for any gas before (division by zero in the unused rating equations)"
-    extends GasCooler(Fg = 100, redeclare Simulator.UnitOperations.HeatExchanger B1(CalcMode = Simulator.Types.ExchangerCalc.TwoValues));
+    extends GasCooler(Fg = 100, redeclare OMChemSim.UnitOperations.HeatExchanger B1(CalcMode = OMChemSim.Types.ExchangerCalc.TwoValues));
     Real Ch = Qh / (S1.T - S3.T), Cc = Qc / (S4.T - S2.T), r = Ch / Cc, NTU = 60 * 50 / Ch;
     Real eps = (1 - exp(-NTU * (1 - r))) / (1 - r * exp(-NTU * (1 - r))) "The gas has the smaller heat capacity flow";
   equation
@@ -131,20 +131,20 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     B1.A = 50;
     assert(abs((S1.T - S3.T) / (S1.T - S2.T) - eps) < 1e-6, "Effectiveness " + String((S1.T - S3.T) / (S1.T - S2.T)) + ", by hand " + String(eps));
     //Equal end temperature differences (balanced exchanger): the usual formula is 0/0 there
-    assert(abs(Simulator.Files.OtherFunctions.LogMean(10, 10) - 10) < 1e-12 and abs(Simulator.Files.OtherFunctions.LogMean(10, 10.021) / ((10 - 10.021) / log(10 / 10.021)) - 1) < 1e-10 and abs(Simulator.Files.OtherFunctions.LogMean(40, 10) - 30 / log(4)) < 1e-12, "Logarithmic mean");
+    assert(abs(OMChemSim.Files.OtherFunctions.LogMean(10, 10) - 10) < 1e-12 and abs(OMChemSim.Files.OtherFunctions.LogMean(10, 10.021) / ((10 - 10.021) / log(10 / 10.021)) - 1) < 1e-10 and abs(OMChemSim.Files.OtherFunctions.LogMean(40, 10) - 30 / log(4)) < 1e-12, "Logarithmic mean");
     assert(abs(B1.Eff / (100 * Qh / (Ch * (S1.T - S2.T))) - 1) < 0.01, "Reported efficiency " + String(B1.Eff) + " %");
   end GasUA;
 
   model PartialCondenser "n-Hexane/n-decane vapour partly condensed by water with U and A given: the energy balance of the streams closes and the heat follows from U, A and the end temperatures"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Nhexane c6;
     parameter data.Ndecane c10;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c6, c10, wat};
-    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
+    OMChemSim.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
     Real Qh = S1.F_p[1] * S1.H_p[1] - S3.F_p[1] * S3.H_p[1], Qc = S4.F_p[1] * S4.H_p[1] - S2.F_p[1] * S2.H_p[1];
     Real LMTD = ((S1.T - S4.T) - (S3.T - S2.T)) / log((S1.T - S4.T) / (S3.T - S2.T));
   equation
@@ -168,14 +168,14 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
 
   model MixtureDensity "Equimolar n-hexane/n-hexadecane at 298.15 K, molecules of very different size: density from the literature densities 654.8 and 770.2 kg/m3 with additive volumes, 734.5 kg/m3 (the mean of the molar densities, used before, gives 860). The exchanger is so small that the temperature hardly changes"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Nhexane c6;
     parameter data.Nhexadecane c16;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c6, c16, wat};
-    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
+    OMChemSim.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.HeatExchanger B1(C = C, Nc = Nc);
     final parameter Real rhoRef(unit = "kg/m3") = (0.5 * 86.177 + 0.5 * 226.446) / (0.5 * 86.177 / 654.8 + 0.5 * 226.446 / 770.2) "Hand calculation: 734.5";
   equation
     connect(S1.Out, B1.In_Hot);
@@ -198,14 +198,14 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
 
   model DissolvedGas "Liquid n-hexane with 5 mol% dissolved methane (T > Tc) in the tubes: heat capacity as in the streams, 199 kJ/(kmol.K) (methane counted 827 instead of 36 before)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Methane c1;
     parameter data.Nhexane c6;
     parameter data.Water wat;
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c1, c6, wat};
-    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, CalcMode = Simulator.Types.ExchangerCalc.Design, TubeFluid = Simulator.Types.TubeSideFluid.Hot);
+    OMChemSim.Examples.HeatExchanger.MS S1(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.HeatExchanger B1(C = C, Nc = Nc, CalcMode = OMChemSim.Types.ExchangerCalc.Design, TubeFluid = OMChemSim.Types.TubeSideFluid.Hot);
     Real CpRef(unit = "kJ/(kmol.K)") "Methane as an ideal gas, n-hexane as a liquid";
   equation
     connect(S1.Out, B1.In_Hot);
@@ -220,52 +220,52 @@ package HeatExchangerChecks "Checks for the shell and tube heat exchanger"
     S2.P = 5e5;
     S2.F_p[1] = 1500;
     S2.x_pc[1, :] = {0, 0, 1};
-    CpRef = 0.05 * Simulator.Files.ThermodynamicFunctions.VapCpId(c1.VapCp, 330) + 0.95 * Simulator.Files.ThermodynamicFunctions.Correlation(c6.LiqCp, 330) / 1000;
+    CpRef = 0.05 * OMChemSim.Files.ThermodynamicFunctions.VapCpId(c1.VapCp, 330) + 0.95 * OMChemSim.Files.ThermodynamicFunctions.Correlation(c6.LiqCp, 330) / 1000;
     assert(S1.xvap < 1e-6 and S3.xvap < 1e-6, "The hot stream must be liquid");
     assert(abs(B1.Cphin / CpRef - 1) < 1e-6, "Heat capacity " + String(B1.Cphin) + " kJ/(kmol.K), expected " + String(CpRef));
     assert(abs(B1.Cphin / S1.Cp_p[2] - 1) < 1e-6, "Heat capacity " + String(B1.Cphin) + " kJ/(kmol.K), in the stream " + String(S1.Cp_p[2]));
   end DissolvedGas;
 
   model MisspeltMode "Heat exchanger with Mode = \"Counter Current\": was silently co-current (or short of equations) before; must now be rejected"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Mode = "Counter Current"));
   end MisspeltMode;
 
   model MisspeltCase "Heat exchanger with Case = \"Cold in tube\": was silently hot fluid in the tubes before; must now be rejected"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Case = "Cold in tube"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Case = "Cold in tube"));
   end MisspeltCase;
 
   model MisspeltLayout "Heat exchanger with Layout = \"Rotated triangle\": was silently a rotated square layout before; must now be rejected"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Layout = "Rotated triangle"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Layout = "Rotated triangle"));
   end MisspeltLayout;
 
   model OldTextDesign "Shell and tube example with the deprecated text option Cmode = \"Design\" and CalcMode = TwoValues: the text option must win"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(CalcMode = Simulator.Types.ExchangerCalc.TwoValues, Cmode = "Design"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(CalcMode = OMChemSim.Types.ExchangerCalc.TwoValues, Cmode = "Design"));
   equation
     assert(B1.Uf > 100 and abs(B1.F - 1) > 0.01, "Cmode = \"Design\" did not select the design calculation");
   end OldTextDesign;
 
   model OldTextTwoValues "First example with the deprecated Cmode in the spelling that the example had up to version 2.1, and CalcMode = Design: the text option must win"
-    extends Simulator.Examples.HeatExchanger.HXSimulation(B1(CalcMode = Simulator.Types.ExchangerCalc.Design, Cmode = "Outlet Temparature"));
+    extends OMChemSim.Examples.HeatExchanger.HXSimulation(B1(CalcMode = OMChemSim.Types.ExchangerCalc.Design, Cmode = "Outlet Temparature"));
   equation
     assert(abs(B1.A * 300 * B1.LMTD / 2700e3 - 1) < 1e-6, "The area does not follow from the heat given");
   end OldTextTwoValues;
 
   model MisspeltCmode "Heat exchanger with Cmode = \"design\": must be rejected"
-    extends Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Cmode = "design"));
+    extends OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation(B1(Cmode = "design"));
   end MisspeltCmode;
 
   partial model StyreneToluene "The streams of the first example, without the two given values"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Styrene sty;
     parameter data.Toluene tol;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {sty, tol};
     parameter Real Th = 422.03889, Tc = 310.92778;
-    Simulator.Examples.HeatExchanger.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = Th, P_feed = 344737.24128, F_feed = 181.46776, z_feed = {1, 0});
-    Simulator.Examples.HeatExchanger.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = Tc, P_feed = 620527.03429, F_feed = 170.93083, z_feed = {0, 1});
-    Simulator.Examples.HeatExchanger.MS S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
-    Simulator.UnitOperations.HeatExchanger B1(Nc = Nc, C = C);
+    OMChemSim.Examples.HeatExchanger.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = Th, P_feed = 344737.24128, F_feed = 181.46776, z_feed = {1, 0});
+    OMChemSim.Examples.HeatExchanger.MS S2(Nc = Nc, C = C, IsFeed = true, T_feed = Tc, P_feed = 620527.03429, F_feed = 170.93083, z_feed = {0, 1});
+    OMChemSim.Examples.HeatExchanger.MS S3(Nc = Nc, C = C), S4(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.HeatExchanger B1(Nc = Nc, C = C);
   equation
     connect(S1.Out, B1.In_Hot);
     connect(B1.Out_Hot, S3.In);

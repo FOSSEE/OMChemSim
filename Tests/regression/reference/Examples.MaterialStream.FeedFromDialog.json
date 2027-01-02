@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.FeedFromDialog",
- "model": "Simulator.Examples.MaterialStream.FeedFromDialog",
+ "model": "OMChemSim.Examples.MaterialStream.FeedFromDialog",
  "created": "2026-12-29T00:40:31",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

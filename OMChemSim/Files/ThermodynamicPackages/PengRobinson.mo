@@ -1,0 +1,9 @@
+within OMChemSim.Files.ThermodynamicPackages;
+
+model PengRobinson "Peng-Robinson equation of state property package"
+  //Peng-Robinson (1976) with binary interaction parameters from BIPPR.
+  //All equations are in CubicEquationOfState and ThermodynamicFunctions.CubicEOS.
+  extends OMChemSim.Files.ThermodynamicPackages.CubicEquationOfState(final eos = OMChemSim.Files.ThermodynamicFunctions.CubicEOS.Kind.PR, kij_c = OMChemSim.Files.ThermodynamicFunctions.BIPPR(Nc, C.CAS));
+  annotation(
+    Documentation(info = "<html><head></head><body><p>Peng-Robinson (1976) equation of state with van der Waals mixing rules and binary interaction parameters from <a href=\"modelica://OMChemSim.Files.ThermodynamicFunctions.BIPPR\">BIPPR</a>.</p><p>a<sub>i</sub> = 0.45724 R<sup>2</sup>T<sub>c,i</sub><sup>2</sup>/P<sub>c,i</sub> [1 + m<sub>i</sub>(1 - &radic;T<sub>r,i</sub>)]<sup>2</sup>, b<sub>i</sub> = 0.0778 RT<sub>c,i</sub>/P<sub>c,i</sub>, m = 0.37464 + 1.54226&omega; - 0.26992&omega;<sup>2</sup>.</p><p>K<sub>i</sub> = &phi;<sub>i</sub><sup>L</sup> / &phi;<sub>i</sub><sup>V</sup>. The liquid uses the smallest real root of the cubic above B and the vapour the largest; where the cubic has a single real root both phases use it. Bubble and dew pressures are computed from the same equation of state, so the stream's phase region agrees with its flash.</p><p>Enthalpy and entropy of both phases are ideal gas plus the Peng-Robinson departure:</p><p>H<sup>R</sup> = RT(Z - 1) + (T da/dT - a)/(2&radic;2 b) ln[(Z + (1+&radic;2)B)/(Z + (1-&radic;2)B)]</p><p>S<sup>R</sup> = R ln(Z - B) + (da/dT)/(2&radic;2 b) ln[(Z + (1+&radic;2)B)/(Z + (1-&radic;2)B)]</p><p>The heat capacity is the temperature derivative of the enthalpy, so it contains the departure too. The equations are shared with the other cubic packages: see <a href=\"modelica://OMChemSim.Files.ThermodynamicPackages.CubicEquationOfState\">CubicEquationOfState</a>.</p></body></html>"));
+end PengRobinson;

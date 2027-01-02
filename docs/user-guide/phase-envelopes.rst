@@ -6,7 +6,7 @@ Binary Phase Envelopes
 A phase envelope shows the bubble and dew points of a mixture of two components for all compositions. Use it to check a
 :ref:`property package <property-packages>`, or to see whether two components can be separated by distillation.
 
-The package ``Simulator.BinaryPhaseEnvelope`` contains one package for each of these models:
+The package ``OMChemSim.BinaryPhaseEnvelope`` contains one package for each of these models:
 
 .. list-table::
    :header-rows: 1
@@ -59,10 +59,10 @@ This example calculates the envelope of acetone and methanol at 101325 Pa with N
    .. code-block:: modelica
 
       model AcetoneMethanol
-        import data = Simulator.Files.ChemsepDatabase;
+        import data = OMChemSim.Files.ChemsepDatabase;
         parameter data.Acetone acet;
         parameter data.Methanol meth;
-        extends Simulator.BinaryPhaseEnvelope.NRTL.Txy(
+        extends OMChemSim.BinaryPhaseEnvelope.NRTL.Txy(
           C = {acet, meth}, P = 101325);
       end AcetoneMethanol;
 

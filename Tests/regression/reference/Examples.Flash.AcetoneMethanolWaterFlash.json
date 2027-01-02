@@ -1,6 +1,6 @@
 {
  "test": "Examples.Flash.AcetoneMethanolWaterFlash",
- "model": "Simulator.Examples.Flash.AcetoneMethanolWaterFlash",
+ "model": "OMChemSim.Examples.Flash.AcetoneMethanolWaterFlash",
  "created": "2026-12-30T17:23:56",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

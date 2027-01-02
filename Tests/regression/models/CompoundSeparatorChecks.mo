@@ -2,28 +2,28 @@ package CompoundSeparatorChecks "Compound separator: specification of each compo
   extends Modelica.Icons.ExamplesPackage;
 
   model OldTextOptions "Compound separator example with SepSpec_c = {InletMolarPercent, MolarFlow} but the deprecated SepFact_c = {\"Molar_Flow\", \"Mass_Flow\"}: the text options must win, giving exactly the example's results"
-    extends Simulator.Examples.CompoundSeparator.CompSepSimulation(B1(SepSpec_c = {Simulator.Types.SeparationSpec.InletMolarPercent, Simulator.Types.SeparationSpec.MolarFlow}, SepFact_c = {"Molar_Flow", "Mass_Flow"}));
+    extends OMChemSim.Examples.CompoundSeparator.CompSepSimulation(B1(SepSpec_c = {OMChemSim.Types.SeparationSpec.InletMolarPercent, OMChemSim.Types.SeparationSpec.MolarFlow}, SepFact_c = {"Molar_Flow", "Mass_Flow"}));
   end OldTextOptions;
 
   model PartlyOldTextOption "SepFact_c = {\"Molar_Flow\", \"\"} with SepSpec_c = {InletMassPercent, MassFlow}: component 1 takes the text option, component 2 keeps SepSpec_c, giving exactly the example's results"
-    extends Simulator.Examples.CompoundSeparator.CompSepSimulation(B1(SepSpec_c = {Simulator.Types.SeparationSpec.InletMassPercent, Simulator.Types.SeparationSpec.MassFlow}, SepFact_c = {"Molar_Flow", ""}));
+    extends OMChemSim.Examples.CompoundSeparator.CompSepSimulation(B1(SepSpec_c = {OMChemSim.Types.SeparationSpec.InletMassPercent, OMChemSim.Types.SeparationSpec.MassFlow}, SepFact_c = {"Molar_Flow", ""}));
   end PartlyOldTextOption;
 
   model MisspeltTextOption "SepFact_c = {\"Molar_Flow\", \"Mass flow\"}: left component 2 without its specification before (\"too few equations\"); must now be rejected"
-    extends Simulator.Examples.CompoundSeparator.CompSepSimulation(B1(SepFact_c = {"Molar_Flow", "Mass flow"}));
+    extends OMChemSim.Examples.CompoundSeparator.CompSepSimulation(B1(SepFact_c = {"Molar_Flow", "Mass flow"}));
   end MisspeltTextOption;
 
   partial model Percent "The feed of the example, with the separation given in percent of the inlet flows"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.Benzene benz;
     parameter data.Toluene tol;
     parameter Integer Nc = 2;
     parameter data.GeneralProperties C[Nc] = {benz, tol};
     parameter Integer SepStrm = 1;
-    Simulator.Examples.CompoundSeparator.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 298.15, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5});
-    Simulator.Examples.CompoundSeparator.MS S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    Simulator.UnitOperations.CompoundSeparator B1(Nc = Nc, C = C, SepStrm = SepStrm, SepSpec_c = {Simulator.Types.SeparationSpec.InletMolarPercent, Simulator.Types.SeparationSpec.InletMassPercent});
+    OMChemSim.Examples.CompoundSeparator.MS S1(Nc = Nc, C = C, IsFeed = true, T_feed = 298.15, P_feed = 101325, F_feed = 100, z_feed = {0.5, 0.5});
+    OMChemSim.Examples.CompoundSeparator.MS S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
+    OMChemSim.UnitOperations.CompoundSeparator B1(Nc = Nc, C = C, SepStrm = SepStrm, SepSpec_c = {OMChemSim.Types.SeparationSpec.InletMolarPercent, OMChemSim.Types.SeparationSpec.InletMassPercent});
   equation
     connect(S1.Out, B1.In);
     connect(B1.Out1, S2.In);

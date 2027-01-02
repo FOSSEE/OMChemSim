@@ -1,6 +1,6 @@
 {
  "test": "Examples.HeatExchanger.ShellnTubeHXSimulation",
- "model": "Simulator.Examples.HeatExchanger.ShellnTubeHXSimulation",
+ "model": "OMChemSim.Examples.HeatExchanger.ShellnTubeHXSimulation",
  "created": "2026-12-28T19:40:14",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

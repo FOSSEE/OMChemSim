@@ -3,8 +3,8 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
 
   model Functions "Property functions across the ChemSep correlation forms (values from the chemicals package's DIPPR equations and direct formulas)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
-    import TF = Simulator.Files.ThermodynamicFunctions;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import TF = OMChemSim.Files.ThermodynamicFunctions;
     parameter data.DiButylCarbonate dbc;
     parameter data.Diethanolamine dea;
     parameter data.Water wat;
@@ -42,7 +42,7 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
     val[14] = TF.Psat(pg.VP, pg.Tb) "eq. 16 at the normal boiling point";
     val[15] = TF.LiqCpId(dbc.LiqCp, 400) "no data: 0";
     val[16] = TF.Dens(dbc.LiqDen, dbc.Tc, 400, 101325) "eq. 106";
-    val[17] = Simulator.Files.TransportProperties.LiqVis(dbc.LiqVis, 350) "eq. 115";
+    val[17] = OMChemSim.Files.TransportProperties.LiqVis(dbc.LiqVis, 350) "eq. 115";
     val[18] = TF.LiqCpId(dfe.LiqCp, 250) "eq. 114 without the Tc it needs: 0";
     val[19] = TF.Psat(pg.VP, 400) "eq. 16";
     val[20] = TF.LiqCpId(dfe.LiqCp, 250, dfe.Tc, dfe.VapCp) "eq. 114";
@@ -63,8 +63,8 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
 
   model CorrectedValues "Values that getComp.py corrects because they are wrong or too narrow in the ChemSep files, against literature values"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
-    import TF = Simulator.Files.ThermodynamicFunctions;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import TF = OMChemSim.Files.ThermodynamicFunctions;
     parameter data.TwoThreeThreeThreeTetrafluoroPropene r1234yf;
     parameter data.Diisopropylamine dipa;
     parameter data.Water wat;
@@ -85,15 +85,15 @@ package CorrelationChecks "Property functions for components whose ChemSep corre
 
   model CarbonateAmineBubble "Raoult stream of diethyl carbonate and diethanolamine (vapour pressures: ChemSep equation 10; carbonate Cp: equation 4) at 1 atm, half vaporised"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter data.DiEthylCarbonate dec;
     parameter data.Diethanolamine dea;
     parameter data.GeneralProperties C[2] = {dec, dea};
-    Simulator.Examples.Flash.MS S1(Nc = 2, C = C, T(start = 420));
+    OMChemSim.Examples.Flash.MS S1(Nc = 2, C = C, T(start = 420));
     Real Psum "Liquid-phase sum of x Psat at the stream temperature (Raoult: equals P)";
   equation
     S1.P = 101325; S1.xvap = 0.5; S1.x_pc[1, :] = {0.5, 0.5}; S1.F_p[1] = 10;
-    Psum = sum(S1.x_pc[2, :] .* Simulator.Files.ThermodynamicFunctions.Psat(C[:].VP, S1.T));
+    Psum = sum(S1.x_pc[2, :] .* OMChemSim.Files.ThermodynamicFunctions.Psat(C[:].VP, S1.T));
     assert(abs(Psum / 101325 - 1) < 1e-8, "Two-phase stream inconsistent with the vapour pressures");
     assert(abs(S1.T - 482.5313755841598) < 1e-6, "Temperature differs from an independent Rachford-Rice solution (482.5314 K): " + String(S1.T));
   end CarbonateAmineBubble;

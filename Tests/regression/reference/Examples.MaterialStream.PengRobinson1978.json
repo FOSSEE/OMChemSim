@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.PengRobinson1978",
- "model": "Simulator.Examples.MaterialStream.PengRobinson1978",
+ "model": "OMChemSim.Examples.MaterialStream.PengRobinson1978",
  "created": "2026-12-30T23:58:39",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

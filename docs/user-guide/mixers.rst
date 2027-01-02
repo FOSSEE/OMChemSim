@@ -17,7 +17,7 @@ Mixers and Splitters
      - ``Splitter``
      - Splits one stream into any number of streams
 
-Both are in ``Simulator.UnitOperations``.
+Both are in ``OMChemSim.UnitOperations``.
 
 Mixer
 -----
@@ -104,15 +104,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``MixerSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Methanol meth;
       parameter data.Ethanol eth;
       parameter data.Water wat;
@@ -120,7 +120,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {meth, eth, wat};
 
 3. Open the diagram view. Drag and drop ``MS`` seven times, and name the instances ``S1`` to ``S6`` (feeds) and ``S7``
-   (outlet). Drag and drop ``Mixer`` from ``Simulator.UnitOperations`` and name it ``B1``.
+   (outlet). Drag and drop ``Mixer`` from ``OMChemSim.UnitOperations`` and name it ``B1``.
 
 4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for all other
    streams.
@@ -171,8 +171,8 @@ Problem statement:
         P_feed = 152568, T_feed = 353,
         F_feed = 200, z_feed = {0, 1, 0});
       MS S7(Nc = Nc, C = C);
-      Simulator.UnitOperations.Mixer B1(Nc = Nc, C = C, NI = 6,
-        PressureCalc = Simulator.Types.OutletPressure.InletAverage);
+      OMChemSim.UnitOperations.Mixer B1(Nc = Nc, C = C, NI = 6,
+        PressureCalc = OMChemSim.Types.OutletPressure.InletAverage);
       equation
         connect(S1.Out, B1.In[1]);
         connect(S2.Out, B1.In[2]);
@@ -207,7 +207,7 @@ Problem statement:
         - ``S7.xvap``
         - 0
 
-The library contains this case as ``Simulator.Examples.Mixer.MixerSimulation``, with the feed conditions as equations instead of
+The library contains this case as ``OMChemSim.Examples.Mixer.MixerSimulation``, with the feed conditions as equations instead of
 in the dialog. For ``S1``:
 
 .. code-block:: modelica
@@ -284,22 +284,22 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``SplitterSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Benzene benz;
       parameter data.Toluene tol;
       parameter Integer Nc = 2;
       parameter data.GeneralProperties C[Nc] = {benz, tol};
 
 3. Open the diagram view. Drag and drop ``MS`` three times, and name the instances ``S1`` (feed), ``S2`` and ``S3`` (outlets).
-   Drag and drop ``Splitter`` from ``Simulator.UnitOperations`` and name it ``B1``.
+   Drag and drop ``Splitter`` from ``OMChemSim.UnitOperations`` and name it ``B1``.
 
 4. Double click on ``S1``. In the tab ``General``, enter ``Nc`` for ``Nc`` and ``C`` for ``C``. Do the same for all other
    streams.
@@ -337,8 +337,8 @@ Problem statement:
         F_feed = 100, z_feed = {0.5, 0.5});
       MS S2(Nc = Nc, C = C);
       MS S3(Nc = Nc, C = C);
-      Simulator.UnitOperations.Splitter B1(Nc = Nc, C = C, No = 2,
-        SplitCalc = Simulator.Types.SplitSpec.MolarFlow);
+      OMChemSim.UnitOperations.Splitter B1(Nc = Nc, C = C, No = 2,
+        SplitCalc = OMChemSim.Types.SplitSpec.MolarFlow);
       equation
         connect(S1.Out, B1.In);
         connect(B1.Out[1], S2.In);
@@ -364,7 +364,7 @@ Problem statement:
         - 300 K
         - 300 K
 
-The library contains this case as ``Simulator.Examples.Splitter.SplitterSimulation``, with the feed conditions as equations
+The library contains this case as ``OMChemSim.Examples.Splitter.SplitterSimulation``, with the feed conditions as equations
 instead of in the dialog:
 
 .. code-block:: modelica

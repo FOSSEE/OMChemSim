@@ -1,34 +1,34 @@
 package ColumnChecks "Distillation columns with equation-of-state packages; the K-values, product temperatures and duties of the references were checked in Python"
-  model MSSRK extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong; end MSSRK;
-  model CondSRK extends Simulator.UnitOperations.DistillationColumn.Cond; extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong; end CondSRK;
-  model TraySRK extends Simulator.UnitOperations.DistillationColumn.DistTray; extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong; end TraySRK;
-  model RebSRK extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong; end RebSRK;
+  model MSSRK extends OMChemSim.Streams.MaterialStream; extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong; end MSSRK;
+  model CondSRK extends OMChemSim.UnitOperations.DistillationColumn.Cond; extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong; end CondSRK;
+  model TraySRK extends OMChemSim.UnitOperations.DistillationColumn.DistTray; extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong; end TraySRK;
+  model RebSRK extends OMChemSim.UnitOperations.DistillationColumn.Reb; extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong; end RebSRK;
   model ColumnSRK
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(redeclare CondSRK condenser(Nc = Nc, C = C), redeclare RebSRK reboiler(Nc = Nc, C = C), redeclare TraySRK tray[Nt - 2](each Nc = Nc, each C = C));
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(redeclare CondSRK condenser(Nc = Nc, C = C), redeclare RebSRK reboiler(Nc = Nc, C = C), redeclare TraySRK tray[Nt - 2](each Nc = Nc, each C = C));
   end ColumnSRK;
 
-  model MSLKP extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker; end MSLKP;
-  model CondLKP extends Simulator.UnitOperations.DistillationColumn.Cond; extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker; end CondLKP;
-  model TrayLKP extends Simulator.UnitOperations.DistillationColumn.DistTray; extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker; end TrayLKP;
-  model RebLKP extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker; end RebLKP;
+  model MSLKP extends OMChemSim.Streams.MaterialStream; extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker; end MSLKP;
+  model CondLKP extends OMChemSim.UnitOperations.DistillationColumn.Cond; extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker; end CondLKP;
+  model TrayLKP extends OMChemSim.UnitOperations.DistillationColumn.DistTray; extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker; end TrayLKP;
+  model RebLKP extends OMChemSim.UnitOperations.DistillationColumn.Reb; extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker; end RebLKP;
   model ColumnLKP
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(redeclare CondLKP condenser(Nc = Nc, C = C), redeclare RebLKP reboiler(Nc = Nc, C = C), redeclare TrayLKP tray[Nt - 2](each Nc = Nc, each C = C));
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(redeclare CondLKP condenser(Nc = Nc, C = C), redeclare RebLKP reboiler(Nc = Nc, C = C), redeclare TrayLKP tray[Nt - 2](each Nc = Nc, each C = C));
   end ColumnLKP;
 
   partial model Specifications "Propane/n-butane at 15 bar"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc = 2;
     parameter data.Propane prop;
     parameter data.Nbutane but;
     parameter data.GeneralProperties C[Nc] = {prop, but};
     parameter Real Pcol(unit = "Pa") = 1500000;
-    Simulator.Streams.EnergyStream E1, E2;
+    OMChemSim.Streams.EnergyStream E1, E2;
   end Specifications;
 
   model PartialPR "Peng-Robinson, partial condenser"
     extends Specifications;
-    Simulator.Examples.Distillation.MSPR S1(Nc = Nc, C = C, Pg = Pcol), S2(Nc = Nc, C = C, Pg = Pcol), S3(Nc = Nc, C = C, Pg = Pcol);
-    Simulator.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Ni = 1, Nt = 10, InT_s = {5}, CondType = Simulator.Types.CondenserType.Partial, Pg = Pcol);
+    OMChemSim.Examples.Distillation.MSPR S1(Nc = Nc, C = C, Pg = Pcol), S2(Nc = Nc, C = C, Pg = Pcol), S3(Nc = Nc, C = C, Pg = Pcol);
+    OMChemSim.Examples.Distillation.DistColumnPR B1(Nc = Nc, C = C, Ni = 1, Nt = 10, InT_s = {5}, CondType = OMChemSim.Types.CondenserType.Partial, Pg = Pcol);
   equation
     connect(S1.Out, B1.In_s[1]);
     connect(B1.Dist, S2.In);
@@ -85,16 +85,16 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
     S3.F_p[1] = 50;
   end TotalLKP;
 
-  model MSR extends Simulator.Streams.MaterialStream; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end MSR;
-  model CondR extends Simulator.UnitOperations.DistillationColumn.Cond; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end CondR;
-  model TrayR extends Simulator.UnitOperations.DistillationColumn.DistTray; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end TrayR;
-  model RebR extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.RaoultsLaw; end RebR;
+  model MSR extends OMChemSim.Streams.MaterialStream; extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw; end MSR;
+  model CondR extends OMChemSim.UnitOperations.DistillationColumn.Cond; extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw; end CondR;
+  model TrayR extends OMChemSim.UnitOperations.DistillationColumn.DistTray; extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw; end TrayR;
+  model RebR extends OMChemSim.UnitOperations.DistillationColumn.Reb; extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw; end RebR;
   model ColumnR
-    extends Simulator.UnitOperations.DistillationColumn.DistCol(redeclare CondR condenser(Nc = Nc, C = C), redeclare RebR reboiler(Nc = Nc, C = C), redeclare TrayR tray[Nt - 2](each Nc = Nc, each C = C));
+    extends OMChemSim.UnitOperations.DistillationColumn.DistCol(redeclare CondR condenser(Nc = Nc, C = C), redeclare RebR reboiler(Nc = Nc, C = C), redeclare TrayR tray[Nt - 2](each Nc = Nc, each C = C));
   end ColumnR;
 
   partial model Multicomponent "Ethane, propane, n-butane and n-pentane at 16 bar, reflux ratio 2; only the pressure guess is set, and only on the column"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc = 4;
     parameter data.Ethane eth;
     parameter data.Propane prop;
@@ -102,7 +102,7 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
     parameter data.Npentane pent;
     parameter data.GeneralProperties C[Nc] = {eth, prop, but, pent};
     parameter Real Pcol(unit = "Pa") = 1600000;
-    Simulator.Streams.EnergyStream E1, E2;
+    OMChemSim.Streams.EnergyStream E1, E2;
   end Multicomponent;
 
   model FourComponentsRaoult "Raoult, total condenser, 30 stages"
@@ -128,7 +128,7 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
   model FourComponentsTwoFeedsSRK "SRK, partial condenser, 12 stages, two feeds"
     extends Multicomponent;
     MSSRK S1(Nc = Nc, C = C), S4(Nc = Nc, C = C), S2(Nc = Nc, C = C), S3(Nc = Nc, C = C);
-    ColumnSRK B1(Nc = Nc, C = C, Ni = 2, Nt = 12, InT_s = {5, 8}, CondType = Simulator.Types.CondenserType.Partial, Pg = Pcol);
+    ColumnSRK B1(Nc = Nc, C = C, Ni = 2, Nt = 12, InT_s = {5, 8}, CondType = OMChemSim.Types.CondenserType.Partial, Pg = Pcol);
   equation
     connect(S1.Out, B1.In_s[1]);
     connect(S4.Out, B1.In_s[2]);
@@ -203,10 +203,10 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
     extends HotFeed(RRspec = 2);
   end HotFeedImpossible;
 
-  model RebPR extends Simulator.UnitOperations.DistillationColumn.Reb; extends Simulator.Files.ThermodynamicPackages.PengRobinson; end RebPR;
+  model RebPR extends OMChemSim.UnitOperations.DistillationColumn.Reb; extends OMChemSim.Files.ThermodynamicPackages.PengRobinson; end RebPR;
 
   model ReboilerAlone "Methane/n-butane at 120 bar, 30% vaporised, against the equilibrium calculated in Python"
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     parameter Integer Nc = 2;
     parameter data.Methane meth;
     parameter data.Nbutane but;
@@ -214,7 +214,7 @@ package ColumnChecks "Distillation columns with equation-of-state packages; the 
     parameter Real Tstart(unit = "K") = 280;
     Real err[3];
     RebPR R(Nc = Nc, C = C, Bin = false, Pg = 12000000, Tguess = Tstart, zguess = {0.7, 0.3});
-    Simulator.Examples.Distillation.MSPR S3(Nc = Nc, C = C) "Bottoms";
+    OMChemSim.Examples.Distillation.MSPR S3(Nc = Nc, C = C) "Bottoms";
   equation
     connect(R.Out, S3.In);
     R.P = 12000000;

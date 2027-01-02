@@ -26,7 +26,7 @@ Reactors
      - ``DiscretisedPFR``
      - Profiles along the reactor
 
-The first three are in ``Simulator.UnitOperations``, the last two in ``Simulator.UnitOperations.PFR``.
+The first three are in ``OMChemSim.UnitOperations``, the last two in ``OMChemSim.UnitOperations.PFR``.
 
 Specifications common to all reactors
 -------------------------------------
@@ -110,8 +110,8 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.NRTL;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.NRTL;
       end MS;
 
 2. The reactor model is combined with the reaction model in the same way. Create a model named ``ConvReactor`` in the same package:
@@ -119,15 +119,15 @@ Problem statement:
    .. code-block:: modelica
 
       model ConvReactor
-        extends Simulator.UnitOperations.ConversionReactor;
-        extends Simulator.Files.Models.ReactionManager.ConversionReaction;
+        extends OMChemSim.UnitOperations.ConversionReactor;
+        extends OMChemSim.Files.Models.ReactionManager.ConversionReaction;
       end ConvReactor;
 
 3. Create another model named ``ConvReactSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Ethylacetate etac;
       parameter data.Water wat;
       parameter data.Aceticacid aa;
@@ -203,7 +203,7 @@ Problem statement:
        * - Heat added ``B1.energy.Q``
          - -392.7 kW
 
-The library contains this case as ``Simulator.Examples.ConversionReactor.ConvReactSimulation``, with the feed conditions as
+The library contains this case as ``OMChemSim.Examples.ConversionReactor.ConvReactSimulation``, with the feed conditions as
 equations instead of in the dialog:
 
 .. code-block:: modelica
@@ -266,15 +266,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``EqReactorSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Hydrogen hyd;
       parameter data.Carbonmonoxide com;
       parameter data.Methanol meth;
@@ -282,7 +282,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {hyd, com, meth};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``EquilibriumReactor`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+   ``EquilibriumReactor`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Connect them as shown:
 
    .. image:: ../images/eq-connected.png
       :alt: Equilibrium reactor connected to its feed and outlet
@@ -316,7 +316,7 @@ Problem statement:
         P_feed = 101325, T_feed = 366.5,
         F_feed = 27.7778, z_feed = {0.667, 0.333, 0});
       MS S2(Nc = Nc, C = C);
-      Simulator.UnitOperations.EquilibriumReactor B1(
+      OMChemSim.UnitOperations.EquilibriumReactor B1(
         Nc = Nc, C = C,
         Coef_cr = {{-2}, {-1}, {1}}, Kg = {0.5});
       equation
@@ -344,7 +344,7 @@ Problem statement:
       * - Heat added ``B1.Q``
         - -141.2 kW
 
-The library contains this case as ``Simulator.Examples.EquilibriumReactor.EqReactorSimulation_Ex1``, with the feed conditions as
+The library contains this case as ``OMChemSim.Examples.EquilibriumReactor.EqReactorSimulation_Ex1``, with the feed conditions as
 equations instead of in the dialog:
 
 .. code-block:: modelica
@@ -410,8 +410,8 @@ found.
 .. code-block:: modelica
 
    model CSTR_NRTL
-     extends Simulator.UnitOperations.CSTRBase;
-     extends Simulator.Files.ThermodynamicPackages.NRTL;
+     extends OMChemSim.UnitOperations.CSTRBase;
+     extends OMChemSim.Files.ThermodynamicPackages.NRTL;
    end CSTR_NRTL;
 
 Simulating a CSTR
@@ -431,15 +431,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``CSTRSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Aceticacid aca;
       parameter data.Methanol meth;
       parameter data.Methylacetate mea;
@@ -448,7 +448,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {aca, meth, mea, wat};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop
-   ``CSTR`` from ``Simulator.UnitOperations`` and name it ``B1``. Connect them as shown:
+   ``CSTR`` from ``OMChemSim.UnitOperations`` and name it ``B1``. Connect them as shown:
 
    .. image:: ../images/cstr-connected.png
       :alt: CSTR connected to its feed and outlet
@@ -483,11 +483,11 @@ Problem statement:
         P_feed = 101325, T_feed = 360,
         F_feed = 100, z_feed = {0.5, 0.5, 0, 0});
       MS S2(Nc = Nc, C = C);
-      Simulator.UnitOperations.CSTR B1(
+      OMChemSim.UnitOperations.CSTR B1(
         Nc = Nc, C = C,
-        OperatingMode = Simulator.Types.ReactorMode.OutletTemperature,
+        OperatingMode = OMChemSim.Types.ReactorMode.OutletTemperature,
         Tdef = 360, V = 10,
-        ReactingPhase = Simulator.Types.ReactionPhase.Vapour,
+        ReactingPhase = OMChemSim.Types.ReactionPhase.Vapour,
         Nr = 1, BC_r = {1},
         Coef_cr = {{-1}, {-1}, {1}, {1}},
         DO_cr = {{1}, {0}, {0}, {0}},
@@ -519,7 +519,7 @@ Problem statement:
       * - Heat added ``B1.Q``
         - -89.4 kW
 
-The library contains this case as ``Simulator.Examples.CSTR.CSTRSimulation_Ex2``, with the feed conditions as equations instead of
+The library contains this case as ``OMChemSim.Examples.CSTR.CSTRSimulation_Ex2``, with the feed conditions as equations instead of
 in the dialog:
 
 .. code-block:: modelica
@@ -561,15 +561,15 @@ Problem statement:
    .. code-block:: modelica
 
       model MS
-        extends Simulator.Streams.MaterialStream;
-        extends Simulator.Files.ThermodynamicPackages.RaoultsLaw;
+        extends OMChemSim.Streams.MaterialStream;
+        extends OMChemSim.Files.ThermodynamicPackages.RaoultsLaw;
       end MS;
 
 2. Create another model named ``PFRSimulation`` in this package, and select the components in the text view:
 
    .. code-block:: modelica
 
-      import data = Simulator.Files.ChemsepDatabase;
+      import data = OMChemSim.Files.ChemsepDatabase;
       parameter data.Ethyleneoxide eth;
       parameter data.Water wat;
       parameter data.Ethyleneglycol eg;
@@ -577,7 +577,7 @@ Problem statement:
       parameter data.GeneralProperties C[Nc] = {eth, wat, eg};
 
 3. Open the diagram view. Drag and drop ``MS`` twice, and name the instances ``S1`` (feed) and ``S2`` (outlet). Drag and drop ``PFR``
-   from ``Simulator.UnitOperations.PFR`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``Simulator.Streams`` and name it
+   from ``OMChemSim.UnitOperations.PFR`` and name it ``B1``. Drag and drop ``EnergyStream`` from ``OMChemSim.Streams`` and name it
    ``Energy``. Connect them as shown:
 
    .. image:: ../images/pfr-connected.png
@@ -617,8 +617,8 @@ Problem statement:
         P_feed = 100000, T_feed = 360,
         F_feed = 100, z_feed = {0.2, 0.8, 0});
       MS S2(Nc = Nc, C = C);
-      Simulator.Streams.EnergyStream Energy;
-      Simulator.UnitOperations.PFR.PFR B1(
+      OMChemSim.Streams.EnergyStream Energy;
+      OMChemSim.UnitOperations.PFR.PFR B1(
         Nc = Nc, C = C, Pdel = 90.56);
       equation
         connect(S1.Out, B1.In);
@@ -649,7 +649,7 @@ Problem statement:
       * - Heat added ``B1.Q``
         - -461.5 kW
 
-The library contains this case as ``Simulator.Examples.PFR.PFRSimulation``, with the feed conditions as equations instead of in the
+The library contains this case as ``OMChemSim.Examples.PFR.PFRSimulation``, with the feed conditions as equations instead of in the
 dialog:
 
 .. code-block:: modelica
@@ -681,5 +681,5 @@ in the equation section, either the volume or the conversion of the first reacti
 
 The profiles are ``T_z`` (temperature) and ``X_z`` (conversion), from the inlet to the outlet.
 
-The library has two examples in ``Simulator.Examples.PFR``: ``DiscretisedPFRSimulation``, an adiabatic liquid-phase reactor, and
+The library has two examples in ``OMChemSim.Examples.PFR``: ``DiscretisedPFRSimulation``, an adiabatic liquid-phase reactor, and
 ``DiscretisedPFRBoiling``, in which the liquid starts to boil along the reactor.

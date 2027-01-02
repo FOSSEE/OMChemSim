@@ -1,9 +1,9 @@
 package LiquidDensityChecks "Liquid densities near and above the critical temperature, and the units that use them"
   model AcrossTc "LiquidDensity from 300 to 900 K: the correlation itself well below the critical temperature, then positive, never rising and without a jump, also for compounds whose correlation ends below their critical temperature (acetic anhydride, methyl diethanolamine, acrolein)"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
-    import Simulator.Files.ThermodynamicFunctions.LiquidDensity;
-    import Simulator.Files.ThermodynamicFunctions.Correlation;
+    import data = OMChemSim.Files.ChemsepDatabase;
+    import OMChemSim.Files.ThermodynamicFunctions.LiquidDensity;
+    import OMChemSim.Files.ThermodynamicFunctions.Correlation;
     parameter data.Dimethylether c1;
     parameter data.Methane c2;
     parameter data.Aceticanhydride c3;
@@ -23,10 +23,10 @@ package LiquidDensityChecks "Liquid densities near and above the critical temper
 
   model PumpDissolvedGas "Propane and n-hexane with 5 mol% dissolved methane (far above its critical temperature), pumped from 30 to 60 bar at 300 K: the density must agree with the Rackett densities of DensityRacket, another correlation, within 3 %. With the ideal gas density for methane it was 24 % lower and the power 32 % higher"
     extends Modelica.Icons.Example;
-    import data = Simulator.Files.ChemsepDatabase;
+    import data = OMChemSim.Files.ChemsepDatabase;
     model MS "Material stream with Peng-Robinson"
-      extends Simulator.Streams.MaterialStream;
-      extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+      extends OMChemSim.Streams.MaterialStream;
+      extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
     end MS;
     parameter data.Methane c1;
     parameter data.Propane c3;
@@ -34,10 +34,10 @@ package LiquidDensityChecks "Liquid densities near and above the critical temper
     parameter Integer Nc = 3;
     parameter data.GeneralProperties C[Nc] = {c1, c3, c6};
     parameter Real T = 300, P = 30e5, z[Nc] = {0.05, 0.3, 0.65};
-    Simulator.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75);
+    OMChemSim.UnitOperations.CentrifugalPump B1(C = C, Nc = Nc, Eff = 0.75);
     MS S1(C = C, Nc = Nc, Pg = 30e5), S2(C = C, Nc = Nc, Pg = 60e5);
-    Simulator.Streams.EnergyStream E1;
-    final parameter Real rhoR[Nc] = Simulator.Files.ThermodynamicFunctions.DensityRacket(Nc, T, P, C.Pc, C.Tc, C.Racketparam, C.AF, C.MW, {Simulator.Files.ThermodynamicFunctions.Psat(C[i].VP, T) for i in 1:Nc}) "kg/m3";
+    OMChemSim.Streams.EnergyStream E1;
+    final parameter Real rhoR[Nc] = OMChemSim.Files.ThermodynamicFunctions.DensityRacket(Nc, T, P, C.Pc, C.Tc, C.Racketparam, C.AF, C.MW, {OMChemSim.Files.ThermodynamicFunctions.Psat(C[i].VP, T) for i in 1:Nc}) "kg/m3";
     final parameter Real vR(unit = "m3/mol") = sum(z .* C.MW ./ rhoR) * 1e-3 "Molar volume from the Rackett densities";
   equation
     connect(E1.Out, B1.En);

@@ -1,15 +1,15 @@
 package WaterChecks "Water with hydrocarbons and gases: PR and SRK against DWSIM and an independent calculation"
-  import data = Simulator.Files.ChemsepDatabase;
-  import Spec = Simulator.Types.FlashSpec;
+  import data = OMChemSim.Files.ChemsepDatabase;
+  import Spec = OMChemSim.Types.FlashSpec;
 
   model MSPR
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
 
   model MSSRK
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
   end MSSRK;
 
   partial model DewPoint "Nearly pure water condenses first: dew pressure, dew temperature, and the split between water and vapour at a higher pressure"
@@ -58,7 +58,7 @@ package WaterChecks "Water with hydrocarbons and gases: PR and SRK against DWSIM
 
   model GasSolubilityPR "CO2 and H2S dissolved in water: values calculated outside the library, and measured solubilities (IAPWS G7-04)"
     extends Modelica.Icons.Example;
-    import Simulator.Files.ThermodynamicFunctions.BIPPR;
+    import OMChemSim.Files.ThermodynamicFunctions.BIPPR;
     parameter data.Water w;
     parameter data.Carbondioxide c;
     parameter data.Hydrogensulfide h;

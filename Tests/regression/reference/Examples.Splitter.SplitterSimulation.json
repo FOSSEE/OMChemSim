@@ -1,6 +1,6 @@
 {
  "test": "Examples.Splitter.SplitterSimulation",
- "model": "Simulator.Examples.Splitter.SplitterSimulation",
+ "model": "OMChemSim.Examples.Splitter.SplitterSimulation",
  "created": "2026-12-20T18:11:32",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

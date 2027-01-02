@@ -1,17 +1,17 @@
 package SaturationChecks "Bubble and dew points of a pure component, and dew points at very low pressure, with the equations of state against an independent Python implementation"
   extends Modelica.Icons.ExamplesPackage;
-  import data = Simulator.Files.ChemsepDatabase;
+  import data = OMChemSim.Files.ChemsepDatabase;
   model MSPR "Material stream with Peng-Robinson"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.PengRobinson;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.PengRobinson;
   end MSPR;
   model MSSRK "Material stream with Soave-Redlich-Kwong"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.SoaveRedlichKwong;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.SoaveRedlichKwong;
   end MSSRK;
   model MSLKP "Material stream with Lee-Kesler-Plocker"
-    extends Simulator.Streams.MaterialStream;
-    extends Simulator.Files.ThermodynamicPackages.LeeKeslerPlocker;
+    extends OMChemSim.Streams.MaterialStream;
+    extends OMChemSim.Files.ThermodynamicPackages.LeeKeslerPlocker;
   end MSLKP;
 
   partial model Water "Pure water at 10 bar: liquid at 440 K, vapour at 460 K (steam tables: boils at 453 K), one phase above the critical temperature"

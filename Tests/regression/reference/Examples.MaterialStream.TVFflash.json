@@ -1,6 +1,6 @@
 {
  "test": "Examples.MaterialStream.TVFflash",
- "model": "Simulator.Examples.MaterialStream.TVFflash",
+ "model": "OMChemSim.Examples.MaterialStream.TVFflash",
  "created": "2026-12-20T18:10:06",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.ShortcutColumn.ShortcutSimulation",
- "model": "Simulator.Examples.ShortcutColumn.ShortcutSimulation",
+ "model": "OMChemSim.Examples.ShortcutColumn.ShortcutSimulation",
  "created": "2026-12-25T15:52:36",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

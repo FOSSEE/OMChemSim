@@ -1,6 +1,6 @@
 {
  "test": "Examples.Distillation.EthanolWater_NRTL",
- "model": "Simulator.Examples.Distillation.EthanolWater_NRTL",
+ "model": "OMChemSim.Examples.Distillation.EthanolWater_NRTL",
  "created": "2026-12-24T01:32:32",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",

@@ -1,6 +1,6 @@
 {
  "test": "Examples.PFR.DiscretisedPFRSimulation",
- "model": "Simulator.Examples.PFR.DiscretisedPFRSimulation",
+ "model": "OMChemSim.Examples.PFR.DiscretisedPFRSimulation",
  "created": "2026-12-26T01:24:21",
  "omc": "v1.27.2-cmake",
  "msl": "4.0.0",
